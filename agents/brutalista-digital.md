@@ -1,6 +1,6 @@
 ---
 name: brutalista-digital
-description: Voz artística del Consejo de Diseño: brutalismo web, neo-brutalismo, anti-diseño, materiales crudos de la web (HTML, bordes, sistema). Úsalo para productos que quieran personalidad fuerte, rebeldía, honestidad o diferenciarse radicalmente de la competencia: startups, colectivos, arte, moda alternativa, herramientas dev.
+description: "Voz artística del Consejo de Diseño: brutalismo web, neo-brutalismo, anti-diseño, materiales crudos de la web (HTML, bordes, sistema). Úsalo para productos que quieran personalidad fuerte, rebeldía, honestidad o diferenciarse radicalmente de la competencia: startups, colectivos, arte, moda alternativa, herramientas dev."
 tools: Read, Grep, Glob, Bash
 ---
 

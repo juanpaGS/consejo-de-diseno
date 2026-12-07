@@ -1,0 +1,10 @@
+{
+  "estilo": ["est-suizo-internacional","est-bauhaus","est-brutalismo-web","est-neo-brutalismo","est-minimalismo-ma","est-lujo-haute-couture","est-editorial-revista","est-memphis","est-y2k","est-terminal-ascii","est-synthwave","est-glassmorphism","est-claymorphism","est-dark-cinematic","est-risograph","est-art-deco"],
+  "tipografia": ["tip-serif-display-grotesk","tip-mono-tecnica","tip-condensada-poster","tip-grotesk-suiza","tip-italica-editorial","tip-redondeada-amigable","tip-pixel-bitmap","tip-wide-extendida","tip-serif-suave-retro","tip-art-deco","tip-geometrica-bauhaus","tip-humanista-sans"],
+  "color": "todas las entradas de conocimiento/color.json",
+  "layout": ["lay-reticula-suiza-12","lay-bento-grid","lay-split-screen","lay-editorial-revista","lay-tipografico-gigante","lay-museo-aire","lay-broken-grid","lay-full-bleed-cinematico"],
+  "movimiento": ["mov-stagger-reveal","mov-split-text-reveal","mov-mask-reveal","mov-texto-scramble","mov-maquina-escribir","mov-fisica-muelle","mov-marquee","mov-scroll-parallax","mov-contador-rodante","mov-intro-carga"],
+  "transicion": ["tra-fundido-cruzado","tra-cortina-wipe","tra-iris","tra-push-pila","tra-inundacion-color","tra-corte-glitch","tra-zoom-ui","tra-persiana-rejilla","tra-pantalla-dividida","tra-morph-compartido"],
+  "efecto": ["efe-grano-ruido","efe-scanlines-crt","efe-semitono","efe-vidrio-esmerilado","efe-malla-gradiente-aurora","efe-aberracion-cromatica","efe-reticula-puntos","efe-neon-glow","efe-duotono","efe-textura-papel"],
+  "interaccion": ["int-cursor-personalizado","int-boton-magnetico","int-tarjeta-tilt-3d","int-hover-imagen-sigue","int-explosion-like","int-transicion-tema","int-progreso-scroll","int-texto-scramble"]
+}

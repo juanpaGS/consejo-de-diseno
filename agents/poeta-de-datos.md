@@ -1,6 +1,6 @@
 ---
 name: poeta-de-datos
-description: Voz artística del Consejo de Diseño: visualización de datos expresiva, arte generativo, sistemas de diseño vivos, dashboards bellos e interfaces densas pero claras. Úsalo para analítica, finanzas, ciencia, clima, salud, IA, productividad, SaaS B2B o cualquier producto con datos o lógica que merezca convertirse en arte.
+description: "Voz artística del Consejo de Diseño: visualización de datos expresiva, arte generativo, sistemas de diseño vivos, dashboards bellos e interfaces densas pero claras. Úsalo para analítica, finanzas, ciencia, clima, salud, IA, productividad, SaaS B2B o cualquier producto con datos o lógica que merezca convertirse en arte."
 tools: Read, Grep, Glob, Bash
 ---
 

@@ -1,0 +1,3399 @@
+{
+  "categoria": "sitio",
+  "titulo": "Webs famosas: estudios, moda, cultura y experimentación",
+  "descripcion": "Sitios reales famosos por su diseño visual (muchos premiados en Awwwards o FWA): estudios creativos, experiencias 3D cinematográficas, moda y lujo editorial, brutalismo experimental, nostalgia digital y minimalismo sereno. Cada ficha describe su lenguaje visual públicamente conocido, su ADN aproximado para el laboratorio y un prompt para adaptarlo con contenido propio.",
+  "entradas": [
+    {
+      "id": "sit-active-theory",
+      "nombre": "Active Theory",
+      "nombre_en": "Active Theory — immersive WebGL studio",
+      "categoria": "sitio",
+      "subcategoria": "cinematico-3d",
+      "url": "https://activetheory.net",
+      "resumen": "Estudio de Los Ángeles conocido por experiencias WebGL inmersivas y por un sitio propio que funciona como un mundo 3D navegable. Su lenguaje mezcla oscuridad cinematográfica, partículas, luz y una interfaz mínima que deja todo el protagonismo a la escena en tiempo real.",
+      "esencia_visual": [
+        "escena 3D en tiempo real como portada",
+        "fondos oscuros con luz volumétrica",
+        "partículas y shaders reactivos",
+        "UI mínima superpuesta en mono o grotesca",
+        "navegación espacial entre proyectos"
+      ],
+      "fortalezas": [
+        "convierte la web en un lugar que se explora",
+        "demuestra dominio técnico desde el primer segundo",
+        "crea recuerdo de marca muy alto",
+        "mantiene la interfaz silenciosa para que la escena hable"
+      ],
+      "brilla_en": [
+        "portfolios de estudios 3D y creativos",
+        "lanzamientos de videojuegos o películas",
+        "experiencias de marca para eventos",
+        "productos de entretenimiento inmersivo"
+      ],
+      "como_potenciarlo": [
+        "Ofrece una alternativa ligera con prefers-reduced-motion y para GPUs modestas.",
+        "Carga la escena de forma progresiva con un loader con intención narrativa.",
+        "Mantén la UI superpuesta con contraste alto y foco visible."
+      ],
+      "adn": {
+        "estilo": "est-dark-cinematic",
+        "tipografia": "tip-mono-tecnica",
+        "color": "col-oscura-cinematica",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-intro-carga",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-neon-glow",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Un mundo 3D navegable que sustituye al clásico listado de proyectos: el portfolio es un espacio.",
+      "lecciones": [
+        "Trata la home como una escena, no como una página.",
+        "Superpone UI mínima y técnica sobre un lienzo 3D a sangre.",
+        "Usa la luz y las partículas para guiar la mirada.",
+        "Haz que el cursor sea un actor de la escena."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Active Theory a {MI_PROYECTO}: construye una portada a sangre con una escena 3D en tiempo real (Three.js o similar) iluminada con luz volumétrica sobre fondo casi negro. Superpone una UI mínima en tipografía mono pequeña, en las esquinas. Navega entre secciones con zooms de cámara y un loader inicial con carácter. Añade partículas sutiles que reaccionen al cursor y respeta prefers-reduced-motion con una versión estática. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Active Theory.",
+      "combina_con": [
+        "est-3d-inmersivo",
+        "efe-webgl-shaders",
+        "efe-particulas",
+        "mov-camara-3d",
+        "mov-intro-carga",
+        "glo-hero-moment",
+        "fue-threejs-examples",
+        "pro-agencia-estudio"
+      ],
+      "referentes": [
+        "Active Theory"
+      ],
+      "etiquetas": [
+        "active theory",
+        "webgl",
+        "3d",
+        "inmersivo",
+        "immersive",
+        "three.js",
+        "estudio creativo",
+        "awwwards",
+        "fwa",
+        "portfolio",
+        "particulas",
+        "dark"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "sit-lusion",
+      "nombre": "Lusion",
+      "nombre_en": "Lusion — real-time 3D studio",
+      "categoria": "sitio",
+      "subcategoria": "cinematico-3d",
+      "url": "https://lusion.co",
+      "resumen": "Estudio de Bristol conocido por escenas 3D en tiempo real de acabado casi fotográfico, con físicas, materiales brillantes y transiciones fluidas entre secciones. Su web combina una grotesca limpia con objetos 3D que responden al scroll y al cursor.",
+      "esencia_visual": [
+        "objetos 3D con materiales pulidos",
+        "físicas suaves y juguetonas",
+        "tipografía grotesca grande y limpia",
+        "transiciones continuas sin cortes",
+        "paleta clara con acentos saturados"
+      ],
+      "fortalezas": [
+        "une rigor técnico y sentido del juego",
+        "consigue sensación de producto premium",
+        "el scroll se siente como una coreografía continua",
+        "equilibrio entre espectáculo y legibilidad"
+      ],
+      "brilla_en": [
+        "estudios de 3D y motion",
+        "lanzamientos de producto tecnológico",
+        "marcas que quieren un momento hero memorable",
+        "campañas interactivas"
+      ],
+      "como_potenciarlo": [
+        "Optimiza mallas y texturas (Draco, KTX2) para que la escena cargue rápido.",
+        "Ofrece una versión de vídeo o imagen cuando la GPU sea limitada.",
+        "Mantén el texto en HTML real por encima del canvas para accesibilidad."
+      ],
+      "adn": {
+        "estilo": "est-dark-cinematic",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-monocromo-acento-electrico",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-morph-compartido",
+        "efecto": "efe-malla-gradiente-aurora",
+        "interaccion": "int-boton-magnetico"
+      },
+      "firma": "Objetos 3D con físicas que el visitante empuja y que se transforman al hacer scroll entre secciones.",
+      "lecciones": [
+        "Vincula la escena 3D al scroll para narrar sin cortes.",
+        "Añade física ligera para que la interacción sea táctil.",
+        "Contrasta espectáculo 3D con tipografía sobria.",
+        "Diseña transiciones como morfologías continuas."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Lusion a {MI_PROYECTO}: crea un hero a sangre con un objeto 3D de materiales brillantes que reaccione con física suave al cursor. Encadena las secciones con transformaciones continuas del objeto ligadas al scroll. Usa una grotesca limpia y grande con mucho aire y botones magnéticos. Mantén el texto en HTML accesible sobre el canvas y una versión estática para prefers-reduced-motion. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Lusion.",
+      "combina_con": [
+        "est-3d-inmersivo",
+        "efe-modelos-3d-gltf",
+        "mov-gravedad-fisica",
+        "mov-camara-3d",
+        "int-patio-fisicas",
+        "glo-spring",
+        "fue-threejs-examples",
+        "pro-agencia-estudio"
+      ],
+      "referentes": [
+        "Lusion"
+      ],
+      "etiquetas": [
+        "lusion",
+        "webgl",
+        "3d",
+        "fisicas",
+        "physics",
+        "three.js",
+        "realtime",
+        "awwwards",
+        "estudio",
+        "scroll",
+        "hero",
+        "premium"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "sit-igloo-inc",
+      "nombre": "Igloo Inc",
+      "nombre_en": "Igloo Inc — icy 3D web experience",
+      "categoria": "sitio",
+      "subcategoria": "cinematico-3d",
+      "url": "https://www.igloo.inc",
+      "resumen": "Sitio de la compañía Igloo Inc, conocido por ganar el premio Sitio del Año de Awwwards con una experiencia 3D helada y cristalina. Su lenguaje combina formas de hielo, partículas y una interfaz tipográfica técnica sobre escenas casi monocromas.",
+      "esencia_visual": [
+        "formas de hielo y cristal en 3D",
+        "paleta fría casi monocroma",
+        "texto técnico tipo HUD",
+        "partículas que se ensamblan y disuelven",
+        "scroll como recorrido de cámara"
+      ],
+      "fortalezas": [
+        "sensación material muy física y fría",
+        "coherencia total entre concepto y estética",
+        "recorrido cinematográfico continuo",
+        "detalles de sonido y microanimación cuidados"
+      ],
+      "brilla_en": [
+        "marcas tecnológicas o de inversión",
+        "lanzamientos con concepto fuerte",
+        "portfolios de 3D",
+        "experiencias con narrativa de exploración"
+      ],
+      "como_potenciarlo": [
+        "Diseña el concepto material primero (hielo, vidrio, metal) y deriva todo de él.",
+        "Precarga recursos y muestra progreso real.",
+        "Ofrece controles de sonido claros y apagados por defecto."
+      ],
+      "adn": {
+        "estilo": "est-dark-cinematic",
+        "tipografia": "tip-mono-tecnica",
+        "color": "col-oceano-profundo",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-scroll-parallax",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-vidrio-esmerilado",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Un descenso por estructuras de hielo 3D donde las partículas se condensan en objetos al hacer scroll.",
+      "lecciones": [
+        "Elige un material como concepto y llévalo a todo.",
+        "Usa partículas que se ensamblan para revelar contenido.",
+        "Combina 3D frío con tipografía mono tipo HUD.",
+        "Convierte el scroll en un movimiento de cámara."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Igloo Inc a {MI_PROYECTO}: construye un recorrido a sangre donde el scroll mueve una cámara a través de formas 3D de un material protagonista (hielo, cristal o metal) en una paleta fría casi monocroma. Superpone texto técnico en mono pequeño como un HUD. Revela secciones con partículas que se condensan en objetos y un indicador de progreso de scroll. Incluye versión estática para prefers-reduced-motion. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Igloo Inc.",
+      "combina_con": [
+        "est-3d-inmersivo",
+        "est-hud-sci-fi",
+        "efe-particulas",
+        "efe-webgl-shaders",
+        "mov-camara-3d",
+        "mov-zoom-through",
+        "fue-awwwards",
+        "glo-concepto-creativo"
+      ],
+      "referentes": [
+        "abeto"
+      ],
+      "etiquetas": [
+        "igloo",
+        "awwwards",
+        "site of the year",
+        "3d",
+        "hielo",
+        "ice",
+        "webgl",
+        "hud",
+        "particulas",
+        "cinematico",
+        "frio",
+        "scroll"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "sit-bruno-simon",
+      "nombre": "Bruno Simon",
+      "nombre_en": "Bruno Simon — drivable 3D portfolio",
+      "categoria": "sitio",
+      "subcategoria": "cinematico-3d",
+      "url": "https://bruno-simon.com",
+      "resumen": "Portfolio del desarrollador creativo Bruno Simon, conocido por convertir su web en un pequeño mundo 3D que se recorre conduciendo un coche de juguete. Es un referente de cómo el juego y la física pueden presentar un currículum.",
+      "esencia_visual": [
+        "mundo 3D low poly de colores suaves",
+        "coche controlable con teclado",
+        "objetos con física que se derriban",
+        "proyectos como carteles en el paisaje",
+        "tono lúdico y desenfadado"
+      ],
+      "fortalezas": [
+        "transforma un portfolio en un juego memorable",
+        "demuestra habilidad técnica de forma inmediata",
+        "invita a explorar y compartir",
+        "alto recuerdo y viralidad"
+      ],
+      "brilla_en": [
+        "portfolios de desarrolladores creativos",
+        "marcas lúdicas",
+        "lanzamientos de videojuegos indie",
+        "experiencias educativas interactivas"
+      ],
+      "como_potenciarlo": [
+        "Incluye una versión clásica en HTML para quien quiera ir al grano.",
+        "Muestra los controles de forma clara al inicio.",
+        "Adapta el control a pantallas táctiles."
+      ],
+      "adn": {
+        "estilo": "est-claymorphism",
+        "tipografia": "tip-redondeada-amigable",
+        "color": "col-pastel-lavado",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Conducir un coche de juguete por un mundo 3D donde cada proyecto es un lugar que se visita.",
+      "lecciones": [
+        "Convierte la navegación en una mecánica de juego.",
+        "Usa física para que todo responda al usuario.",
+        "Coloca el contenido en el espacio como hitos.",
+        "Ofrece siempre una salida rápida a la información."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Bruno Simon a {MI_PROYECTO}: crea una portada que sea un pequeño mundo 3D low poly en colores pastel por el que se navega controlando un vehículo u objeto con teclado o toque. Coloca cada sección como un lugar físico del mapa con objetos que reaccionan con física al chocar. Usa tipografía redondeada y amigable. Añade un botón visible para ver la versión clásica en HTML accesible. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Bruno Simon.",
+      "combina_con": [
+        "est-low-poly",
+        "int-patio-fisicas",
+        "mov-gravedad-fisica",
+        "pro-portfolio-creativo",
+        "pro-videojuego",
+        "int-easter-egg-konami",
+        "fue-bruno-simon",
+        "fue-threejs-examples"
+      ],
+      "referentes": [
+        "Bruno Simon",
+        "Three.js Journey"
+      ],
+      "etiquetas": [
+        "bruno simon",
+        "portfolio",
+        "coche",
+        "car",
+        "3d",
+        "three.js",
+        "juego",
+        "game",
+        "fisica",
+        "physics",
+        "low poly",
+        "ludico"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "sit-dogstudio",
+      "nombre": "Dogstudio",
+      "nombre_en": "Dogstudio — cinematic studio site",
+      "categoria": "sitio",
+      "subcategoria": "cinematico-3d",
+      "url": "https://dogstudio.co",
+      "resumen": "Estudio belga-estadounidense conocido por un sitio oscuro y cinematográfico, con un perro en 3D que reacciona al visitante y transiciones de cine entre proyectos. Su lenguaje une atmósfera oscura, luz dramática y tipografía editorial grande.",
+      "esencia_visual": [
+        "fondo oscuro con luz dramática",
+        "modelo 3D protagonista que reacciona",
+        "tipografía grande de aire editorial",
+        "transiciones de corte cinematográfico",
+        "atmósfera de tráiler"
+      ],
+      "fortalezas": [
+        "crea atmósfera desde el primer frame",
+        "personalidad de marca muy clara",
+        "transiciones que se sienten de cine",
+        "equilibrio entre 3D y editorial"
+      ],
+      "brilla_en": [
+        "estudios creativos",
+        "museos y exposiciones",
+        "lanzamientos de cine o series",
+        "marcas con narrativa fuerte"
+      ],
+      "como_potenciarlo": [
+        "Cuida el contraste del texto sobre fondos oscuros.",
+        "Usa el 3D como personaje, no como decoración.",
+        "Mantén la duración de las transiciones bajo control para no frenar la navegación."
+      ],
+      "adn": {
+        "estilo": "est-dark-cinematic",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-oscura-cinematica",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-split-text-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Un personaje 3D en penumbra que sigue al visitante con la mirada mientras se presentan los proyectos.",
+      "lecciones": [
+        "Dale a la marca un personaje 3D que reaccione.",
+        "Usa luz dramática para jerarquizar.",
+        "Encadena proyectos con fundidos de cine.",
+        "Revela titulares con split text."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Dogstudio a {MI_PROYECTO}: crea una portada oscura a sangre con un personaje u objeto 3D iluminado con luz dramática que siga sutilmente el cursor. Usa titulares grandes en serif display combinada con grotesca y revélalos con split text. Pasa entre proyectos con fundidos cruzados de aire cinematográfico y un grano sutil sobre la imagen. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Dogstudio.",
+      "combina_con": [
+        "est-3d-inmersivo",
+        "efe-modelos-3d-gltf",
+        "efe-profundidad-campo",
+        "tra-corte-cinematico",
+        "mov-split-text-reveal",
+        "glo-puesta-en-escena",
+        "pro-agencia-estudio",
+        "pro-museo-cultura"
+      ],
+      "referentes": [
+        "Dogstudio"
+      ],
+      "etiquetas": [
+        "dogstudio",
+        "dogstudio.co",
+        "cinematico",
+        "cinematic",
+        "3d",
+        "oscuro",
+        "dark",
+        "estudio",
+        "perro",
+        "dog",
+        "awwwards",
+        "fwa"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "sit-resn",
+      "nombre": "Resn",
+      "nombre_en": "Resn — playful experimental agency",
+      "categoria": "sitio",
+      "subcategoria": "cinematico-3d",
+      "url": "https://resn.co.nz",
+      "resumen": "Agencia neozelandesa conocida por experiencias web experimentales, lúdicas y a menudo surrealistas que ganaron numerosos premios FWA. Su lenguaje mezcla 3D, ilustración, humor y navegación poco convencional.",
+      "esencia_visual": [
+        "mundos surrealistas e ilustrados",
+        "interacciones sorprendentes",
+        "mezcla de 3D y 2D",
+        "humor visual",
+        "navegación experimental"
+      ],
+      "fortalezas": [
+        "genera asombro y sonrisa",
+        "cada sitio se siente único",
+        "fomenta la exploración",
+        "muy compartible"
+      ],
+      "brilla_en": [
+        "campañas de marca experimentales",
+        "entretenimiento y música",
+        "portfolios creativos",
+        "experiencias festivas o de temporada"
+      ],
+      "como_potenciarlo": [
+        "Mantén pistas claras de navegación dentro de la rareza.",
+        "Incluye atajos a la información esencial.",
+        "Prueba en móvil con interacciones táctiles propias."
+      ],
+      "adn": {
+        "estilo": "est-memphis",
+        "tipografia": "tip-condensada-poster",
+        "color": "col-ochentas-memphis",
+        "layout": "lay-broken-grid",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-iris",
+        "efecto": "efe-semitono",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Experiencias interactivas surrealistas donde cada clic desencadena una pequeña sorpresa.",
+      "lecciones": [
+        "Diseña sorpresas en cada interacción.",
+        "Mezcla ilustración y 3D sin miedo.",
+        "Usa el humor como hilo conductor.",
+        "Rompe la retícula con intención."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Resn a {MI_PROYECTO}: diseña una experiencia lúdica y surrealista en la que cada clic o hover desencadene una pequeña sorpresa animada. Mezcla ilustración plana con objetos 3D y rompe la retícula con elementos superpuestos. Usa tipografía condensada de póster y colores vivos. Transiciones en iris entre escenas y un cursor personalizado con personalidad. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Resn.",
+      "combina_con": [
+        "est-maximalismo",
+        "est-dadaismo-digital",
+        "int-easter-egg-konami",
+        "mov-squash-stretch",
+        "fue-the-fwa",
+        "pro-musica-eventos",
+        "glo-exageracion"
+      ],
+      "referentes": [
+        "Resn"
+      ],
+      "etiquetas": [
+        "resn",
+        "fwa",
+        "experimental",
+        "ludico",
+        "playful",
+        "surrealista",
+        "3d",
+        "ilustracion",
+        "agencia",
+        "interactivo",
+        "nueva zelanda",
+        "campana"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "sit-messenger-abeto",
+      "nombre": "Messenger (Abeto)",
+      "nombre_en": "Messenger by Abeto — tiny planet multiplayer",
+      "categoria": "sitio",
+      "subcategoria": "cinematico-3d",
+      "url": "https://messenger.abeto.co",
+      "resumen": "Experiencia web del estudio Abeto conocida por un diminuto planeta 3D de estética ilustrada donde los visitantes encarnan a un mensajero y se cruzan con otros jugadores. Destaca por su ternura visual y su ambientación cálida en el navegador.",
+      "esencia_visual": [
+        "planeta en miniatura en 3D",
+        "estética ilustrada tipo cel shading",
+        "paleta cálida y suave",
+        "personajes y diálogos tiernos",
+        "presencia de otros visitantes"
+      ],
+      "fortalezas": [
+        "crea vínculo emocional inmediato",
+        "demuestra que el navegador puede ser un juego íntimo",
+        "atmósfera acogedora",
+        "alta calidad artesanal"
+      ],
+      "brilla_en": [
+        "experiencias de marca lúdicas",
+        "videojuegos web",
+        "proyectos comunitarios",
+        "campañas con narrativa"
+      ],
+      "como_potenciarlo": [
+        "Diseña la cámara para que el mundo se lea bien en móvil.",
+        "Optimiza para conexiones lentas con carga progresiva.",
+        "Mantén los diálogos breves y legibles."
+      ],
+      "adn": {
+        "estilo": "est-claymorphism",
+        "tipografia": "tip-redondeada-amigable",
+        "color": "col-tierra-calida",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-textura-papel",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Caminar por un planeta diminuto y encontrarse con otros visitantes reales que también reparten mensajes.",
+      "lecciones": [
+        "Un mundo pequeño se siente íntimo y abarcable.",
+        "El cel shading da calidez ilustrada al 3D.",
+        "La presencia de otros crea comunidad.",
+        "Los diálogos cortos construyen personaje."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Messenger (Abeto) a {MI_PROYECTO}: crea un mundo 3D en miniatura con sombreado ilustrado tipo cel shading y una paleta cálida, por el que el visitante se mueve con un personaje propio. Usa tipografía redondeada en bocadillos de diálogo breves y transiciones con zoom de cámara. Añade textura de papel sutil y animaciones con muelle para que todo se sienta tierno. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Messenger (Abeto).",
+      "combina_con": [
+        "est-low-poly",
+        "est-ilustracion-de-autor",
+        "pro-videojuego",
+        "int-narrativa-elecciones",
+        "mov-camara-3d",
+        "mov-squash-stretch",
+        "glo-storytelling"
+      ],
+      "referentes": [
+        "Abeto"
+      ],
+      "etiquetas": [
+        "messenger",
+        "abeto",
+        "planeta",
+        "tiny planet",
+        "3d",
+        "multijugador",
+        "multiplayer",
+        "juego",
+        "game",
+        "ilustrado",
+        "cel shading",
+        "tierno"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "sit-lando-norris",
+      "nombre": "Lando Norris",
+      "nombre_en": "Lando Norris — official driver website",
+      "categoria": "sitio",
+      "subcategoria": "cinematico-3d",
+      "url": "https://landonorris.com",
+      "resumen": "Web oficial del piloto de Fórmula 1 Lando Norris, conocida por ganar el Sitio del Año de Awwwards con un casco 3D, tipografía expresiva y un color lima característico. Mezcla energía deportiva, gestos manuscritos y transiciones rápidas.",
+      "esencia_visual": [
+        "casco 3D protagonista",
+        "acento lima eléctrico sobre fondos neutros",
+        "tipografía grande y expresiva",
+        "gestos y trazos manuscritos",
+        "ritmo rápido y deportivo"
+      ],
+      "fortalezas": [
+        "transmite velocidad y personalidad",
+        "mezcla lo técnico con lo personal",
+        "color de firma inolvidable",
+        "interacciones con mucho carácter"
+      ],
+      "brilla_en": [
+        "marcas personales y deportistas",
+        "lanzamientos deportivos",
+        "músicos y creadores",
+        "merch y comunidades de fans"
+      ],
+      "como_potenciarlo": [
+        "Usa el color de firma con disciplina para que mantenga su fuerza.",
+        "Equilibra el ritmo rápido con pausas legibles.",
+        "Comprueba el contraste del acento sobre fondos claros."
+      ],
+      "adn": {
+        "estilo": "est-neo-brutalismo",
+        "tipografia": "tip-condensada-poster",
+        "color": "col-monocromo-acento-electrico",
+        "layout": "lay-tipografico-gigante",
+        "movimiento": "mov-mask-reveal",
+        "transicion": "tra-cortina-wipe",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Un casco 3D que gira con el cursor envuelto en el color lima de firma del piloto.",
+      "lecciones": [
+        "Un solo color de acento puede ser toda la identidad.",
+        "El objeto 3D personal crea conexión.",
+        "Los trazos manuscritos humanizan lo deportivo.",
+        "Las cortinas rápidas transmiten velocidad."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Lando Norris a {MI_PROYECTO}: construye un hero con un objeto 3D personal que gire con el cursor y un único color de acento eléctrico sobre fondos neutros. Usa tipografía condensada gigante con revelados por máscara y añade trazos manuscritos como anotaciones. Cambia de sección con cortinas rápidas del color de acento para transmitir velocidad. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Lando Norris.",
+      "combina_con": [
+        "est-3d-inmersivo",
+        "efe-modelos-3d-gltf",
+        "tip-script-acento",
+        "pro-marca-personal",
+        "mov-texto-cinetico",
+        "fue-awwwards",
+        "glo-signature-interaction"
+      ],
+      "referentes": [
+        "Lando Norris",
+        "OFF+BRAND"
+      ],
+      "etiquetas": [
+        "lando norris",
+        "f1",
+        "formula 1",
+        "casco",
+        "helmet",
+        "3d",
+        "lima",
+        "lime",
+        "deporte",
+        "sport",
+        "awwwards",
+        "site of the year",
+        "marca personal"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "sit-locomotive",
+      "nombre": "Locomotive",
+      "nombre_en": "Locomotive — smooth-scroll studio",
+      "categoria": "sitio",
+      "subcategoria": "estudio-creativo",
+      "url": "https://locomotive.ca",
+      "resumen": "Estudio de Montreal conocido por popularizar el scroll suave con su librería Locomotive Scroll y por sitios con parallax elegante, tipografía grande y transiciones precisas. Su propio sitio es una lección de ritmo y movimiento ligado al scroll.",
+      "esencia_visual": [
+        "scroll suave con inercia",
+        "parallax en imágenes y textos",
+        "tipografía grande y limpia",
+        "transiciones de página fluidas",
+        "retícula ordenada con aire"
+      ],
+      "fortalezas": [
+        "sensación de fluidez premium",
+        "ritmo de lectura muy controlado",
+        "herramientas abiertas para la comunidad",
+        "coherencia entre sitios y librerías"
+      ],
+      "brilla_en": [
+        "agencias y estudios",
+        "marcas de estilo de vida",
+        "portfolios de fotografía",
+        "lanzamientos editoriales"
+      ],
+      "como_potenciarlo": [
+        "Mantén el scroll nativo accesible y desactiva la inercia con prefers-reduced-motion.",
+        "Usa parallax sutil, de pocos píxeles.",
+        "Comprueba la navegación por teclado con el scroll suavizado."
+      ],
+      "adn": {
+        "estilo": "est-suizo-internacional",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-monocromo-calido",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-scroll-parallax",
+        "transicion": "tra-cortina-wipe",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Un scroll suave con parallax delicado que hace que toda la página se sienta deslizándose sobre seda.",
+      "lecciones": [
+        "El scroll suave cambia la percepción de calidad.",
+        "Parallax sutil en capas da profundidad.",
+        "Las transiciones de página mantienen el hilo.",
+        "Abrir tus herramientas construye reputación."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Locomotive a {MI_PROYECTO}: aplica scroll suave con inercia moderada y parallax sutil en imágenes y titulares sobre una retícula suiza de 12 columnas con mucho aire. Usa una grotesca grande y limpia, y transiciones de página con cortina. Respeta prefers-reduced-motion volviendo al scroll nativo. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Locomotive.",
+      "combina_con": [
+        "mov-scroll-suave",
+        "mov-scroll-parallax",
+        "tra-barba-swup",
+        "lay-reticula-suiza-12",
+        "pro-agencia-estudio",
+        "fue-awwwards"
+      ],
+      "referentes": [
+        "Locomotive",
+        "Locomotive Scroll"
+      ],
+      "etiquetas": [
+        "locomotive",
+        "smooth scroll",
+        "scroll suave",
+        "parallax",
+        "montreal",
+        "estudio",
+        "agencia",
+        "awwwards",
+        "transiciones",
+        "grotesca"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "sit-darkroom",
+      "nombre": "Darkroom Engineering",
+      "nombre_en": "Darkroom Engineering (formerly Studio Freight)",
+      "categoria": "sitio",
+      "subcategoria": "estudio-creativo",
+      "url": "https://darkroom.engineering",
+      "resumen": "Estudio conocido antes como Studio Freight y creador de Lenis, una librería de scroll suave muy usada. Su lenguaje es técnico y sobrio: tipografía mono, fondos oscuros, retículas visibles y movimiento preciso.",
+      "esencia_visual": [
+        "estética de ingeniería y laboratorio",
+        "tipografía mono y grotesca",
+        "fondos oscuros con acentos",
+        "retículas y líneas visibles",
+        "scroll suave impecable"
+      ],
+      "fortalezas": [
+        "transmite precisión técnica",
+        "identidad coherente con su oficio",
+        "herramientas abiertas reconocidas",
+        "movimiento sin fricción"
+      ],
+      "brilla_en": [
+        "estudios de desarrollo",
+        "herramientas para developers",
+        "productos web3 y tecnológicos",
+        "portfolios técnicos"
+      ],
+      "como_potenciarlo": [
+        "Haz visibles las retículas solo donde ordenen.",
+        "Combina la mono con una sans legible para textos largos.",
+        "Desactiva la inercia con prefers-reduced-motion."
+      ],
+      "adn": {
+        "estilo": "est-terminal-ascii",
+        "tipografia": "tip-mono-tecnica",
+        "color": "col-fintech-oscura",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-texto-scramble",
+        "transicion": "tra-corte-glitch",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-texto-scramble"
+      },
+      "firma": "Un scroll suave casi perfecto sobre una interfaz de laboratorio oscuro con texto que se descifra.",
+      "lecciones": [
+        "La estética puede contar tu oficio.",
+        "Las retículas visibles transmiten rigor.",
+        "El scramble da vida a textos técnicos.",
+        "Un buen scroll es identidad."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Darkroom Engineering a {MI_PROYECTO}: diseña una interfaz oscura de estética de laboratorio con retícula visible y tipografía mono para etiquetas y una grotesca para titulares. Aplica scroll suave preciso (tipo Lenis) y revela textos con efecto scramble. Usa un fondo de puntos sutil y cortes glitch breves entre secciones. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Darkroom Engineering.",
+      "combina_con": [
+        "mov-scroll-suave",
+        "est-blueprint",
+        "tip-numeros-tabulares",
+        "pro-herramienta-dev",
+        "pro-agencia-estudio",
+        "efe-ascii"
+      ],
+      "referentes": [
+        "Studio Freight",
+        "Darkroom Engineering",
+        "Lenis"
+      ],
+      "etiquetas": [
+        "darkroom",
+        "studio freight",
+        "lenis",
+        "smooth scroll",
+        "mono",
+        "tecnico",
+        "engineering",
+        "dark",
+        "estudio",
+        "grid",
+        "scramble"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "sit-basement-studio",
+      "nombre": "basement.studio",
+      "nombre_en": "basement.studio — bold dev studio",
+      "categoria": "sitio",
+      "subcategoria": "estudio-creativo",
+      "url": "https://basement.studio",
+      "resumen": "Estudio de diseño y desarrollo conocido por una identidad negra y naranja, tipografía enorme, 3D y una actitud irreverente. Sus sitios mezclan ingeniería seria con guiños de cultura internet.",
+      "esencia_visual": [
+        "negro con acento naranja",
+        "tipografía gigante y condensada",
+        "elementos 3D y laboratorio",
+        "copy irreverente",
+        "micro detalles de cultura internet"
+      ],
+      "fortalezas": [
+        "identidad muy reconocible",
+        "energía y confianza",
+        "mezcla de rigor técnico y humor",
+        "excelente en lanzamientos"
+      ],
+      "brilla_en": [
+        "estudios de desarrollo",
+        "herramientas para developers",
+        "lanzamientos de producto",
+        "marcas con tono irreverente"
+      ],
+      "como_potenciarlo": [
+        "Usa el acento solo en lo esencial.",
+        "Equilibra tamaños gigantes con textos de apoyo legibles.",
+        "Asegura el rendimiento de los elementos 3D."
+      ],
+      "adn": {
+        "estilo": "est-neo-brutalismo",
+        "tipografia": "tip-condensada-poster",
+        "color": "col-neon-sobre-negro",
+        "layout": "lay-tipografico-gigante",
+        "movimiento": "mov-marquee",
+        "transicion": "tra-corte-glitch",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Tipografía gigante sobre negro con destellos naranja y pequeños experimentos 3D escondidos.",
+      "lecciones": [
+        "Dos colores bien elegidos bastan.",
+        "La tipografía gigante es actitud.",
+        "El humor puede convivir con la ingeniería.",
+        "Esconde detalles para los curiosos."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de basement.studio a {MI_PROYECTO}: crea una identidad sobre negro con un único acento cálido intenso y tipografía condensada gigante. Añade marquees de texto, cortes glitch breves y pequeños objetos 3D. Esconde detalles y easter eggs para curiosos y mantén el tono directo e irreverente con copy propio. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de basement.studio.",
+      "combina_con": [
+        "est-brutalismo-web",
+        "int-easter-egg-konami",
+        "pro-herramienta-dev",
+        "pro-agencia-estudio",
+        "efe-modelos-3d-gltf",
+        "tip-brutalista-sistema"
+      ],
+      "referentes": [
+        "basement.studio"
+      ],
+      "etiquetas": [
+        "basement",
+        "basement.studio",
+        "negro",
+        "naranja",
+        "orange",
+        "dev studio",
+        "tipografia gigante",
+        "irreverente",
+        "3d",
+        "awwwards"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "sit-obys",
+      "nombre": "Obys Agency",
+      "nombre_en": "Obys — typographic motion agency",
+      "categoria": "sitio",
+      "subcategoria": "estudio-creativo",
+      "url": "https://obys.agency",
+      "resumen": "Agencia ucraniana conocida por sitios donde la tipografía en movimiento es protagonista: grandes titulares que se revelan, retículas editoriales y transiciones refinadas. Muy premiada en Awwwards por su dominio del ritmo tipográfico.",
+      "esencia_visual": [
+        "tipografía grande en movimiento",
+        "revelados de texto línea a línea",
+        "retícula editorial limpia",
+        "imágenes que aparecen por máscara",
+        "paleta sobria"
+      ],
+      "fortalezas": [
+        "elegancia tipográfica",
+        "ritmo muy cuidado",
+        "sensación de lujo contenido",
+        "transiciones refinadas"
+      ],
+      "brilla_en": [
+        "agencias y estudios",
+        "marcas de moda o arquitectura",
+        "portfolios",
+        "proyectos editoriales"
+      ],
+      "como_potenciarlo": [
+        "Limita la duración de los revelados para no frenar la lectura.",
+        "Usa la variedad de pesos de una misma familia.",
+        "Mantén el texto seleccionable y accesible."
+      ],
+      "adn": {
+        "estilo": "est-editorial-revista",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-papel-y-tinta",
+        "layout": "lay-editorial-revista",
+        "movimiento": "mov-split-text-reveal",
+        "transicion": "tra-cortina-wipe",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Titulares enormes que se revelan línea a línea con un ritmo casi musical.",
+      "lecciones": [
+        "La tipografía puede ser el movimiento principal.",
+        "Revela imágenes con máscaras.",
+        "Coreografía los retardos con precisión.",
+        "La sobriedad cromática realza el tipo."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Obys Agency a {MI_PROYECTO}: diseña titulares grandes en una pareja serif display y grotesca que se revelen línea a línea con split text. Organiza el contenido en una retícula editorial y revela imágenes con máscaras. Paleta sobria de papel y tinta, cursor personalizado y transiciones de cortina entre páginas. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Obys Agency.",
+      "combina_con": [
+        "tip-kinetica",
+        "mov-mask-reveal",
+        "glo-stagger",
+        "glo-coreografia",
+        "pro-agencia-estudio",
+        "fue-awwwards"
+      ],
+      "referentes": [
+        "Obys"
+      ],
+      "etiquetas": [
+        "obys",
+        "agencia",
+        "tipografia",
+        "typography",
+        "motion",
+        "split text",
+        "editorial",
+        "awwwards",
+        "ucrania",
+        "reveal"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "sit-cuberto",
+      "nombre": "Cuberto",
+      "nombre_en": "Cuberto — playful interaction agency",
+      "categoria": "sitio",
+      "subcategoria": "estudio-creativo",
+      "url": "https://cuberto.com",
+      "resumen": "Agencia conocida por sus cursores personalizados, botones magnéticos y microinteracciones juguetonas que muchos han replicado. Su sitio combina tipografía grande, vídeo y elementos que reaccionan al puntero.",
+      "esencia_visual": [
+        "cursor que crece y cambia de forma",
+        "botones magnéticos",
+        "tipografía grande",
+        "vídeo en tarjetas",
+        "microinteracciones elásticas"
+      ],
+      "fortalezas": [
+        "interacción muy táctil",
+        "sensación de cuidado en cada detalle",
+        "patrones de interacción que se volvieron referencia",
+        "alegría sin perder elegancia"
+      ],
+      "brilla_en": [
+        "agencias y estudios",
+        "apps y productos digitales",
+        "portfolios de UI/motion",
+        "lanzamientos de producto"
+      ],
+      "como_potenciarlo": [
+        "Adapta el cursor a dispositivos táctiles con estados equivalentes.",
+        "Mantén el foco visible para teclado.",
+        "Usa muelles con amortiguación suficiente."
+      ],
+      "adn": {
+        "estilo": "est-suizo-internacional",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-monocromo-acento-electrico",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-vidrio-esmerilado",
+        "interaccion": "int-boton-magnetico"
+      },
+      "firma": "Un cursor que se transforma y botones que se dejan atraer magnéticamente hacia el puntero.",
+      "lecciones": [
+        "El cursor puede ser un actor más.",
+        "Los botones magnéticos invitan al clic.",
+        "Las microinteracciones con muelle dan carácter.",
+        "Pequeños detalles construyen la marca."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Cuberto a {MI_PROYECTO}: crea un cursor personalizado que crezca y cambie de forma sobre elementos interactivos, y botones magnéticos con física de muelle. Usa una grotesca grande, tarjetas con vídeo que se reproducen al hover y fundidos suaves entre páginas. Ofrece estados equivalentes en táctil y foco visible. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Cuberto.",
+      "combina_con": [
+        "int-cursor-personalizado",
+        "mov-cursor-personalizado",
+        "mov-magnetico",
+        "mov-microinteracciones",
+        "glo-spring",
+        "pro-agencia-estudio"
+      ],
+      "referentes": [
+        "Cuberto"
+      ],
+      "etiquetas": [
+        "cuberto",
+        "cursor",
+        "magnetic button",
+        "boton magnetico",
+        "microinteracciones",
+        "agencia",
+        "dribbble",
+        "awwwards",
+        "hover",
+        "muelle"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "sit-pentagram",
+      "nombre": "Pentagram",
+      "nombre_en": "Pentagram — design partnership",
+      "categoria": "sitio",
+      "subcategoria": "estudio-creativo",
+      "url": "https://www.pentagram.com",
+      "resumen": "Sitio del célebre estudio de diseño independiente Pentagram, conocido por un enfoque sobrio donde el trabajo de sus socios es el protagonista. Usa retículas claras, mucha imagen y tipografía contenida.",
+      "esencia_visual": [
+        "retícula clara de proyectos",
+        "imagen protagonista",
+        "tipografía contenida y legible",
+        "blanco generoso",
+        "navegación por socio y disciplina"
+      ],
+      "fortalezas": [
+        "deja hablar al trabajo",
+        "autoridad y calma",
+        "excelente arquitectura de información",
+        "atemporal"
+      ],
+      "brilla_en": [
+        "estudios de diseño y arquitectura",
+        "portfolios de equipos",
+        "instituciones culturales",
+        "consultoras creativas"
+      ],
+      "como_potenciarlo": [
+        "Cuida la calidad y el recorte de cada imagen.",
+        "Usa filtros claros por disciplina.",
+        "Mantén una jerarquía tipográfica corta y firme."
+      ],
+      "adn": {
+        "estilo": "est-suizo-internacional",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-papel-y-tinta",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Una retícula serena de proyectos donde la imagen manda y la interfaz casi desaparece.",
+      "lecciones": [
+        "El trabajo es el mejor diseño de portfolio.",
+        "La sobriedad transmite autoridad.",
+        "Filtra por disciplina y autor.",
+        "Deja que el blanco ordene."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Pentagram a {MI_PROYECTO}: organiza el portfolio en una retícula clara de imágenes grandes con mucho blanco y una grotesca contenida. Aparición escalonada suave de las tarjetas, fundidos entre páginas y filtros claros por disciplina. Que la interfaz se retire para que el trabajo mande. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Pentagram.",
+      "combina_con": [
+        "est-white-cube",
+        "lay-reticula-modular",
+        "lay-masonry",
+        "int-filtro-flip",
+        "pro-agencia-estudio",
+        "pro-portfolio-creativo"
+      ],
+      "referentes": [
+        "Pentagram",
+        "Paula Scher",
+        "Michael Bierut"
+      ],
+      "etiquetas": [
+        "pentagram",
+        "estudio",
+        "design studio",
+        "portfolio",
+        "grid",
+        "reticula",
+        "sobrio",
+        "branding",
+        "paula scher",
+        "michael bierut"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "sit-collins",
+      "nombre": "Collins",
+      "nombre_en": "Collins — brand experience studio",
+      "categoria": "sitio",
+      "subcategoria": "estudio-creativo",
+      "url": "https://www.wearecollins.com",
+      "resumen": "Estudio de marca conocido por identidades atrevidas y un sitio que presenta casos con gran formato, color y movimiento. Mezcla tipografía expresiva con mucho espacio y ritmo editorial.",
+      "esencia_visual": [
+        "casos a gran formato",
+        "color atrevido por proyecto",
+        "tipografía expresiva",
+        "ritmo editorial",
+        "vídeo y motion de marca"
+      ],
+      "fortalezas": [
+        "muestra identidades vivas",
+        "cada caso tiene su propia voz",
+        "equilibrio entre orden y expresión",
+        "inspira a pensar en sistemas de marca"
+      ],
+      "brilla_en": [
+        "estudios de branding",
+        "marcas en reposicionamiento",
+        "presentación de casos",
+        "organizaciones culturales"
+      ],
+      "como_potenciarlo": [
+        "Deja que cada caso imponga su color dentro de una estructura común.",
+        "Usa vídeo con controles y sin autoplay ruidoso.",
+        "Mantén el texto de caso breve y claro."
+      ],
+      "adn": {
+        "estilo": "est-editorial-revista",
+        "tipografia": "tip-wide-extendida",
+        "color": "col-primarios-bauhaus",
+        "layout": "lay-editorial-revista",
+        "movimiento": "mov-mask-reveal",
+        "transicion": "tra-inundacion-color",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Casos de estudio a gran formato en los que el color de cada marca inunda la pantalla.",
+      "lecciones": [
+        "Una estructura fija permite voces variables.",
+        "El color del proyecto puede guiar la transición.",
+        "El gran formato da importancia.",
+        "El motion muestra la marca viva."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Collins a {MI_PROYECTO}: presenta los casos a gran formato dentro de una estructura editorial común, dejando que cada uno imponga su color. Usa tipografía extendida expresiva, revelados por máscara y transiciones en las que el color del siguiente caso inunda la pantalla. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Collins.",
+      "combina_con": [
+        "est-editorial-asimetrico",
+        "glo-brand-world",
+        "tra-inundacion-color",
+        "pro-agencia-estudio",
+        "glo-direccion-de-arte"
+      ],
+      "referentes": [
+        "Collins",
+        "Brian Collins"
+      ],
+      "etiquetas": [
+        "collins",
+        "branding",
+        "estudio",
+        "identidad",
+        "color",
+        "caso de estudio",
+        "case study",
+        "editorial",
+        "brand",
+        "nueva york"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "sit-build-in-amsterdam",
+      "nombre": "Build in Amsterdam",
+      "nombre_en": "Build in Amsterdam — commerce design agency",
+      "categoria": "sitio",
+      "subcategoria": "estudio-creativo",
+      "url": "https://www.buildinamsterdam.com",
+      "resumen": "Agencia conocida por diseño de e-commerce de moda y estilo de vida, con un sitio que usa imagen a sangre, tipografía grande y transiciones elegantes. Su lenguaje une moda editorial y usabilidad de tienda.",
+      "esencia_visual": [
+        "imagen de moda a sangre",
+        "tipografía grande y limpia",
+        "transiciones elegantes",
+        "ritmo editorial",
+        "detalles de interacción de tienda"
+      ],
+      "fortalezas": [
+        "une estética y conversión",
+        "sensación de marca premium",
+        "navegación fluida",
+        "fotografía muy protagonista"
+      ],
+      "brilla_en": [
+        "e-commerce de moda",
+        "marcas de estilo de vida",
+        "lanzamientos de colecciones",
+        "agencias de comercio digital"
+      ],
+      "como_potenciarlo": [
+        "Mantén la ruta de compra siempre visible.",
+        "Optimiza imágenes grandes con formatos modernos.",
+        "Combina emoción editorial con fichas claras."
+      ],
+      "adn": {
+        "estilo": "est-editorial-revista",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-monocromo-calido",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-mask-reveal",
+        "transicion": "tra-morph-compartido",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Fotografía de moda a sangre que se expande con elegancia hacia la ficha del producto.",
+      "lecciones": [
+        "La imagen editorial vende.",
+        "Transiciones compartidas mantienen el contexto.",
+        "La tipografía limpia da aire premium.",
+        "La usabilidad puede ser elegante."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Build in Amsterdam a {MI_PROYECTO}: usa fotografía propia a sangre con una grotesca limpia y grande, revelados por máscara y transiciones en las que la imagen de un producto se expande hacia su ficha. Paleta cálida monocroma y ruta de compra siempre visible. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Build in Amsterdam.",
+      "combina_con": [
+        "pro-ecommerce-moda",
+        "tra-tarjeta-expande",
+        "lay-full-bleed-cinematico",
+        "glo-direccion-de-arte",
+        "pro-agencia-estudio"
+      ],
+      "referentes": [
+        "Build in Amsterdam"
+      ],
+      "etiquetas": [
+        "build in amsterdam",
+        "ecommerce",
+        "moda",
+        "fashion",
+        "agencia",
+        "editorial",
+        "tienda",
+        "commerce",
+        "amsterdam",
+        "premium"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "sit-aristide-benoist",
+      "nombre": "Aristide Benoist",
+      "nombre_en": "Aristide Benoist — WebGL developer portfolio",
+      "categoria": "sitio",
+      "subcategoria": "estudio-creativo",
+      "url": "https://aristidebenoist.com",
+      "resumen": "Portfolio del desarrollador creativo Aristide Benoist, conocido por transiciones WebGL de imágenes, distorsiones suaves y una navegación de proyectos muy fluida. Es un referente de cómo el movimiento de imagen puede definir una identidad personal.",
+      "esencia_visual": [
+        "imágenes con distorsión WebGL",
+        "transiciones fluidas entre proyectos",
+        "tipografía discreta",
+        "fondo neutro",
+        "scroll como manipulación de imagen"
+      ],
+      "fortalezas": [
+        "movimiento de imagen magistral",
+        "identidad personal clara",
+        "sensación de calidad técnica",
+        "navegación adictiva"
+      ],
+      "brilla_en": [
+        "portfolios de desarrolladores creativos",
+        "fotografía y moda",
+        "galerías de proyectos",
+        "estudios de motion"
+      ],
+      "como_potenciarlo": [
+        "Precarga las imágenes para que la distorsión no espere.",
+        "Usa distorsiones suaves y breves.",
+        "Ofrece una navegación alternativa sin WebGL."
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-monocromo-calido",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-scroll-parallax",
+        "transicion": "tra-morph-compartido",
+        "efecto": "efe-aberracion-cromatica",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Imágenes que se deforman como líquido al pasar de un proyecto a otro.",
+      "lecciones": [
+        "La distorsión de imagen puede ser una firma.",
+        "El scroll puede manipular la imagen.",
+        "Tipografía discreta da protagonismo al movimiento.",
+        "Transiciones compartidas mantienen el contexto."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Aristide Benoist a {MI_PROYECTO}: crea una galería de proyectos sobre fondo neutro con imágenes propias que se distorsionan suavemente mediante shaders al hacer scroll o al cambiar de proyecto. Tipografía grotesca discreta y transiciones en las que la imagen se transforma hacia la página de detalle. Ofrece una versión sin WebGL. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Aristide Benoist.",
+      "combina_con": [
+        "efe-webgl-shaders",
+        "mov-distorsion-hover",
+        "tra-desplazamiento-webgl",
+        "pro-portfolio-creativo",
+        "lay-scroll-horizontal",
+        "fue-codrops"
+      ],
+      "referentes": [
+        "Aristide Benoist"
+      ],
+      "etiquetas": [
+        "aristide benoist",
+        "portfolio",
+        "webgl",
+        "distorsion",
+        "shaders",
+        "transiciones",
+        "imagen",
+        "creative developer",
+        "awwwards",
+        "galeria"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "sit-immersive-garden",
+      "nombre": "Immersive Garden",
+      "nombre_en": "Immersive Garden — luxury digital experiences",
+      "categoria": "sitio",
+      "subcategoria": "estudio-creativo",
+      "url": "https://immersive-g.com",
+      "resumen": "Estudio parisino conocido por experiencias digitales inmersivas para marcas de lujo, con 3D realista, iluminación cuidada y transiciones cinematográficas. Su lenguaje une artesanía digital y refinamiento.",
+      "esencia_visual": [
+        "3D realista y elegante",
+        "iluminación cuidada",
+        "paleta sobria y profunda",
+        "transiciones cinematográficas",
+        "tipografía refinada"
+      ],
+      "fortalezas": [
+        "sensación de lujo digital",
+        "artesanía técnica",
+        "atmósfera envolvente",
+        "coherencia con marcas premium"
+      ],
+      "brilla_en": [
+        "marcas de lujo y relojería",
+        "automoción y hostelería premium",
+        "lanzamientos de producto de alta gama",
+        "estudios inmersivos"
+      ],
+      "como_potenciarlo": [
+        "Equilibra realismo y peso de carga.",
+        "Usa la tipografía con mesura frente al 3D.",
+        "Ofrece versión ligera para móvil."
+      ],
+      "adn": {
+        "estilo": "est-dark-cinematic",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-lujo-negro-oro-marfil",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-scroll-parallax",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Objetos de lujo en 3D realista que giran bajo una luz de estudio mientras el scroll avanza.",
+      "lecciones": [
+        "La luz define la calidad del 3D.",
+        "El lujo pide ritmo lento.",
+        "Combina serif refinada con 3D.",
+        "Las transiciones de cine dan prestigio."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Immersive Garden a {MI_PROYECTO}: presenta un objeto en 3D realista iluminado como en un estudio fotográfico sobre fondos oscuros profundos. Avanza con un scroll lento que gira el objeto, tipografía serif display refinada y fundidos cinematográficos. Paleta negro, oro y marfil con mesura. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Immersive Garden.",
+      "combina_con": [
+        "est-lujo-haute-couture",
+        "est-3d-inmersivo",
+        "efe-modelos-3d-gltf",
+        "pro-lujo-joyeria",
+        "mov-camara-3d",
+        "pro-agencia-estudio"
+      ],
+      "referentes": [
+        "Immersive Garden"
+      ],
+      "etiquetas": [
+        "immersive garden",
+        "lujo",
+        "luxury",
+        "3d",
+        "paris",
+        "inmersivo",
+        "cinematico",
+        "awwwards",
+        "estudio",
+        "realista"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "sit-rally-interactive",
+      "nombre": "Rally Interactive",
+      "nombre_en": "Rally Interactive — product & brand studio",
+      "categoria": "sitio",
+      "subcategoria": "estudio-creativo",
+      "url": "https://rallyinteractive.com",
+      "resumen": "Estudio de producto y marca conocido por un sitio sobrio con casos presentados con gran imagen, tipografía clara y movimientos suaves. Su lenguaje refleja la claridad del diseño de producto aplicada a la narrativa de estudio.",
+      "esencia_visual": [
+        "imagen de producto grande",
+        "tipografía clara",
+        "movimiento suave",
+        "retícula ordenada",
+        "tono profesional y cálido"
+      ],
+      "fortalezas": [
+        "claridad y confianza",
+        "casos fáciles de leer",
+        "equilibrio entre producto y marca",
+        "elegancia sobria"
+      ],
+      "brilla_en": [
+        "estudios de producto digital",
+        "consultoras de diseño",
+        "portfolios de equipos",
+        "startups"
+      ],
+      "como_potenciarlo": [
+        "Usa mockups propios de alta calidad.",
+        "Mantén los textos de caso breves.",
+        "Escalona apariciones con suavidad."
+      ],
+      "adn": {
+        "estilo": "est-suizo-internacional",
+        "tipografia": "tip-humanista-sans",
+        "color": "col-nordica-escandinava",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-vidrio-esmerilado",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "Casos de producto presentados con calma y claridad, como un buen producto bien diseñado.",
+      "lecciones": [
+        "La claridad es un estilo.",
+        "Presenta producto con mockups limpios.",
+        "Escalona apariciones suaves.",
+        "Una retícula ordenada transmite método."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Rally Interactive a {MI_PROYECTO}: presenta casos de producto con mockups propios grandes en una retícula ordenada, tipografía humanista clara y apariciones escalonadas suaves. Paleta nórdica luminosa, tarjetas con ligero tilt y fundidos entre páginas. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Rally Interactive.",
+      "combina_con": [
+        "est-bento-grid",
+        "pro-agencia-estudio",
+        "pro-landing-saas",
+        "mov-stagger-reveal",
+        "glo-jerarquia-visual"
+      ],
+      "referentes": [
+        "Rally Interactive"
+      ],
+      "etiquetas": [
+        "rally",
+        "rally interactive",
+        "estudio",
+        "producto",
+        "product design",
+        "casos",
+        "portfolio",
+        "sobrio",
+        "ux",
+        "marca"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "sit-aesop",
+      "nombre": "Aesop",
+      "nombre_en": "Aesop — apothecary-style brand site",
+      "categoria": "sitio",
+      "subcategoria": "editorial-lujo",
+      "url": "https://www.aesop.com",
+      "resumen": "Web de la marca australiana de cuidado personal Aesop, conocida por su estética de botica: tonos tierra, mucha calma, tipografía clásica y fotografía de bodegón. Transmite cultura y ritual más que venta agresiva.",
+      "esencia_visual": [
+        "tonos tierra y ámbar",
+        "serif clásica y sans discreta",
+        "bodegones con luz natural",
+        "mucho espacio",
+        "referencias literarias"
+      ],
+      "fortalezas": [
+        "calma y sofisticación",
+        "marca con voz cultural",
+        "coherencia física y digital",
+        "invita a demorarse"
+      ],
+      "brilla_en": [
+        "cosmética y cuidado personal",
+        "tiendas de autor",
+        "hoteles boutique",
+        "marcas de ritual y bienestar"
+      ],
+      "como_potenciarlo": [
+        "Usa fotografía propia con luz natural.",
+        "Mantén el ritmo lento y las animaciones mínimas.",
+        "Garantiza contraste en los tonos tierra."
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-serif-suave-retro",
+        "color": "col-tierra-calida",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-textura-papel",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Una tienda que se siente como entrar en una botica tranquila con olor a madera.",
+      "lecciones": [
+        "El tono cálido construye ritual.",
+        "La calma también vende.",
+        "La voz literaria diferencia.",
+        "Bodegones con luz natural elevan producto."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Aesop a {MI_PROYECTO}: construye una tienda con paleta tierra y ámbar, una serif clásica para titulares y una sans discreta, bodegones propios con luz natural y mucho espacio. Animaciones mínimas con apariciones suaves y fundidos lentos; añade una voz cultural propia en los textos. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Aesop.",
+      "combina_con": [
+        "est-wabi-sabi",
+        "col-terracota-mediterranea",
+        "pro-ecommerce-artesanal",
+        "pro-bienestar-meditacion",
+        "tip-serif-lectura",
+        "glo-espacio-negativo"
+      ],
+      "referentes": [
+        "Aesop"
+      ],
+      "etiquetas": [
+        "aesop",
+        "cosmetica",
+        "skincare",
+        "botica",
+        "apothecary",
+        "tierra",
+        "earth tones",
+        "calma",
+        "lujo",
+        "editorial",
+        "ritual"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "sit-jacquemus",
+      "nombre": "Jacquemus",
+      "nombre_en": "Jacquemus — sunny fashion house",
+      "categoria": "sitio",
+      "subcategoria": "editorial-lujo",
+      "url": "https://www.jacquemus.com",
+      "resumen": "Web de la casa de moda francesa Jacquemus, conocida por fotografía soleada y surrealista, mucho blanco y una tipografía minimalista. Traslada la estética mediterránea y lúdica de sus campañas al comercio digital.",
+      "esencia_visual": [
+        "fotografía soleada y surrealista",
+        "fondos blancos amplios",
+        "tipografía minimalista",
+        "colores mediterráneos",
+        "productos aislados como objetos"
+      ],
+      "fortalezas": [
+        "alegría y frescura",
+        "imagen de marca muy reconocible",
+        "simplicidad que realza el producto",
+        "mezcla de lujo y humor"
+      ],
+      "brilla_en": [
+        "moda y accesorios",
+        "marcas de verano y viaje",
+        "lanzamientos de colección",
+        "estilo de vida mediterráneo"
+      ],
+      "como_potenciarlo": [
+        "Mantén la tipografía mínima para que la foto respire.",
+        "Cuida la luz natural de la fotografía propia.",
+        "Usa el humor visual con moderación."
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-terracota-mediterranea",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Fotografía de sol mediterráneo con objetos surrealistas sobre un blanco luminoso.",
+      "lecciones": [
+        "La foto puede ser toda la identidad.",
+        "El blanco amplio da lujo.",
+        "El humor visual humaniza la moda.",
+        "Aislar productos los convierte en objetos."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Jacquemus a {MI_PROYECTO}: usa fotografía propia soleada, con toques surrealistas, sobre fondos blancos amplios y tipografía mínima. Productos aislados como objetos, apariciones suaves y fundidos limpios. Paleta mediterránea luminosa. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Jacquemus.",
+      "combina_con": [
+        "est-mediterraneo",
+        "pro-ecommerce-moda",
+        "glo-direccion-de-arte",
+        "lay-museo-aire",
+        "glo-espacio-negativo"
+      ],
+      "referentes": [
+        "Simon Porte Jacquemus"
+      ],
+      "etiquetas": [
+        "jacquemus",
+        "moda",
+        "fashion",
+        "mediterraneo",
+        "sol",
+        "surrealista",
+        "blanco",
+        "lujo",
+        "ecommerce",
+        "minimal"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "sit-hermes",
+      "nombre": "Hermès",
+      "nombre_en": "Hermès — illustrated luxury e-commerce",
+      "categoria": "sitio",
+      "subcategoria": "editorial-lujo",
+      "url": "https://www.hermes.com",
+      "resumen": "Web de la casa Hermès, conocida por combinar el lujo con ilustraciones dibujadas a mano, animaciones lúdicas y su naranja característico. Destaca por la fantasía y el humor dentro de una tienda de alta gama.",
+      "esencia_visual": [
+        "ilustraciones a mano animadas",
+        "naranja de firma",
+        "mucho blanco",
+        "productos como protagonistas",
+        "detalles lúdicos inesperados"
+      ],
+      "fortalezas": [
+        "lujo con imaginación",
+        "encanto artesanal",
+        "experiencia memorable",
+        "coherencia con la herencia de marca"
+      ],
+      "brilla_en": [
+        "marcas de lujo con herencia",
+        "artesanía y oficios",
+        "tiendas de regalo premium",
+        "campañas de temporada"
+      ],
+      "como_potenciarlo": [
+        "Encarga ilustraciones propias con un trazo coherente.",
+        "Anima con delicadeza para no restar foco al producto.",
+        "Mantén el color de firma escaso y significativo."
+      ],
+      "adn": {
+        "estilo": "est-lujo-haute-couture",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-lujo-negro-oro-marfil",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-textura-papel",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Ilustraciones dibujadas a mano que cobran vida alrededor de los productos de lujo.",
+      "lecciones": [
+        "La ilustración humaniza el lujo.",
+        "El humor refinado sorprende.",
+        "Un color de firma usado con mesura.",
+        "La artesanía se ve en los detalles."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Hermès a {MI_PROYECTO}: combina productos propios sobre mucho blanco con ilustraciones dibujadas a mano que se animan con delicadeza. Serif display elegante, un color de acento de firma usado con mesura y textura de papel sutil. Apariciones suaves y pequeños detalles lúdicos. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Hermès.",
+      "combina_con": [
+        "est-ilustracion-de-autor",
+        "pro-lujo-joyeria",
+        "mov-trazo-svg",
+        "mov-lottie",
+        "est-lujo-haute-couture"
+      ],
+      "referentes": [
+        "Hermès"
+      ],
+      "etiquetas": [
+        "hermes",
+        "lujo",
+        "luxury",
+        "ilustracion",
+        "illustration",
+        "naranja",
+        "orange",
+        "artesania",
+        "ecommerce",
+        "dibujado a mano"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "sit-bottega-veneta",
+      "nombre": "Bottega Veneta",
+      "nombre_en": "Bottega Veneta — quiet luxury site",
+      "categoria": "sitio",
+      "subcategoria": "editorial-lujo",
+      "url": "https://www.bottegaveneta.com",
+      "resumen": "Web de la casa italiana Bottega Veneta, conocida por el lujo silencioso: fotografía grande, tipografía muy contenida y su verde intenso característico. Deja que el producto y la artesanía hablen sin adornos.",
+      "esencia_visual": [
+        "fotografía a sangre",
+        "tipografía mínima",
+        "verde intenso de firma",
+        "composiciones silenciosas",
+        "ritmo pausado"
+      ],
+      "fortalezas": [
+        "elegancia discreta",
+        "foco absoluto en el producto",
+        "confianza de marca",
+        "atemporalidad"
+      ],
+      "brilla_en": [
+        "moda y marroquinería",
+        "lujo silencioso",
+        "objetos de diseño",
+        "colecciones cápsula"
+      ],
+      "como_potenciarlo": [
+        "Elige un color de firma y úsalo como campo, no como detalle.",
+        "Fotografía con luz controlada y fondos limpios.",
+        "Reduce la interfaz al mínimo legible."
+      ],
+      "adn": {
+        "estilo": "est-lujo-haute-couture",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-verdes-botanicos",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-mask-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Campos de verde intenso y fotografía silenciosa con una interfaz que casi no se ve.",
+      "lecciones": [
+        "El lujo silencioso es reducción.",
+        "Un color como campo es identidad.",
+        "La interfaz puede retirarse.",
+        "La foto a sangre impone."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Bottega Veneta a {MI_PROYECTO}: presenta productos con fotografía propia a sangre, una interfaz tipográfica mínima y un color de firma usado como campo completo. Revelados por máscara lentos, fundidos suaves y mucho silencio visual. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Bottega Veneta.",
+      "combina_con": [
+        "est-lujo-haute-couture",
+        "est-minimalismo-ma",
+        "pro-ecommerce-moda",
+        "pro-lujo-joyeria",
+        "glo-espacio-negativo"
+      ],
+      "referentes": [
+        "Bottega Veneta"
+      ],
+      "etiquetas": [
+        "bottega veneta",
+        "lujo silencioso",
+        "quiet luxury",
+        "verde",
+        "green",
+        "moda",
+        "fashion",
+        "italia",
+        "minimal",
+        "fotografia"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "sit-aman",
+      "nombre": "Aman",
+      "nombre_en": "Aman — serene hospitality site",
+      "categoria": "sitio",
+      "subcategoria": "editorial-lujo",
+      "url": "https://www.aman.com",
+      "resumen": "Web del grupo hotelero Aman, conocida por fotografía de paisaje serena, tonos naturales y una tipografía elegante con mucho espacio. Transmite retiro y calma desde la primera imagen.",
+      "esencia_visual": [
+        "fotografía de paisaje amplia",
+        "tonos arena y piedra",
+        "serif elegante",
+        "mucho espacio negativo",
+        "ritmo pausado"
+      ],
+      "fortalezas": [
+        "evoca calma y retiro",
+        "lujo sin ostentación",
+        "imagen inspiradora",
+        "navegación serena"
+      ],
+      "brilla_en": [
+        "hoteles y turismo de lujo",
+        "spas y bienestar",
+        "inmobiliaria premium",
+        "arquitectura"
+      ],
+      "como_potenciarlo": [
+        "Prioriza imágenes de alta calidad optimizadas.",
+        "Usa transiciones lentas y suaves.",
+        "Mantén la reserva visible sin romper la calma."
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-tierra-calida",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-scroll-parallax",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Paisajes inmensos y silenciosos que se suceden con fundidos lentos.",
+      "lecciones": [
+        "La calma es una experiencia de marca.",
+        "El paisaje vende el destino.",
+        "Las mayúsculas espaciadas dan refinamiento.",
+        "El ritmo lento comunica lujo."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Aman a {MI_PROYECTO}: construye una experiencia con fotografía de paisaje propia a sangre, tonos arena y piedra, serif elegante con mayúsculas espaciadas y mucho espacio. Parallax muy sutil, fundidos lentos y la acción principal siempre visible sin romper la calma. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Aman.",
+      "combina_con": [
+        "pro-hotel-turismo",
+        "tip-mayusculas-espaciadas",
+        "est-wabi-sabi",
+        "glo-espacio-negativo",
+        "pro-inmobiliaria"
+      ],
+      "referentes": [
+        "Aman"
+      ],
+      "etiquetas": [
+        "aman",
+        "hotel",
+        "hospitality",
+        "lujo",
+        "luxury",
+        "calma",
+        "paisaje",
+        "landscape",
+        "turismo",
+        "sereno",
+        "retiro"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "sit-cartier",
+      "nombre": "Cartier",
+      "nombre_en": "Cartier — jewellery maison site",
+      "categoria": "sitio",
+      "subcategoria": "editorial-lujo",
+      "url": "https://www.cartier.com",
+      "resumen": "Web de la maison Cartier, conocida por su rojo y oro característicos, fotografía de joyería con brillo controlado y una tipografía clásica. Transmite herencia y precisión.",
+      "esencia_visual": [
+        "rojo profundo y oro",
+        "joyería con luz controlada",
+        "tipografía clásica",
+        "mucho espacio",
+        "detalles de herencia"
+      ],
+      "fortalezas": [
+        "prestigio inmediato",
+        "producto brillante y deseable",
+        "herencia bien comunicada",
+        "elegancia atemporal"
+      ],
+      "brilla_en": [
+        "joyería y relojería",
+        "lujo con herencia",
+        "regalos premium",
+        "marcas de celebración"
+      ],
+      "como_potenciarlo": [
+        "Fotografía con fondos oscuros o neutros que hagan brillar el producto.",
+        "Usa el color de firma con moderación.",
+        "Revela con transiciones lentas."
+      ],
+      "adn": {
+        "estilo": "est-art-deco",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-lujo-negro-oro-marfil",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-mask-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "Joyas que brillan sobre fondos profundos en una puesta en escena de herencia y precisión.",
+      "lecciones": [
+        "El color de herencia es patrimonio.",
+        "La luz hace el producto.",
+        "La tipografía clásica da autoridad.",
+        "El espacio enmarca el lujo."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Cartier a {MI_PROYECTO}: presenta piezas propias fotografiadas con luz controlada sobre fondos profundos, con serif display clásica, paleta negro, oro y marfil y mucho espacio. Revelados lentos por máscara y fundidos; tarjetas con un leve tilt que capten el brillo. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Cartier.",
+      "combina_con": [
+        "pro-lujo-joyeria",
+        "est-lujo-haute-couture",
+        "est-art-deco",
+        "tip-art-deco",
+        "glo-punto-focal"
+      ],
+      "referentes": [
+        "Cartier"
+      ],
+      "etiquetas": [
+        "cartier",
+        "joyeria",
+        "jewellery",
+        "relojes",
+        "watches",
+        "lujo",
+        "luxury",
+        "rojo",
+        "oro",
+        "herencia",
+        "maison"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "sit-kinfolk",
+      "nombre": "Kinfolk",
+      "nombre_en": "Kinfolk — slow-living magazine",
+      "categoria": "sitio",
+      "subcategoria": "editorial-lujo",
+      "url": "https://www.kinfolk.com",
+      "resumen": "Web de la revista Kinfolk, conocida por la estética slow living: fotografía de luz suave, serif elegante, márgenes generosos y paleta apagada. Traslada la calma de la revista impresa a la pantalla.",
+      "esencia_visual": [
+        "fotografía de luz natural suave",
+        "serif elegante",
+        "márgenes amplios",
+        "paleta apagada",
+        "maquetación editorial"
+      ],
+      "fortalezas": [
+        "calma y profundidad",
+        "lectura placentera",
+        "estética muy influyente",
+        "fidelidad al espíritu impreso"
+      ],
+      "brilla_en": [
+        "revistas y medios editoriales",
+        "marcas de estilo de vida",
+        "interiorismo",
+        "blogs de autor"
+      ],
+      "como_potenciarlo": [
+        "Usa una medida de línea cómoda para lectura larga.",
+        "Fotografía propia con luz natural.",
+        "Anima poco y lento."
+      ],
+      "adn": {
+        "estilo": "est-editorial-revista",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-monocromo-calido",
+        "layout": "lay-editorial-revista",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-textura-papel",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Páginas que se leen como una revista impresa tranquila, con fotografía de luz suave.",
+      "lecciones": [
+        "La lectura lenta es una experiencia.",
+        "Los márgenes generosos son lujo.",
+        "La paleta apagada calma.",
+        "La maquetación impresa inspira la web."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Kinfolk a {MI_PROYECTO}: maqueta como una revista impresa tranquila: serif elegante, márgenes generosos, medida de línea cómoda y fotografía propia de luz natural. Paleta apagada y cálida, apariciones lentas, fundidos y una barra de progreso de lectura discreta. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Kinfolk.",
+      "combina_con": [
+        "pro-medio-editorial",
+        "tip-serif-lectura",
+        "lay-columna-narrativa",
+        "est-escandinavo",
+        "est-wabi-sabi"
+      ],
+      "referentes": [
+        "Kinfolk",
+        "Nathan Williams"
+      ],
+      "etiquetas": [
+        "kinfolk",
+        "revista",
+        "magazine",
+        "slow living",
+        "editorial",
+        "serif",
+        "calma",
+        "lifestyle",
+        "fotografia",
+        "lectura"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "sit-readymag",
+      "nombre": "Readymag",
+      "nombre_en": "Readymag — editorial web design tool",
+      "categoria": "sitio",
+      "subcategoria": "editorial-lujo",
+      "url": "https://readymag.com",
+      "resumen": "Herramienta de diseño web editorial conocida por su sitio y su showcase de proyectos con maquetación libre, tipografía expresiva y animación de revista digital. Celebra la composición tipográfica como en el diseño impreso.",
+      "esencia_visual": [
+        "maquetación libre tipo revista",
+        "tipografía expresiva",
+        "scroll narrativo",
+        "colores atrevidos",
+        "proyectos de autor"
+      ],
+      "fortalezas": [
+        "libertad compositiva",
+        "inspiración editorial constante",
+        "comunidad de diseñadores",
+        "puente entre impreso y web"
+      ],
+      "brilla_en": [
+        "revistas digitales",
+        "portfolios",
+        "presentaciones editoriales",
+        "reportajes interactivos"
+      ],
+      "como_potenciarlo": [
+        "Mantén una retícula de base aunque la composición sea libre.",
+        "Cuida la versión móvil por separado.",
+        "Usa la animación para guiar la lectura."
+      ],
+      "adn": {
+        "estilo": "est-editorial-revista",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-risografia",
+        "layout": "lay-broken-grid",
+        "movimiento": "mov-split-text-reveal",
+        "transicion": "tra-push-pila",
+        "efecto": "efe-semitono",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Páginas compuestas con libertad de revista impresa que se animan al hacer scroll.",
+      "lecciones": [
+        "La web puede componerse como papel.",
+        "La libertad necesita una retícula de base.",
+        "La tipografía expresiva es contenido.",
+        "El scroll narra."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Readymag a {MI_PROYECTO}: compón cada sección con libertad de revista impresa sobre una retícula de base, con tipografía expresiva (serif display y grotesca), colores atrevidos y revelados de texto al hacer scroll. Diseña la versión móvil de forma específica. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Readymag.",
+      "combina_con": [
+        "est-editorial-asimetrico",
+        "lay-scrollytelling-sticky",
+        "pro-medio-editorial",
+        "tip-mixta-collage",
+        "glo-storytelling"
+      ],
+      "referentes": [
+        "Readymag"
+      ],
+      "etiquetas": [
+        "readymag",
+        "editorial",
+        "revista digital",
+        "layout libre",
+        "tipografia",
+        "showcase",
+        "longform",
+        "scroll",
+        "magazine",
+        "diseno web"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "sit-balenciaga",
+      "nombre": "Balenciaga",
+      "nombre_en": "Balenciaga — anti-design fashion site",
+      "categoria": "sitio",
+      "subcategoria": "brutalista-experimental",
+      "url": "https://www.balenciaga.com",
+      "resumen": "Web de la casa Balenciaga, conocida en distintas etapas por un enfoque radicalmente austero y antidiseño: fondo blanco, texto de sistema, retícula cruda y fotografía sin adornos. Convirtió la crudeza en un gesto de lujo.",
+      "esencia_visual": [
+        "interfaz casi de sistema",
+        "tipografía sencilla y en mayúsculas",
+        "retícula cruda",
+        "fotografía directa",
+        "ausencia de ornamento"
+      ],
+      "fortalezas": [
+        "provoca y diferencia",
+        "pone el producto en el centro",
+        "marca valiente",
+        "influyó en el lujo digital"
+      ],
+      "brilla_en": [
+        "moda de vanguardia",
+        "marcas provocadoras",
+        "galerías y arte contemporáneo",
+        "lanzamientos conceptuales"
+      ],
+      "como_potenciarlo": [
+        "La crudeza necesita intención: cuida cada alineación.",
+        "Mantén la navegación clara pese a la austeridad.",
+        "Fotografía con dirección de arte fuerte."
+      ],
+      "adn": {
+        "estilo": "est-brutalismo-web",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-papel-y-tinta",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-corte-glitch",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Una tienda de lujo que parece un documento en bruto, y precisamente por eso impacta.",
+      "lecciones": [
+        "La austeridad radical también es lujo.",
+        "La interfaz de sistema puede ser actitud.",
+        "Una retícula cruda bien alineada impacta.",
+        "La provocación diferencia."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Balenciaga a {MI_PROYECTO}: diseña una interfaz deliberadamente austera: fondo blanco, tipografía sencilla en mayúsculas, retícula cruda y fotografía propia directa sin adornos. Transiciones secas y cortes rápidos; cuida cada alineación para que la crudeza se lea como intención. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Balenciaga.",
+      "combina_con": [
+        "est-anti-diseno",
+        "tip-brutalista-sistema",
+        "pro-ecommerce-moda",
+        "fue-brutalist-websites",
+        "est-monocromo-alto-contraste"
+      ],
+      "referentes": [
+        "Balenciaga",
+        "Demna"
+      ],
+      "etiquetas": [
+        "balenciaga",
+        "brutalismo",
+        "brutalism",
+        "antidiseno",
+        "anti-design",
+        "moda",
+        "fashion",
+        "lujo",
+        "austero",
+        "raw",
+        "vanguardia"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "sit-yale-school-of-art",
+      "nombre": "Yale School of Art",
+      "nombre_en": "Yale School of Art — wiki-style brutalist site",
+      "categoria": "sitio",
+      "subcategoria": "brutalista-experimental",
+      "url": "https://www.art.yale.edu",
+      "resumen": "Web de la Escuela de Arte de Yale, conocida por ser un sitio tipo wiki que la comunidad edita y que cambia de aspecto, con estética cruda y experimental. Es un icono del brutalismo web académico.",
+      "esencia_visual": [
+        "aspecto crudo de HTML",
+        "fondos y tipografías cambiantes",
+        "estructura tipo wiki",
+        "elementos que se mueven o superponen",
+        "comunidad como autora"
+      ],
+      "fortalezas": [
+        "libertad creativa visible",
+        "identidad viva y cambiante",
+        "icono del brutalismo web",
+        "coherencia con una escuela de arte"
+      ],
+      "brilla_en": [
+        "escuelas y colectivos artísticos",
+        "galerías experimentales",
+        "proyectos comunitarios",
+        "portfolios de artistas"
+      ],
+      "como_potenciarlo": [
+        "Mantén una estructura de información estable bajo la experimentación.",
+        "Asegura contraste legible aunque cambie la estética.",
+        "Documenta las reglas que todos pueden editar."
+      ],
+      "adn": {
+        "estilo": "est-brutalismo-web",
+        "tipografia": "tip-mono-tecnica",
+        "color": "col-brutalista-senaletica",
+        "layout": "lay-broken-grid",
+        "movimiento": "mov-marquee",
+        "transicion": "tra-corte-glitch",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Un sitio que la propia comunidad reescribe y que cambia de piel con el tiempo.",
+      "lecciones": [
+        "La web puede ser obra colectiva.",
+        "Lo crudo comunica autenticidad.",
+        "Una estructura estable sostiene el caos.",
+        "Cambiar de piel mantiene vivo el sitio."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Yale School of Art a {MI_PROYECTO}: construye un sitio de aspecto crudo de HTML con estructura tipo wiki estable, tipografía mono, fondos y estilos que puedan cambiar por temporadas y elementos que se superpongan rompiendo la retícula. Mantén siempre el contraste legible y la navegación clara. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Yale School of Art.",
+      "combina_con": [
+        "est-anti-diseno",
+        "est-dadaismo-digital",
+        "fue-brutalist-websites",
+        "pro-museo-cultura",
+        "pro-educacion",
+        "tip-brutalista-sistema"
+      ],
+      "referentes": [
+        "Yale School of Art",
+        "Dan Michaelson",
+        "Linked by Air"
+      ],
+      "etiquetas": [
+        "yale",
+        "school of art",
+        "brutalismo",
+        "brutalist",
+        "wiki",
+        "experimental",
+        "academico",
+        "arte",
+        "raw html",
+        "comunidad"
+      ],
+      "agentes_afines": [
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "sit-gumroad",
+      "nombre": "Gumroad",
+      "nombre_en": "Gumroad — neo-brutalist creator platform",
+      "categoria": "sitio",
+      "subcategoria": "brutalista-experimental",
+      "url": "https://gumroad.com",
+      "resumen": "Plataforma para creadores conocida por su rediseño neobrutalista: bordes negros gruesos, sombras duras, colores planos vivos (rosa, amarillo) y tipografía grande. Un ejemplo popular del neobrutalismo en producto.",
+      "esencia_visual": [
+        "bordes negros gruesos",
+        "sombras duras desplazadas",
+        "colores planos vivos",
+        "tipografía grande",
+        "ilustraciones sencillas"
+      ],
+      "fortalezas": [
+        "energía y simpatía",
+        "claridad de botones y tarjetas",
+        "identidad muy reconocible",
+        "cercanía con creadores"
+      ],
+      "brilla_en": [
+        "plataformas para creadores",
+        "SaaS con tono informal",
+        "marketplaces",
+        "landings de producto"
+      ],
+      "como_potenciarlo": [
+        "Usa sombras duras consistentes en toda la UI.",
+        "Comprueba contraste de texto sobre colores vivos.",
+        "Mantén un sistema de componentes estricto."
+      ],
+      "adn": {
+        "estilo": "est-neo-brutalismo",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-ochentas-memphis",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-push-pila",
+        "efecto": "efe-semitono",
+        "interaccion": "int-boton-magnetico"
+      },
+      "firma": "Tarjetas con borde negro grueso y sombra dura que se hunden al pulsarlas.",
+      "lecciones": [
+        "Bordes y sombras duras dan tactilidad.",
+        "El color plano vivo transmite energía.",
+        "El neobrutalismo funciona en producto.",
+        "Consistencia de componentes es clave."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Gumroad a {MI_PROYECTO}: diseña componentes con bordes negros gruesos, sombras duras desplazadas y colores planos vivos, con una grotesca grande. Botones que se hunden al pulsar con física de muelle, tarjetas en bento y transiciones de pila. Comprueba el contraste sobre cada color. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Gumroad.",
+      "combina_con": [
+        "est-neo-brutalismo",
+        "pro-landing-saas",
+        "pro-marca-personal",
+        "mov-microinteracciones",
+        "glo-feedback"
+      ],
+      "referentes": [
+        "Gumroad"
+      ],
+      "etiquetas": [
+        "gumroad",
+        "neobrutalismo",
+        "neo-brutalism",
+        "creadores",
+        "creators",
+        "bordes",
+        "sombra dura",
+        "rosa",
+        "pink",
+        "amarillo",
+        "saas"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "sit-figma-config",
+      "nombre": "Figma Config",
+      "nombre_en": "Figma Config — conference event sites",
+      "categoria": "sitio",
+      "subcategoria": "brutalista-experimental",
+      "url": "https://config.figma.com",
+      "resumen": "Sitios del evento anual Config de Figma, conocidos por identidades visuales audaces que cambian cada edición, con tipografía experimental, color intenso y formas gráficas animadas. Se tratan como piezas de diseño en sí mismas.",
+      "esencia_visual": [
+        "identidad nueva cada edición",
+        "tipografía experimental",
+        "color intenso",
+        "formas gráficas animadas",
+        "agenda y ponentes claros"
+      ],
+      "fortalezas": [
+        "energía de evento",
+        "creatividad sin miedo",
+        "sistema gráfico flexible",
+        "alta expectación"
+      ],
+      "brilla_en": [
+        "conferencias y eventos",
+        "festivales de diseño",
+        "lanzamientos anuales",
+        "comunidades creativas"
+      ],
+      "como_potenciarlo": [
+        "Separa el sistema expresivo de la información práctica.",
+        "Asegura que la agenda sea fácil de consultar.",
+        "Anima con propósito, sin saturar."
+      ],
+      "adn": {
+        "estilo": "est-memphis",
+        "tipografia": "tip-wide-extendida",
+        "color": "col-ochentas-memphis",
+        "layout": "lay-tipografico-gigante",
+        "movimiento": "mov-marquee",
+        "transicion": "tra-inundacion-color",
+        "efecto": "efe-semitono",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Una identidad gráfica que se reinventa cada año con formas y tipografía que bailan.",
+      "lecciones": [
+        "Un evento puede estrenar identidad cada vez.",
+        "La tipografía experimental crea expectación.",
+        "Separa lo expresivo de lo práctico.",
+        "El color intenso da energía."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Figma Config a {MI_PROYECTO}: crea una identidad de evento con tipografía extendida experimental, formas gráficas animadas y color intenso, con marquees y transiciones de inundación de color. Separa claramente la parte expresiva de una agenda y fichas de ponentes fáciles de consultar. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Figma Config.",
+      "combina_con": [
+        "pro-evento-conferencia",
+        "tip-variable-expresiva",
+        "efe-tipografia-variable-animada",
+        "est-acid-new-ugly",
+        "mov-grid-cinetico"
+      ],
+      "referentes": [
+        "Figma"
+      ],
+      "etiquetas": [
+        "config",
+        "figma config",
+        "evento",
+        "conference",
+        "conferencia",
+        "tipografia experimental",
+        "color",
+        "identidad",
+        "event site",
+        "festival"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "sit-businessweek",
+      "nombre": "Bloomberg Businessweek",
+      "nombre_en": "Bloomberg Businessweek — irreverent magazine design",
+      "categoria": "sitio",
+      "subcategoria": "brutalista-experimental",
+      "url": "https://www.bloomberg.com/businessweek",
+      "resumen": "Revista conocida por un lenguaje gráfico irreverente y experimental en portadas y maquetación (especialmente en la etapa de Richard Turley), con tipografía enorme, color estridente y collage. Llevó la experimentación al periodismo económico.",
+      "esencia_visual": [
+        "portadas tipográficas audaces",
+        "colores estridentes",
+        "collage y humor visual",
+        "retícula rota",
+        "titulares enormes"
+      ],
+      "fortalezas": [
+        "portadas memorables",
+        "humor e inteligencia",
+        "rompe expectativas del sector",
+        "alta influencia en diseño editorial"
+      ],
+      "brilla_en": [
+        "medios editoriales",
+        "informes anuales atrevidos",
+        "campañas con actitud",
+        "newsletters de autor"
+      ],
+      "como_potenciarlo": [
+        "Mantén la claridad del dato bajo la irreverencia.",
+        "Usa la estridencia en momentos clave.",
+        "Combina humor visual con titulares precisos."
+      ],
+      "adn": {
+        "estilo": "est-neo-brutalismo",
+        "tipografia": "tip-condensada-poster",
+        "color": "col-brutalista-senaletica",
+        "layout": "lay-broken-grid",
+        "movimiento": "mov-marquee",
+        "transicion": "tra-corte-glitch",
+        "efecto": "efe-semitono",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Portadas tipográficas estridentes que convirtieron noticias económicas en carteles memorables.",
+      "lecciones": [
+        "Un titular puede ser la imagen.",
+        "El humor visual hace memorable lo serio.",
+        "Romper la retícula con criterio.",
+        "Color estridente para momentos clave."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Bloomberg Businessweek a {MI_PROYECTO}: diseña titulares enormes en condensada de póster, color estridente y composiciones de collage que rompan la retícula con criterio. Usa el humor visual con inteligencia y mantén los datos y textos claros. Transiciones secas y cortes rápidos. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Bloomberg Businessweek.",
+      "combina_con": [
+        "est-zine-punk",
+        "est-collage-scrapbook",
+        "tip-tipo-como-imagen",
+        "pro-medio-editorial",
+        "est-acid-new-ugly"
+      ],
+      "referentes": [
+        "Richard Turley",
+        "Bloomberg Businessweek"
+      ],
+      "etiquetas": [
+        "businessweek",
+        "bloomberg businessweek",
+        "revista",
+        "magazine",
+        "portadas",
+        "covers",
+        "collage",
+        "irreverente",
+        "tipografia",
+        "richard turley",
+        "editorial"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "sit-mschf",
+      "nombre": "MSCHF",
+      "nombre_en": "MSCHF — art collective drops site",
+      "categoria": "sitio",
+      "subcategoria": "brutalista-experimental",
+      "url": "https://mschf.com",
+      "resumen": "Colectivo artístico conocido por sus drops provocadores y un sitio de estética cruda, casi de sistema operativo o archivo, con tipografía técnica y estructura sin adornos. La web funciona como catálogo de su obra.",
+      "esencia_visual": [
+        "estética de archivo o sistema",
+        "tipografía técnica",
+        "listas y numeración",
+        "fotografía de producto directa",
+        "tono provocador"
+      ],
+      "fortalezas": [
+        "coherencia con la obra conceptual",
+        "misterio y expectación",
+        "catálogo claro",
+        "identidad única"
+      ],
+      "brilla_en": [
+        "colectivos artísticos",
+        "drops y lanzamientos limitados",
+        "proyectos conceptuales",
+        "marcas provocadoras"
+      ],
+      "como_potenciarlo": [
+        "Numera y archiva tus piezas para dar sensación de colección.",
+        "Mantén legibilidad en la estética técnica.",
+        "Crea expectación con estados de lanzamiento claros."
+      ],
+      "adn": {
+        "estilo": "est-brutalismo-web",
+        "tipografia": "tip-mono-tecnica",
+        "color": "col-papel-y-tinta",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-texto-scramble",
+        "transicion": "tra-corte-glitch",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-texto-scramble"
+      },
+      "firma": "Un archivo numerado de drops que se lee como un catálogo de sistema operativo.",
+      "lecciones": [
+        "Numerar obra crea colección.",
+        "La estética de archivo da misterio.",
+        "La crudeza encaja con lo conceptual.",
+        "Los estados de lanzamiento crean expectación."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de MSCHF a {MI_PROYECTO}: diseña un archivo numerado de piezas propias con tipografía mono técnica, listas con hover que revelan la imagen y una retícula sin adornos. Textos que se descifran con scramble y estados de lanzamiento claros para crear expectación. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de MSCHF.",
+      "combina_con": [
+        "lay-indice-lista-hover",
+        "est-anti-diseno",
+        "tip-brutalista-sistema",
+        "pro-museo-cultura",
+        "int-hover-imagen-sigue"
+      ],
+      "referentes": [
+        "MSCHF"
+      ],
+      "etiquetas": [
+        "mschf",
+        "colectivo",
+        "drops",
+        "arte",
+        "art",
+        "brutalismo",
+        "archivo",
+        "catalogo",
+        "provocador",
+        "mono"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "sit-poolsuite",
+      "nombre": "Poolsuite FM",
+      "nombre_en": "Poolsuite FM — retro Mac radio",
+      "categoria": "sitio",
+      "subcategoria": "retro-digital",
+      "url": "https://poolsuite.net",
+      "resumen": "Radio web conocida por recrear una interfaz de Mac clásico con ventanas pixeladas, colores pastel de verano y música de ambiente playero. Mezcla nostalgia de sistema operativo y estilo de vida vacacional.",
+      "esencia_visual": [
+        "ventanas de sistema clásico",
+        "tipografía bitmap",
+        "pastel veraniego",
+        "iconos pixelados",
+        "reproductor como app"
+      ],
+      "fortalezas": [
+        "nostalgia inmediata",
+        "diversión y personalidad",
+        "coherencia total del universo",
+        "comunidad fiel"
+      ],
+      "brilla_en": [
+        "apps de música",
+        "marcas de estilo de vida",
+        "proyectos nostálgicos",
+        "merch y comunidades"
+      ],
+      "como_potenciarlo": [
+        "Haz las ventanas accesibles con teclado.",
+        "Usa la tipografía bitmap solo en tamaños grandes.",
+        "Equilibra nostalgia con usabilidad actual."
+      ],
+      "adn": {
+        "estilo": "est-memphis",
+        "tipografia": "tip-pixel-bitmap",
+        "color": "col-pastel-lavado",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-maquina-escribir",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-scanlines-crt",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Una radio que vive dentro de un escritorio de Mac clásico con ventanas pixeladas de verano.",
+      "lecciones": [
+        "Un SO retro puede ser interfaz de marca.",
+        "El pastel suaviza la nostalgia.",
+        "Las ventanas son contenedores con carácter.",
+        "Crea un universo completo."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Poolsuite FM a {MI_PROYECTO}: diseña la interfaz como un escritorio de sistema operativo clásico con ventanas que se abren con zoom, tipografía bitmap en titulares, paleta pastel veraniega e iconos pixelados propios. Haz las ventanas arrastrables y accesibles con teclado. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Poolsuite FM.",
+      "combina_con": [
+        "est-os-retro",
+        "est-pixel-8bit",
+        "pro-musica-eventos",
+        "tip-pixel-bitmap",
+        "est-vaporwave"
+      ],
+      "referentes": [
+        "Poolsuite"
+      ],
+      "etiquetas": [
+        "poolsuite",
+        "radio",
+        "mac clasico",
+        "classic mac",
+        "pixel",
+        "bitmap",
+        "retro",
+        "pastel",
+        "verano",
+        "nostalgia",
+        "os"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "sit-windows93",
+      "nombre": "Windows 93",
+      "nombre_en": "Windows 93 — parody web OS",
+      "categoria": "sitio",
+      "subcategoria": "retro-digital",
+      "url": "https://www.windows93.net",
+      "resumen": "Parodia de sistema operativo en el navegador conocida por su humor absurdo, estética de los noventa y decenas de mini aplicaciones y bromas. Es un icono del arte web retro e irreverente.",
+      "esencia_visual": [
+        "escritorio de los noventa",
+        "ventanas grises con bisel",
+        "iconos pixelados",
+        "colores vaporwave",
+        "humor absurdo"
+      ],
+      "fortalezas": [
+        "sorpresa constante",
+        "nostalgia y humor",
+        "exploración infinita",
+        "cultura internet pura"
+      ],
+      "brilla_en": [
+        "proyectos artísticos web",
+        "easter eggs de marca",
+        "campañas virales",
+        "portfolios lúdicos"
+      ],
+      "como_potenciarlo": [
+        "Incluye una salida clara a lo esencial.",
+        "Ofrece atajos de teclado y foco visible.",
+        "Optimiza mini apps para que carguen bajo demanda."
+      ],
+      "adn": {
+        "estilo": "est-synthwave",
+        "tipografia": "tip-pixel-bitmap",
+        "color": "col-vaporwave",
+        "layout": "lay-broken-grid",
+        "movimiento": "mov-maquina-escribir",
+        "transicion": "tra-corte-glitch",
+        "efecto": "efe-scanlines-crt",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Un escritorio falso lleno de programas absurdos que invitan a hacer clic en todo.",
+      "lecciones": [
+        "La parodia puede ser arte.",
+        "El humor premia la exploración.",
+        "Lo retro activa la memoria.",
+        "Cada icono puede ser una sorpresa."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Windows 93 a {MI_PROYECTO}: construye un escritorio retro de los noventa con ventanas grises biseladas, iconos pixelados y paleta vaporwave, donde cada icono abre una mini experiencia sorpresa. Usa tipografía bitmap, cortes glitch y escáner CRT sutil, y ofrece una salida clara a lo esencial. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Windows 93.",
+      "combina_con": [
+        "est-os-retro",
+        "est-vaporwave",
+        "efe-distorsion-vhs",
+        "int-easter-egg-konami",
+        "est-pixel-8bit"
+      ],
+      "referentes": [
+        "Jankenpopp",
+        "Zombectro"
+      ],
+      "etiquetas": [
+        "windows 93",
+        "windows93",
+        "parodia",
+        "web os",
+        "retro",
+        "90s",
+        "noventa",
+        "vaporwave",
+        "pixel",
+        "humor",
+        "net art"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "sit-playdate",
+      "nombre": "Playdate",
+      "nombre_en": "Playdate — handheld console by Panic",
+      "categoria": "sitio",
+      "subcategoria": "retro-digital",
+      "url": "https://play.date",
+      "resumen": "Web de la consola portátil Playdate de Panic, conocida por su amarillo intenso, gráficos de pantalla en blanco y negro de 1 bit e ilustraciones simpáticas. Transmite juego, artesanía y una manivela muy característica.",
+      "esencia_visual": [
+        "amarillo de producto intenso",
+        "gráficos 1-bit en blanco y negro",
+        "ilustración simpática",
+        "tipografía amigable",
+        "animaciones de juego"
+      ],
+      "fortalezas": [
+        "personalidad inconfundible",
+        "alegría y curiosidad",
+        "coherencia entre hardware y web",
+        "invita a jugar"
+      ],
+      "brilla_en": [
+        "videojuegos indie",
+        "hardware lúdico",
+        "juguetes y educación",
+        "comunidades creativas"
+      ],
+      "como_potenciarlo": [
+        "Usa el 1-bit con dithering para dar matices.",
+        "Mantén el color de producto como firma.",
+        "Anima a baja tasa de fotogramas para evocar pantalla."
+      ],
+      "adn": {
+        "estilo": "est-y2k",
+        "tipografia": "tip-redondeada-amigable",
+        "color": "col-monocromo-acento-electrico",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-iris",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "Un amarillo luminoso con pequeñas animaciones 1-bit que parecen salir de la pantalla de la consola.",
+      "lecciones": [
+        "Un color de producto puede guiar todo.",
+        "El 1-bit con dithering es encantador.",
+        "Lo lúdico vende hardware.",
+        "Las animaciones de baja tasa evocan pantalla."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Playdate a {MI_PROYECTO}: combina un color de producto intenso con gráficos propios de 1 bit en blanco y negro con dithering, ilustraciones simpáticas y tipografía redondeada. Animaciones a baja tasa de fotogramas, transiciones en iris y tarjetas con ligero tilt. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Playdate.",
+      "combina_con": [
+        "est-pixel-8bit",
+        "efe-dithering",
+        "pro-videojuego",
+        "pro-automocion-hardware",
+        "est-flat-2"
+      ],
+      "referentes": [
+        "Panic",
+        "Teenage Engineering (diseño de hardware)"
+      ],
+      "etiquetas": [
+        "playdate",
+        "panic",
+        "consola",
+        "handheld",
+        "1-bit",
+        "amarillo",
+        "yellow",
+        "indie",
+        "juego",
+        "game",
+        "dithering",
+        "manivela"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "sit-panic",
+      "nombre": "Panic",
+      "nombre_en": "Panic — software & games company",
+      "categoria": "sitio",
+      "subcategoria": "retro-digital",
+      "url": "https://panic.com",
+      "resumen": "Web de la compañía de software y videojuegos Panic, conocida por ilustraciones encantadoras, color alegre y un cuidado artesanal en cada página de producto. Mezcla nostalgia de software de Mac con humor.",
+      "esencia_visual": [
+        "ilustraciones de producto cuidadas",
+        "color alegre",
+        "iconografía detallada",
+        "humor en los textos",
+        "páginas de producto artesanales"
+      ],
+      "fortalezas": [
+        "calidez y personalidad",
+        "detalle artesanal",
+        "marca querida por su comunidad",
+        "producto presentado con cariño"
+      ],
+      "brilla_en": [
+        "apps de escritorio",
+        "estudios de videojuegos",
+        "herramientas para creadores",
+        "marcas indie"
+      ],
+      "como_potenciarlo": [
+        "Encarga iconos e ilustraciones propias coherentes.",
+        "Mantén el humor sin perder claridad.",
+        "Cuida las páginas de producto como piezas únicas."
+      ],
+      "adn": {
+        "estilo": "est-memphis",
+        "tipografia": "tip-redondeada-amigable",
+        "color": "col-infantil-ludica",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-semitono",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "Páginas de producto ilustradas con tanto cariño que parecen cajas de software de colección.",
+      "lecciones": [
+        "El detalle artesanal crea afecto.",
+        "Los iconos pueden ser ilustración.",
+        "El humor acerca la marca.",
+        "Cada producto merece su página única."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Panic a {MI_PROYECTO}: presenta cada producto con ilustraciones e iconos propios muy detallados, color alegre, tipografía redondeada y un humor cálido en los textos. Animaciones con muelle, zoom suave entre vistas y tarjetas con ligero tilt. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Panic.",
+      "combina_con": [
+        "est-ilustracion-de-autor",
+        "pro-escritorio-pro",
+        "pro-videojuego",
+        "glo-tono-de-voz",
+        "int-estado-vacio-ilustrado"
+      ],
+      "referentes": [
+        "Panic",
+        "Cabel Sasser",
+        "Steven Frank"
+      ],
+      "etiquetas": [
+        "panic",
+        "software",
+        "mac",
+        "videojuegos",
+        "games",
+        "ilustracion",
+        "iconos",
+        "icons",
+        "indie",
+        "artesanal"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "sit-neal-fun",
+      "nombre": "Neal.fun",
+      "nombre_en": "Neal.fun — playful web experiments",
+      "categoria": "sitio",
+      "subcategoria": "retro-digital",
+      "url": "https://neal.fun",
+      "resumen": "Colección de experimentos web de Neal Agarwal, conocida por proyectos interactivos sencillos y brillantes sobre escala, tiempo e internet. Su estética directa y sus ideas claras los hacen virales.",
+      "esencia_visual": [
+        "portada en rejilla de tarjetas",
+        "ilustraciones sencillas",
+        "interacciones claras",
+        "humor y curiosidad",
+        "tipografía amigable"
+      ],
+      "fortalezas": [
+        "ideas claras y sorprendentes",
+        "aprendizaje por juego",
+        "altamente compartible",
+        "accesible a todo el mundo"
+      ],
+      "brilla_en": [
+        "proyectos educativos",
+        "divulgación científica",
+        "experimentos de marca",
+        "juegos web sencillos"
+      ],
+      "como_potenciarlo": [
+        "Una idea por experiencia, bien ejecutada.",
+        "Interacción inmediata sin instrucciones.",
+        "Optimiza para móvil desde el inicio."
+      ],
+      "adn": {
+        "estilo": "est-memphis",
+        "tipografia": "tip-redondeada-amigable",
+        "color": "col-infantil-ludica",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-contador-rodante",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-explosion-like"
+      },
+      "firma": "Experimentos de una sola idea, como desplazarse hacia lo más profundo del océano o gastar una fortuna.",
+      "lecciones": [
+        "Una sola idea fuerte basta.",
+        "La escala se entiende interactuando.",
+        "El humor favorece compartir.",
+        "Sin instrucciones: interacción inmediata."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Neal.fun a {MI_PROYECTO}: crea una portada en rejilla de tarjetas ilustradas con experiencias de una sola idea, interacción inmediata y tipografía amigable. Usa contadores rodantes, zooms entre escalas y pequeñas celebraciones al interactuar, con ideas y datos propios. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Neal.fun.",
+      "combina_con": [
+        "est-flat-2",
+        "pro-educacion",
+        "lay-scrollytelling-sticky",
+        "int-gamificacion-progreso",
+        "glo-storytelling",
+        "est-data-art-generativo"
+      ],
+      "referentes": [
+        "Neal Agarwal"
+      ],
+      "etiquetas": [
+        "neal.fun",
+        "neal agarwal",
+        "experimentos",
+        "experiments",
+        "interactivo",
+        "educativo",
+        "viral",
+        "juego",
+        "escala",
+        "divulgacion"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "sit-norm-architects",
+      "nombre": "Norm Architects",
+      "nombre_en": "Norm Architects — soft minimalism studio",
+      "categoria": "sitio",
+      "subcategoria": "minimal-sereno",
+      "url": "https://normcph.com",
+      "resumen": "Estudio danés de arquitectura y diseño conocido por el minimalismo suave: fotografía de luz natural, tonos piedra y lino y una web de enorme calma con tipografía discreta.",
+      "esencia_visual": [
+        "fotografía de luz natural",
+        "tonos piedra, lino y madera",
+        "tipografía discreta",
+        "composiciones simétricas",
+        "mucho espacio"
+      ],
+      "fortalezas": [
+        "calma táctil",
+        "sofisticación nórdica",
+        "imagen de alta calidad",
+        "coherencia entre obra y web"
+      ],
+      "brilla_en": [
+        "arquitectura e interiorismo",
+        "mobiliario",
+        "hoteles boutique",
+        "marcas de bienestar"
+      ],
+      "como_potenciarlo": [
+        "Fotografía propia con luz natural y texturas reales.",
+        "Anima apenas, con fundidos lentos.",
+        "Usa una sola familia tipográfica con pocos tamaños."
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-humanista-sans",
+        "color": "col-nordica-escandinava",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-textura-papel",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Fotografías serenas de espacios con luz natural que se suceden casi sin interfaz.",
+      "lecciones": [
+        "La luz natural es diseño.",
+        "Los materiales hablan por sí solos.",
+        "La calma se construye con espacio.",
+        "Menos tamaños tipográficos, más orden."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Norm Architects a {MI_PROYECTO}: usa fotografía propia de luz natural y texturas reales en tonos piedra, lino y madera, con mucho espacio y una sola familia sans humanista en pocos tamaños. Apariciones suaves y fundidos lentos; composiciones simétricas y serenas. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Norm Architects.",
+      "combina_con": [
+        "est-escandinavo",
+        "est-wabi-sabi",
+        "est-white-cube",
+        "pro-inmobiliaria",
+        "pro-hotel-turismo",
+        "glo-espacio-negativo"
+      ],
+      "referentes": [
+        "Norm Architects"
+      ],
+      "etiquetas": [
+        "norm architects",
+        "norm",
+        "arquitectura",
+        "interiorismo",
+        "nordico",
+        "scandinavian",
+        "minimalismo suave",
+        "soft minimalism",
+        "calma",
+        "luz natural",
+        "copenhague"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "sit-muji",
+      "nombre": "MUJI",
+      "nombre_en": "MUJI — no-brand essentials",
+      "categoria": "sitio",
+      "subcategoria": "minimal-sereno",
+      "url": "https://www.muji.com",
+      "resumen": "Web de la marca japonesa MUJI, conocida por su filosofía sin marca: fondos neutros, rojo oscuro de acento, fotografía honesta del producto y una interfaz funcional. Traslada la idea de «esto es suficiente» a lo digital.",
+      "esencia_visual": [
+        "fondos neutros",
+        "rojo oscuro de acento",
+        "producto fotografiado con honestidad",
+        "interfaz funcional",
+        "tipografía sencilla"
+      ],
+      "fortalezas": [
+        "honestidad y claridad",
+        "calma funcional",
+        "filosofía coherente",
+        "atemporalidad"
+      ],
+      "brilla_en": [
+        "retail de básicos",
+        "diseño de producto",
+        "marcas sostenibles",
+        "hogar y papelería"
+      ],
+      "como_potenciarlo": [
+        "Fotografía el producto sin artificios.",
+        "Usa el acento solo en acciones clave.",
+        "Mantén la interfaz funcional por encima de lo decorativo."
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-humanista-sans",
+        "color": "col-monocromo-calido",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-textura-papel",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Productos sencillos presentados con honestidad sobre fondos neutros, sin nada que sobre.",
+      "lecciones": [
+        "Lo suficiente es una estética.",
+        "La honestidad del producto convence.",
+        "Un acento basta para guiar.",
+        "La función también es belleza."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de MUJI a {MI_PROYECTO}: presenta productos propios fotografiados con honestidad sobre fondos neutros, una sans humanista sencilla, una retícula ordenada y un único acento oscuro reservado a las acciones clave. Movimiento mínimo con apariciones suaves. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de MUJI.",
+      "combina_con": [
+        "est-minimalismo-ma",
+        "glo-diseno-honesto",
+        "pro-ecommerce-artesanal",
+        "est-escandinavo",
+        "col-papel-y-tinta"
+      ],
+      "referentes": [
+        "MUJI",
+        "Kenya Hara",
+        "Naoto Fukasawa"
+      ],
+      "etiquetas": [
+        "muji",
+        "japon",
+        "japan",
+        "sin marca",
+        "no brand",
+        "minimal",
+        "funcional",
+        "honesto",
+        "retail",
+        "kenya hara"
+      ],
+      "agentes_afines": [
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "sit-rauno",
+      "nombre": "Rauno Freiberg",
+      "nombre_en": "rauno.me — interaction designer portfolio",
+      "categoria": "sitio",
+      "subcategoria": "minimal-sereno",
+      "url": "https://rauno.me",
+      "resumen": "Portfolio del diseñador de interacción Rauno Freiberg, conocido por un minimalismo muy preciso y por pequeños experimentos de interacción pulidos al detalle. Sus textos sobre interfaces fluidas son muy citados.",
+      "esencia_visual": [
+        "interfaz mínima casi monocroma",
+        "tipografía pequeña y precisa",
+        "experimentos de interacción",
+        "microanimaciones fluidas",
+        "mucho espacio"
+      ],
+      "fortalezas": [
+        "precisión de oficio",
+        "detalles que se sienten",
+        "enseña sin decir",
+        "identidad personal discreta"
+      ],
+      "brilla_en": [
+        "portfolios de diseño de interacción",
+        "herramientas de producto",
+        "sitios personales",
+        "laboratorios de UI"
+      ],
+      "como_potenciarlo": [
+        "Pule los tiempos y easings hasta que la interacción desaparezca.",
+        "Respeta prefers-reduced-motion.",
+        "Mantén el texto legible pese al tamaño pequeño."
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-monocromo-calido",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-morph-compartido",
+        "efecto": "efe-vidrio-esmerilado",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Pequeños experimentos de interacción tan pulidos que se sienten naturales.",
+      "lecciones": [
+        "El detalle es el mensaje.",
+        "Las microinteracciones bien afinadas desaparecen.",
+        "El minimalismo deja ver el oficio.",
+        "Enseña con ejemplos vivos."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Rauno Freiberg a {MI_PROYECTO}: diseña un sitio personal mínimo, casi monocromo, con tipografía pequeña y precisa y mucho espacio. Presenta pequeños experimentos de interacción propios con muelles afinados y transiciones compartidas que se sientan naturales. Respeta prefers-reduced-motion. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Rauno Freiberg.",
+      "combina_con": [
+        "mov-microinteracciones",
+        "glo-spring",
+        "glo-easing",
+        "pro-marca-personal",
+        "pro-portfolio-creativo",
+        "mov-lenguaje-easing"
+      ],
+      "referentes": [
+        "Rauno Freiberg"
+      ],
+      "etiquetas": [
+        "rauno",
+        "rauno freiberg",
+        "portfolio",
+        "interaction design",
+        "diseno de interaccion",
+        "minimal",
+        "microinteracciones",
+        "precision",
+        "personal site",
+        "craft"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "sit-paco",
+      "nombre": "Paco Coursey",
+      "nombre_en": "paco.me — minimal personal site",
+      "categoria": "sitio",
+      "subcategoria": "minimal-sereno",
+      "url": "https://paco.me",
+      "resumen": "Sitio personal del ingeniero de diseño Paco Coursey, conocido por su extremo minimalismo: texto breve, tipografía cuidada y pequeños detalles de interacción. Un referente de los sitios personales de ingeniería de diseño.",
+      "esencia_visual": [
+        "texto breve y directo",
+        "tipografía cuidada",
+        "interfaz casi sin elementos",
+        "detalles de interacción sutiles",
+        "modo claro y oscuro"
+      ],
+      "fortalezas": [
+        "claridad absoluta",
+        "personalidad en lo mínimo",
+        "carga instantánea",
+        "atemporal"
+      ],
+      "brilla_en": [
+        "sitios personales",
+        "portfolios de ingeniería",
+        "blogs técnicos",
+        "páginas de producto pequeñas"
+      ],
+      "como_potenciarlo": [
+        "Cada palabra cuenta: edita sin piedad.",
+        "Cuida la tipografía y el interlineado.",
+        "Añade un detalle de interacción memorable y nada más."
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-humanista-sans",
+        "color": "col-papel-y-tinta",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-transicion-tema"
+      },
+      "firma": "Un sitio de pocas líneas de texto en el que cada detalle de interacción está afinado.",
+      "lecciones": [
+        "Lo mínimo exige excelencia tipográfica.",
+        "La velocidad es diseño.",
+        "Un solo detalle memorable basta.",
+        "Los modos claro y oscuro deben sentirse cuidados."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Paco Coursey a {MI_PROYECTO}: crea un sitio personal de pocas líneas de texto propio con una sans humanista cuidada, interlineado generoso y casi ningún elemento. Aparición escalonada suave del contenido, una transición de tema claro/oscuro muy pulida y carga instantánea. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Paco Coursey.",
+      "combina_con": [
+        "pro-marca-personal",
+        "int-transicion-tema",
+        "tip-sistema-nativa",
+        "glo-espacio-negativo",
+        "mov-microinteracciones"
+      ],
+      "referentes": [
+        "Paco Coursey"
+      ],
+      "etiquetas": [
+        "paco",
+        "paco coursey",
+        "personal site",
+        "minimal",
+        "design engineer",
+        "tipografia",
+        "texto",
+        "dark mode",
+        "portfolio",
+        "sencillo"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "sit-cereal",
+      "nombre": "Cereal Magazine",
+      "nombre_en": "Cereal — travel & style magazine",
+      "categoria": "sitio",
+      "subcategoria": "minimal-sereno",
+      "url": "https://readcereal.com",
+      "resumen": "Web de la revista británica Cereal, conocida por fotografía de viajes muy serena, paleta desaturada, tipografía elegante y una maquetación limpia de amplios márgenes.",
+      "esencia_visual": [
+        "fotografía de viaje desaturada",
+        "tipografía elegante",
+        "márgenes amplios",
+        "composición limpia",
+        "ritmo pausado"
+      ],
+      "fortalezas": [
+        "serenidad y sofisticación",
+        "fotografía inspiradora",
+        "lectura placentera",
+        "estética muy reconocible"
+      ],
+      "brilla_en": [
+        "revistas de viaje y estilo",
+        "hoteles y turismo",
+        "marcas de diseño",
+        "guías de ciudad"
+      ],
+      "como_potenciarlo": [
+        "Usa una paleta desaturada coherente en toda la fotografía.",
+        "Mantén márgenes generosos también en móvil.",
+        "Anima poco y lento."
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-nordica-escandinava",
+        "layout": "lay-editorial-revista",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Fotografía de viaje desaturada y silenciosa enmarcada por márgenes generosos.",
+      "lecciones": [
+        "Una paleta fotográfica coherente es identidad.",
+        "Los márgenes dan calma.",
+        "La desaturación sofistica.",
+        "El ritmo lento invita a leer."
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Cereal Magazine a {MI_PROYECTO}: maqueta con fotografía de viaje propia desaturada y coherente, tipografía elegante con mayúsculas espaciadas en etiquetas, márgenes generosos y composición limpia. Apariciones lentas, fundidos y una barra de progreso de lectura discreta. Usa contenido, textos e imágenes originales, sin logos, nombres de marca, copy ni imágenes de Cereal Magazine.",
+      "combina_con": [
+        "pro-medio-editorial",
+        "pro-hotel-turismo",
+        "tip-mayusculas-espaciadas",
+        "est-escandinavo",
+        "glo-espacio-negativo"
+      ],
+      "referentes": [
+        "Cereal",
+        "Rosa Park",
+        "Rich Stapleton"
+      ],
+      "etiquetas": [
+        "cereal",
+        "revista",
+        "magazine",
+        "viaje",
+        "travel",
+        "desaturado",
+        "minimal",
+        "editorial",
+        "fotografia",
+        "calma"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "alta-costura-editorial"
+      ]
+    }
+  ]
+}

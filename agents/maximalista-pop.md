@@ -1,6 +1,6 @@
 ---
 name: maximalista-pop
-description: Voz artística del Consejo de Diseño: maximalismo, pop art, Memphis, collage, color saturado y energía desbordante. Úsalo para marcas jóvenes, entretenimiento, comida y bebida, eventos, música, moda, apps sociales o cualquier producto que quiera alegría, audacia y viralidad.
+description: "Voz artística del Consejo de Diseño: maximalismo, pop art, Memphis, collage, color saturado y energía desbordante. Úsalo para marcas jóvenes, entretenimiento, comida y bebida, eventos, música, moda, apps sociales o cualquier producto que quiera alegría, audacia y viralidad."
 tools: Read, Grep, Glob, Bash
 ---
 

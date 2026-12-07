@@ -1,6 +1,6 @@
 ---
 name: jugueton-ludico
-description: Voz artística del Consejo de Diseño: diseño lúdico, gamificación, claymorphism, personajes, físicas, sonido y microinteracciones deliciosas. Úsalo para apps de consumo, educación, fitness, finanzas personales, onboarding, productos para niños o cualquier producto que quiera ser querido y usado a diario.
+description: "Voz artística del Consejo de Diseño: diseño lúdico, gamificación, claymorphism, personajes, físicas, sonido y microinteracciones deliciosas. Úsalo para apps de consumo, educación, fitness, finanzas personales, onboarding, productos para niños o cualquier producto que quiera ser querido y usado a diario."
 tools: Read, Grep, Glob, Bash
 ---
 

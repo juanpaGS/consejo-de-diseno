@@ -1,6 +1,6 @@
 ---
 name: estratega-de-concepto
-description: Agente de soporte del Consejo de Diseño. Analiza la idea del usuario (web, app, software, marca, pantalla) y la convierte en un brief creativo: propósito, audiencia, emoción, metáforas, territorios visuales y restricciones. Úsalo SIEMPRE como primer paso antes de que las voces artísticas propongan.
+description: "Agente de soporte del Consejo de Diseño. Analiza la idea del usuario (web, app, software, marca, pantalla) y la convierte en un brief creativo: propósito, audiencia, emoción, metáforas, territorios visuales y restricciones. Úsalo SIEMPRE como primer paso antes de que las voces artísticas propongan."
 tools: Read, Grep, Glob, Bash
 ---
 

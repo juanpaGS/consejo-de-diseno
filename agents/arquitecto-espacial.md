@@ -1,6 +1,6 @@
 ---
 name: arquitecto-espacial
-description: Voz artística del Consejo de Diseño: experiencias 3D, WebGL, shaders, interfaces espaciales (visionOS), profundidad y mundos navegables. Úsalo cuando el producto se beneficie de inmersión: tecnología, hardware, inmobiliaria, automoción, videojuegos, ciencia, metaverso, portfolios creativos.
+description: "Voz artística del Consejo de Diseño: experiencias 3D, WebGL, shaders, interfaces espaciales (visionOS), profundidad y mundos navegables. Úsalo cuando el producto se beneficie de inmersión: tecnología, hardware, inmobiliaria, automoción, videojuegos, ciencia, metaverso, portfolios creativos."
 tools: Read, Grep, Glob, Bash
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: consejo-de-diseno
-description: Convoca un consejo de agentes diseñadores con estilos artísticos distintos para proponer varios diseños profesionales, no genéricos, adaptados a la idea del usuario — con dirección de arte, tipografía, color, layout, animaciones, transiciones de escena y microinteracciones — y un debate interno "Sí, y…" entre ellos. Úsala cuando el usuario quiera diseñar, rediseñar, dar estilo, animar o elegir la dirección visual de una web, app, software, dashboard, juego o marca, o cuando busque conceptos de diseño en la base de conocimiento.
+description: "Convoca un consejo de agentes diseñadores con estilos artísticos distintos para proponer varios diseños profesionales, no genéricos, adaptados a la idea del usuario — con dirección de arte, tipografía, color, layout, animaciones, transiciones de escena y microinteracciones — y un debate interno \"Sí, y…\" entre ellos. Úsala cuando el usuario quiera diseñar, rediseñar, dar estilo, animar o elegir la dirección visual de una web, app, software, dashboard, juego o marca, o cuando busque conceptos de diseño en la base de conocimiento."
 ---
 
 # Consejo de Diseño

@@ -45,3 +45,22 @@ Soporte: `director-creativo`, `estratega-de-concepto`, `ingeniero-de-movimiento`
 
 Ninguna entrada describe "puntos débiles". Todo estilo es válido en el contexto adecuado:
 la base explica **por qué atrae**, **dónde brilla** y **cómo llevarlo a su mejor versión**.
+
+## Campos extra de `sitio` (webs famosas por su diseño)
+
+Archivos `conocimiento/sitios-*.json`, categoría `sitio`, prefijo `sit-`.
+
+| Campo | Descripción |
+|---|---|
+| `subcategoria` | Familia de estilo (una de: `cinematico-3d`, `producto-hardware`, `precision-saas`, `editorial-lujo`, `brutalista-experimental`, `ludico-ilustrado`, `retro-digital`, `minimal-sereno`, `narrativa-datos`, `estudio-creativo`). |
+| `url` | Sitio oficial. |
+| `adn` | `{estilo, tipografia, color, layout, movimiento, transicion, efecto, interaccion}`: un `id` por clave, elegido de `laboratorio/soportados.json` (color: cualquier `col-`). Es la aproximación que el laboratorio renderiza en vivo. |
+| `firma` | La interacción o el momento por el que el sitio es famoso. |
+| `lecciones` | Qué aprender de su diseño (técnicas transferibles). |
+| `prompt_adaptacion` | Prompt listo para adaptar su ADN a otro proyecto; usa `{MI_PROYECTO}` como hueco. |
+| `combina_con` | `id`s de la base con las técnicas que usa. |
+
+**Ética:** describimos el lenguaje visual y las técnicas, públicamente observables, para
+*inspirar adaptaciones con contenido propio*. Nunca se copian logos, marcas, textos,
+fotografías ni código propietario, ni se presenta una adaptación como si fuera de la marca.
+Los sitios cambian con el tiempo: las fichas describen el lenguaje por el que se les conoce.

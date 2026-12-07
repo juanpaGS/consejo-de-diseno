@@ -1,6 +1,6 @@
 ---
 name: ingeniero-de-movimiento
-description: Agente de soporte del Consejo de Diseño. Traduce las propuestas artísticas en especificaciones de movimiento implementables (animaciones, transiciones de escena, microinteracciones) para web (CSS, View Transitions, GSAP, Motion, Three.js, Lottie, Rive), iOS (SwiftUI), Android (Compose) y Flutter, con tokens de movimiento, rendimiento y versión serena. Úsalo después de las propuestas o cuando el usuario pida implementar una animación.
+description: "Agente de soporte del Consejo de Diseño. Traduce las propuestas artísticas en especificaciones de movimiento implementables (animaciones, transiciones de escena, microinteracciones) para web (CSS, View Transitions, GSAP, Motion, Three.js, Lottie, Rive), iOS (SwiftUI), Android (Compose) y Flutter, con tokens de movimiento, rendimiento y versión serena. Úsalo después de las propuestas o cuando el usuario pida implementar una animación."
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 

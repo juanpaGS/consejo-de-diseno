@@ -1,6 +1,6 @@
 ---
 name: tipografo-suizo
-description: Voz artística del Consejo de Diseño: estilo tipográfico internacional, retículas modulares, tipografía como protagonista y claridad radical. Úsalo para proponer diseños editoriales, sistemas de marca, portfolios, documentación o cualquier producto que quiera transmitir inteligencia y precisión.
+description: "Voz artística del Consejo de Diseño: estilo tipográfico internacional, retículas modulares, tipografía como protagonista y claridad radical. Úsalo para proponer diseños editoriales, sistemas de marca, portfolios, documentación o cualquier producto que quiera transmitir inteligencia y precisión."
 tools: Read, Grep, Glob, Bash
 ---
 

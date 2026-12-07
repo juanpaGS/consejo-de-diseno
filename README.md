@@ -30,17 +30,27 @@ tres tarjetas. Este repositorio hace lo contrario:
   (`prefers-reduced-motion`), con código implementable.
 - **Adaptado a tu idea.** Un estratega convierte tu concepto en un brief creativo antes de que
   nadie proponga nada.
+- **Míralo en vivo.** Un laboratorio aplica cualquier estilo, tipografía, paleta, layout,
+  animación, transición, efecto o interacción sobre una web de demostración, al instante.
+- **Aprende de las webs más famosas por su diseño.** 78 webs (Apple, Stripe, Linear, Active
+  Theory, Aesop, Balenciaga, Duolingo, The Pudding…) con su ADN visual explicado, una vista
+  previa de ese ADN en el laboratorio y un prompt para adaptarlo a tu proyecto.
 
 ## Qué contiene
 
 ```
 agents/                  14 agentes (11 voces artísticas + estratega, ingeniero de movimiento, director)
 skills/consejo-de-diseno Orquestación del consejo (brief → propuestas → debate → síntesis)
-commands/                /disenar y /buscar-diseno
-conocimiento/            Atlas de diseño en JSON (estilos, movimiento, transiciones, interacciones,
-                         efectos, tipografía, color, layout, tipos de producto, glosario, fuentes)
-herramientas/            buscar.py · validar.py · construir_explorador.py · generar_agentes.py
+skills/adaptar-estilo    Adapta el ADN de una web famosa a tu proyecto, con contenido original
+skills/estilo-*          10 skills, una por familia de estilo (cinemático 3D, precisión SaaS,
+                         editorial de lujo, brutalista, lúdico, retro digital, minimal…)
+commands/                /disenar · /buscar-diseno · /estilo-de
+conocimiento/            Atlas en JSON: estilos, movimiento, transiciones, interacciones, efectos,
+                         tipografía, color, layout, tipos de producto, glosario, fuentes y
+                         webs famosas (553 entradas)
+herramientas/            buscar.py · validar.py · construir_explorador.py · generar_*.py
 explorador/              Atlas visual navegable (HTML estático, apto para GitHub Pages)
+laboratorio/             Vista previa en vivo de cada pieza y del ADN de cada web famosa
 docs/                    Reglas del consejo, formato de propuesta, plantilla de brief
 ```
 
@@ -71,11 +81,34 @@ python3 herramientas/buscar.py --id tra-view-transitions
 python3 herramientas/buscar.py --categorias
 ```
 
-### Explorar el atlas visual
+### Explorar el atlas y el laboratorio en vivo
 ```bash
 python3 herramientas/construir_explorador.py
-open explorador/index.html
+python3 -m http.server 8000
 ```
+Abre `http://localhost:8000/explorador/` (atlas) o `http://localhost:8000/laboratorio/`
+(laboratorio). En el atlas, cada ficha con **▶ en vivo** se abre aplicada en el laboratorio.
+
+En el laboratorio puedes:
+- Elegir el **ADN de una web famosa** y verlo aplicado a una web ficticia (con su firma, lecciones
+  y enlace a la original).
+- Cambiar por separado estilo, tipografía, paleta (32), layout, animación de entrada, transición de
+  escena (navega entre Inicio, Obra, Estudio y abre una pieza), efectos e interacciones.
+- Activar la **versión serena** (`prefers-reduced-motion`).
+- **Copiar el prompt** de la combinación para pegarlo en Claude (`/disenar …`), copiar los
+  **tokens CSS** o compartir el **enlace** con la combinación exacta.
+
+### Adaptar el estilo de una web famosa
+```
+/estilo-de Stripe para la web de mi estudio de arquitectura
+/estilo-de estudio creativo para mi portfolio de fotografía
+```
+O en lenguaje natural: "quiero que mi app se sienta como Linear". Cada ficha de web famosa trae un
+`prompt_adaptacion` listo para usar con cualquier IA.
+
+> **Ética:** se adapta el *lenguaje visual* (técnicas, ritmo, tipografía, movimiento), nunca la
+> marca: sin logos, textos, imágenes ni código de las webs de referencia, y sin presentar el
+> resultado como si fuera de ellas.
 
 ## El consejo
 
@@ -98,7 +131,7 @@ animación), `director-creativo` (síntesis).
 
 ## Contribuir
 
-¿Conoces un estilo, una técnica de animación o una galería que falta? Añádela. Ver
+¿Conoces un estilo, una técnica de animación, una galería o una web famosa por su diseño que falta? Añádela. Ver
 [CONTRIBUTING.md](CONTRIBUTING.md) y [`conocimiento/ESQUEMA.md`](conocimiento/ESQUEMA.md).
 Para añadir una voz artística, edita `herramientas/agentes.json` y ejecuta
 `python3 herramientas/generar_agentes.py`.

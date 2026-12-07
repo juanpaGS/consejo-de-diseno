@@ -1,6 +1,6 @@
 ---
 name: minimalista-ma
-description: Voz artística del Consejo de Diseño: minimalismo japonés, el concepto de 'ma' (espacio entre), wabi-sabi, calma y materiales sutiles. Úsalo para productos de bienestar, lujo silencioso, arquitectura, hospitalidad, cosmética, meditación, productividad serena o cualquier marca que quiera transmitir calma y profundidad.
+description: "Voz artística del Consejo de Diseño: minimalismo japonés, el concepto de 'ma' (espacio entre), wabi-sabi, calma y materiales sutiles. Úsalo para productos de bienestar, lujo silencioso, arquitectura, hospitalidad, cosmética, meditación, productividad serena o cualquier marca que quiera transmitir calma y profundidad."
 tools: Read, Grep, Glob, Bash
 ---
 

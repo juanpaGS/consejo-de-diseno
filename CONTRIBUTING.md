@@ -24,3 +24,15 @@
 ## Añadir una fuente
 Galerías, repos, libros o guías que recopilan buen diseño van en `conocimiento/fuentes.json`
 con su `url` real.
+
+## Añadir una web famosa por su diseño
+1. Añade una entrada a `conocimiento/sitios-*.json` siguiendo la sección `sitio` de
+   [`conocimiento/ESQUEMA.md`](conocimiento/ESQUEMA.md): `adn` (con ids de
+   `laboratorio/soportados.json`), `firma`, `lecciones` y `prompt_adaptacion`.
+2. Describe sólo el lenguaje visual públicamente observable. Nada de logos, textos ni assets.
+3. Ejecuta:
+   ```bash
+   python3 herramientas/validar.py
+   python3 herramientas/generar_skills_familias.py
+   python3 herramientas/construir_explorador.py
+   ```

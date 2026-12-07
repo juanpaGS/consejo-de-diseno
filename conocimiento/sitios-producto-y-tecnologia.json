@@ -1,0 +1,2848 @@
+{
+  "categoria": "sitio",
+  "titulo": "Webs famosas: producto, tecnología y narrativa",
+  "descripcion": "Webs y marcas reconocidas por su diseño en cuatro familias: producto y hardware, precisión SaaS, lúdico-ilustrado y narrativa de datos. Cada ficha describe su lenguaje visual públicamente observable, su ADN aproximado en el laboratorio y un prompt para adaptarlo con contenido propio, sin copiar marcas, logos, textos ni imágenes.",
+  "entradas": [
+    {
+      "id": "sit-apple-paginas-producto",
+      "nombre": "Apple (páginas de producto)",
+      "nombre_en": "Apple product pages",
+      "categoria": "sitio",
+      "subcategoria": "producto-hardware",
+      "url": "https://www.apple.com/iphone/",
+      "resumen": "Conocido por sus páginas de producto donde el objeto es el protagonista absoluto: titulares enormes y concisos, fondos limpios y secuencias de imágenes que giran o desmontan el dispositivo al ritmo del scroll. Cada sección presenta una sola idea con mucho aire y una coreografía precisa.",
+      "esencia_visual": [
+        "Producto aislado sobre fondo negro o blanco puro",
+        "Titulares gigantes de pocas palabras con tipografía sans de sistema",
+        "Secuencias de imágenes ligadas al scroll",
+        "Secciones fijadas (sticky) que revelan detalles paso a paso",
+        "Rejillas bento con datos técnicos"
+      ],
+      "fortalezas": [
+        "Convierte especificaciones técnicas en un relato emocionante",
+        "Jerarquía impecable: una idea por pantalla",
+        "Sensación premium por contención y espacio",
+        "Movimiento al servicio de entender el objeto"
+      ],
+      "brilla_en": [
+        "Lanzamientos de hardware",
+        "Páginas de producto de gama alta",
+        "Apps con una función estrella que mostrar",
+        "Keynotes y presentaciones de producto"
+      ],
+      "como_potenciarlo": [
+        "Precarga y comprime las secuencias de imágenes (WebP/AVIF, canvas) para que el scroll sea fluido",
+        "Ofrece una versión estática coherente con prefers-reduced-motion",
+        "Escribe titulares de 2-5 palabras: la brevedad es parte del lujo"
+      ],
+      "adn": {
+        "estilo": "est-dark-cinematic",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-oscura-cinematica",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-scroll-parallax",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-vidrio-esmerilado",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "El producto que gira, se abre o se descompone en capas mientras haces scroll, sincronizado con titulares que aparecen uno a uno.",
+      "lecciones": [
+        "Ligar secuencias de imágenes o vídeo al progreso del scroll",
+        "Fijar una escena y cambiar sólo el texto que la explica",
+        "Usar bento grids para resumir especificaciones",
+        "Alternar fondos oscuros y claros para marcar capítulos"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de las páginas de producto de Apple a {MI_PROYECTO}: presenta el objeto o la función principal aislado en escenas a pantalla completa, con titulares enormes de pocas palabras en una sans neutra y mucho espacio negativo. Usa secciones fijadas donde el scroll hace girar, abrir o descomponer el objeto mediante una secuencia de imágenes, y resume las características en una rejilla bento. Las transiciones entre capítulos son fundidos suaves y cambios de fondo entre negro y blanco. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de las páginas de producto de Apple.",
+      "combina_con": [
+        "mov-secuencia-imagenes",
+        "mov-pinning-scrollytelling",
+        "lay-bento-grid",
+        "lay-scrollytelling-sticky",
+        "glo-hero-moment",
+        "glo-espacio-negativo",
+        "pro-automocion-hardware",
+        "fue-apple-hig"
+      ],
+      "referentes": [
+        "Apple Design Team",
+        "Jony Ive (era industrial)",
+        "Nothing",
+        "Teenage Engineering"
+      ],
+      "etiquetas": [
+        "apple",
+        "producto",
+        "product page",
+        "scrollytelling",
+        "hardware",
+        "secuencia de imágenes",
+        "image sequence",
+        "minimalismo",
+        "premium",
+        "bento",
+        "sticky",
+        "keynote"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "minimalista-ma",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "sit-nothing",
+      "nombre": "Nothing",
+      "nombre_en": "Nothing Technology",
+      "categoria": "sitio",
+      "subcategoria": "producto-hardware",
+      "url": "https://nothing.tech",
+      "resumen": "Conocido por un lenguaje visual que mezcla transparencia industrial con una tipografía de matriz de puntos y una paleta casi monocroma con acentos rojos. Su web y su interfaz comparten la estética de los LEDs y los glifos, creando una marca tecnológica con aire retro-futurista.",
+      "esencia_visual": [
+        "Tipografía de matriz de puntos (dot matrix)",
+        "Monocromo blanco/negro con acento rojo",
+        "Producto transparente que muestra su interior",
+        "Grandes vacíos y composiciones técnicas",
+        "Iconografía de glifos y luces"
+      ],
+      "fortalezas": [
+        "Identidad inmediatamente reconocible",
+        "Fusiona lo técnico con lo lúdico",
+        "Coherencia total entre hardware, software y web",
+        "Minimalismo con carácter"
+      ],
+      "brilla_en": [
+        "Gadgets y electrónica de consumo",
+        "Apps con estética técnica",
+        "Marcas tech que quieren diferenciarse del minimalismo genérico",
+        "Lanzamientos con identidad fuerte"
+      ],
+      "como_potenciarlo": [
+        "Reserva la tipografía de puntos para titulares y cifras; usa una grotesca limpia para lectura",
+        "Un único color de acento, usado con disciplina",
+        "Anima los puntos como si fueran LEDs encendiéndose"
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-pixel-bitmap",
+        "color": "col-monocromo-acento-electrico",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-corte-glitch",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-texto-scramble"
+      },
+      "firma": "Titulares en matriz de puntos que se encienden como luces y producto transparente que deja ver su arquitectura interna.",
+      "lecciones": [
+        "Construir identidad con una tipografía de display muy específica",
+        "Mostrar el interior del producto como valor estético",
+        "Usar retículas de puntos como textura de fondo",
+        "Limitar la paleta a monocromo más un acento"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Nothing a {MI_PROYECTO}: usa una composición monocroma blanca y negra con mucho aire y un único acento rojo, titulares en una tipografía de matriz de puntos y textos de apoyo en grotesca limpia. Los elementos aparecen con un escalonado preciso, como LEDs que se encienden, sobre una retícula de puntos sutil; las cifras pueden desordenarse y resolverse con un efecto scramble. Muestra el interior o el funcionamiento de tu producto como algo bello. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Nothing.",
+      "combina_con": [
+        "tip-pixel-bitmap",
+        "efe-reticula-puntos",
+        "est-monocromo-alto-contraste",
+        "int-texto-scramble",
+        "glo-diseno-honesto",
+        "pro-automocion-hardware"
+      ],
+      "referentes": [
+        "Carl Pei",
+        "Teenage Engineering",
+        "Dieter Rams",
+        "Apple"
+      ],
+      "etiquetas": [
+        "nothing",
+        "dot matrix",
+        "matriz de puntos",
+        "monocromo",
+        "transparente",
+        "glyph",
+        "hardware",
+        "tech",
+        "retrofuturismo",
+        "minimal",
+        "acento rojo"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "sit-teenage-engineering",
+      "nombre": "Teenage Engineering",
+      "nombre_en": "Teenage Engineering",
+      "categoria": "sitio",
+      "subcategoria": "producto-hardware",
+      "url": "https://teenage.engineering",
+      "resumen": "Conocido por una web que parece un manual técnico juguetón: fondos claros, tipografía pequeña y técnica, productos fotografiados como piezas de diseño industrial y detalles en colores primarios. Transmite precisión de ingeniería con sentido del humor.",
+      "esencia_visual": [
+        "Fondos grises claros o blancos",
+        "Tipografía técnica pequeña y mayúsculas",
+        "Productos con colores primarios como acentos",
+        "Composición tipo catálogo o manual",
+        "Microdetalles y anotaciones técnicas"
+      ],
+      "fortalezas": [
+        "Hace que la ingeniería se sienta divertida",
+        "Estética industrial muy coherente",
+        "Respeta la inteligencia del usuario",
+        "Fotografía de producto impecable"
+      ],
+      "brilla_en": [
+        "Instrumentos musicales y gadgets",
+        "Herramientas creativas",
+        "Marcas de diseño industrial",
+        "Productos para nichos entusiastas"
+      ],
+      "como_potenciarlo": [
+        "Usa tipografía pequeña pero con contraste y tamaño legible",
+        "Deja que la fotografía de producto respire sobre fondos neutros",
+        "Añade anotaciones técnicas como capa de detalle, no como ruido"
+      ],
+      "adn": {
+        "estilo": "est-suizo-internacional",
+        "tipografia": "tip-mono-tecnica",
+        "color": "col-primarios-bauhaus",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Catálogo de productos presentado como un manual de ingeniería lúdico, con detalles en naranja, azul y amarillo sobre gris claro.",
+      "lecciones": [
+        "Tratar la ficha de producto como una lámina técnica",
+        "Usar colores primarios sólo en detalles funcionales",
+        "Combinar rigor tipográfico con guiños de humor",
+        "Fotografiar el producto como objeto de colección"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Teenage Engineering a {MI_PROYECTO}: organiza la página como un manual técnico juguetón sobre una retícula suiza, con fondos gris claro, tipografía monoespaciada pequeña en mayúsculas y anotaciones técnicas alrededor de cada objeto. Usa colores primarios sólo en detalles y botones, y presenta cada pieza como objeto de colección. Los elementos aparecen con un escalonado sobrio y las transiciones son fundidos discretos. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Teenage Engineering.",
+      "combina_con": [
+        "est-bauhaus",
+        "tip-mono-tecnica",
+        "col-primarios-bauhaus",
+        "lay-reticula-modular",
+        "est-blueprint",
+        "pro-ecommerce-artesanal"
+      ],
+      "referentes": [
+        "Jesper Kouthoofd",
+        "Dieter Rams",
+        "Braun",
+        "Nothing"
+      ],
+      "etiquetas": [
+        "teenage engineering",
+        "op-1",
+        "industrial design",
+        "diseño industrial",
+        "manual",
+        "técnico",
+        "technical",
+        "colores primarios",
+        "sintetizador",
+        "catálogo",
+        "playful"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "sit-opal-camera",
+      "nombre": "Opal Camera",
+      "nombre_en": "Opal Camera",
+      "categoria": "sitio",
+      "subcategoria": "producto-hardware",
+      "url": "https://opalcamera.com",
+      "resumen": "Conocido por una web de producto muy cuidada para una webcam premium: fotografía de producto dramática, fondos oscuros y animaciones de scroll que acercan la cámara pieza a pieza. Comunica ingeniería óptica con la elegancia de una marca de lujo.",
+      "esencia_visual": [
+        "Producto en primer plano sobre fondos oscuros",
+        "Iluminación de estudio dramática",
+        "Scroll que acerca y revela detalles",
+        "Tipografía sans limpia y contenida",
+        "Texturas metálicas y de vidrio"
+      ],
+      "fortalezas": [
+        "Eleva un accesorio cotidiano a objeto de deseo",
+        "Narrativa visual clara y lenta",
+        "Sensación de calidad material",
+        "Coherencia entre producto y web"
+      ],
+      "brilla_en": [
+        "Accesorios tech premium",
+        "Startups de hardware",
+        "Productos de audio o vídeo",
+        "Lanzamientos con fotografía 3D"
+      ],
+      "como_potenciarlo": [
+        "Invierte en renders o fotografía de altísima calidad: son el contenido",
+        "Ritmo de scroll pausado con secciones fijadas",
+        "Cuida la nitidez en pantallas retina con imágenes responsive"
+      ],
+      "adn": {
+        "estilo": "est-dark-cinematic",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-oscura-cinematica",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-scroll-parallax",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "La cámara que se acerca y se desmonta en la oscuridad mientras el scroll avanza, revelando lentes y materiales.",
+      "lecciones": [
+        "Iluminar el producto como en una película",
+        "Acercar la cámara al detalle con el scroll",
+        "Mantener el texto mínimo y técnico",
+        "Usar fondos oscuros para resaltar materiales"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Opal Camera a {MI_PROYECTO}: presenta tu producto en primer plano sobre fondos oscuros con iluminación de estudio dramática, y usa el scroll para acercarte al detalle con zooms y secciones fijadas. Acompaña con una sans limpia y textos técnicos breves, grano sutil y transiciones de zoom entre capítulos. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Opal Camera.",
+      "combina_con": [
+        "est-dark-cinematic",
+        "mov-zoom-through",
+        "mov-secuencia-imagenes",
+        "efe-modelos-3d-gltf",
+        "glo-hero-moment",
+        "pro-automocion-hardware"
+      ],
+      "referentes": [
+        "Apple",
+        "Nothing",
+        "Teenage Engineering"
+      ],
+      "etiquetas": [
+        "opal",
+        "webcam",
+        "camera",
+        "cámara",
+        "producto",
+        "hardware",
+        "dark",
+        "oscuro",
+        "premium",
+        "render",
+        "scroll",
+        "zoom"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "sit-rivian",
+      "nombre": "Rivian",
+      "nombre_en": "Rivian",
+      "categoria": "sitio",
+      "subcategoria": "producto-hardware",
+      "url": "https://rivian.com",
+      "resumen": "Conocido por una web de vehículos eléctricos que mezcla fotografía de aventura a pantalla completa con una interfaz limpia y amable. Transmite tecnología y naturaleza a la vez, con tipografía clara y tonos cálidos y terrosos.",
+      "esencia_visual": [
+        "Fotografía de naturaleza y aventura a sangre",
+        "Tipografía sans amable y clara",
+        "Paleta cálida con tonos tierra",
+        "Configurador visual del vehículo",
+        "Mucho espacio y secciones amplias"
+      ],
+      "fortalezas": [
+        "Une tecnología y estilo de vida exterior",
+        "Inspira más que vende",
+        "Interfaz cercana y accesible",
+        "Fotografía muy emocional"
+      ],
+      "brilla_en": [
+        "Movilidad eléctrica",
+        "Marcas outdoor y aventura",
+        "Productos sostenibles",
+        "Configuradores de producto"
+      ],
+      "como_potenciarlo": [
+        "Elige fotografía con luz natural y horizonte amplio",
+        "Mantén la interfaz sencilla para que el paisaje hable",
+        "Integra el configurador con transiciones suaves entre variantes"
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-humanista-sans",
+        "color": "col-tierra-calida",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-scroll-parallax",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "El vehículo en un paisaje salvaje a pantalla completa, con una interfaz cálida que invita a explorar.",
+      "lecciones": [
+        "Vender un estilo de vida antes que especificaciones",
+        "Combinar paisajes a sangre con UI limpia",
+        "Usar tonos tierra para comunicar sostenibilidad",
+        "Diseñar configuradores con cambios suaves"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Rivian a {MI_PROYECTO}: abre con fotografía de naturaleza a pantalla completa y luz natural, con titulares en una sans humanista amable y una paleta cálida de tonos tierra. Alterna escenas de paisaje con bloques de interfaz limpios y aireados; usa parallax suave y fundidos entre capítulos. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Rivian.",
+      "combina_con": [
+        "est-solarpunk",
+        "col-tierra-calida",
+        "lay-full-bleed-cinematico",
+        "mov-scroll-parallax",
+        "pro-app-movilidad",
+        "pro-automocion-hardware"
+      ],
+      "referentes": [
+        "Polestar",
+        "Patagonia",
+        "Tesla"
+      ],
+      "etiquetas": [
+        "rivian",
+        "ev",
+        "coche eléctrico",
+        "electric vehicle",
+        "aventura",
+        "outdoor",
+        "naturaleza",
+        "tonos tierra",
+        "automoción",
+        "configurador",
+        "lifestyle"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "sit-porsche",
+      "nombre": "Porsche",
+      "nombre_en": "Porsche",
+      "categoria": "sitio",
+      "subcategoria": "producto-hardware",
+      "url": "https://www.porsche.com",
+      "resumen": "Conocido por una presencia digital que combina fotografía y vídeo de automoción de altísima calidad con un sistema de diseño riguroso y elegante. La interfaz es sobria y precisa, dejando que el automóvil y su herencia sean el espectáculo.",
+      "esencia_visual": [
+        "Fotografía y vídeo de coches muy cinematográficos",
+        "Tipografía propia sobria y precisa",
+        "Paleta neutra con negro y blanco",
+        "Sistema de diseño consistente",
+        "Configurador detallado"
+      ],
+      "fortalezas": [
+        "Elegancia precisa y atemporal",
+        "Sistema de diseño muy maduro",
+        "Fotografía aspiracional",
+        "Equilibrio entre herencia y modernidad"
+      ],
+      "brilla_en": [
+        "Automoción de lujo",
+        "Marcas con herencia",
+        "Configuradores premium",
+        "Productos de ingeniería de precisión"
+      ],
+      "como_potenciarlo": [
+        "Define un sistema de componentes y respétalo en cada página",
+        "Usa vídeo a pantalla completa con controles accesibles",
+        "Deja que el espacio negativo comunique exclusividad"
+      ],
+      "adn": {
+        "estilo": "est-lujo-haute-couture",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-monocromo-calido",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-mask-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-boton-magnetico"
+      },
+      "firma": "El coche en movimiento a pantalla completa, enmarcado por una interfaz sobria de precisión casi suiza.",
+      "lecciones": [
+        "Construir un sistema de diseño robusto para una marca premium",
+        "Usar vídeo de producto como hero",
+        "Combinar herencia y modernidad con tipografía sobria",
+        "Hacer de la configuración una experiencia"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Porsche a {MI_PROYECTO}: usa vídeo o fotografía cinematográfica a pantalla completa del producto en acción, enmarcada por una interfaz sobria en negro, blanco y grises cálidos con una grotesca precisa. Revela imágenes con máscaras limpias y transiciones de fundido, y apóyate en un sistema de componentes consistente. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Porsche.",
+      "combina_con": [
+        "est-lujo-haute-couture",
+        "glo-design-tokens",
+        "lay-full-bleed-cinematico",
+        "mov-mask-reveal",
+        "pro-automocion-hardware",
+        "glo-atomic-design"
+      ],
+      "referentes": [
+        "Porsche Design",
+        "Polestar",
+        "Bang & Olufsen"
+      ],
+      "etiquetas": [
+        "porsche",
+        "automoción",
+        "automotive",
+        "lujo",
+        "luxury",
+        "coche",
+        "car",
+        "design system",
+        "precisión",
+        "herencia",
+        "cinemático"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "sit-tesla",
+      "nombre": "Tesla",
+      "nombre_en": "Tesla",
+      "categoria": "sitio",
+      "subcategoria": "producto-hardware",
+      "url": "https://www.tesla.com",
+      "resumen": "Conocido por su web ultraminimalista: cada modelo ocupa una pantalla completa con fotografía o vídeo, un nombre y apenas dos botones. La navegación es mínima y el scroll salta de producto en producto como diapositivas.",
+      "esencia_visual": [
+        "Una pantalla por producto a sangre",
+        "Textos mínimos centrados",
+        "Dos botones de acción por escena",
+        "Navegación casi invisible",
+        "Scroll por secciones tipo diapositiva"
+      ],
+      "fortalezas": [
+        "Claridad extrema de propósito",
+        "Muy rápida de entender",
+        "Foco total en el producto",
+        "Reduce la decisión a lo esencial"
+      ],
+      "brilla_en": [
+        "Catálogos con pocos productos estrella",
+        "Landing pages de conversión directa",
+        "Marcas tecnológicas minimalistas",
+        "Lanzamientos de modelos"
+      ],
+      "como_potenciarlo": [
+        "Usa scroll snap con respeto a la navegación por teclado",
+        "Garantiza contraste del texto sobre la imagen con un velo sutil",
+        "Optimiza vídeos de fondo para móvil"
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-wide-extendida",
+        "color": "col-monocromo-calido",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-push-pila",
+        "efecto": "efe-vidrio-esmerilado",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Cada modelo como una diapositiva a pantalla completa con su nombre y dos llamadas a la acción.",
+      "lecciones": [
+        "Reducir cada sección a imagen, nombre y acción",
+        "Usar scroll snap para un ritmo de presentación",
+        "Dejar la navegación en segundo plano",
+        "Centrar la composición para máxima claridad"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Tesla a {MI_PROYECTO}: dedica una pantalla completa a cada producto o idea con imagen a sangre, un titular corto centrado y como mucho dos botones. Usa scroll por secciones tipo diapositiva, navegación mínima, una tipografía extendida y limpia, y apariciones escalonadas muy sobrias. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Tesla.",
+      "combina_con": [
+        "int-scroll-snap",
+        "lay-full-bleed-cinematico",
+        "est-minimalismo-ma",
+        "glo-ley-de-hick",
+        "pro-automocion-hardware",
+        "pro-landing-saas"
+      ],
+      "referentes": [
+        "Apple",
+        "Polestar",
+        "Rivian"
+      ],
+      "etiquetas": [
+        "tesla",
+        "minimalismo",
+        "minimal",
+        "ev",
+        "coche eléctrico",
+        "full screen",
+        "pantalla completa",
+        "scroll snap",
+        "diapositivas",
+        "landing",
+        "conversión"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "sit-dyson",
+      "nombre": "Dyson",
+      "nombre_en": "Dyson",
+      "categoria": "sitio",
+      "subcategoria": "producto-hardware",
+      "url": "https://www.dyson.com",
+      "resumen": "Conocido por presentar sus aparatos como piezas de ingeniería: cortes transversales, diagramas de flujo de aire y fotografía de producto sobre fondos limpios. La web celebra la tecnología interna con una estética clara y técnica.",
+      "esencia_visual": [
+        "Producto aislado sobre fondo limpio",
+        "Vistas de corte y despiece",
+        "Diagramas del flujo de aire y la tecnología",
+        "Tipografía sans técnica",
+        "Acentos de color del propio producto"
+      ],
+      "fortalezas": [
+        "Hace visible la ingeniería invisible",
+        "Convierte la técnica en argumento estético",
+        "Muy didáctica",
+        "Fotografía de producto precisa"
+      ],
+      "brilla_en": [
+        "Electrodomésticos y hardware",
+        "Productos con tecnología diferencial",
+        "Páginas que explican cómo funciona algo",
+        "Marcas de ingeniería"
+      ],
+      "como_potenciarlo": [
+        "Usa ilustraciones técnicas animadas para explicar el funcionamiento",
+        "Mantén los diagramas legibles en móvil",
+        "Dosifica la información técnica por capas"
+      ],
+      "adn": {
+        "estilo": "est-suizo-internacional",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-monocromo-acento-electrico",
+        "layout": "lay-split-screen",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "Vistas de despiece y diagramas que muestran cómo el aire o la energía recorren el interior del aparato.",
+      "lecciones": [
+        "Explicar el funcionamiento con diagramas animados",
+        "Usar despieces como recurso narrativo",
+        "Dividir pantalla entre producto y explicación",
+        "Usar el color del producto como acento de la web"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Dyson a {MI_PROYECTO}: muestra tu producto aislado sobre fondo limpio y acompáñalo de vistas de despiece y diagramas animados que explican cómo funciona por dentro. Divide la pantalla entre imagen y explicación técnica en una grotesca clara, usa un color de acento tomado del propio producto y transiciones de zoom hacia el detalle. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Dyson.",
+      "combina_con": [
+        "est-blueprint",
+        "mov-trazo-svg",
+        "lay-split-screen",
+        "glo-divulgacion-progresiva",
+        "pro-automocion-hardware",
+        "efe-modelos-3d-gltf"
+      ],
+      "referentes": [
+        "James Dyson",
+        "Apple",
+        "Braun"
+      ],
+      "etiquetas": [
+        "dyson",
+        "ingeniería",
+        "engineering",
+        "despiece",
+        "exploded view",
+        "diagrama",
+        "electrodoméstico",
+        "hardware",
+        "técnico",
+        "producto",
+        "cutaway"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "sit-bang-olufsen",
+      "nombre": "Bang & Olufsen",
+      "nombre_en": "Bang & Olufsen",
+      "categoria": "sitio",
+      "subcategoria": "producto-hardware",
+      "url": "https://www.bang-olufsen.com",
+      "resumen": "Conocido por una estética escandinava de lujo: fotografía de producto en interiores cuidados, materiales como aluminio, madera y tela, y una tipografía contenida. La web transmite calma, artesanía y sonido como experiencia sensorial.",
+      "esencia_visual": [
+        "Fotografía de producto en interiores elegantes",
+        "Materiales nobles en primer plano",
+        "Paleta neutra cálida",
+        "Tipografía sans contenida",
+        "Composición aireada y serena"
+      ],
+      "fortalezas": [
+        "Lujo silencioso y atemporal",
+        "Pone en valor el material y la artesanía",
+        "Ambiente sereno y sensorial",
+        "Coherencia con el diseño industrial"
+      ],
+      "brilla_en": [
+        "Audio y electrónica premium",
+        "Mobiliario y decoración de diseño",
+        "Marcas escandinavas",
+        "Productos con materiales nobles"
+      ],
+      "como_potenciarlo": [
+        "Fotografía los materiales con luz lateral para mostrar textura",
+        "Usa un ritmo de scroll pausado y mucho espacio",
+        "Mantén la paleta en neutros cálidos"
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-nordica-escandinava",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-mask-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "El producto en un interior escandinavo luminoso, con primeros planos de aluminio y tela.",
+      "lecciones": [
+        "Contextualizar el producto en un espacio real",
+        "Hacer protagonista al material",
+        "Usar neutros cálidos para transmitir calma",
+        "Ritmo editorial pausado"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Bang & Olufsen a {MI_PROYECTO}: coloca tu producto en ambientes interiores luminosos y serenos, con primeros planos de materiales nobles, una paleta escandinava de neutros cálidos y una grotesca contenida. Composición aireada tipo galería, revelados con máscara lentos y fundidos suaves. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Bang & Olufsen.",
+      "combina_con": [
+        "est-escandinavo",
+        "col-nordica-escandinava",
+        "lay-museo-aire",
+        "est-minimalismo-ma",
+        "pro-lujo-joyeria",
+        "pro-ecommerce-artesanal"
+      ],
+      "referentes": [
+        "Jacob Jensen",
+        "David Lewis",
+        "Dieter Rams"
+      ],
+      "etiquetas": [
+        "bang olufsen",
+        "b&o",
+        "audio",
+        "escandinavo",
+        "scandinavian",
+        "lujo",
+        "luxury",
+        "materiales",
+        "aluminio",
+        "interior",
+        "calma"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "sit-polestar",
+      "nombre": "Polestar",
+      "nombre_en": "Polestar",
+      "categoria": "sitio",
+      "subcategoria": "producto-hardware",
+      "url": "https://www.polestar.com",
+      "resumen": "Conocido por un minimalismo escandinavo riguroso aplicado a la automoción: fondos grises claros, tipografía limpia, fotografía arquitectónica del coche y acentos dorados o anaranjados. La web se siente como una galería de diseño.",
+      "esencia_visual": [
+        "Fondos gris claro y blanco",
+        "Fotografía arquitectónica y geométrica",
+        "Tipografía limpia y precisa",
+        "Acentos de color puntuales",
+        "Retícula clara y mucho aire"
+      ],
+      "fortalezas": [
+        "Minimalismo con gran sofisticación",
+        "Coherencia escandinava",
+        "Calma visual premium",
+        "Fotografía con dirección de arte arquitectónica"
+      ],
+      "brilla_en": [
+        "Automoción eléctrica",
+        "Marcas de diseño",
+        "Productos premium sostenibles",
+        "Showrooms digitales"
+      ],
+      "como_potenciarlo": [
+        "Fotografía el producto en espacios arquitectónicos con líneas limpias",
+        "Respeta una retícula estricta",
+        "Usa el acento de color sólo para estados y detalles"
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-nordica-escandinava",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-mask-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-boton-magnetico"
+      },
+      "firma": "El coche fotografiado como escultura en espacios arquitectónicos grises, con una interfaz de galería.",
+      "lecciones": [
+        "Tratar el producto como escultura",
+        "Usar la arquitectura como fondo narrativo",
+        "Aplicar una retícula suiza con calma escandinava",
+        "Acentos de color mínimos y significativos"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Polestar a {MI_PROYECTO}: usa fondos gris claro, retícula suiza estricta y una grotesca precisa, con fotografía del producto en espacios arquitectónicos geométricos, como si fuera una escultura. Un único acento cálido para detalles, revelados con máscara y fundidos tranquilos. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Polestar.",
+      "combina_con": [
+        "est-minimalismo-ma",
+        "est-escandinavo",
+        "lay-reticula-suiza-12",
+        "lay-museo-aire",
+        "pro-automocion-hardware",
+        "pro-app-movilidad"
+      ],
+      "referentes": [
+        "Thomas Ingenlath",
+        "Tesla",
+        "Porsche"
+      ],
+      "etiquetas": [
+        "polestar",
+        "ev",
+        "escandinavo",
+        "minimalismo",
+        "automoción",
+        "arquitectura",
+        "architectural",
+        "galería",
+        "gris",
+        "premium",
+        "sustainable"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "sit-stripe",
+      "nombre": "Stripe",
+      "nombre_en": "Stripe",
+      "categoria": "sitio",
+      "subcategoria": "precision-saas",
+      "url": "https://stripe.com",
+      "resumen": "Conocido por sus gradientes de malla animados, su tipografía precisa y unos diagramas de producto tan cuidados como ilustraciones. Fue una referencia que elevó el estándar visual de las webs de infraestructura y software.",
+      "esencia_visual": [
+        "Gradientes de malla fluidos y animados",
+        "Diagramas de producto en isométrico o 3D",
+        "Tipografía sans muy precisa",
+        "Ángulos y bandas diagonales",
+        "Componentes UI reales como ilustración"
+      ],
+      "fortalezas": [
+        "Hace atractiva una infraestructura compleja",
+        "Detalle obsesivo en cada componente",
+        "Equilibrio entre color vibrante y rigor",
+        "Referente del diseño SaaS"
+      ],
+      "brilla_en": [
+        "Fintech y pagos",
+        "Plataformas de desarrolladores",
+        "Landing pages SaaS",
+        "Productos de infraestructura"
+      ],
+      "como_potenciarlo": [
+        "Renderiza los gradientes con WebGL o CSS ligero y pausa la animación fuera de pantalla",
+        "Usa UI real del producto en lugar de ilustraciones genéricas",
+        "Cuida el contraste del texto sobre gradientes"
+      ],
+      "adn": {
+        "estilo": "est-suizo-internacional",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-sunset-gradiente",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-malla-gradiente-aurora",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "El gradiente de malla vivo que fluye detrás del hero, combinado con diagramas de producto impecables.",
+      "lecciones": [
+        "Usar gradientes animados como firma de marca",
+        "Convertir la UI del producto en ilustración",
+        "Cortar secciones con diagonales",
+        "Pulir microdetalles en cada componente"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Stripe a {MI_PROYECTO}: pon detrás del hero un gradiente de malla animado con colores vibrantes y corta las secciones con bandas diagonales. Ilustra con componentes reales de tu producto, diagramas precisos y tarjetas con leve inclinación 3D, usando una grotesca limpia y apariciones escalonadas. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Stripe.",
+      "combina_con": [
+        "efe-malla-gradiente-aurora",
+        "est-aurora-mesh",
+        "lay-diagonal-dinamico",
+        "pro-fintech",
+        "pro-landing-saas",
+        "int-tarjeta-tilt-3d",
+        "efe-webgl-shaders"
+      ],
+      "referentes": [
+        "Stripe Design",
+        "Linear",
+        "Vercel"
+      ],
+      "etiquetas": [
+        "stripe",
+        "saas",
+        "fintech",
+        "gradiente",
+        "gradient",
+        "mesh",
+        "malla",
+        "diagonal",
+        "landing",
+        "developer",
+        "pagos"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "sit-linear",
+      "nombre": "Linear",
+      "nombre_en": "Linear",
+      "categoria": "sitio",
+      "subcategoria": "precision-saas",
+      "url": "https://linear.app",
+      "resumen": "Conocido por popularizar la estética de producto oscura y precisa: fondos casi negros, tipografía sans ajustada, brillos sutiles y capturas de la interfaz iluminadas como objetos. Transmite velocidad, foco y oficio.",
+      "esencia_visual": [
+        "Fondos casi negros con degradados sutiles",
+        "Tipografía sans ajustada y nítida",
+        "Bordes y brillos de luz finos",
+        "Capturas de UI tratadas como producto",
+        "Animaciones rápidas y discretas"
+      ],
+      "fortalezas": [
+        "Sensación de velocidad y calidad",
+        "Muy coherente entre web y producto",
+        "Elegancia oscura sin estridencia",
+        "Gran influencia en el diseño SaaS"
+      ],
+      "brilla_en": [
+        "Herramientas de productividad",
+        "Productos para desarrolladores",
+        "Startups SaaS",
+        "Apps de escritorio"
+      ],
+      "como_potenciarlo": [
+        "Mantén el contraste del texto suficiente sobre fondos oscuros",
+        "Usa brillos y bordes de luz con mucha moderación",
+        "Anima con duraciones cortas y easings precisos"
+      ],
+      "adn": {
+        "estilo": "est-dark-cinematic",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-fintech-oscura",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-neon-glow",
+        "interaccion": "int-boton-magnetico"
+      },
+      "firma": "Capturas de la interfaz que emergen de la oscuridad con un halo de luz y bordes finísimos.",
+      "lecciones": [
+        "Tratar la UI del producto como objeto iluminado",
+        "Usar brillos finos para crear profundidad en lo oscuro",
+        "Animar con rapidez y precisión",
+        "Componer características en bento"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Linear a {MI_PROYECTO}: usa un fondo casi negro con degradados sutiles, una sans ajustada y nítida y capturas de tu interfaz iluminadas por un halo suave y bordes de luz finos. Organiza las características en una rejilla bento, con apariciones escalonadas rápidas y fundidos breves. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Linear.",
+      "combina_con": [
+        "est-dark-cinematic",
+        "col-fintech-oscura",
+        "lay-bento-grid",
+        "pro-productividad",
+        "pro-herramienta-dev",
+        "int-paleta-comandos",
+        "mov-tokens-movimiento"
+      ],
+      "referentes": [
+        "Karri Saarinen",
+        "Vercel",
+        "Raycast"
+      ],
+      "etiquetas": [
+        "linear",
+        "saas",
+        "dark mode",
+        "oscuro",
+        "productividad",
+        "bento",
+        "glow",
+        "brillo",
+        "precisión",
+        "startup",
+        "herramienta"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "sit-vercel",
+      "nombre": "Vercel",
+      "nombre_en": "Vercel",
+      "categoria": "sitio",
+      "subcategoria": "precision-saas",
+      "url": "https://vercel.com",
+      "resumen": "Conocido por un minimalismo en blanco y negro casi absoluto, con tipografía geométrica propia, retículas visibles y gradientes puntuales. Su lenguaje evoca precisión técnica y velocidad de despliegue.",
+      "esencia_visual": [
+        "Monocromo blanco y negro",
+        "Retículas y líneas finas visibles",
+        "Tipografía sans y mono propia",
+        "Gradientes puntuales de color",
+        "Diagramas y terminales como ilustración"
+      ],
+      "fortalezas": [
+        "Claridad radical",
+        "Estética técnica elegante",
+        "Muy legible y funcional",
+        "Coherencia con su sistema de diseño"
+      ],
+      "brilla_en": [
+        "Plataformas de desarrollo",
+        "Documentación técnica",
+        "Herramientas cloud",
+        "Landing pages de producto dev"
+      ],
+      "como_potenciarlo": [
+        "Usa líneas de retícula finas como estructura visible",
+        "Combina sans y mono con jerarquía clara",
+        "Reserva el color para momentos concretos"
+      ],
+      "adn": {
+        "estilo": "est-suizo-internacional",
+        "tipografia": "tip-mono-tecnica",
+        "color": "col-monocromo-acento-electrico",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Una retícula de líneas finas en blanco y negro que estructura todo, con un destello de gradiente en el momento clave.",
+      "lecciones": [
+        "Mostrar la retícula como elemento visual",
+        "Usar terminales y código como ilustración",
+        "Mantener paleta monocroma",
+        "Combinar sans y mono"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Vercel a {MI_PROYECTO}: trabaja en blanco y negro con líneas de retícula finas visibles, una sans geométrica y una mono para detalles técnicos, y usa fragmentos de terminal o diagramas como ilustración. Reserva un gradiente de color para un único momento destacado; apariciones escalonadas y fundidos rápidos. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Vercel.",
+      "combina_con": [
+        "tip-mono-tecnica",
+        "est-monocromo-alto-contraste",
+        "lay-reticula-suiza-12",
+        "pro-herramienta-dev",
+        "est-terminal-ascii",
+        "glo-reticula"
+      ],
+      "referentes": [
+        "Rauno Freiberg",
+        "Linear",
+        "Stripe"
+      ],
+      "etiquetas": [
+        "vercel",
+        "developer",
+        "dev tools",
+        "monocromo",
+        "black and white",
+        "retícula",
+        "grid",
+        "mono",
+        "terminal",
+        "saas",
+        "minimal"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "sit-raycast",
+      "nombre": "Raycast",
+      "nombre_en": "Raycast",
+      "categoria": "sitio",
+      "subcategoria": "precision-saas",
+      "url": "https://www.raycast.com",
+      "resumen": "Conocido por una web oscura con iconos y objetos 3D brillantes, efectos de cristal y una presentación de la app como herramienta de teclado. Combina precisión de producto con un toque lúdico y luminoso.",
+      "esencia_visual": [
+        "Fondo oscuro con luces de color",
+        "Iconos y objetos 3D con brillo",
+        "Paneles de cristal esmerilado",
+        "Capturas de la paleta de comandos",
+        "Atajos de teclado como elemento gráfico"
+      ],
+      "fortalezas": [
+        "Atractiva y moderna",
+        "Comunica velocidad y potencia",
+        "Toque lúdico en un producto serio",
+        "Detalles visuales de alta calidad"
+      ],
+      "brilla_en": [
+        "Apps de productividad",
+        "Herramientas para desarrolladores",
+        "Launchers y utilidades",
+        "Extensiones y plugins"
+      ],
+      "como_potenciarlo": [
+        "Usa el desenfoque de fondo con moderación por rendimiento",
+        "Garantiza legibilidad sobre cristales",
+        "Muestra atajos de teclado como microinteracción"
+      ],
+      "adn": {
+        "estilo": "est-glassmorphism",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-neon-sobre-negro",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-vidrio-esmerilado",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "Iconos 3D luminosos flotando en la oscuridad junto a una paleta de comandos de cristal.",
+      "lecciones": [
+        "Presentar el teclado como interfaz principal",
+        "Usar objetos 3D brillantes como iconografía",
+        "Combinar cristal esmerilado y fondos oscuros",
+        "Bento para extensiones y funciones"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Raycast a {MI_PROYECTO}: usa un fondo oscuro con luces de color, paneles de cristal esmerilado y una iconografía de objetos 3D brillantes. Presenta tu producto como una paleta de comandos con atajos de teclado visibles, características en bento, tarjetas con inclinación 3D y transiciones de zoom. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Raycast.",
+      "combina_con": [
+        "int-paleta-comandos",
+        "est-glassmorphism",
+        "efe-vidrio-esmerilado",
+        "pro-productividad",
+        "pro-herramienta-dev",
+        "lay-bento-grid"
+      ],
+      "referentes": [
+        "Linear",
+        "Arc",
+        "Vercel"
+      ],
+      "etiquetas": [
+        "raycast",
+        "launcher",
+        "command palette",
+        "paleta de comandos",
+        "teclado",
+        "keyboard",
+        "3d icons",
+        "glass",
+        "cristal",
+        "dark",
+        "productividad"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "sit-arc",
+      "nombre": "Arc (The Browser Company)",
+      "nombre_en": "Arc browser by The Browser Company",
+      "categoria": "sitio",
+      "subcategoria": "precision-saas",
+      "url": "https://arc.net",
+      "resumen": "Conocido por una identidad cálida y artística para un navegador: colores vivos y suaves, tipografía con personalidad, ilustraciones y un tono humano. Rompió con la estética fría del software al presentar la tecnología como algo personal y alegre.",
+      "esencia_visual": [
+        "Colores vivos y gradientes suaves",
+        "Tipografía con personalidad y serif expresiva",
+        "Ilustraciones y texturas",
+        "Tono cercano y humano",
+        "Detalles juguetones en la interfaz"
+      ],
+      "fortalezas": [
+        "Humaniza el software",
+        "Personalidad muy reconocible",
+        "Cálida y optimista",
+        "Cuida la artesanía de cada detalle"
+      ],
+      "brilla_en": [
+        "Apps de consumo",
+        "Navegadores y herramientas personales",
+        "Startups con marca expresiva",
+        "Productos creativos"
+      ],
+      "como_potenciarlo": [
+        "Combina serif expresiva con sans funcional para equilibrio",
+        "Usa gradientes suaves con buena legibilidad",
+        "Escribe con un tono cercano y directo"
+      ],
+      "adn": {
+        "estilo": "est-editorial-revista",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-pastel-lavado",
+        "layout": "lay-editorial-revista",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-morph-compartido",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-transicion-tema"
+      },
+      "firma": "Gradientes suaves y tipografía expresiva que presentan un navegador como un objeto personal y alegre.",
+      "lecciones": [
+        "Dar personalidad humana al software",
+        "Mezclar serif expresiva y sans",
+        "Usar gradientes pastel con grano",
+        "Animaciones elásticas que transmiten alegría"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Arc a {MI_PROYECTO}: usa gradientes suaves en tonos pastel con grano sutil, una serif expresiva para titulares y una sans funcional para el resto, y un tono cálido y personal. Anima con física de muelle, transiciones morph entre estados y cambios de tema fluidos. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Arc.",
+      "combina_con": [
+        "tip-serif-display-grotesk",
+        "col-pastel-lavado",
+        "mov-fisica-muelle",
+        "glo-tono-de-voz",
+        "pro-productividad",
+        "efe-grano-ruido"
+      ],
+      "referentes": [
+        "The Browser Company",
+        "Raycast",
+        "Notion"
+      ],
+      "etiquetas": [
+        "arc",
+        "browser",
+        "navegador",
+        "the browser company",
+        "pastel",
+        "gradiente",
+        "serif",
+        "personalidad",
+        "cálido",
+        "playful",
+        "software"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "sit-framer",
+      "nombre": "Framer",
+      "nombre_en": "Framer",
+      "categoria": "sitio",
+      "subcategoria": "precision-saas",
+      "url": "https://www.framer.com",
+      "resumen": "Conocido por una web oscura y dinámica que demuestra su propia herramienta: animaciones fluidas, tipografía grande y ajustada, y componentes que se mueven con física natural. Es casi una demo de lo que se puede construir con el producto.",
+      "esencia_visual": [
+        "Fondo oscuro con acentos de color",
+        "Tipografía grande y ajustada",
+        "Animaciones con física de muelle",
+        "Componentes interactivos en vivo",
+        "Plantillas mostradas como galería"
+      ],
+      "fortalezas": [
+        "Demuestra en vez de explicar",
+        "Movimiento natural y fluido",
+        "Inspira a diseñadores",
+        "Muy pulida"
+      ],
+      "brilla_en": [
+        "Herramientas de diseño",
+        "Builders y no-code",
+        "Portfolios interactivos",
+        "Landing pages de producto creativo"
+      ],
+      "como_potenciarlo": [
+        "Usa animaciones de muelle con parámetros consistentes",
+        "Permite interactuar con demos reales",
+        "Respeta prefers-reduced-motion"
+      ],
+      "adn": {
+        "estilo": "est-dark-cinematic",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-monocromo-acento-electrico",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-morph-compartido",
+        "efecto": "efe-neon-glow",
+        "interaccion": "int-boton-magnetico"
+      },
+      "firma": "Componentes que se mueven con física natural y demuestran la herramienta mientras la presentan.",
+      "lecciones": [
+        "Hacer de la web una demo del producto",
+        "Animar con física de muelle",
+        "Usar tipografía grande y ajustada",
+        "Galerías de plantillas como prueba social"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Framer a {MI_PROYECTO}: usa fondo oscuro con un acento eléctrico, tipografía grande y ajustada y componentes interactivos reales que demuestran lo que hace tu producto. Anima todo con física de muelle, transiciones morph entre estados y botones magnéticos. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Framer.",
+      "combina_con": [
+        "mov-fisica-muelle",
+        "glo-spring",
+        "tra-morph-compartido",
+        "pro-landing-saas",
+        "pro-portfolio-creativo",
+        "lay-bento-grid"
+      ],
+      "referentes": [
+        "Koen Bok",
+        "Linear",
+        "Webflow"
+      ],
+      "etiquetas": [
+        "framer",
+        "no-code",
+        "herramienta de diseño",
+        "design tool",
+        "spring",
+        "muelle",
+        "animación",
+        "dark",
+        "demo",
+        "saas",
+        "builder"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "sit-pitch",
+      "nombre": "Pitch",
+      "nombre_en": "Pitch",
+      "categoria": "sitio",
+      "subcategoria": "precision-saas",
+      "url": "https://pitch.com",
+      "resumen": "Conocido por una identidad colorida y desenfadada para presentaciones colaborativas: colores intensos, formas gráficas, tipografía grande y diapositivas como protagonistas. Combina la precisión SaaS con un espíritu creativo.",
+      "esencia_visual": [
+        "Colores intensos y saturados",
+        "Formas gráficas y bloques de color",
+        "Tipografía grande y expresiva",
+        "Diapositivas como ilustración",
+        "Composiciones dinámicas"
+      ],
+      "fortalezas": [
+        "Muy enérgica y optimista",
+        "Transmite creatividad",
+        "Fácil de recordar",
+        "Comunica colaboración"
+      ],
+      "brilla_en": [
+        "Herramientas de presentación",
+        "Apps colaborativas",
+        "Productos creativos",
+        "Startups con marca vibrante"
+      ],
+      "como_potenciarlo": [
+        "Usa bloques de color con texto de alto contraste",
+        "Haz que las capturas del producto sean el héroe",
+        "Mantén una retícula clara bajo el color"
+      ],
+      "adn": {
+        "estilo": "est-memphis",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-ochentas-memphis",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-inundacion-color",
+        "efecto": "efe-semitono",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "Diapositivas flotando sobre bloques de color intenso, como un collage vivo de presentaciones.",
+      "lecciones": [
+        "Usar bloques de color como estructura",
+        "Mostrar el producto en collage",
+        "Tipografía grande y optimista",
+        "Transiciones con inundación de color"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Pitch a {MI_PROYECTO}: usa bloques de color intensos y formas gráficas planas sobre una retícula clara, con tipografía grande y optimista y capturas de tu producto dispuestas como un collage. Apariciones escalonadas, transiciones de inundación de color y tarjetas con leve inclinación. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Pitch.",
+      "combina_con": [
+        "est-flat-2",
+        "tra-inundacion-color",
+        "lay-bento-grid",
+        "pro-productividad",
+        "pro-landing-saas"
+      ],
+      "referentes": [
+        "Christian Reber",
+        "Figma",
+        "Notion"
+      ],
+      "etiquetas": [
+        "pitch",
+        "presentaciones",
+        "presentation",
+        "slides",
+        "colorido",
+        "colorful",
+        "saas",
+        "colaboración",
+        "bloques de color",
+        "bold",
+        "flat"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "sit-notion",
+      "nombre": "Notion",
+      "nombre_en": "Notion",
+      "categoria": "sitio",
+      "subcategoria": "precision-saas",
+      "url": "https://www.notion.com",
+      "resumen": "Conocido por sus ilustraciones en blanco y negro de trazo a mano, con personajes simpáticos, sobre una interfaz limpia y casi monocroma. Equilibra la sobriedad de una herramienta de trabajo con calidez humana.",
+      "esencia_visual": [
+        "Ilustraciones de línea en blanco y negro",
+        "Personajes expresivos dibujados a mano",
+        "Interfaz blanca y limpia",
+        "Tipografía sans neutra",
+        "Toques puntuales de color"
+      ],
+      "fortalezas": [
+        "Cercana y humana",
+        "Muy legible y ordenada",
+        "Identidad ilustrada reconocible",
+        "Calma y claridad"
+      ],
+      "brilla_en": [
+        "Herramientas de productividad",
+        "Educación",
+        "Apps de notas y wikis",
+        "Startups que quieren calidez"
+      ],
+      "como_potenciarlo": [
+        "Mantén un estilo de trazo coherente en todas las ilustraciones",
+        "Usa el blanco como base para dar calma",
+        "Añade color sólo en acentos funcionales"
+      ],
+      "adn": {
+        "estilo": "est-minimalismo-ma",
+        "tipografia": "tip-humanista-sans",
+        "color": "col-papel-y-tinta",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-textura-papel",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Personajes de trazo a mano en blanco y negro que dan vida a una interfaz sobria.",
+      "lecciones": [
+        "Combinar UI sobria con ilustración de trazo",
+        "Usar personajes para humanizar la herramienta",
+        "Monocromo como base de calma",
+        "Color sólo funcional"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Notion a {MI_PROYECTO}: usa una base blanca y limpia con tipografía sans neutra e ilustraciones originales de trazo negro a mano con personajes expresivos. Añade color sólo en acentos funcionales, mucho aire, apariciones escalonadas suaves y fundidos. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Notion.",
+      "combina_con": [
+        "est-ilustrado-a-mano",
+        "col-papel-y-tinta",
+        "int-estado-vacio-ilustrado",
+        "pro-productividad",
+        "pro-educacion",
+        "glo-tono-de-voz"
+      ],
+      "referentes": [
+        "Roman Muradov",
+        "Arc",
+        "Slack"
+      ],
+      "etiquetas": [
+        "notion",
+        "ilustración",
+        "illustration",
+        "blanco y negro",
+        "line art",
+        "trazo",
+        "productividad",
+        "wiki",
+        "notas",
+        "limpio",
+        "humano"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "sit-figma",
+      "nombre": "Figma",
+      "nombre_en": "Figma",
+      "categoria": "sitio",
+      "subcategoria": "precision-saas",
+      "url": "https://www.figma.com",
+      "resumen": "Conocido por una identidad multicolor y alegre, con formas geométricas, cursores de colaboración en vivo y tipografía grande. Su web transmite creatividad compartida y la sensación de un lienzo donde todo el mundo participa.",
+      "esencia_visual": [
+        "Colores vivos y diversos",
+        "Formas geométricas simples",
+        "Cursores multicolor de colaboración",
+        "Tipografía grande y amable",
+        "Lienzo como metáfora visual"
+      ],
+      "fortalezas": [
+        "Transmite colaboración al instante",
+        "Alegre y accesible",
+        "Identidad muy reconocible",
+        "Inspira a crear"
+      ],
+      "brilla_en": [
+        "Herramientas colaborativas",
+        "Productos creativos",
+        "Plataformas educativas",
+        "Eventos de diseño"
+      ],
+      "como_potenciarlo": [
+        "Usa cursores animados para comunicar colaboración",
+        "Equilibra la paleta multicolor con fondos neutros",
+        "Mantén formas simples y consistentes"
+      ],
+      "adn": {
+        "estilo": "est-bauhaus",
+        "tipografia": "tip-geometrica-bauhaus",
+        "color": "col-primarios-bauhaus",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-cursor-personalizado"
+      },
+      "firma": "Cursores de colores con nombres que se mueven por el lienzo, mostrando creatividad colaborativa en vivo.",
+      "lecciones": [
+        "Visualizar la colaboración con cursores",
+        "Usar formas geométricas como sistema",
+        "Paleta multicolor equilibrada",
+        "Lienzo infinito como metáfora"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Figma a {MI_PROYECTO}: usa formas geométricas simples en colores vivos sobre fondos neutros, tipografía geométrica grande y amable, y cursores animados de colores que se mueven por la página como si varias personas colaboraran. Fondo de retícula de puntos tipo lienzo, física de muelle y transiciones de zoom. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Figma.",
+      "combina_con": [
+        "int-lienzo-infinito",
+        "lay-infinite-canvas",
+        "est-bauhaus",
+        "int-cursor-personalizado",
+        "pro-productividad",
+        "pro-evento-conferencia"
+      ],
+      "referentes": [
+        "Dylan Field",
+        "Pitch",
+        "Notion"
+      ],
+      "etiquetas": [
+        "figma",
+        "colaboración",
+        "collaboration",
+        "multicolor",
+        "cursores",
+        "cursors",
+        "lienzo",
+        "canvas",
+        "geométrico",
+        "diseño",
+        "alegre"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "sit-cursor",
+      "nombre": "Cursor",
+      "nombre_en": "Cursor",
+      "categoria": "sitio",
+      "subcategoria": "precision-saas",
+      "url": "https://cursor.com",
+      "resumen": "Conocido por una web sobria y técnica centrada en el editor: fondos oscuros o neutros, tipografía limpia, vídeos y capturas del producto en acción. Prioriza mostrar el flujo de trabajo real por encima de la decoración.",
+      "esencia_visual": [
+        "Capturas y vídeos del editor en acción",
+        "Fondos neutros u oscuros",
+        "Tipografía sans y mono",
+        "Composición sobria y directa",
+        "Testimonios de desarrolladores"
+      ],
+      "fortalezas": [
+        "Muy clara y directa",
+        "Demuestra el producto en uso",
+        "Estética técnica cuidada",
+        "Confianza para desarrolladores"
+      ],
+      "brilla_en": [
+        "Herramientas de desarrollo con IA",
+        "Productos de IA",
+        "Editores y IDEs",
+        "Landing pages técnicas"
+      ],
+      "como_potenciarlo": [
+        "Muestra el producto en uso real con vídeos cortos",
+        "Usa mono para código y sans para narrativa",
+        "Mantén la composición limpia para que el código sea legible"
+      ],
+      "adn": {
+        "estilo": "est-terminal-ascii",
+        "tipografia": "tip-mono-tecnica",
+        "color": "col-fintech-oscura",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-maquina-escribir",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-texto-scramble"
+      },
+      "firma": "El editor escribiendo y editando código en vivo como pieza central de la página.",
+      "lecciones": [
+        "Mostrar el producto trabajando en tiempo real",
+        "Animar el código como escritura",
+        "Diseño sobrio al servicio del contenido técnico",
+        "Combinar sans y mono"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Cursor a {MI_PROYECTO}: centra la página en vídeos o animaciones de tu producto en uso real, con fondo oscuro o neutro, una sans limpia para la narrativa y una mono para el código. Anima textos como si se escribieran en vivo, usa scramble en detalles y fundidos discretos. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Cursor.",
+      "combina_con": [
+        "tip-mono-tecnica",
+        "mov-maquina-escribir",
+        "pro-producto-ia",
+        "pro-herramienta-dev",
+        "int-chat-ia",
+        "est-terminal-ascii"
+      ],
+      "referentes": [
+        "Anysphere",
+        "Linear",
+        "Vercel"
+      ],
+      "etiquetas": [
+        "cursor",
+        "ia",
+        "ai",
+        "code editor",
+        "editor",
+        "ide",
+        "developer",
+        "mono",
+        "dark",
+        "técnico",
+        "demo"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "sit-duolingo",
+      "nombre": "Duolingo",
+      "nombre_en": "Duolingo",
+      "categoria": "sitio",
+      "subcategoria": "ludico-ilustrado",
+      "url": "https://www.duolingo.com",
+      "resumen": "Conocido por su verde brillante, su mascota búho expresiva y un sistema de personajes ilustrados con formas redondeadas. La marca transmite diversión, ánimo y un toque de humor descarado en cada interacción.",
+      "esencia_visual": [
+        "Verde brillante como color protagonista",
+        "Personajes con formas redondeadas y expresivas",
+        "Tipografía redondeada y gruesa",
+        "Botones con volumen y sombra inferior",
+        "Animaciones de celebración"
+      ],
+      "fortalezas": [
+        "Hace que aprender sea divertido",
+        "Personajes con mucha personalidad",
+        "Gamificación clara y motivadora",
+        "Identidad muy reconocible"
+      ],
+      "brilla_en": [
+        "Apps educativas",
+        "Fitness y hábitos",
+        "Productos infantiles",
+        "Cualquier app con gamificación"
+      ],
+      "como_potenciarlo": [
+        "Diseña un elenco de personajes con reglas de forma consistentes",
+        "Celebra los logros con animación breve y sonora",
+        "Usa botones con volumen para invitar al toque"
+      ],
+      "adn": {
+        "estilo": "est-claymorphism",
+        "tipografia": "tip-redondeada-amigable",
+        "color": "col-infantil-ludica",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-push-pila",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-explosion-like"
+      },
+      "firma": "La mascota que celebra, anima o se lamenta según tu progreso, con botones gordos y redondeados.",
+      "lecciones": [
+        "Usar una mascota como voz de la marca",
+        "Gamificar el progreso con celebraciones",
+        "Botones con volumen físico",
+        "Un color dominante como identidad"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Duolingo a {MI_PROYECTO}: usa un color dominante brillante, personajes originales de formas redondeadas y expresivas, tipografía redondeada gruesa y botones con volumen y sombra inferior. Celebra cada logro con animaciones elásticas y explosiones de confeti; las pantallas avanzan con transiciones de pila. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Duolingo.",
+      "combina_con": [
+        "int-gamificacion-progreso",
+        "tip-redondeada-amigable",
+        "col-infantil-ludica",
+        "mov-fisica-muelle",
+        "pro-educacion",
+        "pro-fitness-habitos",
+        "mov-rive-estados",
+        "int-explosion-like"
+      ],
+      "referentes": [
+        "Greg Hartman",
+        "Headspace",
+        "Nintendo"
+      ],
+      "etiquetas": [
+        "duolingo",
+        "gamificación",
+        "gamification",
+        "mascota",
+        "mascot",
+        "verde",
+        "educación",
+        "personajes",
+        "redondeado",
+        "playful",
+        "celebración"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "sit-headspace",
+      "nombre": "Headspace",
+      "nombre_en": "Headspace",
+      "categoria": "sitio",
+      "subcategoria": "ludico-ilustrado",
+      "url": "https://www.headspace.com",
+      "resumen": "Conocido por sus ilustraciones de personajes redondos y simples, colores cálidos como el naranja y animaciones suaves que invitan a respirar. Hace la meditación accesible con un lenguaje visual amable y sin solemnidad.",
+      "esencia_visual": [
+        "Personajes redondos y simples",
+        "Naranja cálido y colores suaves",
+        "Formas orgánicas y blandas",
+        "Animaciones lentas y respiratorias",
+        "Tipografía redondeada amable"
+      ],
+      "fortalezas": [
+        "Transmite calma con alegría",
+        "Hace accesible un tema serio",
+        "Identidad cálida y reconocible",
+        "Animaciones que acompañan el ritmo del usuario"
+      ],
+      "brilla_en": [
+        "Bienestar y meditación",
+        "Salud mental",
+        "Apps de sueño",
+        "Productos de autocuidado"
+      ],
+      "como_potenciarlo": [
+        "Anima con ritmos lentos que imiten la respiración",
+        "Usa formas blandas sin esquinas agresivas",
+        "Mantén paletas cálidas con buen contraste"
+      ],
+      "adn": {
+        "estilo": "est-claymorphism",
+        "tipografia": "tip-redondeada-amigable",
+        "color": "col-sunset-gradiente",
+        "layout": "lay-museo-aire",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-boton-magnetico"
+      },
+      "firma": "Personajes redondos que respiran contigo en animaciones lentas y cálidas.",
+      "lecciones": [
+        "Usar animación como guía de respiración",
+        "Formas redondas para comunicar calma",
+        "Paleta cálida y optimista",
+        "Ilustración sencilla y expresiva"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Headspace a {MI_PROYECTO}: usa personajes originales redondos y simples, formas orgánicas blandas, una paleta cálida y tipografía redondeada amable. Anima todo con ritmos lentos que imiten la respiración, mucho aire en la composición y fundidos suaves entre pantallas. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Headspace.",
+      "combina_con": [
+        "est-organico-biomorfico",
+        "mov-loop-ambiental",
+        "tip-redondeada-amigable",
+        "pro-bienestar-meditacion",
+        "pro-salud-clinica",
+        "mov-blob-liquido"
+      ],
+      "referentes": [
+        "Duolingo",
+        "Calm"
+      ],
+      "etiquetas": [
+        "headspace",
+        "meditación",
+        "meditation",
+        "bienestar",
+        "wellness",
+        "ilustración",
+        "personajes",
+        "redondo",
+        "naranja",
+        "calma",
+        "mindfulness"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "sit-mailchimp",
+      "nombre": "Mailchimp (era ilustrada)",
+      "nombre_en": "Mailchimp illustrated brand era",
+      "categoria": "sitio",
+      "subcategoria": "ludico-ilustrado",
+      "url": "https://mailchimp.com",
+      "resumen": "Conocido por su rediseño de marca con amarillo intenso, una serif expresiva e ilustraciones excéntricas de trazo suelto y aire surrealista. Llevó a una herramienta de email marketing un lenguaje editorial y artístico poco habitual.",
+      "esencia_visual": [
+        "Amarillo intenso como color de marca",
+        "Serif expresiva en titulares",
+        "Ilustraciones de trazo suelto y humor surreal",
+        "Composiciones editoriales",
+        "Contraste de negro y amarillo"
+      ],
+      "fortalezas": [
+        "Personalidad artística única en su sector",
+        "Tono con humor e ingenio",
+        "Combina editorial y producto",
+        "Muy memorable"
+      ],
+      "brilla_en": [
+        "Herramientas para pequeñas empresas",
+        "Marketing y comunicación",
+        "Marcas creativas",
+        "Productos que quieren diferenciarse"
+      ],
+      "como_potenciarlo": [
+        "Encarga ilustración de autor con un estilo propio y coherente",
+        "Combina serif expresiva con sans legible",
+        "Usa el color de marca con valentía en bloques grandes"
+      ],
+      "adn": {
+        "estilo": "est-editorial-revista",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-monocromo-acento-electrico",
+        "layout": "lay-editorial-revista",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-inundacion-color",
+        "efecto": "efe-textura-papel",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Ilustraciones excéntricas y surrealistas sobre grandes bloques amarillos con titulares serif.",
+      "lecciones": [
+        "Usar ilustración de autor como identidad",
+        "Llevar lenguaje editorial a un SaaS",
+        "Bloques de color de marca valientes",
+        "Humor en el tono visual"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Mailchimp en su etapa ilustrada a {MI_PROYECTO}: usa grandes bloques de un color de marca intenso con negro, titulares en una serif expresiva, composición editorial e ilustraciones originales de trazo suelto con humor surreal. Apariciones escalonadas, textura de papel sutil y transiciones de inundación de color. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Mailchimp en su etapa ilustrada.",
+      "combina_con": [
+        "est-ilustracion-de-autor",
+        "tip-serif-display-grotesk",
+        "lay-editorial-revista",
+        "pro-landing-saas",
+        "glo-tono-de-voz",
+        "efe-textura-papel"
+      ],
+      "referentes": [
+        "Collins",
+        "Notion",
+        "Slack"
+      ],
+      "etiquetas": [
+        "mailchimp",
+        "amarillo",
+        "yellow",
+        "ilustración",
+        "illustration",
+        "serif",
+        "editorial",
+        "surrealista",
+        "marketing",
+        "email",
+        "humor"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "sit-spotify-wrapped",
+      "nombre": "Spotify Wrapped",
+      "nombre_en": "Spotify Wrapped",
+      "categoria": "sitio",
+      "subcategoria": "ludico-ilustrado",
+      "url": "https://www.spotify.com/wrapped/",
+      "resumen": "Conocido por su resumen anual en formato de historias: colores saturados que cambian cada año, tipografía gigante, formas gráficas y datos personales convertidos en espectáculo. Es un referente de narrativa visual compartible.",
+      "esencia_visual": [
+        "Pantallas verticales tipo historias",
+        "Colores saturados y combinaciones atrevidas",
+        "Tipografía gigante y expresiva",
+        "Formas geométricas animadas",
+        "Datos personales como protagonista"
+      ],
+      "fortalezas": [
+        "Convierte datos en emoción",
+        "Diseñado para compartir",
+        "Sorpresa en cada pantalla",
+        "Muy enérgico"
+      ],
+      "brilla_en": [
+        "Resúmenes anuales y retrospectivas",
+        "Campañas para redes sociales",
+        "Apps con datos personales",
+        "Onboardings narrativos"
+      ],
+      "como_potenciarlo": [
+        "Diseña cada pantalla con una sola cifra o idea",
+        "Crea versiones exportables para compartir",
+        "Cuida el contraste en combinaciones de color atrevidas"
+      ],
+      "adn": {
+        "estilo": "est-memphis",
+        "tipografia": "tip-condensada-poster",
+        "color": "col-ochentas-memphis",
+        "layout": "lay-tipografico-gigante",
+        "movimiento": "mov-contador-rodante",
+        "transicion": "tra-inundacion-color",
+        "efecto": "efe-semitono",
+        "interaccion": "int-explosion-like"
+      },
+      "firma": "Historias a pantalla completa que revelan tus cifras personales con tipografía gigante y colores explosivos.",
+      "lecciones": [
+        "Contar datos como una historia secuencial",
+        "Una cifra por pantalla",
+        "Contadores animados para revelar datos",
+        "Diseñar para compartir en redes"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Spotify Wrapped a {MI_PROYECTO}: convierte los datos de tu proyecto en una secuencia de pantallas verticales tipo historias, cada una con una sola cifra o idea en tipografía condensada gigante sobre colores saturados y formas geométricas animadas. Revela números con contadores rodantes y pasa de pantalla en pantalla con inundaciones de color. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Spotify Wrapped.",
+      "combina_con": [
+        "mov-contador-rodante",
+        "glo-storytelling",
+        "lay-tipografico-gigante",
+        "est-maximalismo",
+        "pro-musica-eventos",
+        "pro-red-social",
+        "glo-regla-pico-final"
+      ],
+      "referentes": [
+        "Spotify Design",
+        "Duolingo"
+      ],
+      "etiquetas": [
+        "spotify",
+        "wrapped",
+        "historias",
+        "stories",
+        "datos personales",
+        "resumen anual",
+        "year in review",
+        "color",
+        "tipografía gigante",
+        "social",
+        "compartir"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "sit-airbnb",
+      "nombre": "Airbnb (iconos 3D, 2023)",
+      "nombre_en": "Airbnb 3D icon era",
+      "categoria": "sitio",
+      "subcategoria": "ludico-ilustrado",
+      "url": "https://www.airbnb.com",
+      "resumen": "Conocido por introducir en 2023 iconos tridimensionales con textura táctil y animaciones suaves, sobre una interfaz limpia con su característico coral. Combina la cercanía de un objeto de juguete con la claridad de una app de viajes.",
+      "esencia_visual": [
+        "Iconos 3D con textura táctil",
+        "Color coral como acento",
+        "Interfaz blanca y limpia",
+        "Tipografía sans redondeada propia",
+        "Microanimaciones al tocar"
+      ],
+      "fortalezas": [
+        "Interfaz cálida y amigable",
+        "Iconos memorables y táctiles",
+        "Claridad de uso",
+        "Microdetalles encantadores"
+      ],
+      "brilla_en": [
+        "Viajes y turismo",
+        "Marketplaces",
+        "Apps de consumo",
+        "Hospitalidad"
+      ],
+      "como_potenciarlo": [
+        "Crea iconos 3D con un sistema de iluminación y materiales común",
+        "Anima los iconos sólo en interacción",
+        "Mantén la interfaz limpia alrededor"
+      ],
+      "adn": {
+        "estilo": "est-claymorphism",
+        "tipografia": "tip-redondeada-amigable",
+        "color": "col-sunset-gradiente",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-morph-compartido",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "Pequeños iconos 3D que cobran vida y se mueven al tocarlos dentro de una interfaz limpia.",
+      "lecciones": [
+        "Iconos 3D con materiales táctiles",
+        "Animación sutil en la interacción",
+        "Un acento cálido sobre blanco",
+        "Tarjetas que se expanden con continuidad"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Airbnb en su etapa de iconos 3D a {MI_PROYECTO}: usa una interfaz blanca y limpia con un único acento cálido, tipografía sans redondeada e iconos 3D originales con textura táctil e iluminación común. Anima los iconos al tocarlos con física de muelle y usa transiciones morph donde la tarjeta se expande en detalle. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Airbnb en su etapa de iconos 3D.",
+      "combina_con": [
+        "est-claymorphism",
+        "efe-claymorphism",
+        "tra-tarjeta-expande",
+        "pro-hotel-turismo",
+        "mov-microinteracciones",
+        "glo-ui-optimista"
+      ],
+      "referentes": [
+        "Airbnb Design",
+        "Duolingo",
+        "Headspace"
+      ],
+      "etiquetas": [
+        "airbnb",
+        "iconos 3d",
+        "3d icons",
+        "clay",
+        "coral",
+        "viajes",
+        "travel",
+        "marketplace",
+        "táctil",
+        "microinteracción",
+        "hospitalidad"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "sit-slack",
+      "nombre": "Slack",
+      "nombre_en": "Slack",
+      "categoria": "sitio",
+      "subcategoria": "ludico-ilustrado",
+      "url": "https://slack.com",
+      "resumen": "Conocido por una marca alegre con su paleta multicolor, ilustraciones de personas y una interfaz ordenada. Su web combina fotografía, ilustración y capturas de producto con un tono optimista y amable.",
+      "esencia_visual": [
+        "Paleta multicolor equilibrada",
+        "Ilustraciones de personas y objetos",
+        "Capturas de producto como protagonistas",
+        "Tipografía sans amable",
+        "Fondos en tonos berenjena y blanco"
+      ],
+      "fortalezas": [
+        "Optimista y cercana",
+        "Comunica colaboración",
+        "Multicolor sin caos",
+        "Tono humano"
+      ],
+      "brilla_en": [
+        "Herramientas de comunicación",
+        "SaaS colaborativo",
+        "Empresas que buscan calidez",
+        "Productos de equipo"
+      ],
+      "como_potenciarlo": [
+        "Asigna funciones claras a cada color de la paleta",
+        "Mezcla ilustración y producto con un estilo coherente",
+        "Mantén un tono de voz humano en microcopy"
+      ],
+      "adn": {
+        "estilo": "est-bauhaus",
+        "tipografia": "tip-humanista-sans",
+        "color": "col-primarios-bauhaus",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-explosion-like"
+      },
+      "firma": "Capturas del producto rodeadas de ilustraciones y reacciones coloridas que transmiten un equipo vivo.",
+      "lecciones": [
+        "Paleta multicolor con roles claros",
+        "Mezclar ilustración y producto",
+        "Reacciones animadas como microinteracción",
+        "Tono humano en todo"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Slack a {MI_PROYECTO}: usa una paleta multicolor con roles claros sobre fondos limpios y un tono oscuro profundo de contraste, tipografía sans humanista e ilustraciones originales de personas que rodean capturas de tu producto. Apariciones escalonadas, reacciones animadas y fundidos suaves. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Slack.",
+      "combina_con": [
+        "est-flat-2",
+        "glo-tono-de-voz",
+        "int-toast-con-personalidad",
+        "pro-productividad",
+        "pro-red-social"
+      ],
+      "referentes": [
+        "Michael Bierut",
+        "Notion",
+        "Figma"
+      ],
+      "etiquetas": [
+        "slack",
+        "colaboración",
+        "chat",
+        "multicolor",
+        "ilustración",
+        "saas",
+        "equipo",
+        "team",
+        "optimista",
+        "producto",
+        "comunicación"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "sit-nintendo",
+      "nombre": "Nintendo",
+      "nombre_en": "Nintendo",
+      "categoria": "sitio",
+      "subcategoria": "ludico-ilustrado",
+      "url": "https://www.nintendo.com",
+      "resumen": "Conocido por presentar sus juegos y consolas con colores vivos, personajes icónicos y una interfaz limpia y alegre. Su lenguaje visual transmite juego, familia y diversión sin complicaciones.",
+      "esencia_visual": [
+        "Rojo como color de marca",
+        "Arte de personajes vibrante",
+        "Interfaz limpia con tarjetas",
+        "Tipografía redondeada y clara",
+        "Animaciones alegres"
+      ],
+      "fortalezas": [
+        "Alegría universal",
+        "Claridad para todas las edades",
+        "Personajes como motor emocional",
+        "Coherencia de marca"
+      ],
+      "brilla_en": [
+        "Videojuegos",
+        "Productos familiares e infantiles",
+        "Entretenimiento",
+        "Tiendas de contenido digital"
+      ],
+      "como_potenciarlo": [
+        "Usa el arte del contenido como protagonista",
+        "Diseña tarjetas grandes y fáciles de tocar",
+        "Añade sonido y animación sólo como recompensa"
+      ],
+      "adn": {
+        "estilo": "est-claymorphism",
+        "tipografia": "tip-redondeada-amigable",
+        "color": "col-infantil-ludica",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-iris",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "Personajes vibrantes saltando sobre una interfaz limpia de tarjetas, con el rojo como firma.",
+      "lecciones": [
+        "Personajes como contenido principal",
+        "Tarjetas grandes y táctiles",
+        "Transiciones de iris de tradición videojueguil",
+        "Interfaz clara para todas las edades"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Nintendo a {MI_PROYECTO}: usa colores vivos con un rojo de marca propio, personajes y arte originales como protagonistas, tarjetas grandes y fáciles de tocar y tipografía redondeada clara. Anima con física de muelle, transiciones de iris y tarjetas con inclinación 3D al pasar el cursor. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Nintendo.",
+      "combina_con": [
+        "pro-videojuego",
+        "pro-infantil",
+        "tra-iris",
+        "mov-squash-stretch",
+        "int-diseno-sonoro-ui",
+        "est-pixel-8bit"
+      ],
+      "referentes": [
+        "Shigeru Miyamoto",
+        "Lego",
+        "Duolingo"
+      ],
+      "etiquetas": [
+        "nintendo",
+        "videojuegos",
+        "gaming",
+        "personajes",
+        "rojo",
+        "familia",
+        "family",
+        "juego",
+        "play",
+        "tarjetas",
+        "alegre"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "sit-lego",
+      "nombre": "Lego",
+      "nombre_en": "Lego",
+      "categoria": "sitio",
+      "subcategoria": "ludico-ilustrado",
+      "url": "https://www.lego.com",
+      "resumen": "Conocido por una web luminosa y colorida donde las piezas, los sets y la creatividad son protagonistas, con amarillo y rojo como colores clave. Combina fotografía de producto, juego y contenido para distintas edades.",
+      "esencia_visual": [
+        "Colores primarios intensos",
+        "Fotografía de sets y minifiguras",
+        "Formas modulares",
+        "Tipografía clara y amable",
+        "Contenido lúdico e interactivo"
+      ],
+      "fortalezas": [
+        "Creatividad y juego para todas las edades",
+        "Colores icónicos",
+        "Modularidad como concepto visual",
+        "Muy accesible"
+      ],
+      "brilla_en": [
+        "Juguetes",
+        "Educación creativa",
+        "Marcas familiares",
+        "Productos modulares"
+      ],
+      "como_potenciarlo": [
+        "Usa la modularidad como sistema de layout",
+        "Diseña experiencias diferenciadas por edad",
+        "Cuida el contraste con colores primarios"
+      ],
+      "adn": {
+        "estilo": "est-bauhaus",
+        "tipografia": "tip-redondeada-amigable",
+        "color": "col-primarios-bauhaus",
+        "layout": "lay-bento-grid",
+        "movimiento": "mov-fisica-muelle",
+        "transicion": "tra-persiana-rejilla",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "Sets y minifiguras en escenas coloridas, con una retícula que recuerda a piezas encajables.",
+      "lecciones": [
+        "La modularidad como metáfora de layout",
+        "Colores primarios como identidad",
+        "Fotografía de producto lúdica",
+        "Contenido por edades"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Lego a {MI_PROYECTO}: construye la página con una retícula modular de bloques que encajan, colores primarios intensos, tipografía redondeada y clara y fotografía lúdica de tu producto. Las piezas aparecen con física de muelle y las transiciones son persianas de rejilla, como bloques que se apilan. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Lego.",
+      "combina_con": [
+        "est-bauhaus",
+        "col-primarios-bauhaus",
+        "lay-reticula-modular",
+        "pro-infantil",
+        "pro-educacion",
+        "mov-gravedad-fisica"
+      ],
+      "referentes": [
+        "Ole Kirk Christiansen",
+        "Nintendo",
+        "Teenage Engineering"
+      ],
+      "etiquetas": [
+        "lego",
+        "juguetes",
+        "toys",
+        "colores primarios",
+        "modular",
+        "bloques",
+        "bricks",
+        "creatividad",
+        "familia",
+        "play",
+        "infantil"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "sit-oatly",
+      "nombre": "Oatly",
+      "nombre_en": "Oatly",
+      "categoria": "sitio",
+      "subcategoria": "ludico-ilustrado",
+      "url": "https://www.oatly.com",
+      "resumen": "Conocido por una identidad de aspecto hecho a mano: tipografía dibujada, garabatos, textos largos con humor autoconsciente y una estética que parece un fanzine. Rompió las convenciones del packaging y la web de alimentación.",
+      "esencia_visual": [
+        "Tipografía dibujada a mano",
+        "Garabatos e ilustraciones rudimentarias",
+        "Textos largos y humorísticos",
+        "Paleta limitada con azul y blanco",
+        "Estética de fanzine"
+      ],
+      "fortalezas": [
+        "Personalidad y humor únicos",
+        "Muy memorable",
+        "Tono honesto y cercano",
+        "Rompe convenciones con gracia"
+      ],
+      "brilla_en": [
+        "Alimentación y bebidas",
+        "Marcas con causa",
+        "Productos que quieren voz propia",
+        "Campañas de guerrilla"
+      ],
+      "como_potenciarlo": [
+        "Escribe con una voz propia y consistente; el texto es parte del diseño",
+        "Combina lo hecho a mano con una estructura legible",
+        "Mantén la paleta limitada"
+      ],
+      "adn": {
+        "estilo": "est-risograph",
+        "tipografia": "tip-condensada-poster",
+        "color": "col-papel-y-tinta",
+        "layout": "lay-broken-grid",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-cortina-wipe",
+        "efecto": "efe-textura-papel",
+        "interaccion": "int-hover-imagen-sigue"
+      },
+      "firma": "Textos largos y garabatos dibujados a mano que hablan al lector con humor, como un fanzine.",
+      "lecciones": [
+        "El tono de voz como elemento de diseño",
+        "Tipografía y dibujos hechos a mano",
+        "Rejilla rota y desenfadada",
+        "Paleta limitada"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Oatly a {MI_PROYECTO}: usa tipografía y garabatos dibujados a mano, textos con humor autoconsciente escritos en tu propia voz, una paleta limitada de tinta sobre papel y una rejilla rota con aire de fanzine. Apariciones escalonadas, textura de papel y transiciones de cortina. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Oatly.",
+      "combina_con": [
+        "est-zine-punk",
+        "tip-mixta-collage",
+        "est-ilustrado-a-mano",
+        "glo-tono-de-voz",
+        "lay-broken-grid",
+        "pro-restaurante"
+      ],
+      "referentes": [
+        "Forsman & Bodenfors",
+        "Mailchimp"
+      ],
+      "etiquetas": [
+        "oatly",
+        "hecho a mano",
+        "handmade",
+        "fanzine",
+        "zine",
+        "humor",
+        "garabatos",
+        "doodles",
+        "alimentación",
+        "food",
+        "tono de voz",
+        "copywriting"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "sit-snow-fall",
+      "nombre": "Snow Fall (The New York Times)",
+      "nombre_en": "NYT Snow Fall",
+      "categoria": "sitio",
+      "subcategoria": "narrativa-datos",
+      "url": "https://www.nytimes.com/projects/2012/snow-fall/index.html",
+      "resumen": "Conocido como el reportaje multimedia de 2012 que popularizó el scrollytelling periodístico: texto largo combinado con vídeo, mapas animados y gráficos que aparecen al hacer scroll. Marcó un antes y un después en el periodismo digital.",
+      "esencia_visual": [
+        "Texto largo con tipografía serif editorial",
+        "Vídeo y fotografía a pantalla completa",
+        "Mapas y modelos animados",
+        "Elementos que aparecen al hacer scroll",
+        "Ritmo cinematográfico"
+      ],
+      "fortalezas": [
+        "Inmersión narrativa profunda",
+        "Combina formatos sin perder el hilo",
+        "Pionero del scrollytelling",
+        "Respeta la lectura larga"
+      ],
+      "brilla_en": [
+        "Reportajes largos",
+        "Informes anuales",
+        "Museos y cultura",
+        "Historias de marca"
+      ],
+      "como_potenciarlo": [
+        "Mantén el texto legible con columnas estrechas",
+        "Usa los elementos visuales para aportar información, no adorno",
+        "Optimiza la carga de vídeos y mapas"
+      ],
+      "adn": {
+        "estilo": "est-editorial-revista",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-papel-y-tinta",
+        "layout": "lay-editorial-revista",
+        "movimiento": "mov-scroll-parallax",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-grano-ruido",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "El texto que se funde con vídeo y mapas animados mientras se desciende por la historia.",
+      "lecciones": [
+        "Integrar multimedia en la lectura",
+        "Usar el scroll como avance narrativo",
+        "Columnas estrechas para lectura larga",
+        "Mapas animados para contexto"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Snow Fall a {MI_PROYECTO}: combina una columna de lectura larga en serif editorial con vídeo y fotografía a pantalla completa, mapas y gráficos que se animan al llegar con el scroll. Mantén un ritmo cinematográfico, un indicador de progreso de lectura y fundidos entre escenas. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Snow Fall.",
+      "combina_con": [
+        "lay-scrollytelling-sticky",
+        "lay-columna-narrativa",
+        "glo-storytelling",
+        "tip-serif-lectura",
+        "pro-medio-editorial",
+        "int-mapa-interactivo"
+      ],
+      "referentes": [
+        "The New York Times Graphics",
+        "The Pudding",
+        "Bloomberg Graphics"
+      ],
+      "etiquetas": [
+        "snow fall",
+        "new york times",
+        "nyt",
+        "scrollytelling",
+        "periodismo",
+        "journalism",
+        "longform",
+        "reportaje",
+        "multimedia",
+        "narrativa",
+        "editorial"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "poeta-de-datos",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "sit-the-pudding",
+      "nombre": "The Pudding",
+      "nombre_en": "The Pudding",
+      "categoria": "sitio",
+      "subcategoria": "narrativa-datos",
+      "url": "https://pudding.cool",
+      "resumen": "Conocido por ensayos visuales que explican temas culturales con datos, gráficos interactivos y un estilo editorial lúdico. Cada historia tiene una dirección de arte propia, unida por la curiosidad y el rigor.",
+      "esencia_visual": [
+        "Gráficos interactivos a medida",
+        "Scrollytelling con pasos fijados",
+        "Dirección de arte distinta en cada historia",
+        "Tipografía editorial",
+        "Tono curioso y divertido"
+      ],
+      "fortalezas": [
+        "Hace accesibles datos complejos",
+        "Creatividad sin plantillas",
+        "Rigor con humor",
+        "Interactividad significativa"
+      ],
+      "brilla_en": [
+        "Periodismo de datos",
+        "Educación",
+        "Informes y memorias",
+        "Campañas de contenido"
+      ],
+      "como_potenciarlo": [
+        "Diseña cada gráfico para responder a una pregunta",
+        "Fija el gráfico y cambia el texto con el scroll",
+        "Ofrece alternativas accesibles a la visualización"
+      ],
+      "adn": {
+        "estilo": "est-editorial-revista",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-semantico-datos",
+        "layout": "lay-editorial-revista",
+        "movimiento": "mov-stagger-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Gráficos que se transforman paso a paso mientras el texto avanza, como un ensayo vivo.",
+      "lecciones": [
+        "Ensayos visuales con datos",
+        "Gráfico fijado y texto que cambia",
+        "Una dirección de arte por historia",
+        "Tono curioso"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de The Pudding a {MI_PROYECTO}: convierte tu tema en un ensayo visual: fija un gráfico interactivo propio y haz que se transforme paso a paso mientras el texto avanza con el scroll. Usa tipografía editorial, una paleta semántica para los datos, tono curioso y apariciones escalonadas. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de The Pudding.",
+      "combina_con": [
+        "lay-scrollytelling-sticky",
+        "mov-pinning-scrollytelling",
+        "est-data-art-generativo",
+        "col-semantico-datos",
+        "pro-medio-editorial",
+        "pro-educacion"
+      ],
+      "referentes": [
+        "Russell Goldenberg",
+        "Matt Daniels",
+        "Bloomberg Graphics"
+      ],
+      "etiquetas": [
+        "the pudding",
+        "ensayo visual",
+        "visual essay",
+        "datos",
+        "data",
+        "dataviz",
+        "scrollytelling",
+        "interactivo",
+        "periodismo",
+        "cultura"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "sit-our-world-in-data",
+      "nombre": "Our World in Data",
+      "nombre_en": "Our World in Data",
+      "categoria": "sitio",
+      "subcategoria": "narrativa-datos",
+      "url": "https://ourworldindata.org",
+      "resumen": "Conocido por gráficos claros y consistentes sobre los grandes problemas del mundo, con una estética sobria de publicación académica. Su sistema de visualización prioriza la claridad, la comparabilidad y la reutilización.",
+      "esencia_visual": [
+        "Gráficos de líneas y mapas consistentes",
+        "Paleta semántica y sobria",
+        "Tipografía serif para títulos",
+        "Diseño académico y limpio",
+        "Herramientas para explorar y descargar datos"
+      ],
+      "fortalezas": [
+        "Claridad y confianza",
+        "Sistema de gráficos coherente",
+        "Pensado para reutilizar y compartir",
+        "Accesible a todo público"
+      ],
+      "brilla_en": [
+        "Dashboards e informes",
+        "ONG y causas",
+        "Educación",
+        "Instituciones públicas"
+      ],
+      "como_potenciarlo": [
+        "Define un sistema de gráficos con reglas comunes",
+        "Etiqueta directamente las series en lugar de usar leyendas",
+        "Ofrece los datos para descargar"
+      ],
+      "adn": {
+        "estilo": "est-suizo-internacional",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-semantico-datos",
+        "layout": "lay-reticula-suiza-12",
+        "movimiento": "mov-contador-rodante",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Gráficos interactivos limpios donde puedes cambiar países, años y métricas con total claridad.",
+      "lecciones": [
+        "Sistema de visualización consistente",
+        "Etiquetado directo",
+        "Mapas y líneas temporales comparables",
+        "Datos abiertos"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Our World in Data a {MI_PROYECTO}: usa un sistema de gráficos consistente y sobrio, con títulos en serif, texto en sans y una paleta semántica con etiquetas directas sobre las series. Prioriza claridad y comparabilidad, añade mapas y líneas temporales interactivas y transiciones discretas. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Our World in Data.",
+      "combina_con": [
+        "col-semantico-datos",
+        "lay-dashboard-denso",
+        "int-mapa-interactivo",
+        "pro-ong-causa",
+        "pro-dashboard-analitica",
+        "tip-numeros-tabulares"
+      ],
+      "referentes": [
+        "Max Roser",
+        "Edward Tufte",
+        "Reuters Graphics"
+      ],
+      "etiquetas": [
+        "our world in data",
+        "owid",
+        "datos",
+        "data",
+        "gráficos",
+        "charts",
+        "dataviz",
+        "mapas",
+        "académico",
+        "ong",
+        "claridad"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "sit-stripe-press",
+      "nombre": "Stripe Press",
+      "nombre_en": "Stripe Press",
+      "categoria": "sitio",
+      "subcategoria": "narrativa-datos",
+      "url": "https://press.stripe.com",
+      "resumen": "Conocido por una web editorial que presenta sus libros como objetos de colección, con portadas en 3D, tipografía serif clásica y una atmósfera elegante. Une la tradición del libro impreso con interacción digital refinada.",
+      "esencia_visual": [
+        "Libros presentados en 3D",
+        "Tipografía serif clásica",
+        "Paleta cálida y sobria",
+        "Composición editorial",
+        "Interacciones sutiles al pasar el cursor"
+      ],
+      "fortalezas": [
+        "Elegancia editorial",
+        "Celebra el objeto libro",
+        "Atmósfera reflexiva",
+        "Detalle artesanal"
+      ],
+      "brilla_en": [
+        "Editoriales",
+        "Catálogos de publicaciones",
+        "Archivos y bibliotecas",
+        "Marcas de pensamiento"
+      ],
+      "como_potenciarlo": [
+        "Usa serifs de lectura de calidad con tamaños generosos",
+        "Presenta los productos como objetos con volumen",
+        "Mantén una paleta cálida y contenida"
+      ],
+      "adn": {
+        "estilo": "est-editorial-revista",
+        "tipografia": "tip-serif-display-grotesk",
+        "color": "col-papel-y-tinta",
+        "layout": "lay-editorial-revista",
+        "movimiento": "mov-mask-reveal",
+        "transicion": "tra-fundido-cruzado",
+        "efecto": "efe-textura-papel",
+        "interaccion": "int-tarjeta-tilt-3d"
+      },
+      "firma": "Libros que giran en 3D como objetos de colección sobre una página de aire editorial.",
+      "lecciones": [
+        "Productos como objetos 3D",
+        "Serif clásica y editorial",
+        "Atmósfera reflexiva",
+        "Interacciones sutiles"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Stripe Press a {MI_PROYECTO}: presenta tus productos o publicaciones como objetos de colección con volumen 3D que responden sutilmente al cursor, sobre una composición editorial con serif clásica, paleta cálida y textura de papel. Revelados con máscara y fundidos tranquilos. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Stripe Press.",
+      "combina_con": [
+        "tip-serif-lectura",
+        "est-editorial-revista",
+        "efe-textura-papel",
+        "pro-medio-editorial",
+        "pro-museo-cultura",
+        "efe-modelos-3d-gltf"
+      ],
+      "referentes": [
+        "Stripe",
+        "The New Yorker",
+        "Penguin Books"
+      ],
+      "etiquetas": [
+        "stripe press",
+        "libros",
+        "books",
+        "editorial",
+        "serif",
+        "3d",
+        "publicación",
+        "catálogo",
+        "elegante",
+        "lectura",
+        "publishing"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "sit-bloomberg-graphics",
+      "nombre": "Bloomberg Graphics",
+      "nombre_en": "Bloomberg Graphics",
+      "categoria": "sitio",
+      "subcategoria": "narrativa-datos",
+      "url": "https://www.bloomberg.com/graphics/",
+      "resumen": "Conocido por visualizaciones de datos audaces y experimentales, con colores intensos, tipografía fuerte y piezas interactivas que convierten la economía en historias visuales. Algunas de sus piezas son referencia de diseño digital.",
+      "esencia_visual": [
+        "Colores intensos y contrastados",
+        "Tipografía grande y fuerte",
+        "Gráficos experimentales a medida",
+        "Scrollytelling interactivo",
+        "Composiciones gráficas audaces"
+      ],
+      "fortalezas": [
+        "Audacia visual en el periodismo",
+        "Datos con fuerza gráfica",
+        "Experimentación constante",
+        "Alta calidad técnica"
+      ],
+      "brilla_en": [
+        "Periodismo de datos",
+        "Finanzas y economía",
+        "Informes anuales",
+        "Campañas de contenido"
+      ],
+      "como_potenciarlo": [
+        "Usa color intenso con significado semántico",
+        "Combina experimentación con lectura clara",
+        "Prueba los gráficos en móvil desde el inicio"
+      ],
+      "adn": {
+        "estilo": "est-neo-brutalismo",
+        "tipografia": "tip-condensada-poster",
+        "color": "col-semantico-datos",
+        "layout": "lay-tipografico-gigante",
+        "movimiento": "mov-contador-rodante",
+        "transicion": "tra-corte-glitch",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Gráficos audaces y coloridos que hacen de la economía un espectáculo visual.",
+      "lecciones": [
+        "Gráficos experimentales a medida",
+        "Tipografía fuerte en datos",
+        "Color con significado",
+        "Scrollytelling audaz"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Bloomberg Graphics a {MI_PROYECTO}: convierte tus datos en piezas gráficas audaces: tipografía condensada grande, colores intensos con significado semántico, gráficos a medida y scrollytelling interactivo. Revela cifras con contadores rodantes y usa cortes visuales enérgicos entre secciones. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Bloomberg Graphics.",
+      "combina_con": [
+        "lay-scrollytelling-sticky",
+        "mov-contador-rodante",
+        "col-semantico-datos",
+        "est-data-art-generativo",
+        "pro-medio-editorial",
+        "pro-fintech"
+      ],
+      "referentes": [
+        "The Pudding",
+        "Reuters Graphics",
+        "NYT Graphics"
+      ],
+      "etiquetas": [
+        "bloomberg",
+        "graphics",
+        "datos",
+        "data",
+        "dataviz",
+        "economía",
+        "finanzas",
+        "periodismo",
+        "color",
+        "audaz",
+        "scrollytelling"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "sit-reuters-graphics",
+      "nombre": "Reuters Graphics",
+      "nombre_en": "Reuters Graphics",
+      "categoria": "sitio",
+      "subcategoria": "narrativa-datos",
+      "url": "https://www.reuters.com/graphics/",
+      "resumen": "Conocido por reportajes gráficos rigurosos que combinan mapas, satélite, ilustración 3D y datos para explicar acontecimientos globales. Su lenguaje es claro, sobrio y muy didáctico.",
+      "esencia_visual": [
+        "Mapas y vistas satelitales",
+        "Ilustración 3D explicativa",
+        "Paleta sobria y precisa",
+        "Tipografía sans clara",
+        "Scrollytelling paso a paso"
+      ],
+      "fortalezas": [
+        "Rigor y claridad",
+        "Muy didáctico",
+        "Combina técnicas con propósito",
+        "Confianza informativa"
+      ],
+      "brilla_en": [
+        "Periodismo explicativo",
+        "Informes técnicos",
+        "Educación",
+        "ONG y organismos"
+      ],
+      "como_potenciarlo": [
+        "Usa mapas y 3D sólo cuando aclaran la historia",
+        "Anota directamente sobre las imágenes",
+        "Avanza la explicación paso a paso con el scroll"
+      ],
+      "adn": {
+        "estilo": "est-suizo-internacional",
+        "tipografia": "tip-grotesk-suiza",
+        "color": "col-oceano-profundo",
+        "layout": "lay-full-bleed-cinematico",
+        "movimiento": "mov-scroll-parallax",
+        "transicion": "tra-zoom-ui",
+        "efecto": "efe-reticula-puntos",
+        "interaccion": "int-progreso-scroll"
+      },
+      "firma": "Mapas y modelos 3D que se acercan al lugar de la noticia paso a paso con anotaciones claras.",
+      "lecciones": [
+        "Mapas y satélite para contexto",
+        "3D explicativo",
+        "Anotaciones directas",
+        "Explicación paso a paso"
+      ],
+      "prompt_adaptacion": "Adapta el ADN visual de Reuters Graphics a {MI_PROYECTO}: explica tu tema paso a paso con mapas, vistas aéreas e ilustración 3D anotada directamente, paleta sobria de azules profundos y una sans clara. Avanza la historia con el scroll, acercando la cámara con zooms progresivos. Usa contenido original: sin logos, nombres de marca, textos ni imágenes de Reuters Graphics.",
+      "combina_con": [
+        "est-cartografia",
+        "int-mapa-interactivo",
+        "mov-camara-3d",
+        "lay-scrollytelling-sticky",
+        "pro-medio-editorial",
+        "pro-ong-causa"
+      ],
+      "referentes": [
+        "Bloomberg Graphics",
+        "Our World in Data",
+        "NYT Graphics"
+      ],
+      "etiquetas": [
+        "reuters",
+        "graphics",
+        "mapas",
+        "maps",
+        "satélite",
+        "3d",
+        "periodismo",
+        "explicativo",
+        "explainer",
+        "datos",
+        "noticias"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "arquitecto-espacial"
+      ]
+    }
+  ]
+}

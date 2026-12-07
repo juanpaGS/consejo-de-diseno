@@ -1,6 +1,6 @@
 ---
-description: Busca conceptos, estilos, animaciones, transiciones, tipografías o paletas en la base de conocimiento del Consejo de Diseño.
-argument-hint: <concepto, estilo o palabra clave>
+description: "Busca conceptos, estilos, animaciones, transiciones, tipografías o paletas en la base de conocimiento del Consejo de Diseño."
+argument-hint: "<concepto, estilo o palabra clave>"
 ---
 
 Usa la skill `consejo-de-diseno` en modo búsqueda. Ejecuta

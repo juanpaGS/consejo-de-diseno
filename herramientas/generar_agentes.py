@@ -32,7 +32,7 @@ COMUN = """
 
 PLANTILLA_ARTISTA = """---
 name: {id}
-description: {descripcion}
+description: {descripcion_yaml}
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -71,7 +71,7 @@ def main():
     for a in DATOS["artistas"]:
         texto = PLANTILLA_ARTISTA.format(
             id=a["id"],
-            descripcion=a["descripcion"],
+            descripcion_yaml=json.dumps(a["descripcion"], ensure_ascii=False),
             titulo=a["titulo"],
             manifiesto=a["manifiesto"],
             sensibilidad=a["sensibilidad"],

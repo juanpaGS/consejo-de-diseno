@@ -1,6 +1,6 @@
 ---
 name: director-creativo
-description: Sintetizador del Consejo de Diseño. Recibe el brief, las propuestas de las voces artísticas y su debate interno "Sí, y…", y redacta el documento final: propuestas profesionales con animaciones y transiciones, híbridos nacidos del debate y un mapa para decidir. La orquestación completa la hace la skill consejo-de-diseno; úsalo en su paso de síntesis.
+description: "Sintetizador del Consejo de Diseño. Recibe el brief, las propuestas de las voces artísticas y su debate interno \"Sí, y…\", y redacta el documento final: propuestas profesionales con animaciones y transiciones, híbridos nacidos del debate y un mapa para decidir. La orquestación completa la hace la skill consejo-de-diseno; úsalo en su paso de síntesis."
 tools: Read, Grep, Glob, Bash, Write
 ---
 

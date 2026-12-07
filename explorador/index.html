@@ -114,6 +114,8 @@
   .etiquetas button { font: 400 11px var(--mono); border: 1px solid var(--linea); background: none; color: inherit; padding: 4px 7px; cursor: pointer; }
   .etiquetas button:hover { border-color: var(--acento); color: var(--acento); }
   .cerrar { position: absolute; top: 14px; right: 16px; border: 0; background: none; color: inherit; font: 400 32px var(--display); cursor: pointer; }
+  a.vivo { display:inline-block; background:var(--acento); color:#fff; text-decoration:none; padding:10px 14px; font:600 12px var(--mono); text-transform:uppercase; letter-spacing:.08em; }
+  a.vivo:hover { background:var(--tinta); color:var(--papel); }
   .vacio { padding: 80px 0; font: 400 40px/1.1 var(--display); }
   footer { padding: 60px 0; font: 500 12px var(--mono); color: var(--gris); text-transform: uppercase; letter-spacing: .08em; }
 
@@ -135,7 +137,7 @@
 <body>
 <header>
   <div class="envoltura">
-    <div class="meta"><span>Consejo de Diseño</span><span>Atlas de conceptos · v0.1</span></div>
+    <div class="meta"><span>Consejo de Diseño</span><span><a href="../laboratorio/">Laboratorio en vivo ↗</a> · Atlas de conceptos · v0.2</span></div>
     <h1><span class="linea"><span>Atlas del</span></span><span class="linea"><span><em>buen</em> diseño</span></span></h1>
     <div class="entradilla">
       <p>Estilos, animaciones, transiciones, tipografías, paletas, layouts y conceptos que usan los agentes del consejo para proponer diseños con autor. Busca en español o en inglés.</p>
@@ -169,6 +171,8 @@
   const D = window.DATOS || { categorias: [], agentes: [] };
   const todas = D.categorias.flatMap(c => (c.entradas || []).map(e => ({ ...e, _titulo: c.titulo })));
   const porId = Object.fromEntries(todas.map(e => [e.id, e]));
+  const VIVOS = new Set(["est-suizo-internacional", "est-bauhaus", "est-brutalismo-web", "est-neo-brutalismo", "est-minimalismo-ma", "est-lujo-haute-couture", "est-editorial-revista", "est-memphis", "est-y2k", "est-terminal-ascii", "est-synthwave", "est-glassmorphism", "est-claymorphism", "est-dark-cinematic", "est-risograph", "est-art-deco", "tip-serif-display-grotesk", "tip-mono-tecnica", "tip-condensada-poster", "tip-grotesk-suiza", "tip-italica-editorial", "tip-redondeada-amigable", "tip-pixel-bitmap", "tip-wide-extendida", "tip-serif-suave-retro", "tip-art-deco", "tip-geometrica-bauhaus", "tip-humanista-sans", "lay-reticula-suiza-12", "lay-bento-grid", "lay-split-screen", "lay-editorial-revista", "lay-tipografico-gigante", "lay-museo-aire", "lay-broken-grid", "lay-full-bleed-cinematico", "mov-stagger-reveal", "mov-split-text-reveal", "mov-mask-reveal", "mov-texto-scramble", "mov-maquina-escribir", "mov-fisica-muelle", "mov-marquee", "mov-scroll-parallax", "mov-contador-rodante", "mov-intro-carga", "tra-fundido-cruzado", "tra-cortina-wipe", "tra-iris", "tra-push-pila", "tra-inundacion-color", "tra-corte-glitch", "tra-zoom-ui", "tra-persiana-rejilla", "tra-pantalla-dividida", "tra-morph-compartido", "efe-grano-ruido", "efe-scanlines-crt", "efe-semitono", "efe-vidrio-esmerilado", "efe-malla-gradiente-aurora", "efe-aberracion-cromatica", "efe-reticula-puntos", "efe-neon-glow", "efe-duotono", "efe-textura-papel", "int-cursor-personalizado", "int-boton-magnetico", "int-tarjeta-tilt-3d", "int-hover-imagen-sigue", "int-explosion-like", "int-transicion-tema", "int-progreso-scroll", "int-texto-scramble"]);
+  const enVivo = e => e.categoria === "sitio" ? `../laboratorio/?sitio=${e.id}` : (VIVOS.has(e.id) || e.categoria === "color") ? `../laboratorio/?id=${e.id}` : "";
   const agentes = Object.fromEntries(D.agentes.map(a => [a.id, a]));
   const estado = { q: "", cat: "todas", agente: "" };
   const $ = s => document.querySelector(s);
@@ -183,7 +187,7 @@
   ].map(([n, t]) => `<div class="cifra"><b>${n}</b><small>${t}</small></div>`).join("");
 
   // Chips
-  const CORTOS = { estilo: "Estilos", movimiento: "Movimiento", transicion: "Transiciones", interaccion: "Interacciones", efecto: "Efectos", tipografia: "Tipografía", color: "Color", layout: "Layout", producto: "Productos", concepto: "Conceptos", fuente: "Fuentes" };
+  const CORTOS = { estilo: "Estilos", movimiento: "Movimiento", transicion: "Transiciones", interaccion: "Interacciones", efecto: "Efectos", tipografia: "Tipografía", color: "Color", layout: "Layout", producto: "Productos", concepto: "Conceptos", fuente: "Fuentes", sitio: "Webs famosas" };
   const cats = [["todas", "Todo"], ...D.categorias.map(c => [c.categoria, CORTOS[c.categoria] || c.titulo])];
   $("#chips").innerHTML = cats.map(([id, t]) =>
     `<button class="chip" data-cat="${esc(id)}" aria-pressed="${id === "todas"}">${esc(t)}</button>`).join("") +
@@ -221,7 +225,7 @@
       <button class="ficha" style="--i:${Math.min(i, 30)}" data-id="${esc(e.id)}">
         <span class="cat">${esc(e.categoria)}${e.subcategoria ? " · " + esc(e.subcategoria) : ""}</span>
         <h3>${esc(e.nombre)}</h3>
-        <span class="en">${esc(e.nombre_en)}</span>
+        <span class="en">${esc(e.nombre_en)}${enVivo(e) ? " · ▶ en vivo" : ""}</span>
         <p>${esc(e.resumen)}</p>
         ${paleta(e)}
       </button>`).join("") : `<div class="vacio">Nada todavía con esa palabra. Prueba en inglés o con un sinónimo.</div>`;
@@ -240,7 +244,9 @@
           <div class="en" style="font:12px var(--mono);color:var(--gris)">${esc(e.nombre_en)} · ${esc(e.id)}</div>
           <p style="font-size:18px">${esc(e.resumen)}</p>
           ${paleta(e)}
+          ${enVivo(e) ? `<p><a class="vivo" href="${enVivo(e)}">▶ Ver en vivo en el laboratorio</a></p>` : ""}
           ${e.url ? `<p><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url)} ↗</a></p>` : ""}
+          ${e.firma ? `<h4 style="margin-top:20px">Firma</h4><p style="margin-top:0">${esc(e.firma)}</p>` : ""}
           ${(e.agentes_afines || []).length ? `<h4 style="margin-top:24px">Lo defendería</h4>${e.agentes_afines.map(a => `<p style="margin:0 0 8px"><b>${esc(a)}</b><br><i>${esc(agentes[a]?.manifiesto || "")}</i></p>`).join("")}` : ""}
           <h4 style="margin-top:24px">Etiquetas</h4>
           <div class="etiquetas">${(e.etiquetas || []).map(t => `<button data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>
@@ -254,6 +260,8 @@
           ${lista("Librerías", imp.librerias)}
           ${imp.snippet ? `<div><h4>Snippet</h4><pre><code>${esc(imp.snippet)}</code></pre></div>` : ""}
           ${e.parametros ? `<div><h4>Parámetros</h4><pre><code>${esc(JSON.stringify(e.parametros, null, 2))}</code></pre></div>` : ""}
+          ${lista("Lecciones", e.lecciones)}
+          ${e.prompt_adaptacion ? `<div><h4>Prompt de adaptación</h4><pre><code>${esc(e.prompt_adaptacion)}</code></pre></div>` : ""}
           ${lista("Referentes", e.referentes)}
           ${combina.length ? `<div><h4>Combina con</h4><div class="etiquetas">${combina.map(x => `<button data-ir="${esc(x)}">${esc(porId[x].nombre)}</button>`).join("")}</div></div>` : ""}
         </div>

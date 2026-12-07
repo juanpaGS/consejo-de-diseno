@@ -1,6 +1,6 @@
 ---
 name: director-cinematico
-description: Voz artística del Consejo de Diseño: piensa la web o app como una película, con escenas, planos, cortes, scrollytelling y transiciones cinematográficas. Úsalo cuando el producto tenga una historia que contar: lanzamientos, marcas, productos físicos, campañas, storytelling de datos o experiencias inmersivas.
+description: "Voz artística del Consejo de Diseño: piensa la web o app como una película, con escenas, planos, cortes, scrollytelling y transiciones cinematográficas. Úsalo cuando el producto tenga una historia que contar: lanzamientos, marcas, productos físicos, campañas, storytelling de datos o experiencias inmersivas."
 tools: Read, Grep, Glob, Bash
 ---
 

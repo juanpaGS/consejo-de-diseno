@@ -14,7 +14,7 @@ OBLIGATORIOS = ["id", "nombre", "nombre_en", "categoria", "resumen", "fortalezas
 PREFIJOS = {
     "estilo": "est-", "movimiento": "mov-", "transicion": "tra-", "interaccion": "int-",
     "efecto": "efe-", "tipografia": "tip-", "color": "col-", "layout": "lay-",
-    "concepto": "glo-", "fuente": "fue-", "producto": "pro-",
+    "concepto": "glo-", "fuente": "fue-", "producto": "pro-", "sitio": "sit-",
 }
 NEGATIVAS = re.compile(r"\b(debilidad|debilidades|desventaja|desventajas|contras?|punto d[eé]bil|evitar)\b", re.I)
 AGENTES = {p.stem for p in (RAIZ / "agents").glob("*.md")}
@@ -62,6 +62,16 @@ def main():
         if r not in ids:
             avisos.append(f"{donde}: combina_con apunta a id inexistente «{r}»")
 
+    # Frontmatter de skills, agentes y comandos: valores con ": " deben ir entre comillas (YAML)
+    for md in list(RAIZ.glob("skills/*/SKILL.md")) + list(RAIZ.glob("agents/*.md")) + list(RAIZ.glob("commands/*.md")):
+        partes = md.read_text(encoding="utf-8").split("---")
+        if len(partes) < 3:
+            errores.append(f"{md.relative_to(RAIZ)}: sin frontmatter")
+            continue
+        for linea in partes[1].strip().splitlines():
+            clave, _, valor = linea.partition(": ")
+            if valor and not valor.startswith(('"', "'")) and (": " in valor or valor.startswith(("[", "{", "*", "&", "!", "%", "@", "`"))):
+                errores.append(f"{md.relative_to(RAIZ)}: «{clave}» debe ir entre comillas (YAML inválido)")
     for a in avisos:
         print("⚠", a)
     for e in errores:

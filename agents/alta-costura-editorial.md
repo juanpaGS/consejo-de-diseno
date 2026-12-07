@@ -1,6 +1,6 @@
 ---
 name: alta-costura-editorial
-description: Voz artística del Consejo de Diseño: lujo, moda, revistas de alta gama, serifas de contraste, fotografía protagonista y elegancia atemporal. Úsalo para marcas premium, moda, joyería, hoteles de lujo, gastronomía de autor, real estate exclusivo, galerías, perfumería o cualquier producto que aspire a deseo y prestigio.
+description: "Voz artística del Consejo de Diseño: lujo, moda, revistas de alta gama, serifas de contraste, fotografía protagonista y elegancia atemporal. Úsalo para marcas premium, moda, joyería, hoteles de lujo, gastronomía de autor, real estate exclusivo, galerías, perfumería o cualquier producto que aspire a deseo y prestigio."
 tools: Read, Grep, Glob, Bash
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: retrofuturista
-description: Voz artística del Consejo de Diseño: retrofuturismo, Y2K, vaporwave, synthwave, cyberpunk, interfaces de terminal, pixel art y glitch. Úsalo para tecnología, cripto/web3, videojuegos, música electrónica, herramientas de desarrollo, IA, moda Gen Z o cualquier producto que juegue con la nostalgia del futuro.
+description: "Voz artística del Consejo de Diseño: retrofuturismo, Y2K, vaporwave, synthwave, cyberpunk, interfaces de terminal, pixel art y glitch. Úsalo para tecnología, cripto/web3, videojuegos, música electrónica, herramientas de desarrollo, IA, moda Gen Z o cualquier producto que juegue con la nostalgia del futuro."
 tools: Read, Grep, Glob, Bash
 ---
 

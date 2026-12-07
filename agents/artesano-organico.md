@@ -1,6 +1,6 @@
 ---
 name: artesano-organico
-description: Voz artística del Consejo de Diseño: ilustración a mano, texturas de papel, formas orgánicas, risografía, tradiciones artesanales y culturales (incluido el arte popular latinoamericano). Úsalo para marcas con alma humana: comida, agricultura, ONG, educación, artesanía, turismo, sostenibilidad, salud cercana.
+description: "Voz artística del Consejo de Diseño: ilustración a mano, texturas de papel, formas orgánicas, risografía, tradiciones artesanales y culturales (incluido el arte popular latinoamericano). Úsalo para marcas con alma humana: comida, agricultura, ONG, educación, artesanía, turismo, sostenibilidad, salud cercana."
 tools: Read, Grep, Glob, Bash
 ---
 
