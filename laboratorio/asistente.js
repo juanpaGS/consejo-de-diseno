@@ -1,0 +1,832 @@
+/* Consejo de Diseño — Asistente del laboratorio
+ * Pestañas, modo guiado/profesional, importación (imagen, URL, código), contenido propio,
+ * ajustes finos, revisión de accesibilidad, plan de cambios, exportación y proyectos guardados.
+ * Sin dependencias. Usa la API que expone index.html en window.LAB.
+ */
+(() => {
+"use strict";
+const L = window.LAB; if (!L) return;
+const { estado, POR_ID, TODAS, SOPORTE, KITS, FUENTES, h, nombre } = L;
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const guardar = (k, v) => { try { localStorage.setItem("consejo." + k, JSON.stringify(v)); return true; } catch { return false; } };
+const leer = (k, d) => { try { const v = localStorage.getItem("consejo." + k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
+const refrescar = (anim = false) => { L.aplicar(); L.renderPagina(); if (anim) L.animarEntrada(); };
+
+/* =====================================================================
+ * 1. Preferencias de la interfaz: modo, tamaño de texto, tema del panel
+ * ===================================================================== */
+const prefs = Object.assign({ modo: "guiado", zoom: 1, ui: "oscuro", visto: false }, leer("prefs", {}));
+function aplicarPrefs() {
+  document.body.dataset.modo = prefs.modo;
+  document.documentElement.dataset.ui = prefs.ui;
+  document.documentElement.style.setProperty("--ui-zoom", prefs.zoom);
+  $$(".modo [data-modo]").forEach(b => b.setAttribute("aria-checked", b.dataset.modo === prefs.modo));
+  if (prefs.modo === "guiado" && $("#t-ajustes").getAttribute("aria-selected") === "true") abrirPestana("diseno");
+  guardar("prefs", prefs);
+}
+$$(".modo [data-modo]").forEach(b => b.addEventListener("click", () => { prefs.modo = b.dataset.modo; aplicarPrefs(); L.toast(prefs.modo === "pro" ? "Modo profesional: todos los controles a la vista" : "Modo guiado: lo esencial, paso a paso"); }));
+$("#btn-ui-mas").addEventListener("click", () => { prefs.zoom = Math.min(1.5, +(prefs.zoom + .1).toFixed(2)); aplicarPrefs(); });
+$("#btn-ui-menos").addEventListener("click", () => { prefs.zoom = Math.max(.85, +(prefs.zoom - .1).toFixed(2)); aplicarPrefs(); });
+$("#btn-ui-tema").addEventListener("click", () => { prefs.ui = prefs.ui === "claro" ? "oscuro" : "claro"; aplicarPrefs(); });
+
+/* =====================================================================
+ * 2. Pestañas accesibles (flechas, Inicio/Fin, Alt+1…7)
+ * ===================================================================== */
+const tabs = () => $$('.pestanas [role="tab"]').filter(t => getComputedStyle(t).display !== "none");
+function abrirPestana(id, foco = false) {
+  $$('.pestanas [role="tab"]').forEach(t => { const on = t.id === "t-" + id; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; $("#" + t.getAttribute("aria-controls")).hidden = !on; });
+  if (foco) $("#t-" + id).focus();
+  $("#panel").scrollTop = 0;
+  if (id === "revisar") pintarRevision();
+  if (id === "ajustes") sincronizarAjustes();
+  if (id === "exportar") pintarProyectos();
+}
+$(".pestanas").addEventListener("click", e => { const t = e.target.closest('[role="tab"]'); if (t) abrirPestana(t.id.slice(2)); });
+$(".pestanas").addEventListener("keydown", e => {
+  const ts = tabs(), i = ts.indexOf(document.activeElement); if (i < 0) return;
+  const k = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: ts.length - 1 }[e.key];
+  if (k == null) return; e.preventDefault(); const t = ts[(k + ts.length) % ts.length]; abrirPestana(t.id.slice(2), true);
+});
+
+/* =====================================================================
+ * 3. Deshacer / rehacer y autoguardado
+ * ===================================================================== */
+const CLAVES = ["estilo","tipografia","color","layout","movimiento","transicion","efecto","interaccion","sitio","oscuro","serena","contenido","ajustes","dispositivo"];
+const foto = () => JSON.stringify(Object.fromEntries(CLAVES.map(k => [k, estado[k]])));
+const hist = { pila: [foto()], i: 0, restaurando: false };
+function restaurar(json, anim = false) {
+  hist.restaurando = true;
+  const v = JSON.parse(json); for (const k of CLAVES) if (k in v) estado[k] = v[k];
+  estado.contenido = Object.assign(structuredClone(L.CONTENIDO_BASE), estado.contenido);
+  estado.ajustes = Object.assign({ ...L.AJUSTES_BASE }, estado.ajustes);
+  if (estado.pagina === "pieza" && estado.pieza >= estado.contenido.items.length) estado.pagina = "inicio";
+  $("#sel-sitio").value = estado.sitio || ""; if (!estado.sitio) $("#sitio-info").style.display = "none";
+  refrescar(anim); sincronizarTodo(); hist.restaurando = false;
+}
+const registrar = debounce(() => {
+  if (hist.restaurando) return; const f = foto(); if (f === hist.pila[hist.i]) return;
+  hist.pila = hist.pila.slice(0, hist.i + 1); hist.pila.push(f); if (hist.pila.length > 60) hist.pila.shift(); hist.i = hist.pila.length - 1; botonesHist();
+  if (!guardar("autoguardado", { fecha: Date.now(), estado: f })) guardar("autoguardado", { fecha: Date.now(), estado: JSON.stringify({ ...JSON.parse(f), contenido: { ...estado.contenido, imagenes: [] } }) });
+}, 300);
+function botonesHist() { $("#btn-deshacer").disabled = hist.i <= 0; $("#btn-rehacer").disabled = hist.i >= hist.pila.length - 1; }
+function deshacer() { if (hist.i > 0) { hist.i--; restaurar(hist.pila[hist.i]); botonesHist(); L.toast("Deshecho"); } }
+function rehacer() { if (hist.i < hist.pila.length - 1) { hist.i++; restaurar(hist.pila[hist.i]); botonesHist(); L.toast("Rehecho"); } }
+$("#btn-deshacer").addEventListener("click", deshacer); $("#btn-rehacer").addEventListener("click", rehacer);
+const revisarLuego = debounce(() => { if (!$("#tab-revisar").hidden) pintarRevision(); }, 250);
+L.alAplicar = () => { registrar(); revisarLuego(); };
+
+/* =====================================================================
+ * 4. Dispositivo, referencia superpuesta, atajos y ayuda
+ * ===================================================================== */
+$(".disp").addEventListener("click", e => { const b = e.target.closest("[data-disp]"); if (!b) return; estado.dispositivo = b.dataset.disp; L.aplicar(); });
+const refImg = $("#ref-img");
+function usarReferencia(src) { refImg.src = src; $("#ref-ctl").hidden = false; $("#ref-op").value = 50; refImg.style.opacity = .5; refImg.classList.add("ver"); L.toast("Referencia superpuesta: ajusta su opacidad arriba"); }
+$("#ref-op").addEventListener("input", e => { refImg.style.opacity = e.target.value / 100; refImg.classList.toggle("ver", +e.target.value > 0); });
+
+const escribiendo = el => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+document.addEventListener("keydown", e => {
+  const mod = e.metaKey || e.ctrlKey;
+  if (mod && e.key.toLowerCase() === "z" && !escribiendo(document.activeElement)) { e.preventDefault(); e.shiftKey ? rehacer() : deshacer(); return; }
+  if (mod && e.key.toLowerCase() === "y" && !escribiendo(document.activeElement)) { e.preventDefault(); rehacer(); return; }
+  if (e.altKey && /^Digit[1-7]$/.test(e.code)) { const t = tabs()[+e.code.slice(5) - 1]; if (t) { e.preventDefault(); abrirPestana(t.id.slice(2), true); } return; }
+  if (e.key === "?" && !escribiendo(document.activeElement)) { e.preventDefault(); abrirAyuda(); }
+});
+const dlg = $("#ayuda");
+dlg.innerHTML = `<h2 id="ayuda-tit">Cómo usar el laboratorio</h2>
+  <ol>
+    <li><b>Empezar</b>: dime qué quieres diseñar o cambiar y qué sensación buscas. Te propongo tres direcciones de voces distintas.</li>
+    <li><b>Importar</b>: trae tu web, tu app o una imagen (captura, moodboard, foto del producto) y aprovecho sus colores, tipografías y textos.</li>
+    <li><b>Contenido</b>: escribe tus textos y sube tus fotos para verlos con el diseño.</li>
+    <li><b>Diseño</b>: cambia estilo, paleta, tipografía, layout, animaciones y transiciones.</li>
+    <li><b>Ajustes finos</b> (modo profesional): colores exactos, radios, escala tipográfica, densidad, sombras y fuentes de Google Fonts.</li>
+    <li><b>Revisar</b>: contraste, legibilidad, movimiento y un plan de mejoras más allá de lo visual.</li>
+    <li><b>Llevártelo</b>: plan en Markdown, prompt para tu IA, tokens (CSS, JSON, Tailwind) y proyectos guardados.</li>
+  </ol>
+  <table>
+    <tr><td><kbd>Ctrl/⌘</kbd> + <kbd>Z</kbd></td><td>Deshacer</td></tr>
+    <tr><td><kbd>Ctrl/⌘</kbd> + <kbd>Mayús</kbd> + <kbd>Z</kbd></td><td>Rehacer</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>7</kbd></td><td>Ir a una pestaña</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Moverte entre pestañas</td></tr>
+    <tr><td><kbd>Enter</kbd> sobre una tarjeta</td><td>Abrir la pieza en la vista previa</td></tr>
+    <tr><td><kbd>?</kbd></td><td>Esta ayuda</td></tr>
+  </table>
+  <p class="ayuda">Todo funciona en tu navegador: tus imágenes y textos no salen de tu equipo. Si tu sistema pide menos movimiento, el laboratorio lo respeta automáticamente.</p>
+  <div class="fila"><button class="btn prim" id="ayuda-cerrar">Entendido</button></div>`;
+function abrirAyuda() { if (!dlg.open) dlg.showModal(); }
+$("#btn-ayuda").addEventListener("click", abrirAyuda);
+dlg.addEventListener("click", e => { if (e.target.id === "ayuda-cerrar" || e.target === dlg) dlg.close(); });
+
+/* =====================================================================
+ * 5. Utilidades de color (WCAG)
+ * ===================================================================== */
+const lienzo = document.createElement("canvas"); lienzo.width = lienzo.height = 1;
+const cx1 = lienzo.getContext("2d", { willReadFrequently: true });
+const sonda = document.createElement("span"); sonda.style.display = "none"; L.marco.appendChild(sonda);
+function rgb(color) { // cualquier color CSS (incluye var() y color-mix) → [r,g,b]
+  sonda.style.color = ""; sonda.style.color = color; const c = getComputedStyle(sonda).color;
+  cx1.clearRect(0, 0, 1, 1); cx1.fillStyle = "#000"; cx1.fillStyle = c; cx1.fillRect(0, 0, 1, 1);
+  const d = cx1.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2]];
+}
+const hex = ([r, g, b]) => "#" + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
+const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+const mezclar = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const hsl = ([r, g, b]) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1)); let hh = 0;
+  if (d) hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; return [(hh * 60 + 360) % 360, s, l]; };
+function reforzar(fg, bg, meta) { // acerca fg a blanco o negro hasta alcanzar el contraste meta
+  const dest = lum(bg) > .4 ? [0, 0, 0] : [255, 255, 255];
+  for (let t = 0; t <= 1.001; t += .04) { const c = mezclar(fg, dest, t); if (contraste(c, bg) >= meta) return c; }
+  return dest;
+}
+const colorActual = v => rgb(`var(${v})`);
+
+/* =====================================================================
+ * 6. Plantillas de contenido por tipo de producto (todo ficticio)
+ * ===================================================================== */
+const PLANTILLAS = {
+  estudio: { nombre: "Estudio / taller (ejemplo)", datos: {} },
+  tienda: { nombre: "Tienda online", datos: { marca: "Alba", dominio: "alba.shop", nav: ["Inicio", "Tienda", "Nosotros"], etiqueta: "Nueva temporada · Envío gratis", titular: "Lo que te pones dice quién eres", bajada: "Prendas y accesorios hechos en talleres locales, con tallas para todos los cuerpos y devoluciones sin preguntas.", cta: "Ver novedades", cifras: [["4,9★", "valoración media"], ["48 h", "entrega"], ["30 días", "para devolver"]], cinta: "Envío gratis desde 50 € ✦ Devoluciones fáciles ✦ Hecho cerca", seccion: "Más vendidos", items: [["Chaqueta Brisa", "Lino lavado", "89 €"], ["Bolso Duna", "Piel vegetal", "120 €"], ["Camisa Faro", "Algodón orgánico", "59 €"], ["Pantalón Roca", "Sarga", "75 €"], ["Gorro Niebla", "Lana merino", "29 €"], ["Zapatilla Ola", "Suela reciclada", "95 €"]], p2: { etiqueta: "Catálogo", bajada: "Filtra por categoría, talla o material. Cada ficha muestra medidas reales y cómo queda puesto." }, p3: { etiqueta: "Quiénes somos", parrafos: ["Empezamos cosiendo para amigos. Hoy trabajamos con cinco talleres familiares que cobran precios justos.", "Cada prenda indica de dónde viene su tejido y cuánto cuesta cada parte de su fabricación."], cita: "“Ropa para muchos años, no para una temporada.”", cta: "Escríbenos" }, detalle: "Disponible en tallas XS a XXL. Envío en 48 horas y devolución gratuita durante 30 días.", ctaDetalle: "Añadir a la cesta", pie: "tienda ficticia de demostración" } },
+  saas: { nombre: "Producto digital / SaaS", datos: { marca: "Pulso", dominio: "pulso.app", nav: ["Producto", "Funciones", "Precios"], etiqueta: "Nuevo · Informes automáticos", titular: "Tu equipo, por fin en sintonía", bajada: "Pulso reúne tareas, métricas y conversaciones en un solo lugar para que el trabajo avance sin reuniones de más.", cta: "Probar gratis", cifras: [["12k", "equipos activos"], ["99,9 %", "disponibilidad"], ["3 min", "para empezar"]], cinta: "Integración con tus herramientas ✦ Datos cifrados ✦ Soporte humano", seccion: "Lo que puedes hacer", items: [["Tableros vivos", "Métricas en tiempo real", "Todos los planes"], ["Automatizaciones", "Sin código", "Pro"], ["Informes", "Listos para compartir", "Pro"], ["Permisos", "Por equipo y rol", "Empresa"], ["API abierta", "Conecta lo que quieras", "Todos"], ["Asistente", "Resúmenes al instante", "Pro"]], p2: { etiqueta: "Funciones", bajada: "Cada función está pensada para quitarte un paso. Explora cómo encaja con tu forma de trabajar." }, p3: { etiqueta: "Planes", parrafos: ["Gratis para equipos de hasta 5 personas. Pro desde 8 € por persona al mes, con 14 días de prueba.", "Empresa incluye inicio de sesión único, auditoría y un acuerdo de nivel de servicio a medida."], cita: "“Recuperamos cinco horas por semana desde el primer mes.”", cta: "Hablar con ventas" }, detalle: "Disponible en web, escritorio y móvil. Se activa en minutos y se adapta al tamaño de tu equipo.", ctaDetalle: "Empezar ahora", pie: "producto ficticio de demostración" } },
+  app: { nombre: "App móvil", datos: { marca: "Raíz", dominio: "raiz.app", nav: ["Hoy", "Explorar", "Perfil"], etiqueta: "Tu día · 3 hábitos pendientes", titular: "Pequeños pasos, todos los días", bajada: "Una app para crear hábitos sin presión: recordatorios amables, rachas que motivan y un resumen semanal claro.", cta: "Empezar hábito", cifras: [["7", "días de racha"], ["82 %", "constancia"], ["12", "logros"]], cinta: "Sin anuncios ✦ Funciona sin conexión ✦ Tus datos son tuyos", seccion: "Tus hábitos", items: [["Beber agua", "8 vasos", "6/8"], ["Leer", "20 minutos", "Hecho"], ["Caminar", "6.000 pasos", "4.210"], ["Meditar", "5 minutos", "Pendiente"], ["Dormir", "Antes de las 23 h", "Hecho"], ["Escribir", "3 líneas", "Pendiente"]], p2: { etiqueta: "Explorar", bajada: "Descubre rutinas creadas por la comunidad y añádelas con un toque." }, p3: { etiqueta: "Tu perfil", parrafos: ["Ajusta recordatorios, objetivos y privacidad. Puedes exportar tus datos cuando quieras.", "Conecta con amistades para animaros sin competir."], cita: "“La constancia gana a la intensidad.”", cta: "Editar perfil" }, detalle: "Recordatorio diario a la hora que elijas. Marca el hábito con un toque y mira tu progreso semanal.", ctaDetalle: "Marcar como hecho", pie: "app ficticia de demostración" } },
+  portfolio: { nombre: "Portfolio / marca personal", datos: { marca: "Lía Mor", dominio: "liamor.studio", nav: ["Trabajo", "Proyectos", "Sobre mí"], etiqueta: "Diseñadora de producto · Disponible en 2027", titular: "Diseño interfaces que se sienten fáciles", bajada: "Ayudo a equipos a convertir ideas complejas en productos claros, accesibles y con carácter.", cta: "Ver proyectos", cifras: [["40+", "proyectos"], ["9", "años"], ["6", "premios"]], cinta: "Producto ✦ Sistemas de diseño ✦ Investigación ✦ Prototipos", seccion: "Proyectos seleccionados", items: [["Marea", "App de banca", "2026"], ["Faro", "Sistema de diseño", "2025"], ["Trazo", "Herramienta creativa", "2026"], ["Senda", "Movilidad urbana", "2024"], ["Eco", "Plataforma educativa", "2025"], ["Vela", "Identidad digital", "2027"]], p2: { etiqueta: "Archivo", bajada: "Casos con el problema, el proceso y el resultado medido." }, p3: { etiqueta: "Sobre mí", parrafos: ["Trabajo entre la investigación y el detalle visual. Me gusta prototipar pronto y probar con personas reales.", "He colaborado con startups, estudios y equipos públicos."], cita: "“Lo simple es lo que más trabajo cuesta.”", cta: "Escríbeme" }, detalle: "Rol: diseño de producto e investigación. Equipo de 6 personas durante 5 meses.", ctaDetalle: "Leer el caso", pie: "portfolio ficticio de demostración" } },
+  restaurante: { nombre: "Restaurante / cafetería", datos: { marca: "Brasa", dominio: "brasa.rest", nav: ["Inicio", "Carta", "Reservas"], etiqueta: "Cocina de temporada · Abierto hoy", titular: "Fuego lento, mesa larga", bajada: "Producto de huerta cercana, carnes y verduras a la brasa y una bodega pequeña con vinos de la zona.", cta: "Reservar mesa", cifras: [["32", "comensales"], ["1", "menú degustación"], ["12", "años de fuego"]], cinta: "Huerta propia ✦ Pan de masa madre ✦ Vinos locales", seccion: "De la carta", items: [["Puerro a la brasa", "Romesco y avellana", "12 €"], ["Arroz de montaña", "Setas y costilla", "18 €"], ["Pescado del día", "Mantequilla tostada", "24 €"], ["Tomates de la huerta", "Aceite y flor de sal", "10 €"], ["Cordero lento", "12 horas", "26 €"], ["Tarta de queso", "Al horno de leña", "7 €"]], p2: { etiqueta: "Carta", bajada: "Cambia con la temporada. Indicamos alérgenos en cada plato." }, p3: { etiqueta: "Reservas", parrafos: ["Martes a domingo, de 13 a 16 h y de 20 a 23:30 h.", "Grupos de más de 8 personas: escríbenos y preparamos un menú a medida."], cita: "“La brasa no tiene prisa.”", cta: "Llamar al restaurante" }, detalle: "Plato para compartir. Sin gluten bajo petición.", ctaDetalle: "Pedir para llevar", pie: "restaurante ficticio de demostración" } },
+  hotel: { nombre: "Hotel / turismo / inmobiliaria", datos: { marca: "Casa Alta", dominio: "casaalta.travel", nav: ["Inicio", "Estancias", "El lugar"], etiqueta: "Valle del norte · Temporada de otoño", titular: "Despierta con la montaña", bajada: "Doce habitaciones con vistas, desayuno de productores locales y rutas que empiezan en la puerta.", cta: "Ver disponibilidad", cifras: [["12", "habitaciones"], ["1.200 m", "de altitud"], ["4,8★", "huéspedes"]], cinta: "Desayuno incluido ✦ Cancelación flexible ✦ Admite mascotas", seccion: "Estancias", items: [["Suite Cumbre", "Terraza y chimenea", "210 €"], ["Doble Bosque", "Vista al valle", "140 €"], ["Cabaña Río", "Para 4 personas", "260 €"], ["Estudio Prado", "Con cocina", "120 €"], ["Ático Nube", "Bañera exenta", "230 €"], ["Refugio", "Para 2 personas", "160 €"]], p2: { etiqueta: "Estancias", bajada: "Todas con calefacción radiante, ropa de lino y silencio." }, p3: { etiqueta: "El lugar", parrafos: ["A dos horas de la ciudad, entre pastos y bosque. Prestamos bicicletas y mapas.", "Organizamos catas, rutas guiadas y cenas bajo las estrellas."], cita: "“Volvimos a casa más despacio.”", cta: "Cómo llegar" }, detalle: "Hasta 2 adultos. Desayuno incluido y salida tardía según disponibilidad.", ctaDetalle: "Reservar estancia", pie: "alojamiento ficticio de demostración" } },
+  salud: { nombre: "Salud / clínica / bienestar", datos: { marca: "Clínica Sana", dominio: "clinicasana.es", nav: ["Inicio", "Especialidades", "Equipo"], etiqueta: "Cita hoy mismo · También online", titular: "Cuidarte, sin esperas ni prisas", bajada: "Medicina general y especialistas con cita en el día, resultados en tu móvil y un trato cercano.", cta: "Pedir cita", cifras: [["24 h", "para tu cita"], ["15", "especialidades"], ["4,9★", "pacientes"]], cinta: "Videoconsulta ✦ Resultados online ✦ Aseguradoras principales", seccion: "Especialidades", items: [["Medicina general", "Presencial y online", "Hoy"], ["Pediatría", "De 0 a 14 años", "Mañana"], ["Fisioterapia", "Bonos de 5 sesiones", "Hoy"], ["Dermatología", "Revisión de lunares", "3 días"], ["Nutrición", "Plan personalizado", "Mañana"], ["Psicología", "Primera sesión", "2 días"]], p2: { etiqueta: "Especialidades", bajada: "Elige especialidad y verás las próximas citas libres." }, p3: { etiqueta: "Nuestro equipo", parrafos: ["Profesionales colegiados que dedican el tiempo que hace falta a cada visita.", "Accesible en silla de ruedas, con aparcamiento y bucle magnético."], cita: "“Te escuchamos primero.”", cta: "Contactar" }, detalle: "Duración de 30 minutos. Puedes cambiar o cancelar la cita desde tu móvil.", ctaDetalle: "Reservar esta cita", pie: "clínica ficticia de demostración" } },
+  educacion: { nombre: "Educación / infantil", datos: { marca: "Aula Viva", dominio: "aulaviva.edu", nav: ["Inicio", "Cursos", "Método"], etiqueta: "Matrícula abierta · Plazas limitadas", titular: "Aprender con las manos y con ganas", bajada: "Cursos prácticos en grupos pequeños, con proyectos reales y acompañamiento de principio a fin.", cta: "Ver cursos", cifras: [["2.400", "estudiantes"], ["94 %", "terminan"], ["18", "cursos"]], cinta: "Clases en directo ✦ Proyectos reales ✦ Certificado", seccion: "Cursos destacados", items: [["Fotografía", "8 semanas", "Inicial"], ["Programación", "12 semanas", "Inicial"], ["Ilustración", "6 semanas", "Medio"], ["Inglés práctico", "10 semanas", "Todos"], ["Robótica", "Para 8–12 años", "Inicial"], ["Escritura", "4 semanas", "Medio"]], p2: { etiqueta: "Cursos", bajada: "Filtra por edad, nivel y horario." }, p3: { etiqueta: "Nuestro método", parrafos: ["Aprendemos haciendo: cada sesión termina con algo que puedes enseñar.", "Tutores disponibles para resolver dudas entre clases."], cita: "“Nadie aprende solo.”", cta: "Pedir información" }, detalle: "Grupos de 12 personas. Horario de tarde y opción online.", ctaDetalle: "Reservar plaza", pie: "escuela ficticia de demostración" } },
+  evento: { nombre: "Evento / música / videojuego", datos: { marca: "Eclipse Fest", dominio: "eclipse.fest", nav: ["Festival", "Cartel", "Info"], etiqueta: "12–14 junio · Costa norte", titular: "Tres noches que no vas a olvidar", bajada: "Música en directo, arte inmersivo y amaneceres frente al mar. Entradas por días o abono completo.", cta: "Comprar entradas", cifras: [["40", "artistas"], ["3", "escenarios"], ["72 h", "de festival"]], cinta: "Abono completo ✦ Zona de acampada ✦ Transporte desde la ciudad", seccion: "Cartel", items: [["Luna Roja", "Escenario Mar", "Viernes"], ["Los Faros", "Escenario Bosque", "Sábado"], ["Neón Sur", "Escenario Mar", "Domingo"], ["Ola Fría", "Carpa", "Viernes"], ["Marea Alta", "Escenario Bosque", "Domingo"], ["Duna", "Carpa", "Sábado"]], p2: { etiqueta: "Cartel", bajada: "Horarios por día y escenario. Añade tus favoritos a tu agenda." }, p3: { etiqueta: "Información", parrafos: ["Accesos adaptados, puntos de agua gratuita y zona tranquila.", "Bus lanzadera cada 20 minutos desde la estación."], cita: "“Ven por la música, quédate por la gente.”", cta: "Preguntas frecuentes" }, detalle: "Concierto de 75 minutos. Acceso con abono o entrada de día.", ctaDetalle: "Añadir a mi agenda", pie: "evento ficticio de demostración" } },
+  causa: { nombre: "ONG / cultura / museo", datos: { marca: "Mar Vivo", dominio: "marvivo.org", nav: ["Inicio", "Proyectos", "Únete"], etiqueta: "Campaña 2027 · Costas limpias", titular: "Cuidamos el mar que nos cuida", bajada: "Limpiamos costas, protegemos praderas marinas y enseñamos a cuidar el océano desde la escuela.", cta: "Hacer una donación", cifras: [["18 t", "de plástico retirado"], ["3.200", "voluntarios"], ["45", "playas"]], cinta: "100 % transparente ✦ Desgrava en tu renta ✦ Voluntariado abierto", seccion: "Proyectos", items: [["Praderas", "Restauración", "Activo"], ["Escuelas azules", "Educación", "Activo"], ["Redes fantasma", "Retirada", "2027"], ["Ciencia ciudadana", "Datos abiertos", "Activo"], ["Puertos limpios", "Prevención", "2026"], ["Faros", "Comunidad", "Activo"]], p2: { etiqueta: "Proyectos", bajada: "Mira en qué usamos cada euro y los resultados de cada proyecto." }, p3: { etiqueta: "Únete", parrafos: ["Hazte socio, ven a una limpieza o difunde la campaña.", "Publicamos nuestras cuentas auditadas cada año."], cita: "“Cada gesto cuenta cuando lo hacemos juntos.”", cta: "Ser voluntario" }, detalle: "Con 30 € al mes cuidamos 10 m² de pradera marina durante un año.", ctaDetalle: "Apoyar este proyecto", pie: "organización ficticia de demostración" } },
+  editorial: { nombre: "Medio / revista / blog", datos: { marca: "La Brújula", dominio: "labrujula.news", nav: ["Portada", "Secciones", "Suscríbete"], etiqueta: "Reportaje · 12 min de lectura", titular: "Las ciudades que aprendieron a respirar", bajada: "Cinco urbes cambiaron coches por árboles. Visitamos sus calles para contar qué funcionó y qué aprendieron sus vecinos.", cta: "Leer reportaje", cifras: [["1,2 M", "lectores"], ["38", "periodistas"], ["0", "anuncios invasivos"]], cinta: "Periodismo independiente ✦ Sin muros para estudiantes ✦ Boletín cada mañana", seccion: "Lo más leído", items: [["El agua que viene", "Clima", "8 min"], ["Pan de antes", "Cultura", "5 min"], ["Robots en el campo", "Ciencia", "10 min"], ["La calle es nuestra", "Ciudades", "7 min"], ["Voces del puerto", "Sociedad", "9 min"], ["Mapas que mienten", "Datos", "6 min"]], p2: { etiqueta: "Secciones", bajada: "Ciudades, clima, cultura, ciencia y datos. Elige lo que quieres seguir." }, p3: { etiqueta: "Suscríbete", parrafos: ["Con tu suscripción financias reportajes largos y verificados.", "Estudiantes y personas desempleadas leen gratis."], cita: "“Contar bien lo importante.”", cta: "Suscribirme" }, detalle: "Texto y fotografía del equipo de La Brújula. Actualizado esta mañana.", ctaDetalle: "Guardar para luego", pie: "medio ficticio de demostración" } },
+};
+const PROD_PLANTILLA = {
+  "pro-ecommerce-moda": "tienda", "pro-ecommerce-artesanal": "tienda", "pro-lujo-joyeria": "tienda", "pro-automocion-hardware": "tienda",
+  "pro-landing-saas": "saas", "pro-herramienta-dev": "saas", "pro-producto-ia": "saas", "pro-productividad": "saas", "pro-escritorio-pro": "saas", "pro-dashboard-analitica": "saas", "pro-cripto-web3": "saas",
+  "pro-bienestar-meditacion": "app", "pro-fitness-habitos": "app", "pro-red-social": "app", "pro-app-movilidad": "app", "pro-app-citas": "app", "pro-fintech": "app",
+  "pro-portfolio-creativo": "portfolio", "pro-marca-personal": "portfolio", "pro-agencia-estudio": "portfolio",
+  "pro-restaurante": "restaurante", "pro-hotel-turismo": "hotel", "pro-inmobiliaria": "hotel", "pro-salud-clinica": "salud",
+  "pro-educacion": "educacion", "pro-infantil": "educacion", "pro-musica-eventos": "evento", "pro-evento-conferencia": "evento", "pro-videojuego": "evento",
+  "pro-ong-causa": "causa", "pro-museo-cultura": "causa", "pro-medio-editorial": "editorial",
+};
+function usarPlantilla(clave, { forzar = false } = {}) {
+  if (estado.contenido.editado && !forzar) return false;
+  const imgs = estado.contenido.imagenes;
+  estado.contenido = Object.assign(structuredClone(L.CONTENIDO_BASE), structuredClone(PLANTILLAS[clave]?.datos || {}), { plantilla: clave, imagenes: imgs });
+  return true;
+}
+
+/* =====================================================================
+ * 7. EMPEZAR: asistente guiado con propuestas de varias voces
+ * ===================================================================== */
+const SENSACIONES = {
+  confianza: ["Confianza y claridad", ["est-suizo-internacional", "est-minimalismo-ma", "est-glassmorphism", "est-editorial-revista"]],
+  lujo: ["Lujo y elegancia", ["est-lujo-haute-couture", "est-art-deco", "est-dark-cinematic", "est-editorial-revista"]],
+  divertido: ["Divertido y cercano", ["est-memphis", "est-claymorphism", "est-neo-brutalismo", "est-y2k"]],
+  tecnologico: ["Tecnológico y preciso", ["est-terminal-ascii", "est-dark-cinematic", "est-glassmorphism", "est-suizo-internacional"]],
+  calma: ["Natural y en calma", ["est-minimalismo-ma", "est-editorial-revista", "est-claymorphism", "est-risograph"]],
+  atrevido: ["Atrevido y con actitud", ["est-neo-brutalismo", "est-brutalismo-web", "est-synthwave", "est-bauhaus"]],
+  retro: ["Retro y nostálgico", ["est-synthwave", "est-y2k", "est-art-deco", "est-terminal-ascii"]],
+  artistico: ["Creativo y artístico", ["est-risograph", "est-bauhaus", "est-memphis", "est-editorial-revista"]],
+  cinematico: ["Cinematográfico e inmersivo", ["est-dark-cinematic", "est-synthwave", "est-lujo-haute-couture", "est-glassmorphism"]],
+};
+const PRODUCTOS = TODAS.filter(e => e.categoria === "producto");
+const AGENTES = Object.fromEntries((L.D.agentes || []).map(a => [a.id, a]));
+const vozDe = est => { const a = AGENTES[POR_ID[est]?.agentes_afines?.[0]]; return a ? a.titulo.split(" — ")[0] : "Una voz del consejo"; };
+const paletaDe = id => POR_ID[id]?.parametros?.paleta || {};
+const grupos = arr => Object.entries(arr.reduce((m, e) => ((m[e.subcategoria || "otros"] ||= []).push(e), m), {}));
+
+const tabEmp = $("#tab-empezar");
+const auto = leer("autoguardado", null);
+tabEmp.innerHTML = `
+  <div class="bienvenida">
+    <b>Hola. Diseñemos (o mejoremos) lo tuyo.</b>
+    Sirve para una web, una app, una tienda, un panel o cualquier servicio. Responde tres preguntas y te enseño tres direcciones de voces distintas sobre tu propio contenido. Puedes cambiarlo todo después.
+    ${auto && L.urlInicial.length < 2 ? `<div class="fila"><button class="btn" id="btn-continuar">↺ Continuar donde lo dejaste</button></div>` : ""}
+  </div>
+  <div class="grupo">
+    <p class="paso">Paso 1 · ¿Qué quieres diseñar o cambiar?</p>
+    <label class="campo"><span>Tipo de proyecto</span>
+      <select id="emp-producto"><option value="">— Elige el tipo más parecido —</option>${grupos(PRODUCTOS).map(([g, a]) => `<optgroup label="${h(g)}">${a.map(e => `<option value="${e.id}">${h(e.nombre)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+    <label class="campo"><span>Cuéntamelo con tus palabras (opcional)</span>
+      <textarea id="emp-idea" placeholder="Ej.: una app para reservar clases de yoga, cálida y tranquila, para gente que empieza"></textarea></label>
+  </div>
+  <div class="grupo">
+    <p class="paso">Paso 2 · ¿Qué debería sentir quien lo use? <small>(hasta 3)</small></p>
+    <div class="chips" id="emp-sens" role="group" aria-label="Sensaciones">${Object.entries(SENSACIONES).map(([k, [t]]) => `<button class="chipx" data-k="${k}" aria-pressed="false">${t}</button>`).join("")}</div>
+  </div>
+  <div class="grupo">
+    <p class="paso">Paso 3 · ¿Ya tienes algo?</p>
+    <p class="ayuda">Si ya tienes una web, una app o una imagen de referencia, impórtala: usaré sus colores, sus tipografías y, si es tuya, sus textos.</p>
+    <div class="fila"><button class="btn" data-abrir="importar">Importar web, app o imagen</button><button class="btn" data-abrir="contenido">Escribir mis textos</button></div>
+  </div>
+  <div class="grupo">
+    <button class="btn prim" id="emp-proponer">✦ Ver tres propuestas del consejo</button>
+    <div id="emp-propuestas" aria-live="polite"></div>
+  </div>`;
+tabEmp.addEventListener("click", e => { const b = e.target.closest("[data-abrir]"); if (b) abrirPestana(b.dataset.abrir, true); });
+$("#btn-continuar")?.addEventListener("click", () => { restaurar(auto.estado, true); hist.pila = [foto()]; hist.i = 0; botonesHist(); L.toast("Proyecto recuperado"); });
+$("#emp-sens").addEventListener("click", e => { const b = e.target.closest(".chipx"); if (!b) return;
+  const on = b.getAttribute("aria-pressed") === "true"; if (!on && $$('#emp-sens [aria-pressed="true"]').length >= 3) return L.toast("Elige como máximo tres");
+  b.setAttribute("aria-pressed", !on); });
+$("#emp-producto").addEventListener("change", e => { const p = PROD_PLANTILLA[e.target.value]; if (p && usarPlantilla(p)) { refrescar(true); sincronizarContenido(); L.toast("Contenido de ejemplo adaptado a " + PLANTILLAS[p].nombre.toLowerCase()); } });
+
+function puntuar() {
+  const prod = POR_ID[$("#emp-producto").value], sens = $$('#emp-sens [aria-pressed="true"]').map(b => b.dataset.k);
+  const idea = $("#emp-idea").value.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+  const pts = Object.fromEntries(SOPORTE.estilo.map(id => [id, 0]));
+  sens.forEach(k => SENSACIONES[k][1].forEach((id, i) => pts[id] += 3 - i * .6));
+  if (prod) {
+    for (const ref of prod.combina_con || []) { if (ref in pts) pts[ref] += 2.5; for (const [est, k] of Object.entries(KITS)) if (k.flat().includes(ref)) pts[est] += 1; }
+    for (const est of SOPORTE.estilo) if ((POR_ID[est]?.agentes_afines || []).some(a => (prod.agentes_afines || []).includes(a))) pts[est] += 1;
+  }
+  if (idea) for (const est of SOPORTE.estilo) { const e = POR_ID[est]; const txt = [...(e?.etiquetas || []), e?.nombre || ""].join(" ").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+    for (const w of idea.split(/\W+/).filter(w => w.length > 3)) if (txt.includes(w.slice(0, 6))) pts[est] += 1.2; }
+  return { prod, pts };
+}
+function proponer() {
+  const { prod, pts } = puntuar();
+  const orden = Object.entries(pts).sort((a, b) => b[1] - a[1] || Math.random() - .5).map(([id]) => id);
+  const elegidos = [orden[0]];
+  for (const id of orden.slice(1)) { if (elegidos.length === 2) break; if (vozDe(id) !== vozDe(elegidos[0])) elegidos.push(id); }
+  const resto = orden.slice(5).filter(id => !elegidos.includes(id));
+  elegidos.push(resto[Math.floor(Math.random() * resto.length)] || orden[2]); // la voz inesperada
+  const brilla = prod?.brilla_en || ["la primera impresión", "el momento de decidir"];
+  const tarjetas = elegidos.map((est, i) => { const e = POR_ID[est], k = KITS[est], p = paletaDe(k[1]);
+    return `<article class="propuesta" data-est="${est}">
+      <span class="voz">${i === 2 ? "La voz inesperada · " : ""}${h(vozDe(est))}</span>
+      <h4>${h(e?.nombre || est)}</h4>
+      <div class="tira" aria-hidden="true"><i style="background:${p.fondo}"></i><i style="background:${p.texto}"></i><i style="background:${p.acento}"></i></div>
+      <p>${h(e?.fortalezas?.[0] || e?.resumen || "")}. ${h(e?.fortalezas?.[1] || "")}</p>
+      <p><b>Brilla en:</b> ${h(brilla.slice(0, 2).join(" y ").toLowerCase())}, con ${h(nombre(k[3]).toLowerCase())} y ${h(nombre(k[4]).toLowerCase())}.</p>
+      <div class="fila"><button class="btn prim" data-aplicar="${est}">Probar esta dirección</button><a class="btn" href="../explorador/#${est}" target="_blank" rel="noopener">Ficha ↗</a></div>
+    </article>`; });
+  const [a, b, c] = elegidos, ka = KITS[a], kb = KITS[b], kc = KITS[c];
+  const debate = `<div class="debate"><p class="paso">Debate interno · «Sí, y…»</p>
+    <p><b>${h(vozDe(a))}:</b> «Sí, y la ${h(nombre(kb[3]).toLowerCase())} de la propuesta ${h(POR_ID[b]?.nombre || b)} haría que ${h((brilla[0] || "la entrada").toLowerCase())} se sienta todavía más vivo.»</p>
+    <p><b>${h(vozDe(b))}:</b> «Sí, y si tomamos la paleta ${h(nombre(ka[1]))} de ${h(POR_ID[a]?.nombre || a)} para los momentos clave, el conjunto gana coherencia.»</p>
+    <p><b>${h(vozDe(c))}:</b> «Sí, y mi ${h(nombre(kc[4]).toLowerCase())} puede ser el sello inesperado que la gente recuerde al cambiar de pantalla.»</p></div>`;
+  $("#emp-propuestas").innerHTML = tarjetas.join("") + debate + `<p class="ayuda">Prueba cada una sobre tu contenido. Después afina en <b>Diseño</b> y revisa en <b>Revisar</b>. Para el consejo completo con argumentos y animaciones, usa el prompt de <b>Llevártelo</b>.</p>`;
+}
+$("#emp-proponer").addEventListener("click", proponer);
+$("#emp-propuestas").addEventListener("click", e => { const b = e.target.closest("[data-aplicar]"); if (!b) return;
+  L.usarKit(b.dataset.aplicar); estado.sitio = ""; $("#sel-sitio").value = ""; $("#sitio-info").style.display = "none";
+  const p = PROD_PLANTILLA[$("#emp-producto").value]; if (p) usarPlantilla(p);
+  refrescar(true); sincronizarContenido();
+  $$(".propuesta").forEach(c => c.classList.toggle("activa", c.dataset.est === b.dataset.aplicar));
+  L.toast((estado.ajustes.acc || estado.ajustes.bg) ? "Dirección aplicada con tus colores importados" : "Dirección aplicada");
+});
+
+/* =====================================================================
+ * 8. IMPORTAR: imagen, URL y código
+ * ===================================================================== */
+const tabImp = $("#tab-importar");
+tabImp.innerHTML = `
+  <div class="grupo">
+    <p class="paso">Desde una imagen</p>
+    <p class="ayuda">Capturas de tu web o app, un moodboard, tu logo o fotos de producto. Extraigo la paleta, leo el ambiente y te sugiero estilos.</p>
+    <label class="zona" id="imp-zona" tabindex="0"><input type="file" id="imp-archivo" accept="image/*" multiple hidden>
+      <span><b>Arrastra imágenes aquí</b>o haz clic para elegirlas · también puedes pegar con Ctrl/⌘+V</span></label>
+    <div class="miniaturas" id="imp-minis"></div>
+    <div id="imp-resultado"></div>
+  </div>
+  <div class="grupo">
+    <p class="paso">Desde una web</p>
+    <label class="campo"><span>Dirección de la página</span><input type="url" id="imp-url" placeholder="https://tu-web.com" autocomplete="url"></label>
+    <label class="campo" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="imp-mia"> <span style="margin:0">Es mi web: importar también sus textos</span></label>
+    <div class="fila"><button class="btn prim" id="imp-analizar">Analizar web</button></div>
+    <div id="imp-url-res" aria-live="polite"></div>
+  </div>
+  <div class="grupo">
+    <details class="mas"><summary>Pegar código HTML o CSS</summary>
+      <p class="ayuda">Útil para apps, prototipos o webs privadas: pega el HTML de una pantalla o tu hoja de estilos.</p>
+      <label class="campo"><span>Código</span><textarea id="imp-codigo" placeholder="<html>…</html> o :root { --color: … }"></textarea></label>
+      <div class="fila"><button class="btn" id="imp-codigo-btn">Analizar código</button></div>
+    </details>
+  </div>
+  <div class="grupo" id="imp-activos" hidden>
+    <p class="paso">Usando tus colores importados</p>
+    <div class="fila"><button class="btn" id="imp-quitar">Volver a la paleta del estilo</button></div>
+  </div>`;
+
+// ---- Imágenes ----
+let importadas = []; // { src, paleta: [[r,g,b,peso],...], analisis }
+function reducir(file, max = 1200) {
+  return new Promise((ok, mal) => { const img = new Image(); img.onload = () => {
+    const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(img.src); ok({ src: c.toDataURL("image/jpeg", .85), canvas: c }); };
+    img.onerror = mal; img.src = URL.createObjectURL(file); });
+}
+function extraerPaleta(canvas, k = 6) {
+  const w = 96, hh = Math.max(1, Math.round(canvas.height * w / canvas.width)), c = document.createElement("canvas"); c.width = w; c.height = hh;
+  const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(canvas, 0, 0, w, hh); const d = x.getImageData(0, 0, w, hh).data;
+  const px = [], borde = [];
+  for (let y = 0; y < hh; y++) for (let i = 0; i < w; i++) { const o = (y * w + i) * 4; if (d[o + 3] < 128) continue; const p = [d[o], d[o + 1], d[o + 2]]; px.push(p); if (y < 2 || y >= hh - 2 || i < 2 || i >= w - 2) borde.push(p); }
+  if (!px.length) return { colores: [], fondo: null };
+  let cent = Array.from({ length: k }, (_, i) => px[Math.floor((i + .5) * px.length / k)].slice());
+  let asig = new Array(px.length).fill(0);
+  const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+  for (let it = 0; it < 10; it++) {
+    const suma = cent.map(() => [0, 0, 0, 0]);
+    px.forEach((p, j) => { let m = 0, md = Infinity; cent.forEach((c, ci) => { const dd = d2(p, c); if (dd < md) { md = dd; m = ci; } }); asig[j] = m; const s = suma[m]; s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; s[3]++; });
+    cent = suma.map((s, ci) => s[3] ? [s[0] / s[3], s[1] / s[3], s[2] / s[3]] : cent[ci]);
+  }
+  const pesos = cent.map((_, ci) => asig.filter(a => a === ci).length / px.length);
+  let colores = cent.map((c, i) => [...c.map(Math.round), pesos[i]]).filter(c => c[3] > .01).sort((a, b) => b[3] - a[3]);
+  // fusiona colores casi iguales
+  colores = colores.reduce((acc, c) => { const igual = acc.find(a => d2(a, c) < 300); if (igual) igual[3] += c[3]; else acc.push(c); return acc; }, []);
+  const cuenta = colores.map(c => borde.filter(b => d2(b, c) < 1600).length);
+  const fondo = colores[cuenta.indexOf(Math.max(...cuenta))] || colores[0];
+  return { colores, fondo };
+}
+function roles({ colores, fondo }) {
+  const bg = fondo.slice(0, 3);
+  const otros = colores.filter(c => c !== fondo);
+  let fg = otros.map(c => c.slice(0, 3)).sort((a, b) => contraste(b, bg) - contraste(a, bg))[0] || (lum(bg) > .4 ? [17, 17, 17] : [245, 245, 245]);
+  if (contraste(fg, bg) < 4.5) fg = reforzar(fg, bg, 4.5);
+  const cand = otros.map(c => ({ c: c.slice(0, 3), s: hsl(c)[1], w: c[3] })).filter(o => contraste(o.c, bg) > 1.6 && hex(o.c) !== hex(fg));
+  const acc = (cand.sort((a, b) => b.s * Math.sqrt(b.w) - a.s * Math.sqrt(a.w))[0]?.c) || mezclar(fg, [255, 61, 0], .7);
+  const sup = mezclar(bg, fg, .05);
+  return { bg: hex(bg), fg: hex(fg), acc: hex(acc), sup: hex(sup) };
+}
+function ambiente(cols, r) {
+  const bg = rgb(r.bg), osc = lum(bg) < .2;
+  const sats = cols.map(c => hsl(c)[1] * c[3]).reduce((a, b) => a + b, 0);
+  const tonos = new Set(cols.filter(c => hsl(c)[1] > .3 && c[3] > .04).map(c => Math.round(hsl(c)[0] / 45))).size;
+  const sat = sats > .38 ? "alta" : sats > .16 ? "media" : "baja";
+  let sug;
+  if (osc) sug = sat === "baja" ? ["est-dark-cinematic", "est-lujo-haute-couture", "est-terminal-ascii"] : ["est-synthwave", "est-dark-cinematic", "est-glassmorphism"];
+  else if (tonos >= 3) sug = ["est-memphis", "est-claymorphism", "est-y2k"];
+  else if (sat === "baja") sug = ["est-minimalismo-ma", "est-suizo-internacional", "est-editorial-revista"];
+  else sug = ["est-editorial-revista", "est-bauhaus", "est-risograph", "est-neo-brutalismo"].slice(0, 3);
+  const desc = `${osc ? "Ambiente oscuro" : lum(bg) > .7 ? "Ambiente luminoso" : "Ambiente de tono medio"}, saturación ${sat}${tonos >= 3 ? ", varios colores protagonistas" : tonos === 0 ? ", casi monocromo" : ""}.`;
+  return { sug, desc };
+}
+function pintarRoles(r) {
+  return `<div class="roles" role="group" aria-label="Papel de cada color">${[["bg", "Fondo"], ["fg", "Texto"], ["acc", "Acento"], ["sup", "Superficie"]].map(([k, t]) => `<button data-rol="${k}" title="Haz clic en un color de arriba y luego aquí para asignarlo"><i style="background:${r[k]}"></i>${t}</button>`).join("")}</div>`;
+}
+let rolesImp = null, colorSel = null;
+function pintarImportadas() {
+  $("#imp-minis").innerHTML = importadas.map((m, i) => `<figure><img src="${m.src}" alt="Imagen importada ${i + 1}"><button data-quitar="${i}" aria-label="Quitar imagen ${i + 1}">×</button></figure>`).join("");
+  if (!importadas.length) { $("#imp-resultado").innerHTML = ""; return; }
+  const todas = importadas.flatMap(m => m.paleta.colores).sort((a, b) => b[3] - a[3]).slice(0, 8);
+  rolesImp = roles(importadas[0].paleta); const amb = ambiente(todas, rolesImp);
+  $("#imp-resultado").innerHTML = `
+    <div class="paleta-imp" role="group" aria-label="Colores extraídos">${todas.map(c => `<button data-color="${hex(c)}" aria-pressed="false" style="background:${hex(c)}" title="${hex(c)} · ${Math.round(c[3] * 100)} %"><span>${hex(c)}</span></button>`).join("")}</div>
+    ${pintarRoles(rolesImp)}
+    <div class="informe"><b>Lectura:</b> ${amb.desc}<br>Estilos que encajan:
+      <div>${amb.sug.map(s => `<button class="chip-sug" data-kit="${s}">${h(nombre(s))}</button>`).join("")}</div></div>
+    <div class="fila"><button class="btn prim" id="imp-aplicar">Usar estos colores</button><button class="btn" id="imp-fotos">Usar como fotos</button></div>
+    <div class="fila"><button class="btn" id="imp-ref">Superponer como referencia</button></div>`;
+}
+async function anadirArchivos(files) {
+  const imgs = [...files].filter(f => f.type.startsWith("image/")); if (!imgs.length) return;
+  for (const f of imgs.slice(0, 8)) { try { const r = await reducir(f); importadas.push({ src: r.src, paleta: extraerPaleta(r.canvas) }); } catch { L.toast("No pude leer " + f.name); } }
+  pintarImportadas(); L.toast(imgs.length > 1 ? `${imgs.length} imágenes analizadas` : "Imagen analizada");
+}
+const zona = $("#imp-zona");
+$("#imp-archivo").addEventListener("change", e => { anadirArchivos(e.target.files); e.target.value = ""; });
+zona.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#imp-archivo").click(); } });
+["dragenter", "dragover"].forEach(t => zona.addEventListener(t, e => { e.preventDefault(); zona.classList.add("sobre"); }));
+["dragleave", "drop"].forEach(t => zona.addEventListener(t, e => { e.preventDefault(); zona.classList.remove("sobre"); }));
+zona.addEventListener("drop", e => anadirArchivos(e.dataTransfer.files));
+document.addEventListener("paste", e => { if (escribiendo(document.activeElement)) return; const f = [...(e.clipboardData?.files || [])]; if (f.length) { abrirPestana("importar"); anadirArchivos(f); } });
+tabImp.addEventListener("click", e => {
+  const q = e.target.closest("[data-quitar]"); if (q) { importadas.splice(+q.dataset.quitar, 1); pintarImportadas(); return; }
+  const c = e.target.closest("[data-color]"); if (c) { colorSel = c.dataset.color; $$("#imp-resultado [data-color]").forEach(b => b.setAttribute("aria-pressed", b === c)); L.toast("Ahora elige su papel: fondo, texto, acento o superficie"); return; }
+  const r = e.target.closest("[data-rol]"); if (r && rolesImp) { if (colorSel) { rolesImp[r.dataset.rol] = colorSel; r.querySelector("i").style.background = colorSel; colorSel = null; $$("#imp-resultado [data-color]").forEach(b => b.setAttribute("aria-pressed", false)); } else L.toast("Primero haz clic en un color de la tira"); return; }
+  const k = e.target.closest("[data-kit]"); if (k) { L.usarKit(k.dataset.kit); estado.sitio = ""; if (rolesImp && !estado.ajustes.bg) aplicarColores(rolesImp); refrescar(true); L.toast(nombre(k.dataset.kit) + " con tus colores"); return; }
+  if (e.target.id === "imp-aplicar") { aplicarColores(rolesImp); refrescar(); L.toast("Colores aplicados a la vista previa"); }
+  if (e.target.id === "imp-fotos") { estado.contenido.imagenes = [...estado.contenido.imagenes, ...importadas.map(m => m.src)].slice(-8); refrescar(); sincronizarContenido(); L.toast("Tus imágenes ya están en la vista previa"); }
+  if (e.target.id === "imp-ref") usarReferencia(importadas[0].src);
+  if (e.target.id === "imp-quitar") { Object.assign(estado.ajustes, { bg: "", fg: "", acc: "", sup: "", mut: "" }); refrescar(); L.toast("Paleta del estilo recuperada"); }
+});
+function aplicarColores(r) { if (!r) return; Object.assign(estado.ajustes, { bg: r.bg, fg: r.fg, acc: r.acc, sup: r.sup, mut: "" }); $("#imp-activos").hidden = false; }
+
+// ---- Web y código ----
+async function traerPagina(url) {
+  try { const r = await fetch("/api/pagina?url=" + encodeURIComponent(url)); if (r.ok && (r.headers.get("content-type") || "").includes("json")) { const j = await r.json(); if (j.error) return { error: j.error }; if (j.html != null) return j; } } catch {}
+  try { const r = await fetch(url, { mode: "cors" }); if (r.ok) return { html: await r.text(), css: "", final: url }; } catch {}
+  return null;
+}
+const GENERICAS = /^(inherit|initial|unset|serif|sans-serif|monospace|cursive|system-ui|ui-sans-serif|ui-serif|ui-monospace|-apple-system|blinkmacsystemfont|segoe ui|roboto|helvetica neue|helvetica|arial|apple color emoji|segoe ui emoji|segoe ui symbol|noto color emoji|emoji|var\(.*)$/i;
+function analizarCodigo(html, css = "") {
+  const doc = new DOMParser().parseFromString(/<[a-z!]/i.test(html) ? html : `<style>${html}</style>`, "text/html");
+  const estilos = css + "\n" + $$("style", doc).map(s => s.textContent).join("\n") + "\n" + $$("[style]", doc).map(e => e.getAttribute("style")).join(";");
+  const txt = el => (el?.textContent || "").replace(/\s+/g, " ").trim();
+  const meta = n => doc.querySelector(`meta[name="${n}"], meta[property="${n}"]`)?.content?.trim() || "";
+  // colores
+  const reColor = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|rgba?\([^)]*\)|hsla?\([^)]*\)|oklch\([^)]*\)/gi;
+  const cuenta = {}, fondo = {}, texto = {};
+  const sumar = (obj, c, n = 1) => { try { const k = hex(rgbDirecto(c)); obj[k] = (obj[k] || 0) + n; } catch {} };
+  for (const m of estilos.matchAll(/(background(?:-color)?|color|fill|border(?:-color)?|--[\w-]+)\s*:\s*([^;}{]+)/gi)) {
+    const prop = m[1].toLowerCase(); for (const c of m[2].match(reColor) || []) { if (/rgba?\([^)]*,\s*0(\.0*)?\s*\)|\/\s*0\s*\)/.test(c)) continue; sumar(cuenta, c); if (prop.startsWith("background")) sumar(fondo, c); if (prop === "color") sumar(texto, c); }
+  }
+  const tema = meta("theme-color"); if (tema) sumar(cuenta, tema, 3);
+  const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  // fondo declarado en html, body o :root (sin media queries de modo oscuro)
+  let fondoBody = "", textoBody = "";
+  const sinOscuro = estilos.replace(/@media[^{]*prefers-color-scheme\s*:\s*dark[^{]*\{(?:[^{}]*\{[^}]*\})*[^}]*\}/gi, "");
+  for (const m of sinOscuro.matchAll(/(?:^|[}\s,])(?:html|body|:root)\s*(?:,[^{]*)?\{([^}]*)\}/gi)) {
+    const bgm = m[1].match(/(?:background(?:-color)?|--(?:color-)?(?:background|bg|fondo))\s*:\s*([^;]+)/i), fgm = m[1].match(/(?:^|;|\s)color\s*:\s*([^;]+)/i);
+    if (!fondoBody && bgm) { const c = (bgm[1].match(reColor) || [])[0]; if (c) fondoBody = hex(rgbDirecto(c)); }
+    if (!textoBody && fgm) { const c = (fgm[1].match(reColor) || [])[0]; if (c) textoBody = hex(rgbDirecto(c)); }
+  }
+  // tipografías
+  const fuentes = {};
+  for (const m of estilos.matchAll(/font-family\s*:\s*([^;}{]+)/gi)) { const f = m[1].split(",").map(s => s.trim().replace(/^["']|["']$/g, "")).find(s => s && !GENERICAS.test(s)); if (f) fuentes[f] = (fuentes[f] || 0) + 1; }
+  for (const l of $$('link[href*="fonts.googleapis.com"]', doc)) for (const m of (l.getAttribute("href") || "").matchAll(/family=([^:&]+)/g)) { const f = decodeURIComponent(m[1]).replace(/\+/g, " "); fuentes[f] = (fuentes[f] || 0) + 2; }
+  const radios = [...estilos.matchAll(/border-radius\s*:\s*([\d.]+)(px|rem)/gi)].map(m => +m[1] * (m[2] === "rem" ? 16 : 1)).filter(n => n < 200).sort((a, b) => a - b);
+  const radio = radios.length ? radios[Math.floor(radios.length / 2)] : null;
+  const movimiento = { keyframes: (estilos.match(/@keyframes/gi) || []).length, transiciones: (estilos.match(/transition\s*:/gi) || []).length };
+  const scripts = $$("script[src]", doc).map(s => s.getAttribute("src").toLowerCase()).join(" ") + " " + html.slice(0, 400000).toLowerCase();
+  const tecnologias = [["gsap", "GSAP"], ["lenis", "Lenis (scroll suave)"], ["three", "Three.js (3D)"], ["framer", "Framer"], ["lottie", "Lottie"], ["webflow", "Webflow"], ["_next", "Next.js"], ["tailwind", "Tailwind"], ["shopify", "Shopify"], ["wp-content", "WordPress"], ["swiper", "Swiper (carruseles)"]].filter(([k]) => scripts.includes(k)).map(([, n]) => n);
+  // textos
+  const titulo = txt(doc.querySelector("title"));
+  const enlaces = [...new Set($$("nav a, header a", doc).map(txt).filter(t => t.length > 1 && t.length < 22))].slice(0, 5);
+  const botones = [...new Set($$('button, a[class*="btn"], a[class*="button"], a[class*="cta"]', doc).map(txt).filter(t => t.length > 1 && t.length < 28))].slice(0, 3);
+  const h2 = $$("h2, h3", doc).map(txt).filter(t => t.length > 1 && t.length < 60);
+  return {
+    titulo, marca: meta("og:site_name") || titulo.split(/\s[|–—-]\s/)[0] || "", h1: txt(doc.querySelector("h1")), descripcion: meta("description") || meta("og:description"),
+    enlaces, botones, h2, imagen: meta("og:image"), colores: top(cuenta).slice(0, 10), fondos: top(fondo), textos: top(texto), fondoBody, textoBody,
+    fuentes: top(fuentes).slice(0, 4), radio, movimiento, tecnologias, imagenes: $$("img", doc).length,
+  };
+}
+function rgbDirecto(c) { cx1.clearRect(0, 0, 1, 1); cx1.fillStyle = "#000"; cx1.fillStyle = c; cx1.fillRect(0, 0, 1, 1); const d = cx1.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2]]; }
+function rolesDeAnalisis(a) {
+  const todos = a.colores.map(c => rgb(c)); if (!todos.length) return null;
+  const claro = a.fondos.find(c => lum(rgb(c)) > .85);
+  const bgHex = a.fondoBody || claro || a.fondos[0] || (todos.some(c => lum(c) > .85) ? "#ffffff" : hex(todos[0]));
+  const bg = rgb(bgHex);
+  let fg = ([a.textoBody, ...a.textos].filter(Boolean).map(rgb).sort((x, y) => contraste(y, bg) - contraste(x, bg))[0]) || (lum(bg) > .4 ? [17, 17, 17] : [240, 240, 240]);
+  if (contraste(fg, bg) < 4.5) fg = reforzar(fg, bg, 4.5);
+  const acc = todos.filter(c => hsl(c)[1] > .35 && contraste(c, bg) > 1.6).sort((x, y) => hsl(y)[1] - hsl(x)[1])[0] || mezclar(fg, [255, 61, 0], .6);
+  return { bg: hex(bg), fg: hex(fg), acc: hex(acc), sup: hex(mezclar(bg, fg, .05)) };
+}
+const familia = f => /mono|code/i.test(f) ? "monospace" : /serif|garamond|georgia|times|playfair|lora|merriweather|fraunces|caslon|baskerville|didot|bodoni|libertine|minion|tiempos|canela|cormorant/i.test(f) && !/sans/i.test(f) ? "serif" : "sans-serif";
+function cargarFuente(nom) {
+  if (!nom || GENERICAS.test(nom)) return; const id = "gf-" + nom.replace(/\W+/g, "-"); if (document.getElementById(id)) return;
+  const l = document.createElement("link"); l.id = id; l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(nom).replace(/%20/g, "+")}:wght@300;400;600;700;800&display=swap`; document.head.appendChild(l);
+}
+let ultimoAnalisis = null;
+function pintarAnalisis(a, destino, origen) {
+  ultimoAnalisis = a; const r = rolesDeAnalisis(a);
+  const n = a.colores.length, sug = r ? ambiente(a.colores.map((c, i) => [...rgb(c), 2 * (n - i) / (n * (n + 1)) * (i < 4 ? 1 : .3)]), r).sug : ["est-suizo-internacional", "est-editorial-revista", "est-neo-brutalismo"];
+  if (a.radio != null) { if (a.radio >= 16) sug.unshift("est-claymorphism"); else if (a.radio === 0) sug.unshift("est-suizo-internacional"); }
+  const sugs = [...new Set(sug)].slice(0, 3);
+  const mov = a.movimiento.keyframes + a.movimiento.transiciones;
+  destino.innerHTML = `<div class="informe">
+    <b>${h(a.marca || a.titulo || origen)}</b>${a.h1 ? ` — «${h(a.h1.slice(0, 90))}»` : ""}
+    <ul>
+      ${a.colores.length ? `<li>Colores: <span class="paleta-imp" style="display:inline-flex;margin:0">${a.colores.slice(0, 8).map(c => `<i title="${c}" style="display:inline-block;width:16px;height:16px;background:${c};border:1px solid var(--ui-line)"></i>`).join("")}</span></li>` : ""}
+      ${a.fuentes.length ? `<li>Tipografías: ${a.fuentes.map(h).join(", ")}</li>` : ""}
+      ${a.radio != null ? `<li>Radio de esquinas habitual: ${a.radio}px</li>` : ""}
+      <li>Movimiento: ${mov ? `${a.movimiento.keyframes} animaciones y ${a.movimiento.transiciones} transiciones en su CSS` : "sobrio, con margen para añadir carácter"}</li>
+      ${a.tecnologias.length ? `<li>Tecnologías detectadas: ${a.tecnologias.join(", ")}</li>` : ""}
+      ${a.enlaces.length ? `<li>Menú: ${a.enlaces.map(h).join(" · ")}</li>` : ""}
+    </ul>
+    Estilos que pueden llevarla más lejos: <div>${sugs.map(s => `<button class="chip-sug" data-kit2="${s}">${h(nombre(s))}</button>`).join("")}</div>
+  </div>
+  <div class="fila">${r ? `<button class="btn prim" data-acc="colores">Usar sus colores</button>` : ""}${a.fuentes.length ? `<button class="btn" data-acc="fuentes">Usar sus tipografías</button>` : ""}</div>
+  <div class="fila"><button class="btn" data-acc="textos">Importar sus textos</button><button class="btn" data-acc="todo">Todo a la vez</button></div>
+  <p class="aviso">Si la web no es tuya, úsala como inspiración de ambiente: el laboratorio solo toma colores y tipografías, y tu proyecto lleva siempre contenido propio.</p>`;
+  destino.onclick = e => {
+    const k = e.target.closest("[data-kit2]"); if (k) { L.usarKit(k.dataset.kit2); if (r && !estado.ajustes.bg) aplicarColores(r); refrescar(true); return; }
+    const acc = e.target.closest("[data-acc]")?.dataset.acc; if (!acc) return;
+    if ((acc === "colores" || acc === "todo") && r) aplicarColores(r);
+    if ((acc === "fuentes" || acc === "todo") && a.fuentes.length) { const [d, b] = [a.fuentes[1] || a.fuentes[0], a.fuentes[0]]; cargarFuente(d); cargarFuente(b);
+      estado.ajustes.display = `'${d}', ${familia(d)}`; estado.ajustes.body = `'${b}', ${familia(b)}`; }
+    if (acc === "textos" || (acc === "todo" && $("#imp-mia").checked)) {
+      if (!$("#imp-mia").checked && origen.startsWith("http")) { if (!confirm("¿Es tu propia web? Importaré sus textos para que veas tu contenido con otros diseños.")) return; $("#imp-mia").checked = true; }
+      importarTextos(a); }
+    refrescar(true); sincronizarContenido(); L.toast("Importado a la vista previa");
+  };
+}
+function importarTextos(a) {
+  const c = estado.contenido;
+  if (a.marca) c.marca = a.marca.slice(0, 40);
+  if (a.h1) c.titular = a.h1.slice(0, 120);
+  if (a.descripcion) c.bajada = a.descripcion.slice(0, 260);
+  if (a.enlaces.length >= 3) c.nav = a.enlaces.slice(0, 3);
+  if (a.botones[0]) c.cta = a.botones[0];
+  if (a.h2[0]) c.seccion = a.h2[0];
+  const items = a.h2.slice(1, 7); if (items.length >= 2) c.items = items.map((t, i) => [t, c.items[i]?.[1] || "", c.items[i]?.[2] || ""]);
+  try { const u = new URL($("#imp-url").value); c.dominio = u.hostname.replace(/^www\./, ""); } catch {}
+  c.editado = true;
+}
+$("#imp-analizar").addEventListener("click", async () => {
+  let url = $("#imp-url").value.trim(); if (!url) return L.toast("Escribe una dirección"); if (!/^https?:\/\//i.test(url)) url = "https://" + url; $("#imp-url").value = url;
+  const out = $("#imp-url-res"); out.innerHTML = `<p class="ayuda">Analizando ${h(url)}…</p>`;
+  const r = await traerPagina(url);
+  if (r?.html) return pintarAnalisis(analizarCodigo(r.html, r.css || ""), out, url);
+  out.innerHTML = `<div class="informe"><b>Tu navegador no deja leer otras webs directamente</b> (es una protección de seguridad). Tienes tres caminos sencillos:
+    <ul><li>Abre el laboratorio con el servidor del repositorio, que sí puede leerla:<br><code>python3 herramientas/servidor.py</code><br>y entra en <code>http://localhost:8000/laboratorio/</code>.</li>
+    <li>Haz una captura de la web o la app y súbela en <b>Desde una imagen</b>.</li>
+    <li>Pega su HTML o CSS en <b>Pegar código</b> (en el navegador: Ver código fuente → copiar).</li></ul>
+    ${r?.error ? `<small>Detalle: ${h(r.error)}</small>` : ""}</div>`;
+});
+$("#imp-url").addEventListener("keydown", e => { if (e.key === "Enter") $("#imp-analizar").click(); });
+$("#imp-codigo-btn").addEventListener("click", () => { const t = $("#imp-codigo").value.trim(); if (!t) return L.toast("Pega primero el código");
+  let box = $("#imp-codigo-res"); if (!box) { box = document.createElement("div"); box.id = "imp-codigo-res"; $("#imp-codigo-btn").parentElement.after(box); }
+  pintarAnalisis(analizarCodigo(t), box, "código pegado"); });
+
+/* =====================================================================
+ * 9. CONTENIDO: tus textos y tus fotos
+ * ===================================================================== */
+const tabCon = $("#tab-contenido");
+const campo = (k, t, tipo = "text", ph = "") => `<label class="campo"><span>${t}</span>${tipo === "area" ? `<textarea data-k="${k}" placeholder="${h(ph)}"></textarea>` : `<input type="text" data-k="${k}" placeholder="${h(ph)}">`}</label>`;
+tabCon.innerHTML = `
+  <div class="grupo">
+    <p class="paso">Punto de partida</p>
+    <label class="campo"><span>Plantilla de contenido</span><select id="con-plantilla">${Object.entries(PLANTILLAS).map(([k, p]) => `<option value="${k}">${h(p.nombre)}</option>`).join("")}</select></label>
+    <p class="ayuda">Todo es editable y se ve al instante. Tus textos se guardan en este navegador.</p>
+  </div>
+  <div class="grupo"><p class="paso">Marca y portada</p>
+    <div class="duo">${campo("marca", "Nombre de la marca")}${campo("dominio", "Dominio")}</div>
+    <div class="trio">${campo("nav.0", "Menú 1")}${campo("nav.1", "Menú 2")}${campo("nav.2", "Menú 3")}</div>
+    ${campo("etiqueta", "Antetítulo")}${campo("titular", "Titular principal")}${campo("bajada", "Texto de apoyo", "area")}
+    ${campo("cta", "Botón principal")}
+  </div>
+  <div class="grupo"><p class="paso">Cifras</p>
+    ${[0, 1, 2].map(i => `<div class="duo">${campo(`cifras.${i}.0`, `Dato ${i + 1}`)}${campo(`cifras.${i}.1`, "Descripción")}</div>`).join("")}
+  </div>
+  <div class="grupo"><p class="paso">Productos, servicios o elementos</p>
+    ${campo("seccion", "Título de la sección")}
+    <label class="campo"><span>Uno por línea: nombre | detalle | dato</span><textarea id="con-items" rows="6" placeholder="Plan Pro | Para equipos | 8 €/mes"></textarea></label>
+    ${campo("cinta", "Cinta de mensajes (se ve con la animación Marquee)")}
+  </div>
+  <div class="grupo"><p class="paso">Tus fotos</p>
+    <label class="zona" tabindex="0"><input type="file" id="con-fotos" accept="image/*" multiple hidden><span><b>Sube tus fotos</b>sustituyen a las ilustraciones de la vista previa</span></label>
+    <div class="miniaturas" id="con-minis"></div>
+  </div>
+  <div class="grupo solo-pro"><p class="paso">Segunda y tercera página</p>
+    ${campo("p2.etiqueta", "Antetítulo (página 2)")}${campo("p2.bajada", "Texto (página 2)", "area")}
+    ${campo("p3.etiqueta", "Antetítulo (página 3)")}
+    <label class="campo"><span>Párrafos (página 3), uno por línea</span><textarea id="con-parrafos" rows="4"></textarea></label>
+    ${campo("p3.cita", "Cita destacada")}${campo("p3.cta", "Botón (página 3)")}
+    ${campo("detalle", "Texto de la ficha de detalle", "area")}${campo("ctaDetalle", "Botón de la ficha")}${campo("pie", "Pie de página")}
+  </div>
+  <div class="grupo"><div class="fila"><button class="btn" id="con-restaurar">Volver al ejemplo</button></div></div>`;
+const ruta = (o, k) => k.split(".").reduce((x, p) => x?.[p], o);
+const fijar = (o, k, v) => { const ps = k.split("."), u = ps.pop(); ps.reduce((x, p) => x[p], o)[u] = v; };
+function sincronizarContenido() {
+  const c = estado.contenido;
+  $$("[data-k]", tabCon).forEach(i => { if (document.activeElement !== i) i.value = ruta(c, i.dataset.k) ?? ""; });
+  if (document.activeElement !== $("#con-items")) $("#con-items").value = c.items.map(r => r.filter((x, i) => x || i === 0).join(" | ")).join("\n");
+  if (document.activeElement !== $("#con-parrafos")) $("#con-parrafos").value = c.p3.parrafos.join("\n");
+  $("#con-plantilla").value = c.plantilla || "estudio";
+  $("#con-minis").innerHTML = c.imagenes.map((s, i) => `<figure><img src="${s}" alt="Foto ${i + 1}"><button data-quitar-foto="${i}" aria-label="Quitar foto ${i + 1}">×</button></figure>`).join("");
+}
+const alEditar = debounce(() => { estado.contenido.editado = true; const e = $("#escenario"), y = e.scrollTop; L.renderPagina(); e.scrollTop = y; L.aplicar(); }, 250);
+tabCon.addEventListener("input", e => {
+  const t = e.target, c = estado.contenido;
+  if (t.dataset.k) fijar(c, t.dataset.k, t.value);
+  else if (t.id === "con-items") { const filas = t.value.split("\n").map(l => l.split("|").map(s => s.trim())).filter(r => r[0]); if (filas.length) c.items = filas.slice(0, 12).map(r => [r[0], r[1] || "", r[2] || ""]); }
+  else if (t.id === "con-parrafos") c.p3.parrafos = t.value.split("\n").map(s => s.trim()).filter(Boolean);
+  else return;
+  alEditar();
+});
+$("#con-plantilla").addEventListener("change", e => { if (estado.contenido.editado && !confirm("Esto reemplaza tus textos por los de la plantilla. ¿Continuar?")) { e.target.value = estado.contenido.plantilla; return; }
+  usarPlantilla(e.target.value, { forzar: true }); estado.pagina = "inicio"; refrescar(true); sincronizarContenido(); });
+$("#con-restaurar").addEventListener("click", () => { if (!confirm("¿Volver al contenido de ejemplo? Puedes deshacerlo con Ctrl/⌘+Z.")) return;
+  estado.contenido = structuredClone(L.CONTENIDO_BASE); estado.pagina = "inicio"; refrescar(true); sincronizarContenido(); });
+$("#con-fotos").addEventListener("change", async e => { for (const f of [...e.target.files].slice(0, 8)) { try { estado.contenido.imagenes.push((await reducir(f)).src); } catch {} }
+  estado.contenido.imagenes = estado.contenido.imagenes.slice(-8); e.target.value = ""; refrescar(); sincronizarContenido(); });
+tabCon.querySelector(".zona").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#con-fotos").click(); } });
+tabCon.addEventListener("click", e => { const q = e.target.closest("[data-quitar-foto]"); if (!q) return; estado.contenido.imagenes.splice(+q.dataset.quitarFoto, 1); refrescar(); sincronizarContenido(); });
+
+/* =====================================================================
+ * 10. AJUSTES FINOS (modo profesional)
+ * ===================================================================== */
+const tabAj = $("#tab-ajustes");
+const FAMILIAS_F = [...new Set(Object.values(FUENTES).flatMap(f => [f[0], f[1]]))];
+const rango = (k, t, min, max, paso, unidad = "") => `<label class="rango"><span>${t}</span><output data-o="${k}"></output><input type="range" data-aj="${k}" min="${min}" max="${max}" step="${paso}" data-u="${unidad}"></label>`;
+tabAj.innerHTML = `
+  <div class="grupo"><p class="paso">Color exacto</p>
+    <div class="colores">${[["bg", "Fondo"], ["fg", "Texto"], ["acc", "Acento"], ["sup", "Superficie"]].map(([k, t]) => `<label>${t}<input type="color" data-col="${k}"></label>`).join("")}</div>
+    <div class="fila"><button class="btn" data-reset="color">Usar la paleta elegida</button></div></div>
+  <div class="grupo"><p class="paso">Forma y ritmo</p>
+    ${rango("radio", "Radio de esquinas", 0, 40, 1, "px")}${rango("kTit", "Tamaño del titular", .6, 1.6, .05, "×")}${rango("kTxt", "Tamaño del texto", .85, 1.35, .05, "×")}${rango("dens", "Espaciado", .6, 1.6, .05, "×")}
+    <div class="duo">
+      <label class="campo"><span>Sombra</span><select data-sel="sombra"><option value="">La del estilo</option><option value="ninguna">Ninguna</option><option value="suave">Suave</option><option value="marcada">Marcada</option><option value="dura">Dura (gráfica)</option></select></label>
+      <label class="campo"><span>Bordes</span><select data-sel="borde"><option value="">Los del estilo</option><option value="0">Sin borde</option><option value="1">Finos</option><option value="2">Medios</option><option value="4">Gruesos</option></select></label>
+    </div>
+    <div class="fila"><button class="btn" data-reset="forma">Restablecer forma y ritmo</button></div></div>
+  <div class="grupo"><p class="paso">Tipografía a medida</p>
+    <label class="campo"><span>Titulares</span><select data-fuente="display"><option value="">La de la combinación</option>${FAMILIAS_F.map(f => `<option value="${h(f)}">${h(f.split(",")[0].replace(/'/g, ""))}</option>`).join("")}</select></label>
+    <label class="campo"><span>Texto</span><select data-fuente="body"><option value="">La de la combinación</option>${FAMILIAS_F.map(f => `<option value="${h(f)}">${h(f.split(",")[0].replace(/'/g, ""))}</option>`).join("")}</select></label>
+    <label class="campo"><span>O cualquier fuente de Google Fonts</span><input type="text" id="aj-gf" placeholder="Ej.: Playfair Display"></label>
+    <div class="duo"><button class="btn" data-gf="display">Para titulares</button><button class="btn" data-gf="body">Para texto</button></div></div>`;
+function sincronizarAjustes() {
+  const a = estado.ajustes;
+  for (const k of ["bg", "fg", "acc", "sup"]) $(`[data-col="${k}"]`, tabAj).value = a[k] && /^#/.test(a[k]) ? a[k] : hex(colorActual({ bg: "--bg", fg: "--fg", acc: "--acc", sup: "--sup" }[k]));
+  const radioAct = a.radio ?? (parseFloat(getComputedStyle(L.marco).getPropertyValue("--radio")) || 0);
+  const vals = { radio: radioAct, kTit: a.kTit, kTxt: a.kTxt, dens: a.dens };
+  for (const [k, v] of Object.entries(vals)) { const i = $(`[data-aj="${k}"]`, tabAj); i.value = v; $(`[data-o="${k}"]`, tabAj).textContent = (+v).toFixed(i.step < 1 ? 2 : 0) + i.dataset.u; }
+  $('[data-sel="sombra"]', tabAj).value = a.sombra; $('[data-sel="borde"]', tabAj).value = a.borde ?? "";
+  $('[data-fuente="display"]', tabAj).value = FAMILIAS_F.includes(a.display) ? a.display : ""; $('[data-fuente="body"]', tabAj).value = FAMILIAS_F.includes(a.body) ? a.body : "";
+}
+tabAj.addEventListener("input", e => { const t = e.target, a = estado.ajustes;
+  if (t.dataset.col) a[t.dataset.col] = t.value;
+  else if (t.dataset.aj) { a[t.dataset.aj] = +t.value; $(`[data-o="${t.dataset.aj}"]`, tabAj).textContent = (+t.value).toFixed(t.step < 1 ? 2 : 0) + t.dataset.u; }
+  else return; L.aplicar(); });
+tabAj.addEventListener("change", e => { const t = e.target, a = estado.ajustes;
+  if (t.dataset.sel === "sombra") a.sombra = t.value; else if (t.dataset.sel === "borde") a.borde = t.value === "" ? null : +t.value;
+  else if (t.dataset.fuente) a[t.dataset.fuente] = t.value; else return; L.aplicar(); });
+tabAj.addEventListener("click", e => { const a = estado.ajustes, r = e.target.dataset.reset, g = e.target.dataset.gf;
+  if (r === "color") Object.assign(a, { bg: "", fg: "", acc: "", sup: "", mut: "" });
+  else if (r === "forma") Object.assign(a, { radio: null, kTit: 1, kTxt: 1, dens: 1, sombra: "", borde: null });
+  else if (g) { const n = $("#aj-gf").value.trim(); if (!n) return L.toast("Escribe el nombre de la fuente"); cargarFuente(n); a[g] = `'${n}', ${familia(n)}`; L.toast(`Cargando ${n} desde Google Fonts`); }
+  else return; L.aplicar(); sincronizarAjustes(); });
+
+/* =====================================================================
+ * 11. REVISAR: accesibilidad, legibilidad y plan de mejoras
+ * ===================================================================== */
+const tabRev = $("#tab-revisar");
+const UX = {
+  tienda: ["Ficha de producto con fotos grandes, precio y tallas visibles sin desplazarse", "Cesta accesible desde cualquier página, con el total siempre a la vista", "Compra en pocos pasos y como invitado", "Filtros por categoría, talla, color y precio"],
+  saas: ["Un hero que enseñe el producto funcionando en lugar de describirlo", "Precios claros con un plan recomendado destacado", "Prueba social (logos, cifras, testimonios) junto a la llamada a la acción", "Registro en un solo paso y prueba sin tarjeta"],
+  app: ["Navegación inferior con 3 a 5 destinos", "Estados vacíos que invitan a la primera acción", "Bienvenida breve de 3 pantallas como máximo", "Zonas táctiles de 44 px o más y gestos con alternativa visible"],
+  portfolio: ["Tres a seis proyectos destacados con el resultado en la primera línea", "Casos con problema, proceso y resultado medido", "Contacto visible en cada página", "Carga rápida de imágenes con formatos modernos"],
+  restaurante: ["Reservar en dos toques desde la portada", "Carta legible en móvil con alérgenos", "Horario, dirección y teléfono visibles sin buscar", "Fotos reales de los platos"],
+  hotel: ["Buscador de fechas en la portada", "Fotos grandes de cada estancia con lo que incluye", "Precio final claro y política de cancelación visible", "Cómo llegar y qué hacer cerca"],
+  salud: ["Pedir cita en pocos pasos y por especialidad", "Lenguaje claro y tranquilizador", "Información de accesibilidad del centro", "Teléfono y urgencias siempre visibles"],
+  educacion: ["Buscador de cursos por nivel, edad y horario", "Resultados de alumnos y ejemplos de proyectos", "Precio, duración y calendario en cada ficha", "Inscripción guiada con ayuda a mano"],
+  evento: ["Fechas, lugar y entradas en el primer vistazo", "Cartel filtrable por día y escenario", "Agenda personal y recordatorios", "Información práctica: accesos, transporte, accesibilidad"],
+  causa: ["Donar en pocos pasos con importes sugeridos", "Impacto concreto de cada aportación", "Transparencia: cuentas y resultados", "Varias formas de participar además de donar"],
+  editorial: ["Tipografía de lectura cómoda (60–75 caracteres por línea)", "Tiempo de lectura y sección visibles", "Boletín y suscripción sin interrumpir la lectura", "Navegación por temas y artículos relacionados"],
+  estudio: ["Una historia clara de quién eres y qué haces", "Obra o servicios con imágenes grandes", "Contacto o compra siempre a mano", "Detalle de cada pieza con su proceso"],
+};
+function revision() {
+  const bg = colorActual("--bg"), fg = colorActual("--fg"), acc = colorActual("--acc"), mut = colorActual("--mut");
+  const r1 = contraste(fg, bg), r2 = contraste(bg, acc), r3 = contraste(mut, bg), r4 = contraste(acc, bg);
+  const a = estado.ajustes, items = [];
+  const fmt = r => r.toFixed(2) + ":1";
+  items.push(r1 >= 7 ? { e: "ok", t: "Texto principal", d: `Contraste ${fmt(r1)}: excelente (AAA).` } : r1 >= 4.5 ? { e: "ok", t: "Texto principal", d: `Contraste ${fmt(r1)}: cumple AA.` } : { e: "mejora", t: "Texto principal", d: `Contraste ${fmt(r1)}. Subirlo a 4.5:1 lo hace legible para todo el mundo, también al sol.`, fix: "fg" });
+  items.push(r3 >= 4.5 ? { e: "ok", t: "Texto secundario", d: `Contraste ${fmt(r3)}: cumple AA.` } : { e: "mejora", t: "Texto secundario", d: `Contraste ${fmt(r3)}. Un tono un poco más marcado mantiene la jerarquía y gana lectura.`, fix: "mut" });
+  items.push(r2 >= 4.5 ? { e: "ok", t: "Texto de los botones", d: `Contraste ${fmt(r2)} entre el botón y su texto: cumple AA.` } : r2 >= 3 ? { e: "info", t: "Texto de los botones", d: `Contraste ${fmt(r2)}: válido para texto grande o en negrita. Para AA completo, ajusta el acento.`, fix: "acc" } : { e: "mejora", t: "Texto de los botones", d: `Contraste ${fmt(r2)}. Ajustar el acento hará que el botón principal se lea al instante.`, fix: "acc" });
+  items.push(r4 >= 3 ? { e: "ok", t: "Acento sobre el fondo", d: `Contraste ${fmt(r4)}: enlaces, iconos y etiquetas destacan bien.` } : { e: "info", t: "Acento sobre el fondo", d: `Contraste ${fmt(r4)}: el acento funciona como color de superficie; para textos pequeños en acento, conviene reforzarlo.`, fix: "acc2" });
+  const base = 16 * a.kTxt;
+  items.push(base >= 16 ? { e: "ok", t: "Tamaño de lectura", d: `Texto base de ${base.toFixed(0)} px: cómodo en móvil y escritorio.` } : { e: "mejora", t: "Tamaño de lectura", d: `Texto base de ${base.toFixed(1)} px. Con 16 px o más se lee sin esfuerzo.`, fix: "txt" });
+  const cuerpo = (a.body || (FUENTES[estado.tipografia] || [])[1] || "").toLowerCase();
+  if (/vt323|press start|mono/.test(cuerpo)) items.push({ e: "info", t: "Tipografía de texto", d: "La fuente de texto tiene mucha personalidad: brilla en titulares, etiquetas y datos. Para párrafos largos, combínala con una sans legible en Ajustes finos." });
+  else items.push({ e: "ok", t: "Tipografía de texto", d: "La fuente de texto está pensada para leer párrafos con comodidad." });
+  const intensos = estado.efecto.filter(x => ["efe-scanlines-crt", "efe-aberracion-cromatica"].includes(x)).length + (estado.transicion === "tra-corte-glitch" ? 1 : 0);
+  items.push(intensos ? { e: "info", t: "Movimiento", d: "Hay efectos con parpadeo o glitch: muy expresivos. La versión serena (prefers-reduced-motion) ya los suaviza para quien lo pida; mantenla en producción." } : { e: "ok", t: "Movimiento", d: "Movimiento expresivo y con versión serena automática para quien prefiere menos animación." });
+  const palabras = estado.contenido.titular.trim().split(/\s+/).length;
+  items.push(palabras <= 9 ? { e: "ok", t: "Titular", d: `${palabras} palabras: se entiende de un vistazo.` } : { e: "info", t: "Titular", d: `${palabras} palabras. Los titulares de hasta 8–9 palabras se recuerdan mejor; el resto puede ir en el texto de apoyo.` });
+  items.push(estado.dispositivo === "movil" ? { e: "ok", t: "Móvil", d: "Lo estás viendo en móvil: revisa que el botón principal quede a la vista sin desplazarte." } : { e: "info", t: "Móvil", d: "Mira cómo queda en móvil, donde llega la mayoría de visitas.", fix: "movil" });
+  return { items, ratios: { r1, r2, r3, r4 } };
+}
+function arreglar(tipo) {
+  const a = estado.ajustes, bg = colorActual("--bg");
+  if (tipo === "fg") a.fg = hex(reforzar(colorActual("--fg"), bg, 4.6));
+  if (tipo === "mut") a.mut = hex(reforzar(colorActual("--mut"), bg, 4.6));
+  if (tipo === "acc") { const acc = colorActual("--acc"); const dest = lum(bg) > .4 ? [0, 0, 0] : [255, 255, 255]; let c = acc; for (let t = 0; t <= 1; t += .04) { c = mezclar(acc, dest, t); if (contraste(bg, c) >= 4.5) break; } a.acc = hex(c); }
+  if (tipo === "acc2") a.acc = hex(reforzar(colorActual("--acc"), bg, 3.1));
+  if (tipo === "txt") a.kTxt = 1;
+  if (tipo === "movil") estado.dispositivo = "movil";
+  L.aplicar(); sincronizarAjustes(); pintarRevision(); L.toast("Ajustado. Puedes deshacerlo con Ctrl/⌘+Z");
+}
+function planMejoras() {
+  const prodId = $("#emp-producto").value, prod = POR_ID[prodId], pl = estado.contenido.plantilla || PROD_PLANTILLA[prodId] || "estudio";
+  return { prod, ux: UX[pl] || UX.estudio, momentos: prod?.brilla_en || [], potenciar: prod?.como_potenciarlo || [] };
+}
+function pintarRevision() {
+  const { items } = revision(), p = planMejoras();
+  const etiqueta = { ok: "✓ Bien", mejora: "↗ Mejorable", info: "◆ Idea" };
+  tabRev.innerHTML = `
+    <div class="grupo"><p class="paso">Accesibilidad y legibilidad (en vivo)</p>
+      ${items.map(i => `<div class="chequeo"><span class="estado ${i.e}">${etiqueta[i.e]}</span><div><b>${h(i.t)}</b><p>${h(i.d)}</p>${i.fix ? `<button class="btn" data-fix="${i.fix}">${i.fix === "movil" ? "Ver en móvil" : "Ajustar automáticamente"}</button>` : ""}</div></div>`).join("")}
+    </div>
+    <div class="grupo"><p class="paso">Más allá de lo visual · experiencia</p>
+      <p class="ayuda">Para ${h(p.prod ? p.prod.nombre.toLowerCase() : (PLANTILLAS[estado.contenido.plantilla]?.nombre || "tu proyecto").toLowerCase())}, estas piezas suelen marcar la diferencia:</p>
+      <ul class="plan-lista">${p.ux.map(x => `<li>${h(x)}</li>`).join("")}</ul>
+      ${p.momentos.length ? `<p class="ayuda"><b>Momentos clave a cuidar:</b> ${h(p.momentos.join(", "))}.</p>` : ""}
+      ${p.potenciar.length ? `<ul class="plan-lista">${p.potenciar.map(x => `<li>${h(x)}</li>`).join("")}</ul>` : ""}
+      <div class="fila"><button class="btn prim" data-abrir="exportar">Convertirlo en un plan de cambios</button></div>
+    </div>`;
+}
+tabRev.addEventListener("click", e => { const f = e.target.closest("[data-fix]"); if (f) return arreglar(f.dataset.fix); const b = e.target.closest("[data-abrir]"); if (b) abrirPestana(b.dataset.abrir, true); });
+
+/* =====================================================================
+ * 12. LLEVÁRTELO: plan, prompts, tokens y proyectos
+ * ===================================================================== */
+const tabExp = $("#tab-exportar");
+tabExp.insertAdjacentHTML("beforeend", `
+  <div class="grupo"><div class="tit">Plan de cambios</div>
+    <p class="ayuda">Un documento con la dirección visual, la experiencia, la accesibilidad y los siguientes pasos.</p>
+    <div class="fila"><button class="btn" data-exp="plan-copiar">Copiar plan</button><button class="btn" data-exp="plan-md">Descargar .md</button></div></div>
+  <div class="grupo"><div class="tit">Para tu asistente de IA</div>
+    <p class="ayuda">Pégalo en Claude Code, Cursor, Codex o tu IA favorita dentro de tu proyecto: aplicará los cambios en tu código.</p>
+    <div class="fila"><button class="btn prim" data-exp="ia-personalizar">Prompt para cambiar mi proyecto</button></div>
+    <div class="fila"><button class="btn" data-exp="ia-consejo">Prompt para el consejo completo</button></div></div>
+  <div class="grupo"><div class="tit">Tokens de diseño</div>
+    <div class="fila"><button class="btn" data-exp="tok-json">JSON (W3C)</button><button class="btn" data-exp="tok-tailwind">Tailwind</button></div></div>
+  <div class="grupo"><div class="tit">Tus proyectos</div>
+    <p class="ayuda">Se guardan en este navegador. Exporta el archivo para moverlos a otro equipo o compartirlos.</p>
+    <div class="fila"><input class="btn" id="pr-nombre" placeholder="Nombre del proyecto" style="cursor:text;text-align:left"><button class="btn prim" id="pr-guardar" style="flex:none;width:auto">Guardar</button></div>
+    <ul class="proyectos" id="pr-lista"></ul>
+    <div class="fila"><button class="btn" data-exp="pr-exportar">Exportar .json</button><label class="btn" style="cursor:pointer">Importar .json<input type="file" id="pr-importar" accept="application/json,.json" hidden></label></div></div>`);
+function tokens() {
+  const cs = getComputedStyle(L.marco), v = k => (L.marco.style.getPropertyValue(k) || cs.getPropertyValue(k)).trim();
+  return { fondo: hex(colorActual("--bg")), texto: hex(colorActual("--fg")), acento: hex(colorActual("--acc")), superficie: hex(colorActual("--sup")), secundario: hex(colorActual("--mut")),
+    display: v("--display"), body: v("--body"), peso: v("--peso-titular"), radio: v("--radio") || "0px", sombra: v("--sombra") || "none" };
+}
+function textoPlan() {
+  const t = tokens(), c = estado.contenido, p = planMejoras(), { items } = revision(), idea = $("#emp-idea").value.trim();
+  const fila = (k, id) => id ? `- **${k}:** ${nombre(id)} (\`${id}\`)` : "";
+  return `# Plan de cambios — ${c.marca}
+
+${idea ? `> ${idea}\n\n` : ""}Generado con el laboratorio del Consejo de Diseño. Tipo de proyecto: ${p.prod?.nombre || PLANTILLAS[c.plantilla]?.nombre || "sin especificar"}.
+
+## 1. Dirección visual
+${[fila("Estilo", estado.estilo), fila("Tipografía", estado.tipografia), (fila("Paleta", estado.color) + (estado.ajustes.bg || estado.ajustes.fg || estado.ajustes.acc ? " — personalizada con tus colores (ver tokens)" : "")), fila("Layout", estado.layout), fila("Animación de entrada", estado.movimiento), fila("Transición entre pantallas", estado.transicion)].filter(Boolean).join("\n")}
+- **Efectos:** ${estado.efecto.map(nombre).join(", ") || "ninguno"} · **Interacciones:** ${estado.interaccion.map(nombre).join(", ") || "ninguna"}
+${estado.sitio ? `- **Referencia de ambiente:** ${nombre(estado.sitio)} (solo su ADN visual; contenido siempre propio)\n` : ""}
+### Tokens
+| Token | Valor |
+|---|---|
+| Fondo | \`${t.fondo}\` |
+| Texto | \`${t.texto}\` |
+| Acento | \`${t.acento}\` |
+| Superficie | \`${t.superficie}\` |
+| Texto secundario | \`${t.secundario}\` |
+| Fuente de titulares | ${t.display} |
+| Fuente de texto | ${t.body} |
+| Radio | ${t.radio} |
+| Sombra | ${t.sombra} |
+
+## 2. Experiencia de uso
+${p.ux.map(x => `- [ ] ${x}`).join("\n")}
+${p.momentos.length ? `\n**Momentos clave:** ${p.momentos.join(", ")}.\n` : ""}${p.potenciar.map(x => `- [ ] ${x}`).join("\n")}
+
+## 3. Accesibilidad y legibilidad
+${items.map(i => `- ${i.e === "ok" ? "✓" : i.e === "mejora" ? "↗" : "◆"} **${i.t}:** ${i.d}`).join("\n")}
+- [ ] Navegación completa con teclado y foco visible
+- [ ] Textos alternativos en imágenes con información
+- [ ] Respetar \`prefers-reduced-motion\` con una versión serena de cada animación
+
+## 4. Contenido y voz
+- Titular: «${c.titular}»
+- Llamada a la acción principal: «${c.cta}»
+- Secciones: ${c.nav.join(" · ")}
+
+## 5. Siguientes pasos
+1. Aplicar los tokens en el tema o la hoja de estilos del proyecto.
+2. Rediseñar primero la pantalla principal y el momento clave; derivar el resto del sistema.
+3. Añadir el movimiento con su versión serena.
+4. Revisar en móvil y con teclado.
+`;
+}
+function promptPersonalizar() {
+  return `/personalizar Quiero cambiar mi proyecto actual siguiendo este plan. Analiza primero el código (tema, estilos, componentes y pantallas), muéstrame qué archivos vas a tocar y aplica los cambios por pasos, empezando por los tokens y la pantalla principal. Mantén mi contenido y mi funcionalidad.
+
+${textoPlan()}`;
+}
+function promptConsejo() {
+  const idea = $("#emp-idea").value.trim() || `${estado.contenido.marca}: ${estado.contenido.titular}`;
+  return `/disenar ${idea}
+
+Punto de partida elegido en el laboratorio: ${nombre(estado.estilo)}, paleta ${nombre(estado.color)}, tipografía ${nombre(estado.tipografia)}, layout ${nombre(estado.layout)}, animación ${nombre(estado.movimiento)} y transición ${nombre(estado.transicion)}.
+Que el consejo proponga esta dirección y otras 2–3 alternativas con voces distintas (al menos una inesperada), con su debate «Sí, y…», el movimiento especificado y un plan más allá de lo visual (experiencia, accesibilidad y contenido).`;
+}
+function descargar(nombreArchivo, texto, tipo = "text/plain") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([texto], { type: tipo + ";charset=utf-8" })); a.download = nombreArchivo; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
+const archivoBase = () => (estado.contenido.marca || "proyecto").toLowerCase().normalize("NFKD").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "") || "proyecto";
+tabExp.addEventListener("click", e => { const k = e.target.closest("[data-exp]")?.dataset.exp; if (!k) return; const t = tokens();
+  if (k === "plan-copiar") L.copiar(textoPlan(), "Plan copiado");
+  if (k === "plan-md") descargar(`plan-${archivoBase()}.md`, textoPlan(), "text/markdown");
+  if (k === "ia-personalizar") L.copiar(promptPersonalizar(), "Prompt copiado: pégalo en tu IA dentro de tu proyecto");
+  if (k === "ia-consejo") L.copiar(promptConsejo(), "Prompt del consejo copiado");
+  if (k === "tok-json") L.copiar(JSON.stringify({ color: { fondo: { $type: "color", $value: t.fondo }, texto: { $type: "color", $value: t.texto }, acento: { $type: "color", $value: t.acento }, superficie: { $type: "color", $value: t.superficie }, secundario: { $type: "color", $value: t.secundario } },
+    fuente: { display: { $type: "fontFamily", $value: t.display }, texto: { $type: "fontFamily", $value: t.body } }, radio: { base: { $type: "dimension", $value: t.radio } }, sombra: { base: { $type: "shadow", $value: t.sombra } } }, null, 2), "Tokens JSON copiados");
+  if (k === "tok-tailwind") L.copiar(`// tailwind.config.js — theme.extend\nmodule.exports = {\n  theme: {\n    extend: {\n      colors: { fondo: "${t.fondo}", texto: "${t.texto}", acento: "${t.acento}", superficie: "${t.superficie}", secundario: "${t.secundario}" },\n      fontFamily: { display: [${JSON.stringify(t.display)}], sans: [${JSON.stringify(t.body)}] },\n      borderRadius: { DEFAULT: "${t.radio}" },\n      boxShadow: { marca: ${JSON.stringify(t.sombra)} },\n    },\n  },\n};`, "Configuración de Tailwind copiada");
+  if (k === "pr-exportar") descargar(`${archivoBase()}.consejo.json`, JSON.stringify({ formato: "consejo-de-diseno/proyecto@1", fecha: new Date().toISOString(), estado: JSON.parse(foto()) }, null, 2), "application/json");
+});
+function pintarProyectos() {
+  const ps = leer("proyectos", []);
+  $("#pr-lista").innerHTML = ps.length ? ps.map((p, i) => `<li><span>${h(p.nombre)}</span><small>${new Date(p.fecha).toLocaleDateString()}</small><button class="btn" data-pr-cargar="${i}">Abrir</button><button class="btn" data-pr-borrar="${i}" aria-label="Borrar ${h(p.nombre)}">×</button></li>`).join("") : `<li><span class="ayuda">Aún no has guardado proyectos.</span></li>`;
+  if (!$("#pr-nombre").value) $("#pr-nombre").value = estado.contenido.marca || "";
+}
+$("#pr-guardar").addEventListener("click", () => { const n = $("#pr-nombre").value.trim() || estado.contenido.marca || "Proyecto";
+  const ps = leer("proyectos", []).filter(p => p.nombre !== n); ps.unshift({ nombre: n, fecha: Date.now(), estado: foto() });
+  if (!guardar("proyectos", ps.slice(0, 30))) { ps[0].estado = JSON.stringify({ ...JSON.parse(ps[0].estado), contenido: { ...estado.contenido, imagenes: [] } }); guardar("proyectos", ps.slice(0, 30)); L.toast("Guardado sin fotos (no caben en el navegador); exporta el .json para conservarlas"); }
+  else L.toast("Proyecto guardado"); pintarProyectos(); });
+$("#pr-lista").addEventListener("click", e => { const ps = leer("proyectos", []);
+  const c = e.target.closest("[data-pr-cargar]"); if (c) { restaurar(ps[+c.dataset.prCargar].estado, true); L.toast("Proyecto abierto"); return; }
+  const b = e.target.closest("[data-pr-borrar]"); if (b && confirm(`¿Borrar «${ps[+b.dataset.prBorrar].nombre}» de este navegador?`)) { ps.splice(+b.dataset.prBorrar, 1); guardar("proyectos", ps); pintarProyectos(); } });
+$("#pr-importar").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (!j.estado) throw 0; restaurar(JSON.stringify(j.estado), true); L.toast("Proyecto importado"); } catch { L.toast("Ese archivo no es un proyecto del laboratorio"); }
+  e.target.value = ""; });
+
+/* =====================================================================
+ * 13. Arranque
+ * ===================================================================== */
+function sincronizarTodo() { sincronizarContenido(); sincronizarAjustes(); if (!$("#tab-revisar").hidden) pintarRevision(); }
+const q = new URLSearchParams(L.urlInicial);
+aplicarPrefs();
+abrirPestana(q.get("tab") || (L.urlInicial.length > 1 && prefs.visto ? "diseno" : "empezar"));
+prefs.visto = true; guardar("prefs", prefs);
+sincronizarTodo(); botonesHist();
+if (q.get("plantilla") && PLANTILLAS[q.get("plantilla")]) { usarPlantilla(q.get("plantilla"), { forzar: true }); refrescar(true); sincronizarContenido(); }
+})();

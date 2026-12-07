@@ -1,7 +1,16 @@
 {
   "name": "consejo-de-diseno",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Consejo de agentes diseñadores con estilos artísticos distintos que proponen y debaten diseños de autor (dirección de arte, animaciones y transiciones) para cualquier web, app o software, respaldados por una base de conocimiento de diseño buscable.",
-  "keywords": ["design", "diseño", "ui", "ux", "animation", "motion", "art-direction", "agents"],
+  "keywords": [
+    "design",
+    "diseño",
+    "ui",
+    "ux",
+    "animation",
+    "motion",
+    "art-direction",
+    "agents"
+  ],
   "license": "MIT"
 }

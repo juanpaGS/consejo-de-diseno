@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Anton&family=Archivo:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Sans:wght@400;600&family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;600;800&family=JetBrains+Mono:wght@400;700&family=Josefin+Sans:wght@300;600&family=Jost:wght@400;700&family=Manrope:wght@400;700&family=Nunito:wght@400;800&family=Poiret+One&family=Press+Start+2P&family=Space+Grotesk:wght@400;700&family=Unbounded:wght@400;800&family=VT323&display=swap" rel="stylesheet">
 <style>
 /* ============ Interfaz del laboratorio ============ */
-:root { --ui-bg:#0f0e0d; --ui-fg:#ece6da; --ui-mut:#8d867a; --ui-line:#2a2723; --ui-acc:#ff3d00; --ui-mono:"JetBrains Mono",ui-monospace,monospace; }
+:root { --ui-bg:#0f0e0d; --ui-fg:#ece6da; --ui-mut:#8d867a; --ui-line:#2a2723; --ui-acc:#ff3d00; --ui-campo:#1a1816; --ui-texto2:#b9b1a4; --ui-mono:"JetBrains Mono",ui-monospace,monospace; }
 * { box-sizing:border-box; }
 html,body { margin:0; height:100%; }
 body { background:var(--ui-bg); color:var(--ui-fg); font:14px/1.45 "Space Grotesk",system-ui,sans-serif; display:grid; grid-template-columns:clamp(250px, 30vw, 360px) minmax(0, 1fr); overflow:hidden; }
@@ -22,9 +22,9 @@ body { background:var(--ui-bg); color:var(--ui-fg); font:14px/1.45 "Space Grotes
 .grupo > label, .grupo > .tit { display:flex; justify-content:space-between; align-items:baseline; font:600 11px var(--ui-mono); text-transform:uppercase; letter-spacing:.1em; color:var(--ui-mut); margin-bottom:8px; }
 .grupo a.ficha { color:var(--ui-mut); text-decoration:none; font-weight:400; }
 .grupo a.ficha:hover { color:var(--ui-acc); }
-select, .btn { width:100%; background:#1a1816; color:var(--ui-fg); border:1px solid var(--ui-line); padding:9px 10px; font:13px "Space Grotesk",sans-serif; border-radius:0; }
+select, .btn { width:100%; background:var(--ui-campo); color:var(--ui-fg); border:1px solid var(--ui-line); padding:9px 10px; font:13px "Space Grotesk",sans-serif; border-radius:0; }
 select:focus-visible, .btn:focus-visible, .chipx:focus-visible, .muestra:focus-visible { outline:2px solid var(--ui-acc); outline-offset:1px; }
-.desc { font-size:12.5px; color:#b9b1a4; margin:8px 0 0; min-height:1em; }
+.desc { font-size:12.5px; color:var(--ui-texto2); margin:8px 0 0; min-height:1em; }
 .muestras { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; }
 .muestra { aspect-ratio:1; border:1px solid var(--ui-line); cursor:pointer; padding:0; position:relative; overflow:hidden; }
 .muestra i { position:absolute; inset:auto 0 0 0; height:38%; }
@@ -35,7 +35,7 @@ select:focus-visible, .btn:focus-visible, .chipx:focus-visible, .muestra:focus-v
 .fila { display:flex; gap:6px; margin-top:8px; }
 .fila .btn { cursor:pointer; text-align:center; }
 .btn.prim { background:var(--ui-acc); border-color:var(--ui-acc); color:#fff; }
-.sitio-info { font-size:12.5px; color:#c9c1b4; margin-top:10px; display:none; }
+.sitio-info { font-size:12.5px; color:var(--ui-texto2); margin-top:10px; display:none; }
 .sitio-info b { color:var(--ui-fg); }
 .sitio-info ul { padding-left:16px; margin:6px 0; }
 .aviso { font-size:11px; color:var(--ui-mut); border-left:2px solid var(--ui-acc); padding-left:8px; margin-top:8px; }
@@ -44,7 +44,7 @@ select:focus-visible, .btn:focus-visible, .chipx:focus-visible, .muestra:focus-v
 #vista { height:100vh; padding:18px; display:flex; flex-direction:column; gap:10px; min-width:0; }
 .barra { display:flex; align-items:center; gap:10px; font:11px var(--ui-mono); color:var(--ui-mut); }
 .barra .pts { display:flex; gap:6px; } .barra .pts i { width:10px; height:10px; border-radius:50%; background:#3a3631; display:block; }
-.barra .url { flex:1; background:#1a1816; border:1px solid var(--ui-line); padding:5px 10px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.barra .url { flex:1; background:var(--ui-campo); border:1px solid var(--ui-line); padding:5px 10px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 @media (max-width:900px) {
   #panel { padding:16px 14px 60px; }
   #panel h1 { font-size:28px; }
@@ -58,14 +58,21 @@ select:focus-visible, .btn:focus-visible, .chipx:focus-visible, .muestra:focus-v
   #vista { flex:none; height:85vh; }
 }
 
+/* Vista por dispositivo y referencia superpuesta */
+#vista[data-disp="tablet"] #marco { width:min(820px, 100%); align-self:center; }
+#vista[data-disp="movil"] #marco { width:min(390px, 100%); align-self:center; border-radius:28px; border-width:8px; border-color:#2a2723; }
+#ref-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; z-index:60; pointer-events:none; display:none; opacity:.5; }
+#ref-img.ver { display:block; }
+
 /* ============ Web de demostración ============ */
 #marco {
+  transition:width .45s cubic-bezier(.77,0,.175,1), border-radius .45s;
   --bg:#f4f4f2; --fg:#111; --acc:#3b2bff; --sup:#fff; --mut:#5c5c5c; --linea:color-mix(in srgb, var(--fg) 18%, transparent);
   --display:"Instrument Serif",serif; --body:"Space Grotesk",sans-serif;
   --radio:0px; --borde:1px solid var(--linea); --sombra:none; --tt-titular:none; --peso-titular:400; --tracking-titular:-.02em;
   position:relative; flex:1; overflow:hidden; background:var(--bg); color:var(--fg); border:1px solid var(--ui-line); isolation:isolate; min-height:420px;
 }
-#escenario { position:absolute; inset:0; overflow:auto; font:16px/1.55 var(--body); scroll-behavior:smooth; container-type:inline-size; }
+#escenario { position:absolute; inset:0; overflow:auto; font:calc(16px * var(--k-txt,1))/1.55 var(--body); scroll-behavior:smooth; container-type:inline-size; }
 #escenario * { box-sizing:border-box; }
 .d-nav { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:24px; padding:18px 4cqi; background:color-mix(in srgb, var(--bg) 88%, transparent); border-bottom:var(--borde); }
 .d-logo { font:var(--peso-titular) 24px/1 var(--display); letter-spacing:var(--tracking-titular); margin-right:auto; text-transform:var(--tt-titular); }
@@ -73,15 +80,15 @@ select:focus-visible, .btn:focus-visible, .chipx:focus-visible, .muestra:focus-v
 .d-nav a[aria-current="page"] { color:var(--acc); }
 .d-tema { display:none; background:none; border:var(--borde); color:inherit; border-radius:999px; width:32px; height:32px; cursor:pointer; }
 .ix-int-transicion-tema .d-tema { display:block; }
-.pagina { padding:0 4cqi 8cqi; }
-.titular { font:var(--peso-titular) clamp(44px, 9cqi, 150px)/.92 var(--display); letter-spacing:var(--tracking-titular); text-transform:var(--tt-titular); margin:0 0 .3em; }
+.pagina { padding:0 calc(4cqi * var(--dens,1)) calc(8cqi * var(--dens,1)); }
+.titular { font:var(--peso-titular) calc(clamp(44px, 9cqi, 150px) * var(--k-tit,1))/.92 var(--display); letter-spacing:var(--tracking-titular); text-transform:var(--tt-titular); margin:0 0 .3em; }
 .etq { font:600 11px var(--body); text-transform:uppercase; letter-spacing:.14em; color:var(--acc); display:inline-block; margin-bottom:14px; }
-.bajada { font-size:clamp(16px, 1.6cqi, 21px); max-width:46ch; color:var(--mut); }
+.bajada { font-size:calc(clamp(16px, 1.6cqi, 21px) * var(--k-txt,1)); max-width:46ch; color:var(--mut); }
 .acciones { display:flex; gap:12px; align-items:center; margin-top:24px; flex-wrap:wrap; }
 .cta { background:var(--acc); color:var(--bg); border:var(--borde); border-color:var(--acc); padding:14px 22px; font:600 15px var(--body); border-radius:var(--radio); box-shadow:var(--sombra); cursor:pointer; transition:transform .2s, box-shadow .2s; }
 .like { background:var(--sup); color:var(--fg); border:var(--borde); padding:13px 16px; border-radius:var(--radio); cursor:pointer; font:15px var(--body); position:relative; }
 .like.on { color:var(--acc); }
-.hero { display:grid; grid-template-columns:repeat(12,1fr); gap:2cqi; align-items:end; padding:6cqi 0 5cqi; position:relative; }
+.hero { display:grid; grid-template-columns:repeat(12,1fr); gap:2cqi; align-items:end; padding:calc(6cqi * var(--dens,1)) 0 calc(5cqi * var(--dens,1)); position:relative; }
 .hero-texto { grid-column:1 / span 7; position:relative; z-index:2; }
 .hero-arte { grid-column:8 / span 5; }
 .cifras { display:grid; grid-template-columns:repeat(3,1fr); border-top:var(--borde); border-bottom:var(--borde); margin:2cqi 0 6cqi; }
@@ -89,7 +96,7 @@ select:focus-visible, .btn:focus-visible, .chipx:focus-visible, .muestra:focus-v
 .cifras b { display:block; font:var(--peso-titular) clamp(36px,5cqi,72px)/1 var(--display); font-variant-numeric:tabular-nums; }
 .cifras small { color:var(--mut); text-transform:uppercase; letter-spacing:.1em; font-size:11px; }
 h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-transform:var(--tt-titular); letter-spacing:var(--tracking-titular); margin:0 0 24px; }
-.tarjetas { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:2cqi; }
+.tarjetas { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:calc(2cqi * var(--dens,1)); }
 .tarjeta { cursor:pointer; background:var(--sup); border:var(--borde); border-radius:var(--radio); box-shadow:var(--sombra); overflow:hidden; transition:transform .3s, box-shadow .3s; transform-style:preserve-3d; }
 .tarjeta h3 { font:var(--peso-titular) 22px/1.1 var(--display); margin:14px 16px 4px; text-transform:var(--tt-titular); }
 .tarjeta p { margin:0 16px 16px; font-size:13px; color:var(--mut); }
@@ -111,6 +118,9 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
 .arte { position:relative; aspect-ratio:4/5; background:color-mix(in srgb, var(--acc) 12%, var(--sup)); overflow:hidden; border-radius:inherit; }
 .hero-arte .arte { border-radius:var(--radio); box-shadow:var(--sombra); border:var(--borde); }
 .arte i { position:absolute; display:block; }
+.arte.foto { background:var(--sup); }
+.arte.foto img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.hero-arte .arte.foto { aspect-ratio:4/5; }
 .a1 i:nth-child(1){ width:62%; aspect-ratio:1; border-radius:50%; background:var(--acc); left:19%; top:16%; }
 .a1 i:nth-child(2){ width:100%; height:30%; bottom:0; background:var(--fg); }
 .a1 i:nth-child(3){ width:30%; height:3%; left:35%; top:62%; background:var(--bg); }
@@ -129,14 +139,14 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
 
 /* ---------- Layouts ---------- */
 [data-layout="lay-tipografico-gigante"] .hero { display:block; }
-[data-layout="lay-tipografico-gigante"] .titular { font-size:clamp(60px, 17cqi, 280px); line-height:.82; }
+[data-layout="lay-tipografico-gigante"] .titular { font-size:calc(clamp(60px, 17cqi, 280px) * var(--k-tit,1)); line-height:.82; }
 [data-layout="lay-tipografico-gigante"] .hero-arte { width:30%; position:absolute; right:0; bottom:-4cqi; z-index:1; mix-blend-mode:multiply; }
 [data-layout="lay-split-screen"] .hero { grid-template-columns:1fr 1fr; min-height:70cqh; padding:0; margin:0 -4cqi; align-items:stretch; }
 [data-layout="lay-split-screen"] .hero-texto { grid-column:auto; padding:6cqi 4cqi; align-self:center; }
 [data-layout="lay-split-screen"] .hero-arte { grid-column:auto; } [data-layout="lay-split-screen"] .hero-arte .arte { height:100%; aspect-ratio:auto; border:0; border-radius:0; }
 [data-layout="lay-museo-aire"] .pagina { max-width:880px; margin:0 auto; }
 [data-layout="lay-museo-aire"] .hero { display:block; text-align:center; padding:14cqi 0 10cqi; }
-[data-layout="lay-museo-aire"] .titular { font-size:clamp(34px,5cqi,64px); }
+[data-layout="lay-museo-aire"] .titular { font-size:calc(clamp(34px,5cqi,64px) * var(--k-tit,1)); }
 [data-layout="lay-museo-aire"] .bajada { margin:0 auto; }
 [data-layout="lay-museo-aire"] .acciones { justify-content:center; }
 [data-layout="lay-museo-aire"] .hero-arte { width:min(320px,60%); margin:8cqi auto 0; }
@@ -188,7 +198,7 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
 [data-estilo="est-neo-brutalismo"] .cta:hover, [data-estilo="est-neo-brutalismo"] .tarjeta:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 #000; }
 [data-estilo="est-neo-brutalismo"] .cta:active { transform:translate(4px,4px); box-shadow:0 0 0 #000; }
 [data-estilo="est-minimalismo-ma"] { --borde:0 solid transparent; --peso-titular:300; --tracking-titular:0; }
-[data-estilo="est-minimalismo-ma"] .titular { font-size:clamp(32px,5cqi,72px); }
+[data-estilo="est-minimalismo-ma"] .titular { font-size:calc(clamp(32px,5cqi,72px) * var(--k-tit,1)); }
 [data-estilo="est-minimalismo-ma"] .pagina { padding-top:4cqi; } [data-estilo="est-minimalismo-ma"] .cta { background:none; color:var(--fg); border:0; border-bottom:1px solid var(--fg); padding:6px 0; }
 [data-estilo="est-lujo-haute-couture"] { --borde:1px solid color-mix(in srgb, var(--acc) 45%, transparent); --tracking-titular:-.01em; }
 [data-estilo="est-lujo-haute-couture"] .d-nav { justify-content:center; } [data-estilo="est-lujo-haute-couture"] .d-nav a { text-transform:uppercase; letter-spacing:.3em; font-size:11px; }
@@ -280,9 +290,39 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
 </style>
 </head>
 <body>
+<a class="saltar" href="#marco">Saltar a la vista previa</a>
 <aside id="panel" aria-label="Controles del laboratorio">
-  <h1>Laboratorio <em>en vivo</em></h1>
-  <p class="sub">Combina cualquier pieza del atlas sobre una web de demostración con contenido ficticio. Todo lo que ves está en la base de conocimiento.</p>
+  <div class="cabecera">
+    <h1>Laboratorio <em>en vivo</em></h1>
+    <div class="herr" role="toolbar" aria-label="Herramientas">
+      <button class="ico" id="btn-deshacer" title="Deshacer (Ctrl/⌘+Z)" aria-label="Deshacer">↶</button>
+      <button class="ico" id="btn-rehacer" title="Rehacer (Ctrl/⌘+Mayús+Z)" aria-label="Rehacer">↷</button>
+      <button class="ico" id="btn-ui-menos" title="Texto del panel más pequeño" aria-label="Texto del panel más pequeño">A−</button>
+      <button class="ico" id="btn-ui-mas" title="Texto del panel más grande" aria-label="Texto del panel más grande">A+</button>
+      <button class="ico" id="btn-ui-tema" title="Panel claro u oscuro" aria-label="Alternar panel claro u oscuro">◐</button>
+      <button class="ico" id="btn-ayuda" title="Ayuda y atajos (?)" aria-label="Ayuda y atajos">?</button>
+    </div>
+  </div>
+  <div class="modo" role="radiogroup" aria-label="Nivel de la interfaz">
+    <button role="radio" data-modo="guiado" aria-checked="true">Guiado <small>para empezar</small></button>
+    <button role="radio" data-modo="pro" aria-checked="false">Profesional <small>todo el control</small></button>
+  </div>
+  <div class="pestanas" role="tablist" aria-label="Secciones del laboratorio">
+    <button role="tab" id="t-empezar" aria-controls="tab-empezar" aria-selected="true">① Empezar</button>
+    <button role="tab" id="t-importar" aria-controls="tab-importar" aria-selected="false">② Importar</button>
+    <button role="tab" id="t-contenido" aria-controls="tab-contenido" aria-selected="false">③ Contenido</button>
+    <button role="tab" id="t-diseno" aria-controls="tab-diseno" aria-selected="false">④ Diseño</button>
+    <button role="tab" id="t-ajustes" aria-controls="tab-ajustes" aria-selected="false" class="solo-pro">⑤ Ajustes finos</button>
+    <button role="tab" id="t-revisar" aria-controls="tab-revisar" aria-selected="false">⑥ Revisar</button>
+    <button role="tab" id="t-exportar" aria-controls="tab-exportar" aria-selected="false">⑦ Llevártelo</button>
+  </div>
+  <section class="pestana" id="tab-empezar" role="tabpanel" aria-labelledby="t-empezar"></section>
+  <section class="pestana" id="tab-importar" role="tabpanel" aria-labelledby="t-importar" hidden></section>
+  <section class="pestana" id="tab-contenido" role="tabpanel" aria-labelledby="t-contenido" hidden></section>
+  <section class="pestana" id="tab-ajustes" role="tabpanel" aria-labelledby="t-ajustes" hidden></section>
+  <section class="pestana" id="tab-revisar" role="tabpanel" aria-labelledby="t-revisar" hidden></section>
+  <section class="pestana" id="tab-diseno" role="tabpanel" aria-labelledby="t-diseno" hidden>
+  <p class="sub">Combina cualquier pieza del atlas sobre la vista previa. Cada elección enlaza con su ficha en el atlas.</p>
 
   <div class="grupo">
     <label for="sel-sitio">ADN de webs famosas <a class="ficha" id="lnk-sitio" target="_blank" rel="noopener"></a></label>
@@ -294,21 +334,33 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
   <div class="grupo"><label for="sel-tipografia">Tipografía <a class="ficha" data-ficha="tipografia">ficha ↗</a></label><select id="sel-tipografia" data-grupo="tipografia"></select><p class="desc" data-desc="tipografia"></p></div>
   <div class="grupo"><div class="tit">Paleta <a class="ficha" data-ficha="color">ficha ↗</a></div><div class="muestras" id="muestras" role="group" aria-label="Paletas"></div><p class="desc" data-desc="color"></p></div>
   <div class="grupo"><label for="sel-layout">Layout <a class="ficha" data-ficha="layout">ficha ↗</a></label><select id="sel-layout" data-grupo="layout"></select><p class="desc" data-desc="layout"></p></div>
-  <div class="grupo"><label for="sel-movimiento">Animación de entrada <a class="ficha" data-ficha="movimiento">ficha ↗</a></label><select id="sel-movimiento" data-grupo="movimiento"></select>
+  <div class="grupo solo-pro"><label for="sel-movimiento">Animación de entrada <a class="ficha" data-ficha="movimiento">ficha ↗</a></label><select id="sel-movimiento" data-grupo="movimiento"></select>
     <div class="fila"><button class="btn" id="btn-reproducir">▶ Reproducir</button></div><p class="desc" data-desc="movimiento"></p></div>
-  <div class="grupo"><label for="sel-transicion">Transición de escena <a class="ficha" data-ficha="transicion">ficha ↗</a></label><select id="sel-transicion" data-grupo="transicion"></select>
+  <div class="grupo solo-pro"><label for="sel-transicion">Transición de escena <a class="ficha" data-ficha="transicion">ficha ↗</a></label><select id="sel-transicion" data-grupo="transicion"></select>
     <div class="fila"><button class="btn" data-ir="inicio">Inicio</button><button class="btn" data-ir="obra">Obra</button><button class="btn" data-ir="estudio">Estudio</button></div><p class="desc" data-desc="transicion"></p></div>
-  <div class="grupo"><div class="tit">Efectos</div><div class="chips" id="chips-efecto" role="group" aria-label="Efectos"></div></div>
-  <div class="grupo"><div class="tit">Interacciones</div><div class="chips" id="chips-interaccion" role="group" aria-label="Interacciones"></div></div>
+  <div class="grupo solo-pro"><div class="tit">Efectos</div><div class="chips" id="chips-efecto" role="group" aria-label="Efectos"></div></div>
+  <div class="grupo solo-pro"><div class="tit">Interacciones</div><div class="chips" id="chips-interaccion" role="group" aria-label="Interacciones"></div></div>
   <div class="grupo"><div class="tit">Versión serena</div><div class="chips"><button class="chipx" id="btn-serena" aria-pressed="false">prefers-reduced-motion</button></div><p class="desc">La misma experiencia con movimiento mínimo, para quien lo prefiera.</p></div>
   <div class="grupo">
-    <div class="fila"><button class="btn prim" id="btn-prompt">Copiar prompt</button><button class="btn" id="btn-tokens">Copiar tokens CSS</button></div>
-    <div class="fila"><button class="btn" id="btn-enlace">Copiar enlace</button><button class="btn" id="btn-azar">Al azar</button></div>
+    <div class="fila"><button class="btn" id="btn-azar">🎲 Sorpréndeme</button><button class="btn" id="btn-enlace">Copiar enlace</button></div>
   </div>
+  </section>
+  <section class="pestana" id="tab-exportar" role="tabpanel" aria-labelledby="t-exportar" hidden>
+    <div class="grupo"><div class="tit">Rápido</div>
+      <div class="fila"><button class="btn prim" id="btn-prompt">Copiar prompt</button><button class="btn" id="btn-tokens">Copiar tokens CSS</button></div>
+    </div>
+  </section>
 </aside>
 
 <section id="vista">
-  <div class="barra"><div class="pts"><i></i><i></i><i></i></div><div class="url" id="url-demo">nimbo.estudio/inicio</div></div>
+  <div class="barra"><div class="pts"><i></i><i></i><i></i></div><div class="url" id="url-demo">nimbo.estudio/inicio</div>
+    <div class="disp" role="radiogroup" aria-label="Dispositivo de la vista previa">
+      <button role="radio" data-disp="escritorio" aria-checked="true" title="Escritorio">▭ <span>Escritorio</span></button>
+      <button role="radio" data-disp="tablet" aria-checked="false" title="Tablet">▯ <span>Tablet</span></button>
+      <button role="radio" data-disp="movil" aria-checked="false" title="Móvil">▮ <span>Móvil</span></button>
+    </div>
+    <label class="ref-ctl" id="ref-ctl" hidden title="Superponer tu referencia sobre la vista previa">Referencia <input type="range" id="ref-op" min="0" max="100" value="0" aria-label="Opacidad de la referencia"></label>
+  </div>
   <div id="marco">
     <div class="auroras" aria-hidden="true"><i></i><i></i><i></i></div>
     <div id="escenario"></div>
@@ -317,10 +369,14 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
     <div class="velo"></div>
     <div class="cursor"></div>
     <div class="flotante"><div class="arte a1"><i></i><i></i><i></i></div></div>
+    <img id="ref-img" alt="">
   </div>
 </section>
-<div id="toast" role="status"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="ayuda" aria-labelledby="ayuda-tit"></dialog>
+<dialog id="copia" aria-label="Texto para copiar"></dialog>
 
+<link rel="stylesheet" href="asistente.css?v=6">
 <script src="../explorador/datos.js"></script>
 <script>
 (() => {
@@ -378,60 +434,78 @@ const KITS = {
   "est-art-deco": ["tip-art-deco","col-lujo-negro-oro-marfil","lay-museo-aire","mov-mask-reveal","tra-pantalla-dividida",["efe-grano-ruido"],[]],
 };
 
-const estado = { estilo:"est-editorial-revista", tipografia:"", color:"", layout:"", movimiento:"", transicion:"", efecto:[], interaccion:[], sitio:"", pagina:"inicio", pieza:0, oscuro:false, serena:false };
+// ---------- Contenido de la vista previa (editable desde la pestaña Contenido) ----------
+const CONTENIDO_BASE = {
+  plantilla: "estudio", marca: "Nimbo", dominio: "nimbo.estudio", nav: ["Inicio", "Obra", "Estudio"],
+  etiqueta: "Colección 2027 · Objetos", titular: "Objetos que respiran",
+  bajada: "Piezas de cerámica, luz y textil hechas a mano en series pequeñas. Diseño lento para casas que se viven, pensadas para durar más que una temporada.",
+  cta: "Explorar colección", cifras: [["120", "piezas únicas"], ["14", "países"], ["8", "años de taller"]],
+  cinta: "Hecho a mano ✦ Series pequeñas ✦ Envíos al mundo ✦ Materiales nobles", seccion: "Destacados",
+  items: [["Luna de barro", "Cerámica", "2027"], ["Arco quieto", "Lámpara de lino", "2026"], ["Ritmo", "Textil tejido", "2027"],
+          ["Cumbre", "Escultura de roble", "2025"], ["Niebla", "Vidrio soplado", "2026"], ["Refugio", "Silla de fresno", "2027"]],
+  p2: { etiqueta: "Archivo", bajada: "Cada pieza nace de un material y de un gesto. Pasa el cursor por el índice o abre una pieza." },
+  p3: { etiqueta: "El taller", parrafos: ["Somos un taller de cuatro personas entre la montaña y el mar. Trabajamos despacio: el barro necesita días, el lino necesita sol y la madera necesita paciencia.", "Diseñamos objetos que se vuelven más bellos con el uso. Cada serie es pequeña y numerada, y cada pieza lleva la huella de quien la hizo.", "Colaboramos con estudios de arquitectura, hoteles y casas que entienden que un objeto también puede contar una historia."],
+        cita: "“Un objeto bien hecho es una conversación que dura años.”", cta: "Escríbenos" },
+  detalle: "Serie de 12 unidades. Cada una es ligeramente distinta: el material decide la forma final y el taller la acompaña.",
+  ctaDetalle: "Reservar pieza", pie: "estudio ficticio de demostración", imagenes: [],
+};
+const AJUSTES_BASE = { bg: "", fg: "", acc: "", sup: "", mut: "", radio: null, kTit: 1, kTxt: 1, dens: 1, sombra: "", borde: null, display: "", body: "" };
+const estado = { estilo:"est-editorial-revista", tipografia:"", color:"", layout:"", movimiento:"", transicion:"", efecto:[], interaccion:[], sitio:"", pagina:"inicio", pieza:0, oscuro:false, serena:false,
+  contenido: structuredClone(CONTENIDO_BASE), ajustes: { ...AJUSTES_BASE }, dispositivo: "escritorio" };
 const nombre = id => POR_ID[id]?.nombre || id;
 const serena = () => estado.serena || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esperar = ms => new Promise(r => setTimeout(r, ms));
-function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("ver"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("ver"), 1800); }
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("ver"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("ver"), 2200); }
+const h = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slug = t => String(t).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "inicio";
 
-// ---------- Contenido ficticio de la demo ----------
-const PIEZAS = [
-  ["Luna de barro", "Cerámica", "2027"], ["Arco quieto", "Lámpara de lino", "2026"], ["Ritmo", "Textil tejido", "2027"],
-  ["Cumbre", "Escultura de roble", "2025"], ["Niebla", "Vidrio soplado", "2026"], ["Refugio", "Silla de fresno", "2027"],
-];
-const arte = i => `<div class="arte a${(i % 6) + 1}"><i></i><i></i><i></i></div>`;
-const tarjeta = (p, i) => `<article class="tarjeta" data-pieza="${i}" tabindex="0">${arte(i)}<h3>${p[0]}</h3><p>${p[1]} · ${p[2]}</p></article>`;
+const C = () => estado.contenido;
+const arte = i => { const imgs = C().imagenes; return imgs.length ? `<div class="arte foto"><img src="${imgs[i % imgs.length]}" alt=""></div>` : `<div class="arte a${(i % 6) + 1}"><i></i><i></i><i></i></div>`; };
+const tarjeta = (p, i) => `<article class="tarjeta" data-pieza="${i}" tabindex="0">${arte(i)}<h3>${h(p[0])}</h3><p>${h(p[1])}${p[2] ? " · " + h(p[2]) : ""}</p></article>`;
+const numero = v => { const n = parseFloat(String(v).replace(/[^\d.,-]/g, "").replace(",", ".")); return Number.isFinite(n) && /^\D*[\d.,]+\D*$/.test(String(v)) ? n : null; };
 const PAGINAS = {
-  inicio: () => `
+  inicio: () => { const c = C(); return `
     <section class="hero">
       <div class="hero-texto">
-        <span class="etq anim">Colección 2027 · Objetos</span>
-        <h1 class="titular">Objetos que respiran</h1>
-        <p class="bajada anim">Piezas de cerámica, luz y textil hechas a mano en series pequeñas. Diseño lento para casas que se viven, pensadas para durar más que una temporada.</p>
-        <div class="acciones anim"><button class="cta" data-ir="obra">Explorar colección</button><button class="like" aria-label="Me gusta">♥ <span>128</span></button></div>
+        <span class="etq anim">${h(c.etiqueta)}</span>
+        <h1 class="titular">${h(c.titular)}</h1>
+        <p class="bajada anim">${h(c.bajada)}</p>
+        <div class="acciones anim"><button class="cta" data-ir="obra">${h(c.cta)}</button><button class="like" aria-label="Me gusta">♥ <span>128</span></button></div>
       </div>
       <div class="hero-arte anim" data-par=".12">${arte(0)}</div>
     </section>
-    <section class="cifras anim"><div><b data-n="120">120</b><small>piezas únicas</small></div><div><b data-n="14">14</b><small>países</small></div><div><b data-n="8">8</b><small>años de taller</small></div></section>
-    <div class="marquee" aria-hidden="true"><div>Hecho a mano ✦ Series pequeñas ✦ Envíos al mundo ✦ Materiales nobles ✦&nbsp;</div><div>Hecho a mano ✦ Series pequeñas ✦ Envíos al mundo ✦ Materiales nobles ✦&nbsp;</div></div>
-    <h2 class="sec anim">Destacados</h2>
-    <div class="tarjetas">${PIEZAS.slice(0, 4).map(tarjeta).join("")}</div>`,
-  obra: () => `
-    <section class="hero" style="display:block"><span class="etq anim">Archivo</span><h1 class="titular">Obra</h1><p class="bajada anim">Cada pieza nace de un material y de un gesto. Pasa el cursor por el índice o abre una pieza.</p></section>
-    <ul class="indice anim">${PIEZAS.map((p, i) => `<li data-pieza="${i}">${p[0]}<small>${p[1]}</small><small>${p[2]}</small></li>`).join("")}</ul>
-    <div class="tarjetas">${PIEZAS.map(tarjeta).join("")}</div>`,
-  estudio: () => `
-    <section class="hero" style="display:block"><span class="etq anim">El taller</span><h1 class="titular">Estudio</h1></section>
-    <div class="columnas anim"><p>Somos un taller de cuatro personas entre la montaña y el mar. Trabajamos despacio: el barro necesita días, el lino necesita sol y la madera necesita paciencia.</p><p>Diseñamos objetos que se vuelven más bellos con el uso. Cada serie es pequeña y numerada, y cada pieza lleva la huella de quien la hizo.</p><p>Colaboramos con estudios de arquitectura, hoteles y casas que entienden que un objeto también puede contar una historia.</p></div>
-    <blockquote class="cita anim">“Un objeto bien hecho es una conversación que dura años.”</blockquote>
-    <div class="acciones anim"><button class="cta">Escríbenos</button></div>`,
-  pieza: () => { const i = estado.pieza, p = PIEZAS[i]; return `
-    <button class="volver" data-ir="obra">← Volver a obra</button>
+    <section class="cifras anim">${c.cifras.map(([n, t]) => `<div><b ${numero(n) != null ? `data-n="${numero(n)}" data-txt="${h(n)}"` : ""}>${h(n)}</b><small>${h(t)}</small></div>`).join("")}</section>
+    <div class="marquee" aria-hidden="true"><div>${h(c.cinta)} ✦&nbsp;</div><div>${h(c.cinta)} ✦&nbsp;</div></div>
+    <h2 class="sec anim">${h(c.seccion)}</h2>
+    <div class="tarjetas">${c.items.slice(0, 4).map(tarjeta).join("")}</div>`; },
+  obra: () => { const c = C(); return `
+    <section class="hero" style="display:block"><span class="etq anim">${h(c.p2.etiqueta)}</span><h1 class="titular">${h(c.nav[1])}</h1><p class="bajada anim">${h(c.p2.bajada)}</p></section>
+    <ul class="indice anim">${c.items.map((p, i) => `<li data-pieza="${i}" tabindex="0">${h(p[0])}<small>${h(p[1])}</small><small>${h(p[2])}</small></li>`).join("")}</ul>
+    <div class="tarjetas">${c.items.map(tarjeta).join("")}</div>`; },
+  estudio: () => { const c = C(); return `
+    <section class="hero" style="display:block"><span class="etq anim">${h(c.p3.etiqueta)}</span><h1 class="titular">${h(c.nav[2])}</h1></section>
+    <div class="columnas anim">${c.p3.parrafos.map(t => `<p>${h(t)}</p>`).join("")}</div>
+    <blockquote class="cita anim">${h(c.p3.cita)}</blockquote>
+    <div class="acciones anim"><button class="cta">${h(c.p3.cta)}</button></div>`; },
+  pieza: () => { const c = C(), i = Math.min(estado.pieza, c.items.length - 1), p = c.items[i]; return `
+    <button class="volver" data-ir="obra">← Volver a ${h(c.nav[1].toLowerCase())}</button>
     <section class="detalle-pieza"><div class="hero-arte" style="view-transition-name:pieza-arte">${arte(i)}</div>
-    <div><span class="etq anim">${p[1]} · ${p[2]}</span><h1 class="titular">${p[0]}</h1><p class="bajada anim">Serie de 12 unidades. Cada una es ligeramente distinta: el material decide la forma final y el taller la acompaña.</p>
-    <div class="acciones anim"><button class="cta">Reservar pieza</button><button class="like" aria-label="Me gusta">♥ <span>64</span></button></div></div></section>`; },
+    <div><span class="etq anim">${h(p[1])}${p[2] ? " · " + h(p[2]) : ""}</span><h1 class="titular">${h(p[0])}</h1><p class="bajada anim">${h(c.detalle)}</p>
+    <div class="acciones anim"><button class="cta">${h(c.ctaDetalle)}</button><button class="like" aria-label="Me gusta">♥ <span>64</span></button></div></div></section>`; },
 };
 
 function renderPagina() {
+  const c = C(), cur = estado.pagina;
   esc.innerHTML = `
-    <header class="d-nav"><span class="d-logo">Nimbo</span>
-      <a data-ir="inicio" ${estado.pagina === "inicio" ? 'aria-current="page"' : ""}>Inicio</a>
-      <a data-ir="obra" ${["obra","pieza"].includes(estado.pagina) ? 'aria-current="page"' : ""}>Obra</a>
-      <a data-ir="estudio" ${estado.pagina === "estudio" ? 'aria-current="page"' : ""}>Estudio</a>
+    <header class="d-nav"><span class="d-logo">${h(c.marca)}</span>
+      <a data-ir="inicio" href="#" ${cur === "inicio" ? 'aria-current="page"' : ""}>${h(c.nav[0])}</a>
+      <a data-ir="obra" href="#" ${["obra","pieza"].includes(cur) ? 'aria-current="page"' : ""}>${h(c.nav[1])}</a>
+      <a data-ir="estudio" href="#" ${cur === "estudio" ? 'aria-current="page"' : ""}>${h(c.nav[2])}</a>
       <button class="d-tema" aria-label="Cambiar tema">◐</button></header>
-    <main class="pagina">${PAGINAS[estado.pagina]()}</main>
-    <footer class="d-pie"><span>Nimbo — estudio ficticio de demostración</span><span>Consejo de Diseño · Laboratorio</span></footer>`;
-  $("#url-demo").textContent = "nimbo.estudio/" + (estado.pagina === "pieza" ? "obra/" + PIEZAS[estado.pieza][0].toLowerCase().replace(/\s+/g, "-") : estado.pagina);
+    <main class="pagina">${PAGINAS[cur]()}</main>
+    <footer class="d-pie"><span>${h(c.marca)} — ${h(c.pie)}</span><span>Consejo de Diseño · Laboratorio</span></footer>`;
+  const ruta = cur === "pieza" ? slug(c.nav[1]) + "/" + slug(c.items[Math.min(estado.pieza, c.items.length - 1)][0]) : cur === "inicio" ? "" : slug(c.nav[cur === "obra" ? 1 : 2]);
+  $("#url-demo").textContent = c.dominio + "/" + ruta;
   esc.scrollTop = 0;
 }
 
@@ -450,8 +524,9 @@ function aplicar() {
   marco.style.setProperty("--display", f[0]); marco.style.setProperty("--body", f[1]); marco.style.setProperty("--peso-titular", f[2]);
   marco.dataset.estilo = estado.estilo; marco.dataset.layout = estado.layout;
   marco.className = ["mov-" + estado.movimiento, ...estado.efecto.map(x => "fx-" + x), ...estado.interaccion.map(x => "ix-" + x), estado.serena ? "serena" : ""].join(" ");
-  // el estilo puede fijar el peso del titular por encima de la fuente
-  aplicarPaleta();
+  aplicarPaleta(); aplicarAjustes();
+  $("#vista").dataset.disp = estado.dispositivo;
+  $$(".disp [data-disp]").forEach(b => b.setAttribute("aria-checked", b.dataset.disp === estado.dispositivo));
   for (const g of ["estilo","tipografia","layout","movimiento","transicion"]) { const sel = $("#sel-" + g); if (sel) sel.value = estado[g]; }
   $$(".muestra").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === estado.color));
   $$("#chips-efecto .chipx").forEach(b => b.setAttribute("aria-pressed", estado.efecto.includes(b.dataset.id)));
@@ -464,6 +539,21 @@ function aplicar() {
   const q = new URLSearchParams(); for (const k of ["estilo","tipografia","color","layout","movimiento","transicion","sitio"]) if (estado[k]) q.set(k, estado[k]);
   if (estado.efecto.length) q.set("efectos", estado.efecto.join(",")); if (estado.interaccion.length) q.set("interacciones", estado.interaccion.join(","));
   history.replaceState(null, "", "?" + q.toString());
+  window.LAB?.alAplicar?.();
+}
+function aplicarAjustes() {
+  const a = estado.ajustes, st = marco.style, set = (k, v) => v === "" || v == null ? null : st.setProperty(k, v);
+  set("--bg", a.bg); set("--fg", a.fg); set("--acc", a.acc); set("--sup", a.sup);
+  if (a.bg || a.fg) st.setProperty("--mut", `color-mix(in srgb, ${a.fg || "var(--fg)"} 68%, ${a.bg || "var(--bg)"})`);
+  if (a.mut) st.setProperty("--mut", a.mut);
+  for (const k of ["--radio", "--sombra", "--borde"]) st.removeProperty(k);
+  if (a.radio != null) st.setProperty("--radio", a.radio + "px");
+  const SOMBRAS = { ninguna: "none", suave: "0 10px 30px rgb(0 0 0 / .10)", marcada: "0 18px 50px rgb(0 0 0 / .22)", dura: "6px 6px 0 var(--fg)" };
+  if (a.sombra) st.setProperty("--sombra", SOMBRAS[a.sombra]);
+  if (a.borde != null) st.setProperty("--borde", a.borde ? `${a.borde}px solid var(--fg)` : "0 solid transparent");
+  st.setProperty("--k-tit", a.kTit); st.setProperty("--k-txt", a.kTxt); st.setProperty("--dens", a.dens);
+  if (a.display) st.setProperty("--display", a.display);
+  if (a.body) st.setProperty("--body", a.body);
 }
 function usarKit(est) {
   const k = KITS[est]; if (!k) return;
@@ -499,7 +589,7 @@ async function animarEntrada() {
       for (let i = 0; i <= textoH.length; i++) { h.textContent = textoH.slice(0, i) + (i < textoH.length ? "▌" : ""); await esperar(45); } break; }
     case "mov-fisica-muelle": cascada([h, ...items, ...cards], [{ opacity: 0, transform: "translateY(60px) scale(.85)" }, { opacity: 1, transform: "translateY(-8px) scale(1.03)", offset: .6 }, { transform: "translateY(3px) scale(.99)", offset: .8 }, { transform: "none" }], { paso: 60 }); break;
     case "mov-contador-rodante": cascada([h, ...items], [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }]);
-      $$(".cifras b").forEach(b => { const n = +b.dataset.n, t0 = performance.now(); (function paso(t) { const k = Math.min(1, (t - t0) / 1600); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(paso); })(t0); }); break;
+      $$(".cifras b[data-n]").forEach(b => { const n = +b.dataset.n, fin = b.dataset.txt, dec = n % 1 ? 1 : 0, t0 = performance.now(); (function paso(t) { const k = Math.min(1, (t - t0) / 1600); b.textContent = k < 1 ? (n * (1 - Math.pow(1 - k, 4))).toFixed(dec) : fin; if (k < 1) requestAnimationFrame(paso); })(t0); }); break;
     case "mov-intro-carga": { const ov = document.createElement("div"); ov.className = "intro"; ov.innerHTML = `<span>0</span><small>Cargando colección</small>`; marco.appendChild(ov);
       const sp = ov.querySelector("span"); for (let i = 0; i <= 100; i += 4) { sp.textContent = i; await esperar(22); }
       await ov.animate([{ clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 0 100% 0)" }], { duration: 800, easing: "cubic-bezier(.77,0,.175,1)", fill: "forwards" }).finished; ov.remove();
@@ -576,7 +666,7 @@ marco.addEventListener("pointermove", e => {
     b.style.transform = d < 140 ? `translate(${dx * .35}px, ${dy * .35}px)` : ""; });
   if (has("int-tarjeta-tilt-3d") && !serena()) { const t = e.target.closest(".tarjeta"); $$(".tarjeta").forEach(c => { if (c !== t) c.style.transform = ""; });
     if (t) { const br = t.getBoundingClientRect(), px = (e.clientX - br.left) / br.width - .5, py = (e.clientY - br.top) / br.height - .5; t.style.transform = `perspective(700px) rotateY(${px * 14}deg) rotateX(${-py * 14}deg) scale(1.02)`; } }
-  if (has("int-hover-imagen-sigue")) { const li = e.target.closest(".indice li"); flot.classList.toggle("ver", !!li); if (li) flot.firstElementChild.className = "arte a" + ((+li.dataset.pieza % 6) + 1); }
+  if (has("int-hover-imagen-sigue")) { const li = e.target.closest(".indice li"); flot.classList.toggle("ver", !!li); if (li) flot.innerHTML = arte(+li.dataset.pieza); }
 });
 marco.addEventListener("pointerleave", () => flot.classList.remove("ver"));
 esc.addEventListener("pointerover", e => {
@@ -599,10 +689,10 @@ esc.addEventListener("click", e => {
     if (document.startViewTransition && !serena()) { const r = tema.getBoundingClientRect(); const vt = document.startViewTransition(cambiar);
       vt.ready.then(() => document.documentElement.animate({ clipPath: [`circle(0 at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)`, `circle(150% at ${r.left}px ${r.top}px)`] }, { duration: 650, easing: "cubic-bezier(.77,0,.175,1)", pseudoElement: "::view-transition-new(root)" })); }
     else cambiar(); return; }
-  const dest = e.target.closest("[data-ir]"); if (dest) return ir(dest.dataset.ir, e);
+  const dest = e.target.closest("[data-ir]"); if (dest) { e.preventDefault(); return ir(dest.dataset.ir, e); }
   const pz = e.target.closest("[data-pieza]"); if (pz) return ir("pieza", e, +pz.dataset.pieza);
 });
-function postRender(anim = true) { if (anim) animarEntrada(); }
+esc.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".tarjeta, .indice li")) ir("pieza", null, +e.target.dataset.pieza); });
 
 // ---------- Panel ----------
 function llenarSelect(g) { $("#sel-" + g).innerHTML = SOPORTE[g].map(id => `<option value="${id}">${nombre(id)}</option>`).join(""); }
@@ -625,7 +715,9 @@ $("#btn-serena").addEventListener("click", () => { estado.serena = !estado.seren
 $("#btn-azar").addEventListener("click", () => { const r = a => a[Math.floor(Math.random() * a.length)];
   Object.assign(estado, { sitio: "", estilo: r(SOPORTE.estilo), tipografia: r(SOPORTE.tipografia), color: r(SOPORTE.color), layout: r(SOPORTE.layout), movimiento: r(SOPORTE.movimiento), transicion: r(SOPORTE.transicion), efecto: [r(SOPORTE.efecto)], interaccion: [r(SOPORTE.interaccion)] });
   $("#sel-sitio").value = ""; $("#sitio-info").style.display = "none"; aplicar(); renderPagina(); animarEntrada(); });
-const copiar = (t, msg) => navigator.clipboard.writeText(t).then(() => toast(msg), () => { prompt("Copia el texto:", t); });
+function mostrarTexto(t) { const d = $("#copia"); d.innerHTML = `<h2>Copia el texto</h2><p class="desc">Tu navegador no permitió copiarlo automáticamente: selecciónalo y cópialo con Ctrl/⌘+C.</p><textarea aria-label="Texto para copiar" style="width:100%;height:260px;background:var(--ui-campo);color:var(--ui-fg);border:1px solid var(--ui-line);padding:10px;font:12px var(--ui-mono)">${h(t)}</textarea><div class="fila"><button class="btn prim" id="copia-cerrar">Cerrar</button></div>`;
+  d.querySelector("#copia-cerrar").onclick = () => d.close(); d.showModal(); d.querySelector("textarea").select(); }
+const copiar = (t, msg) => (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => toast(msg), () => mostrarTexto(t));
 $("#btn-enlace").addEventListener("click", () => copiar(location.href, "Enlace copiado"));
 $("#btn-tokens").addEventListener("click", () => { const cs = getComputedStyle(marco), v = k => (marco.style.getPropertyValue(k) || cs.getPropertyValue(k)).trim();
   copiar(`:root {\n  --color-fondo: ${v("--bg")};\n  --color-texto: ${v("--fg")};\n  --color-acento: ${v("--acc")};\n  --color-superficie: ${v("--sup")};\n  --fuente-display: ${v("--display")};\n  --fuente-texto: ${v("--body")};\n  --peso-titular: ${v("--peso-titular")};\n  --radio: ${v("--radio")};\n  --sombra: ${v("--sombra")};\n  --ease-firma: cubic-bezier(.77,0,.175,1);\n}`, "Tokens CSS copiados"); });
@@ -654,6 +746,9 @@ function aplicarSitio(id) {
 }
 $("#sel-sitio").addEventListener("change", e => e.target.value ? aplicarSitio(e.target.value) : null);
 
+// ---------- API para el asistente (asistente.js) ----------
+window.LAB = { estado, aplicar, aplicarSitio, renderPagina, animarEntrada, ir, usarKit, POR_ID, TODAS, SOPORTE, KITS, FUENTES, CONTENIDO_BASE, AJUSTES_BASE, toast, copiar, nombre, marco, h, D, urlInicial: location.search };
+
 // ---------- Arranque (lee la URL) ----------
 const q = new URLSearchParams(location.search);
 usarKit(q.get("estilo") && KITS[q.get("estilo")] ? q.get("estilo") : estado.estilo);
@@ -672,5 +767,6 @@ if (suelto && POR_ID[suelto]?.categoria === "transicion") setTimeout(() => ir("o
 if (suelto === "int-hover-imagen-sigue") ir("obra");
 })();
 </script>
+<script src="asistente.js?v=6"></script>
 </body>
 </html>

@@ -35,6 +35,15 @@ tres tarjetas. Este repositorio hace lo contrario:
 - **Aprende de las webs más famosas por su diseño.** 78 webs (Apple, Stripe, Linear, Active
   Theory, Aesop, Balenciaga, Duolingo, The Pudding…) con su ADN visual explicado, una vista
   previa de ese ADN en el laboratorio y un prompt para adaptarlo a tu proyecto.
+- **Trae lo tuyo y personalízalo.** Importa tu web (URL), tu app o cualquier imagen (capturas,
+  moodboard, fotos), escribe tus textos y sube tus fotos: el laboratorio aprovecha sus colores,
+  tipografías y contenido, y te propone direcciones sobre *tu* proyecto.
+- **Para cualquier nivel.** Modo guiado (tres preguntas y tres propuestas) o modo profesional
+  (colores exactos, radios, escala, densidad, Google Fonts). Deshacer/rehacer, proyectos
+  guardados, vista escritorio/tablet/móvil, atajos de teclado y panel accesible.
+- **Más allá de lo visual.** Revisión en vivo de contraste y legibilidad con arreglos de un clic,
+  y un plan de cambios de experiencia, accesibilidad y contenido que tu IA aplica en tu código con
+  `/personalizar`.
 
 ## Qué contiene
 
@@ -42,15 +51,17 @@ tres tarjetas. Este repositorio hace lo contrario:
 agents/                  14 agentes (11 voces artísticas + estratega, ingeniero de movimiento, director)
 skills/consejo-de-diseno Orquestación del consejo (brief → propuestas → debate → síntesis)
 skills/adaptar-estilo    Adapta el ADN de una web famosa a tu proyecto, con contenido original
+skills/personalizar-proyecto  Cambia un proyecto existente (código, URL, capturas o plan del lab)
 skills/estilo-*          10 skills, una por familia de estilo (cinemático 3D, precisión SaaS,
                          editorial de lujo, brutalista, lúdico, retro digital, minimal…)
-commands/                /disenar · /buscar-diseno · /estilo-de
+commands/                /disenar · /personalizar · /buscar-diseno · /estilo-de
 conocimiento/            Atlas en JSON: estilos, movimiento, transiciones, interacciones, efectos,
                          tipografía, color, layout, tipos de producto, glosario, fuentes y
                          webs famosas (553 entradas)
-herramientas/            buscar.py · validar.py · construir_explorador.py · generar_*.py
+herramientas/            buscar.py · analizar_web.py · servidor.py · validar.py · construir_explorador.py · generar_*.py
 explorador/              Atlas visual navegable (HTML estático, apto para GitHub Pages)
-laboratorio/             Vista previa en vivo de cada pieza y del ADN de cada web famosa
+laboratorio/             Laboratorio y asistente: vista previa en vivo, importación, contenido propio,
+                         ajustes finos, revisión de accesibilidad y exportación
 docs/                    Reglas del consejo, formato de propuesta, plantilla de brief
 ```
 
@@ -64,6 +75,8 @@ docs/                    Reglas del consejo, formato de propuesta, plantilla de 
 Luego, dentro de cualquier proyecto:
 ```
 /disenar app de reservas para un estudio de cerámica en Oaxaca, quiero que se sienta artesanal
+/personalizar mejora el diseño de esta app y hazla más accesible
+/personalizar https://mi-web.com — quiero que se sienta más premium
 /buscar-diseno transiciones cinematográficas
 ```
 O simplemente pide en lenguaje natural "convoca al consejo de diseño para mi landing".
@@ -81,22 +94,36 @@ python3 herramientas/buscar.py --id tra-view-transitions
 python3 herramientas/buscar.py --categorias
 ```
 
-### Explorar el atlas y el laboratorio en vivo
+### El laboratorio: tu asistente de diseño en el navegador
 ```bash
-python3 herramientas/construir_explorador.py
-python3 -m http.server 8000
+python3 herramientas/servidor.py
 ```
-Abre `http://localhost:8000/explorador/` (atlas) o `http://localhost:8000/laboratorio/`
-(laboratorio). En el atlas, cada ficha con **▶ en vivo** se abre aplicada en el laboratorio.
+Abre `http://localhost:8000/` (portada), `/laboratorio/` o `/explorador/` (atlas). El servidor solo
+escucha en tu equipo y permite que el laboratorio lea webs por URL (los navegadores no lo dejan
+hacer directamente). Sin él, todo lo demás funciona igual, también publicado en GitHub Pages.
 
-En el laboratorio puedes:
-- Elegir el **ADN de una web famosa** y verlo aplicado a una web ficticia (con su firma, lecciones
-  y enlace a la original).
-- Cambiar por separado estilo, tipografía, paleta (32), layout, animación de entrada, transición de
-  escena (navega entre Inicio, Obra, Estudio y abre una pieza), efectos e interacciones.
-- Activar la **versión serena** (`prefers-reduced-motion`).
-- **Copiar el prompt** de la combinación para pegarlo en Claude (`/disenar …`), copiar los
-  **tokens CSS** o compartir el **enlace** con la combinación exacta.
+El laboratorio se organiza en siete pasos, con un **modo guiado** para empezar y un **modo
+profesional** con todo el control:
+
+| Pestaña | Qué haces |
+|---|---|
+| ① Empezar | Eliges qué quieres diseñar o cambiar (32 tipos de proyecto) y qué sensación buscas; recibes tres propuestas de voces distintas, con su debate «Sí, y…». |
+| ② Importar | Traes tu web (URL), tu app o imágenes: extrae paleta, tipografías, radios, movimiento, tecnologías y, si es tuya, sus textos. También admite pegar HTML/CSS. Puedes superponer una captura como referencia. |
+| ③ Contenido | Plantillas por tipo (tienda, SaaS, app, portfolio, restaurante, hotel, salud, educación, evento, ONG, medio) y edición de todos los textos; sube tus fotos. |
+| ④ Diseño | Estilo, paleta, tipografía, layout, animación, transición, efectos, interacciones y ADN de 78 webs famosas. |
+| ⑤ Ajustes finos | Color exacto, radio, escala de titular y texto, espaciado, sombras, bordes y cualquier fuente de Google Fonts. |
+| ⑥ Revisar | Contraste WCAG, tamaño de lectura, tipografía, movimiento y móvil en vivo, con arreglos automáticos; ideas de experiencia según tu tipo de proyecto. |
+| ⑦ Llevártelo | Plan de cambios (Markdown), prompt para tu IA (`/personalizar` o `/disenar`), tokens CSS/JSON (W3C)/Tailwind y proyectos guardados o exportados en `.json`. |
+
+Además: vista **escritorio/tablet/móvil**, **deshacer/rehacer** (Ctrl/⌘+Z), autoguardado,
+tamaño de texto del panel, panel claro u oscuro, ayuda con atajos (`?`) y versión serena.
+Tus imágenes y textos no salen de tu navegador.
+
+### Analizar una web desde la terminal
+```bash
+python3 herramientas/analizar_web.py https://tu-web.com          # informe legible
+python3 herramientas/analizar_web.py https://tu-web.com --json   # para agentes
+```
 
 ### Adaptar el estilo de una web famosa
 ```

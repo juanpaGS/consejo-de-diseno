@@ -19,6 +19,11 @@ Sigue el proceso de [`skills/consejo-de-diseno/SKILL.md`](skills/consejo-de-dise
 Sigue [`skills/adaptar-estilo/SKILL.md`](skills/adaptar-estilo/SKILL.md) (o `skills/estilo-<familia>/`
 si nombra un tipo de estética). Contenido siempre original; nunca marca, logos ni textos ajenos.
 
+## Cuando el usuario quiera cambiar algo que ya tiene (web, app, servicio)
+Sigue [`skills/personalizar-proyecto/SKILL.md`](skills/personalizar-proyecto/SKILL.md): diagnóstico
+(código, `python3 herramientas/analizar_web.py <url>`, capturas o plan del laboratorio) → dirección
+(consejo en modo rápido) → plan de cambios más allá de lo visual → aplicación por pasos.
+
 ## Base de conocimiento
 - `conocimiento/*.json`, esquema en [`conocimiento/ESQUEMA.md`](conocimiento/ESQUEMA.md).
 - Búsqueda: `python3 herramientas/buscar.py "<consulta>" [--categoria X] [--agente Y] [--json]`.
@@ -28,5 +33,6 @@ si nombra un tipo de estética). Contenido siempre original; nunca marca, logos 
 - Si tocas `conocimiento/` o `agents/`, regenera el explorador: `python3 herramientas/construir_explorador.py`.
 - Si tocas `conocimiento/sitios-*.json`, regenera las skills de familia: `python3 herramientas/generar_skills_familias.py`.
 - Piezas nuevas para el laboratorio: añade el `id` a `laboratorio/soportados.json` y su CSS/JS en `laboratorio/index.html`.
+- El asistente del laboratorio (pestañas, importación, contenido, revisión, exportación) vive en `laboratorio/asistente.js` y `asistente.css`; usa la API `window.LAB` que expone `index.html`. Si cambias esos archivos, sube el `?v=` de sus enlaces en `index.html`.
 - Las voces artísticas se generan desde `herramientas/agentes.json` con `herramientas/generar_agentes.py`; no edites a mano sus `.md`.
 - Tono: siempre positivo, sin "debilidades" ni "contras"; nunca rechazar estilos.
