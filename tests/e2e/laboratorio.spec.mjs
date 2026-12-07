@@ -10,7 +10,8 @@ test.beforeEach(async ({ page }) => {
 async function sinErrores(page) {
   const errores = [];
   page.on("pageerror", e => errores.push(e.message));
-  page.on("console", m => { if (m.type() === "error" && !/fonts\.g/.test(m.text())) errores.push(m.text()); });
+  // Los abortos de las fuentes salen como «Failed to load resource»: la URL va en location(), no en el texto
+  page.on("console", m => { if (m.type() === "error" && !/fonts\.g/.test(m.text() + " " + (m.location()?.url || ""))) errores.push(m.text()); });
   return errores;
 }
 
