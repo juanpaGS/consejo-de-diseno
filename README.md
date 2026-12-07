@@ -108,12 +108,12 @@ profesional** con todo el control:
 | Pestaña | Qué haces |
 |---|---|
 | ① Empezar | Eliges qué quieres diseñar o cambiar (32 tipos de proyecto) y qué sensación buscas; recibes tres propuestas de voces distintas, con su debate «Sí, y…». |
-| ② Importar | Traes tu web (URL), tu app o imágenes: extrae paleta, tipografías, radios, movimiento, tecnologías y, si es tuya, sus textos. También admite pegar HTML/CSS. Puedes superponer una captura como referencia. |
+| ② Importar | Traes tu web (URL), tu app o imágenes: extrae paleta, tipografías, radios, movimiento, tecnologías y, si es tuya, sus textos. También lee **proyectos sin publicar de tu ordenador** (elige la carpeta o los archivos `.html`, `.css`, `.jsx`, `.vue`…; se procesan en tu navegador, nada sale del equipo) y admite pegar HTML/CSS. Puedes superponer una captura como referencia. |
 | ③ Contenido | Plantillas por tipo (tienda, SaaS, app, portfolio, restaurante, hotel, salud, educación, evento, ONG, medio) y edición de todos los textos; sube tus fotos. |
 | ④ Diseño | Estilo, paleta, tipografía, layout, animación, transición, efectos, interacciones y ADN de 78 webs famosas. |
 | ⑤ Ajustes finos | Color exacto, radio, escala de titular y texto, espaciado, sombras, bordes y cualquier fuente de Google Fonts. |
 | ⑥ Revisar | Contraste WCAG, tamaño de lectura, tipografía, movimiento y móvil en vivo, con arreglos automáticos; ideas de experiencia según tu tipo de proyecto. |
-| ⑦ Llevártelo | Plan de cambios (Markdown), prompt para tu IA (`/personalizar` o `/disenar`), tokens CSS/JSON (W3C)/Tailwind y proyectos guardados o exportados en `.json`. |
+| ⑦ Llevártelo | Plan de cambios (Markdown), prompt para tu IA (`/personalizar` o `/disenar`), tokens CSS/JSON (W3C)/Tailwind y proyectos guardados o exportados en `.json`. Con **＋ Proyecto nuevo** varias personas (o varios encargos) trabajan en el mismo navegador, cada una con su proyecto guardado. |
 
 Además: vista **escritorio/tablet/móvil**, **deshacer/rehacer** (Ctrl/⌘+Z), autoguardado,
 tamaño de texto del panel, panel claro u oscuro, ayuda con atajos (`?`) y versión serena.

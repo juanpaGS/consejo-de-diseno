@@ -207,7 +207,8 @@ tabEmp.innerHTML = `
   <div class="bienvenida">
     <b>Hola. Diseñemos (o mejoremos) lo tuyo.</b>
     Sirve para una web, una app, una tienda, un panel o cualquier servicio. Responde tres preguntas y te enseño tres direcciones de voces distintas sobre tu propio contenido. Puedes cambiarlo todo después.
-    ${auto && L.urlInicial.length < 2 ? `<div class="fila"><button class="btn" id="btn-continuar">↺ Continuar donde lo dejaste</button></div>` : ""}
+    <div class="fila">${auto && L.urlInicial.length < 2 ? `<button class="btn" id="btn-continuar">↺ Continuar donde lo dejaste</button>` : ""}<button class="btn" data-nuevo>＋ Proyecto nuevo</button></div>
+    <small class="ayuda" style="display:block">¿Varias personas o varios proyectos? Guarda cada uno en <b>Llevártelo → Tus proyectos</b> y empieza otro desde cero.</small>
   </div>
   <div class="grupo">
     <p class="paso">Paso 1 · ¿Qué quieres diseñar o cambiar?</p>
@@ -301,6 +302,15 @@ tabImp.innerHTML = `
     <label class="campo" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="imp-mia"> <span style="margin:0">Es mi web: importar también sus textos</span></label>
     <div class="fila"><button class="btn prim" id="imp-analizar">Analizar web</button></div>
     <div id="imp-url-res" aria-live="polite"></div>
+  </div>
+  <div class="grupo">
+    <p class="paso">Desde tu ordenador (sin publicar)</p>
+    <p class="ayuda">Elige la carpeta de tu proyecto o algunos archivos (.html, .css, .jsx, .vue…). Se leen aquí mismo, en tu navegador: nada sale de tu equipo.</p>
+    <div class="fila">
+      <label class="btn prim" tabindex="0" role="button">Elegir carpeta<input type="file" id="imp-carpeta" webkitdirectory multiple hidden></label>
+      <label class="btn" tabindex="0" role="button">Elegir archivos<input type="file" id="imp-ficheros" multiple accept=".html,.htm,.css,.scss,.sass,.less,.js,.jsx,.ts,.tsx,.vue,.svelte,.astro,.json,.xml,.dart,.swift,.kt" hidden></label>
+    </div>
+    <div id="imp-local-res" aria-live="polite"></div>
   </div>
   <div class="grupo">
     <details class="mas"><summary>Pegar código HTML o CSS</summary>
@@ -425,14 +435,14 @@ function analizarCodigo(html, css = "") {
   const reColor = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|rgba?\([^)]*\)|hsla?\([^)]*\)|oklch\([^)]*\)/gi;
   const cuenta = {}, fondo = {}, texto = {};
   const sumar = (obj, c, n = 1) => { try { const k = hex(rgbDirecto(c)); obj[k] = (obj[k] || 0) + n; } catch {} };
-  for (const m of estilos.matchAll(/(background(?:-color)?|color|fill|border(?:-color)?|--[\w-]+)\s*:\s*([^;}{]+)/gi)) {
+  const sinOscuro = estilos.replace(/@media[^{]*prefers-color-scheme\s*:\s*dark[^{]*\{(?:[^{}]*\{[^}]*\})*[^}]*\}/gi, "");
+  for (const m of sinOscuro.matchAll(/(background(?:-color)?|color|fill|border(?:-color)?|--[\w-]+)\s*:\s*([^;}{]+)/gi)) {
     const prop = m[1].toLowerCase(); for (const c of m[2].match(reColor) || []) { if (/rgba?\([^)]*,\s*0(\.0*)?\s*\)|\/\s*0\s*\)/.test(c)) continue; sumar(cuenta, c); if (prop.startsWith("background")) sumar(fondo, c); if (prop === "color") sumar(texto, c); }
   }
   const tema = meta("theme-color"); if (tema) sumar(cuenta, tema, 3);
   const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k]) => k);
   // fondo declarado en html, body o :root (sin media queries de modo oscuro)
   let fondoBody = "", textoBody = "";
-  const sinOscuro = estilos.replace(/@media[^{]*prefers-color-scheme\s*:\s*dark[^{]*\{(?:[^{}]*\{[^}]*\})*[^}]*\}/gi, "");
   for (const m of sinOscuro.matchAll(/(?:^|[}\s,])(?:html|body|:root)\s*(?:,[^{]*)?\{([^}]*)\}/gi)) {
     const bgm = m[1].match(/(?:background(?:-color)?|--(?:color-)?(?:background|bg|fondo))\s*:\s*([^;]+)/i), fgm = m[1].match(/(?:^|;|\s)color\s*:\s*([^;]+)/i);
     if (!fondoBody && bgm) { const c = (bgm[1].match(reColor) || [])[0]; if (c) fondoBody = hex(rgbDirecto(c)); }
@@ -440,7 +450,9 @@ function analizarCodigo(html, css = "") {
   }
   // tipografías
   const fuentes = {};
-  for (const m of estilos.matchAll(/font-family\s*:\s*([^;}{]+)/gi)) { const f = m[1].split(",").map(s => s.trim().replace(/^["']|["']$/g, "")).find(s => s && !GENERICAS.test(s)); if (f) fuentes[f] = (fuentes[f] || 0) + 1; }
+  // Resuelve var(--x, respaldo) con el valor de la variable en el propio CSS
+  const resolver = v => v.replace(/var\(\s*(--[\w-]+)\s*(?:,([^)]*))?\)/g, (_, n, fb) => estilos.match(new RegExp(n.replace(/-/g, "\\-") + "\\s*:\\s*([^;}]+)"))?.[1] || fb || "");
+  for (const m of estilos.matchAll(/font-family\s*:\s*([^;}{]+)/gi)) { const f = resolver(m[1]).split(",").map(s => s.trim().replace(/^["']|["']$/g, "")).find(s => s && !GENERICAS.test(s)); if (f) fuentes[f] = (fuentes[f] || 0) + 1; }
   for (const l of $$('link[href*="fonts.googleapis.com"]', doc)) for (const m of (l.getAttribute("href") || "").matchAll(/family=([^:&]+)/g)) { const f = decodeURIComponent(m[1]).replace(/\+/g, " "); fuentes[f] = (fuentes[f] || 0) + 2; }
   const radios = [...estilos.matchAll(/border-radius\s*:\s*([\d.]+)(px|rem)/gi)].map(m => +m[1] * (m[2] === "rem" ? 16 : 1)).filter(n => n < 200).sort((a, b) => a - b);
   const radio = radios.length ? radios[Math.floor(radios.length / 2)] : null;
@@ -450,10 +462,12 @@ function analizarCodigo(html, css = "") {
   // textos
   const titulo = txt(doc.querySelector("title"));
   const enlaces = [...new Set($$("nav a, header a", doc).map(txt).filter(t => t.length > 1 && t.length < 22))].slice(0, 5);
-  const botones = [...new Set($$('button, a[class*="btn"], a[class*="button"], a[class*="cta"]', doc).map(txt).filter(t => t.length > 1 && t.length < 28))].slice(0, 3);
+  // Primero los enlaces con aspecto de llamada a la acción; después los <button>
+  const botones = [...new Set([...$$('a[class*="btn"], a[class*="button"], a[class*="cta"], [class*="cta"] a', doc), ...$$("button", doc)].map(txt).filter(t => t.length > 1 && t.length < 28))].slice(0, 6);
   const h2 = $$("h2, h3", doc).map(txt).filter(t => t.length > 1 && t.length < 60);
   return {
-    titulo, marca: meta("og:site_name") || titulo.split(/\s[|–—-]\s/)[0] || "", h1: txt(doc.querySelector("h1")), descripcion: meta("description") || meta("og:description"),
+    titulo, marca: meta("og:site_name") || titulo, h1: txt(doc.querySelector("h1")),
+    descripcion: meta("description") || meta("og:description") || $$("main p, p", doc).map(txt).find(t => t.length > 60 && t.length < 400) || "",
     enlaces, botones, h2, imagen: meta("og:image"), colores: top(cuenta).slice(0, 10), fondos: top(fondo), textos: top(texto), fondoBody, textoBody,
     fuentes: top(fuentes).slice(0, 4), radio, movimiento, tecnologias, imagenes: $$("img", doc).length,
   };
@@ -462,14 +476,14 @@ function rgbDirecto(c) { cx1.clearRect(0, 0, 1, 1); cx1.fillStyle = "#000"; cx1.
 function rolesDeAnalisis(a) {
   const todos = a.colores.map(c => rgb(c)); if (!todos.length) return null;
   const claro = a.fondos.find(c => lum(rgb(c)) > .85);
-  const bgHex = a.fondoBody || claro || a.fondos[0] || (todos.some(c => lum(c) > .85) ? "#ffffff" : hex(todos[0]));
+  const bgHex = a.fondoBody || claro || a.fondos[0] || "#ffffff"; // sin fondo declarado, el navegador pinta blanco
   const bg = rgb(bgHex);
   let fg = ([a.textoBody, ...a.textos].filter(Boolean).map(rgb).sort((x, y) => contraste(y, bg) - contraste(x, bg))[0]) || (lum(bg) > .4 ? [17, 17, 17] : [240, 240, 240]);
   if (contraste(fg, bg) < 4.5) fg = reforzar(fg, bg, 4.5);
   const acc = todos.filter(c => hsl(c)[1] > .35 && contraste(c, bg) > 1.6).sort((x, y) => hsl(y)[1] - hsl(x)[1])[0] || mezclar(fg, [255, 61, 0], .6);
   return { bg: hex(bg), fg: hex(fg), acc: hex(acc), sup: hex(mezclar(bg, fg, .05)) };
 }
-const familia = f => /mono|code/i.test(f) ? "monospace" : /serif|garamond|georgia|times|playfair|lora|merriweather|fraunces|caslon|baskerville|didot|bodoni|libertine|minion|tiempos|canela|cormorant/i.test(f) && !/sans/i.test(f) ? "serif" : "sans-serif";
+const familia = f => /mono|code|menlo|consolas|courier|monaco/i.test(f) ? "monospace" : /serif|garamond|georgia|times|playfair|lora|merriweather|fraunces|caslon|baskerville|didot|bodoni|libertine|minion|tiempos|canela|cormorant|iowan|old style|charter|palatino|newsreader|source serif/i.test(f) && !/sans/i.test(f) ? "serif" : "sans-serif";
 function cargarFuente(nom) {
   if (!nom || GENERICAS.test(nom)) return; const id = "gf-" + nom.replace(/\W+/g, "-"); if (document.getElementById(id)) return;
   const l = document.createElement("link"); l.id = id; l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(nom).replace(/%20/g, "+")}:wght@300;400;600;700;800&display=swap`; document.head.appendChild(l);
@@ -498,26 +512,42 @@ function pintarAnalisis(a, destino, origen) {
   <p class="aviso">Si la web no es tuya, úsala como inspiración de ambiente: el laboratorio solo toma colores y tipografías, y tu proyecto lleva siempre contenido propio.</p>`;
   destino.onclick = e => {
     const k = e.target.closest("[data-kit2]"); if (k) { L.usarKit(k.dataset.kit2); if (r && !estado.ajustes.bg) aplicarColores(r); refrescar(true); return; }
+    const ir = e.target.closest("[data-ir]"); if (ir) return abrirPestana(ir.dataset.ir);
     const acc = e.target.closest("[data-acc]")?.dataset.acc; if (!acc) return;
     if ((acc === "colores" || acc === "todo") && r) aplicarColores(r);
     if ((acc === "fuentes" || acc === "todo") && a.fuentes.length) { const [d, b] = [a.fuentes[1] || a.fuentes[0], a.fuentes[0]]; cargarFuente(d); cargarFuente(b);
       estado.ajustes.display = `'${d}', ${familia(d)}`; estado.ajustes.body = `'${b}', ${familia(b)}`; }
     if (acc === "textos" || (acc === "todo" && $("#imp-mia").checked)) {
       if (!$("#imp-mia").checked && origen.startsWith("http")) { if (!confirm("¿Es tu propia web? Importaré sus textos para que veas tu contenido con otros diseños.")) return; $("#imp-mia").checked = true; }
-      importarTextos(a); }
+      importarTextos(a);
+      destino.querySelector(".faltan")?.remove();
+      if (a.faltan.length) destino.insertAdjacentHTML("beforeend", `<p class="informe faltan">Tu proyecto genera parte de su contenido con código, así que no encontré: <b>${a.faltan.join(", ")}</b>. Escríbelo en <button class="chip-sug" data-ir="contenido">③ Contenido</button> y lo verás al momento.</p>`); }
     refrescar(true); sincronizarContenido(); L.toast("Importado a la vista previa");
   };
 }
 function importarTextos(a) {
   const c = estado.contenido;
-  if (a.marca) c.marca = a.marca.slice(0, 40);
-  if (a.h1) c.titular = a.h1.slice(0, 120);
+  // «Mi panel · FitLife» → marca «FitLife» y el resto sirve de titular si la página no tiene <h1>
+  let trozos = (a.marca || "").split(/\s+[·|—–-]\s+/).map(s => s.trim()).filter(Boolean);
+  // «Fíbula, tu armario digital» → «Fíbula» + eslogan (sólo si antes de la coma hay 1–2 palabras)
+  if (trozos.length === 1 && /^[^,]{1,24},\s/.test(trozos[0]) && trozos[0].split(",")[0].trim().split(/\s+/).length <= 2) trozos = [trozos[0].split(",")[0].trim(), trozos[0].split(",").slice(1).join(",").trim()];
+  const marca = trozos.length > 1 ? [...trozos].sort((x, y) => x.split(" ").length - y.split(" ").length)[0] : trozos[0];
+  const resto = trozos.filter(t => t !== marca).join(" · ");
+  if (marca) c.marca = marca.slice(0, 40);
+  const tit = a.h1 && (a.h1 !== marca || !resto) ? a.h1 : resto.charAt(0).toUpperCase() + resto.slice(1);
+  if (tit) c.titular = tit.slice(0, 120);
+  // Menú sin la propia marca; botón principal sin controles de vídeo, carruseles o diálogos
+  const nav = a.enlaces.filter(t => t.toLowerCase() !== (marca || "").toLowerCase());
+  const CONTROL = /^(pausar?|pause|play|reproducir|silenciar|mute|cerrar|close|men[uú]|anterior|siguiente|prev|next|aceptar|rechazar|×|✕|[<>‹›←→])$/i;
+  const cta = a.botones.find(t => !CONTROL.test(t.trim()));
+  a.faltan = [!tit && "titular", nav.length < 3 && "menú", !cta && "botón principal", a.h2.length < 3 && "secciones"].filter(Boolean);
   if (a.descripcion) c.bajada = a.descripcion.slice(0, 260);
-  if (a.enlaces.length >= 3) c.nav = a.enlaces.slice(0, 3);
-  if (a.botones[0]) c.cta = a.botones[0];
+  if (nav.length >= 3) c.nav = nav.slice(0, 3);
+  if (cta) c.cta = cta;
   if (a.h2[0]) c.seccion = a.h2[0];
   const items = a.h2.slice(1, 7); if (items.length >= 2) c.items = items.map((t, i) => [t, c.items[i]?.[1] || "", c.items[i]?.[2] || ""]);
-  try { const u = new URL($("#imp-url").value); c.dominio = u.hostname.replace(/^www\./, ""); } catch {}
+  if (a.local) c.dominio = a.local.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".local";
+  else try { const u = new URL($("#imp-url").value); c.dominio = u.hostname.replace(/^www\./, ""); } catch {}
   c.editado = true;
 }
 $("#imp-analizar").addEventListener("click", async () => {
@@ -531,6 +561,34 @@ $("#imp-analizar").addEventListener("click", async () => {
     <li>Pega su HTML o CSS en <b>Pegar código</b> (en el navegador: Ver código fuente → copiar).</li></ul>
     ${r?.error ? `<small>Detalle: ${h(r.error)}</small>` : ""}</div>`;
 });
+// ---- Archivos locales: proyectos sin publicar (todo se lee en el navegador) ----
+const IGNORAR = /(^|\/)(node_modules|\.git|dist|build|\.next|\.cache|vendor|coverage)\//;
+const ESTILO = /\.(css|scss|sass|less)$/i, MARCADO = /\.(html?|jsx|tsx|vue|svelte|astro)$/i, CODIGO = /\.(js|ts|json|xml|dart|swift|kt)$/i;
+async function importarArchivos(lista) {
+  const out = $("#imp-local-res");
+  const ruta = f => f.webkitRelativePath || f.name;
+  const files = [...lista].filter(f => !IGNORAR.test(ruta(f)) && (ESTILO.test(f.name) || MARCADO.test(f.name) || CODIGO.test(f.name)) && f.size < 1.5e6);
+  if (!files.length) { out.innerHTML = `<p class="ayuda">No encontré archivos de páginas o estilos (.html, .css, .jsx…). Prueba con otra carpeta o haz una captura y súbela como imagen.</p>`; return; }
+  const raiz = (ruta(files[0]).split("/").length > 1 ? ruta(files[0]).split("/")[0] : "") || "mi-proyecto";
+  out.innerHTML = `<p class="ayuda">Leyendo ${files.length} archivos de «${h(raiz)}»…</p>`;
+  // Prioridad: index.html más cercano a la raíz; después cualquier marcado; el código sólo suma colores
+  const prof = f => ruta(f).split("/").length;
+  const marc = files.filter(f => MARCADO.test(f.name)).sort((a, b) => (/^index\.html?$/i.test(b.name) - /^index\.html?$/i.test(a.name)) || prof(a) - prof(b));
+  let total = 0; const leer = async f => { if (total > 4e6) return ""; const t = await f.text(); total += t.length; return t; };
+  const html = (await Promise.all(marc.slice(0, 12).map(leer))).join("\n");
+  const css = (await Promise.all(files.filter(f => ESTILO.test(f.name)).sort((a, b) => prof(a) - prof(b)).slice(0, 40).map(leer))).join("\n");
+  const extra = (await Promise.all(files.filter(f => CODIGO.test(f.name)).slice(0, 30).map(leer))).join("\n");
+  const a = analizarCodigo(html, css + "\n" + (extra.match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|rgba?\([^)]*\)/gi) || []).map(c => `.x{color:${c}}`).join("\n"));
+  a.local = raiz; if (!a.marca) a.marca = raiz;
+  pintarAnalisis(a, out, "carpeta " + raiz);
+  const resumen = document.createElement("p"); resumen.className = "ayuda";
+  resumen.textContent = `Leídos: ${marc.length} de marcado, ${files.filter(f => ESTILO.test(f.name)).length} de estilos y ${files.filter(f => CODIGO.test(f.name)).length} de código. Como es tu proyecto, «Importar sus textos» pone tu contenido real en la vista previa.`;
+  out.prepend(resumen); $("#imp-mia").checked = true;
+}
+$("#imp-carpeta").addEventListener("change", e => importarArchivos(e.target.files));
+$("#imp-ficheros").addEventListener("change", e => importarArchivos(e.target.files));
+tabImp.querySelectorAll('label.btn[role="button"]').forEach(l => l.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); l.querySelector("input").click(); } }));
+L.importarArchivos = importarArchivos;
 $("#imp-url").addEventListener("keydown", e => { if (e.key === "Enter") $("#imp-analizar").click(); });
 $("#imp-codigo-btn").addEventListener("click", () => { const t = $("#imp-codigo").value.trim(); if (!t) return L.toast("Pega primero el código");
   let box = $("#imp-codigo-res"); if (!box) { box = document.createElement("div"); box.id = "imp-codigo-res"; $("#imp-codigo-btn").parentElement.after(box); }
@@ -733,6 +791,7 @@ tabExp.insertAdjacentHTML("beforeend", `
     <p class="ayuda">Se guardan en este navegador. Exporta el archivo para moverlos a otro equipo o compartirlos.</p>
     <div class="fila"><input class="btn" id="pr-nombre" placeholder="Nombre del proyecto" style="cursor:text;text-align:left"><button class="btn prim" id="pr-guardar" style="flex:none;width:auto">Guardar</button></div>
     <ul class="proyectos" id="pr-lista"></ul>
+    <div class="fila"><button class="btn" data-nuevo>＋ Proyecto nuevo</button></div>
     <div class="fila"><button class="btn" data-exp="pr-exportar">Exportar .json</button><label class="btn" style="cursor:pointer">Importar .json<input type="file" id="pr-importar" accept="application/json,.json" hidden></label></div></div>`);
 function tokens() {
   const cs = getComputedStyle(L.marco), v = k => (L.marco.style.getPropertyValue(k) || cs.getPropertyValue(k)).trim();
@@ -819,8 +878,20 @@ $("#pr-guardar").addEventListener("click", () => { const n = $("#pr-nombre").val
   if (!guardar("proyectos", ps.slice(0, 30))) { ps[0].estado = JSON.stringify({ ...JSON.parse(ps[0].estado), contenido: { ...estado.contenido, imagenes: [] } }); guardar("proyectos", ps.slice(0, 30)); L.toast("Guardado sin fotos (no caben en el navegador); exporta el .json para conservarlas"); }
   else L.toast("Proyecto guardado"); pintarProyectos(); });
 $("#pr-lista").addEventListener("click", e => { const ps = leer("proyectos", []);
-  const c = e.target.closest("[data-pr-cargar]"); if (c) { restaurar(ps[+c.dataset.prCargar].estado, true); L.toast("Proyecto abierto"); return; }
+  const c = e.target.closest("[data-pr-cargar]"); if (c) { const p = ps[+c.dataset.prCargar]; restaurar(p.estado, true); $("#pr-nombre").value = p.nombre; L.toast(`Abierto: ${p.nombre}`); return; }
   const b = e.target.closest("[data-pr-borrar]"); if (b && confirm(`¿Borrar «${ps[+b.dataset.prBorrar].nombre}» de este navegador?`)) { ps.splice(+b.dataset.prBorrar, 1); guardar("proyectos", ps); pintarProyectos(); } });
+// Proyecto nuevo: contenido y ajustes de ejemplo, sin importaciones (lo guardado sigue en «Tus proyectos»)
+function proyectoNuevo() {
+  const v = JSON.parse(foto());
+  restaurar(JSON.stringify({ ...v, contenido: structuredClone(L.CONTENIDO_BASE), ajustes: { ...L.AJUSTES_BASE }, sitio: "", dispositivo: "escritorio" }), true);
+  ["#imp-resultado", "#imp-url-res", "#imp-local-res", "#imp-codigo-res", "#emp-propuestas", "#imp-minis"].forEach(s => { const el = $(s); if (el) el.innerHTML = ""; });
+  ["#imp-url", "#emp-idea", "#pr-nombre"].forEach(s => { const el = $(s); if (el) el.value = ""; });
+  $("#imp-mia").checked = false; $("#emp-producto").value = "";
+  $$("#emp-sens [aria-pressed='true']").forEach(b => b.click());
+  abrirPestana("empezar"); L.toast("Proyecto nuevo: empieza desde cero");
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-nuevo]")) proyectoNuevo(); });
+L.proyectoNuevo = proyectoNuevo;
 $("#pr-importar").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return;
   try { const j = JSON.parse(await f.text()); if (!j.estado) throw 0; restaurar(JSON.stringify(j.estado), true); L.toast("Proyecto importado"); } catch { L.toast("Ese archivo no es un proyecto del laboratorio"); }
   e.target.value = ""; });
