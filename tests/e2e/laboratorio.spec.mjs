@@ -33,7 +33,7 @@ test("el laboratorio carga sin errores y sin fallos graves de accesibilidad", as
   await expect(page.locator('.pestanas [role="tab"]').first()).toBeVisible();
   const { violations } = await axe(page).analyze();
   const graves = violations.filter(v => ["critical", "serious"].includes(v.impact));
-  expect(graves.map(v => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+  expect(graves.map(v => `${v.id}: ${v.help} → ${v.nodes.map(n => n.target.join(" ") + (n.failureSummary ? " [" + n.failureSummary.replace(/\s+/g, " ").slice(0, 160) + "]" : "")).join(" | ")}`)).toEqual([]);
   expect(errores).toEqual([]);
 });
 
