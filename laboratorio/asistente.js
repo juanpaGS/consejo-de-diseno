@@ -23,6 +23,12 @@ function aplicarPrefs() {
   document.documentElement.style.setProperty("--ui-zoom", prefs.zoom);
   $$(".modo [data-modo]").forEach(b => b.setAttribute("aria-checked", b.dataset.modo === prefs.modo));
   if (prefs.modo === "guiado" && $("#t-ajustes").getAttribute("aria-selected") === "true") abrirPestana("diseno");
+  // Numera sólo las pestañas visibles para que no haya saltos (①②③…)
+  let n = 0;
+  $$('[role="tab"]').forEach(t => {
+    const visible = !(prefs.modo === "guiado" && t.classList.contains("solo-pro"));
+    t.textContent = t.textContent.replace(/^(?:[①-⑨]\s*)?/, visible ? "①②③④⑤⑥⑦⑧⑨"[n++] + " " : "");
+  });
   guardar("prefs", prefs);
 }
 $$(".modo [data-modo]").forEach(b => b.addEventListener("click", () => { prefs.modo = b.dataset.modo; aplicarPrefs(); L.toast(prefs.modo === "pro" ? "Modo profesional: todos los controles a la vista" : "Modo guiado: lo esencial, paso a paso"); }));
