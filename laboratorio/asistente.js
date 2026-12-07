@@ -356,6 +356,118 @@ $("#ex-url").addEventListener("keydown", e => { if (e.key === "Enter") $("#ex-ir
 tabEmp.addEventListener("click", e => { const d = e.target.closest("[data-demo]"); if (d) expres(new URL(`demos/${d.dataset.demo}.html`, location.href).href, d.dataset.demo); });
 L.expres = expres;
 
+/* ---- Consejo en vivo: Ollama en tu equipo o Claude con tu clave (que vive solo en la memoria del servidor local) ---- */
+$(".grupo.expres", tabEmp).insertAdjacentHTML("afterend", `
+  <div class="grupo vivo" id="vivo">
+    <p class="paso">Consejo en vivo · tres voces para tu brief</p>
+    <p class="ayuda">Un modelo de IA real propone tres direcciones siguiendo las reglas de cada voz. Con <b>Ollama</b> todo ocurre en tu equipo; con <b>Claude</b>, tu clave se queda solo en la memoria del servidor local, nunca en el navegador.</p>
+    <div id="vivo-estado" class="ayuda">Buscando el servidor local…</div>
+    <div id="vivo-form" hidden>
+      <label class="campo"><span>Quién propone</span><select id="vivo-prov"></select></label>
+      <div id="vivo-clave-caja" hidden>
+        <label class="campo"><span>Tu clave de Claude</span><input type="password" id="vivo-clave" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"></label>
+        <div class="fila"><button class="btn" id="vivo-guardar" type="button">Usar esta clave</button><button class="btn" id="vivo-olvidar" type="button">Olvidar clave</button></div>
+      </div>
+      <label class="campo"><span>Tu brief</span><textarea id="vivo-brief" rows="3" placeholder="Qué es, para quién y cómo debería sentirse"></textarea></label>
+      <label class="campo"><span>Captura de tu web o app (opcional: el consejo la lee y parte de ella)</span><input type="file" id="vivo-captura" accept="image/png,image/jpeg,image/webp"></label>
+      <label class="campo" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="vivo-voces"> <span style="margin:0">Voz a voz: una llamada por voz y cada una ve a las demás (más lento, propuestas más distintas; recomendado con modelos locales)</span></label>
+      <p class="aviso" id="vivo-aviso" hidden></p>
+      <div class="fila"><button class="btn prim" id="vivo-ir" type="button">Convocar al consejo</button></div>
+    </div>
+    <div id="vivo-res" aria-live="polite"></div>
+  </div>`);
+const vivo = { estado: null, captura: null };
+const postJSON = (ruta, cuerpo) => fetch(ruta, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) })
+  .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || `Error ${r.status}`); return d; });
+async function vivoEstado() {
+  const est = $("#vivo-estado"), form = $("#vivo-form");
+  try {
+    const r = await fetch("/api/consejo/estado"); if (!r.ok) throw 0;
+    vivo.estado = await r.json();
+  } catch {
+    est.innerHTML = `Para el consejo en vivo hace falta el servidor local: <code>python3 herramientas/servidor.py</code>. Con <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> instalado, funciona sin conexión y sin claves.`;
+    return;
+  }
+  const { ollama, claude } = vivo.estado, opts = [];
+  for (const m of ollama || []) opts.push(`<option value="ollama:${h(m.nombre)}" data-vision="${m.vision}">Ollama · ${h(m.nombre)} (en tu equipo${m.vision ? ", ve imágenes" : ""})</option>`);
+  opts.push(`<option value="claude" data-vision="true">Claude (${claude.sdk ? (claude.clave ? "clave lista" : "con tu clave") : "instala el SDK: pip install anthropic"})</option>`);
+  $("#vivo-prov").innerHTML = opts.join("");
+  est.innerHTML = ollama ? `Ollama detectado con ${ollama.length} modelo${ollama.length === 1 ? "" : "s"}. ` : "Ollama no está en marcha (si lo instalas, el consejo funciona sin conexión). ";
+  form.hidden = false; vivoProv();
+}
+function vivoProv() {
+  const o = $("#vivo-prov").selectedOptions[0]; if (!o) return;
+  $("#vivo-clave-caja").hidden = o.value !== "claude";
+  if (vivo.provAnterior !== o.value) { $("#vivo-voces").checked = o.value.startsWith("ollama:"); vivo.provAnterior = o.value; }
+  const aviso = $("#vivo-aviso");
+  aviso.hidden = !(vivo.captura && o.dataset.vision !== "true");
+  aviso.textContent = "Este modelo no ve imágenes: elige uno marcado «ve imágenes» o quita la captura.";
+}
+$("#vivo-prov").addEventListener("change", vivoProv);
+$("#vivo-guardar").addEventListener("click", async () => {
+  try { await postJSON("/api/consejo/clave", { clave: $("#vivo-clave").value }); $("#vivo-clave").value = ""; L.toast("Clave guardada en la memoria del servidor local"); vivoEstado(); }
+  catch (e) { L.toast(e.message); }
+});
+$("#vivo-olvidar").addEventListener("click", async () => { await postJSON("/api/consejo/clave", { clave: "" }).catch(() => {}); L.toast("Clave olvidada"); vivoEstado(); });
+$("#vivo-captura").addEventListener("change", e => {
+  const f = e.target.files[0]; vivo.captura = null;
+  if (!f) return vivoProv();
+  if (f.size > 6e6) { L.toast("La captura pesa demasiado (máximo 6 MB)"); e.target.value = ""; return vivoProv(); }
+  const lector = new FileReader(); lector.onload = () => { vivo.captura = lector.result; vivoProv(); }; lector.readAsDataURL(f);
+});
+/** Propuesta compacta del consejo → propuesta@1 con tokens (contraste corregido a AA por el generador único). */
+const deCompacta = p => TOKENS.propuesta(TOKENS.construir({ fondo: p.fondo, texto: p.texto, acento: p.acento, superficie: p.superficie,
+  display: p.display, body: p.body, peso: p.peso, radio: p.radio_px + "px", sombra: p.sombra, easing: p.easing, duraciones: p.duracion_ms }),
+  { voz: p.voz, nombre: p.nombre, concepto: p.concepto, conceptos: p.conceptos });
+const ETQ = { fuente_generica: "tipografía por defecto", acento_violeta: "acento violeta", fondo_blanco: "fondo blanco puro", radio_tipico: "radio 8–16 px", easing_por_defecto: "easing por defecto" };
+$("#vivo-ir").addEventListener("click", async () => {
+  const o = $("#vivo-prov").selectedOptions[0], out = $("#vivo-res"), boton = $("#vivo-ir");
+  if (!o) return;
+  if (vivo.captura && o.dataset.vision !== "true") return L.toast("Elige un modelo que vea imágenes");
+  const brief = $("#vivo-brief").value.trim() || $("#emp-idea").value.trim();
+  if (!brief && !vivo.captura) return L.toast("Escribe un brief o añade una captura");
+  const [proveedor, ...resto] = o.value.split(":"), t0 = performance.now();
+  boton.disabled = true;
+  out.innerHTML = `<p class="ayuda">El consejo está deliberando${proveedor === "ollama" ? " en tu equipo (con un modelo local puede tardar unos minutos)" : ""}…</p>`;
+  try {
+    const r = await postJSON("/api/consejo/proponer", { proveedor, modelo: resto.join(":"), brief, imagen: vivo.captura, por_voces: $("#vivo-voces").checked });
+    vivoPintar(r, (performance.now() - t0) / 1000);
+  } catch (e) { out.innerHTML = `<div class="informe"><b>El consejo no ha podido reunirse:</b> ${h(e.message)}</div>`; }
+  finally { boton.disabled = false; }
+});
+async function vivoPintar(r, seg) {
+  const M = window.METRICAS, ps = r.propuestas, out = $("#vivo-res");
+  const g = M.deGrupo(ps), med = ps.map(p => M.dePropuesta(p)), lec = r.lectura;
+  const antes = lec ? M.contraste(lec.texto, lec.fondo) : null, fmt = (x, d = 1) => x == null ? "—" : x.toFixed(d).replace(".", ",");
+  out.innerHTML = `<p class="informe"><b>Tres voces en ${fmt(seg)} s</b> con ${h(r.modelo)} · divergencia de color ${fmt(g.divergencia)} ΔE · ${new Set(ps.map(p => p.display.toLowerCase())).size} tipografías distintas.</p>
+    ${lec ? `<div class="informe vivo-lectura"><b>Lo que el consejo ve en tu captura:</b> ${h(lec.lo_que_funciona)}
+      <ul>${(lec.a_potenciar || []).slice(0, 4).map(x => `<li>${h(x)}</li>`).join("")}</ul>
+      <span class="paleta">${[lec.fondo, lec.texto, lec.acento].map(c => `<i style="background:${c}" title="${c}"></i>`).join("")}</span> contraste del texto ${fmt(antes, 2)}:1</div>` : ""}
+    ${ps.map((p, i) => `<div class="propuesta vivo-p">
+      <span class="voz">${i === 2 ? "La voz inesperada · " : ""}${h(p.voz)}</span><b>${h(p.nombre)}</b>
+      <p>${h(p.concepto)}</p><p class="ayuda">${h(p.por_que)}</p>
+      <span class="paleta">${[p.fondo, p.superficie, p.texto, p.acento].map(c => `<i style="background:${c}" title="${c}"></i>`).join("")}</span>
+      <p class="ayuda">${h(p.display)} / ${h(p.body)} · radio ${p.radio_px} px · contraste ${fmt(med[i].contraste_texto, 2)}:1${lec ? ` (antes ${fmt(antes, 2)}:1) · cambio de color ${fmt((M.deltaE(lec.fondo, p.fondo) + M.deltaE(lec.acento, p.acento)) / 2)} ΔE` : ""} · tópicos evitados ${5 - med[i].banderas.length}/5${med[i].banderas.length ? " (tiene " + med[i].banderas.map(b => ETQ[b]).join(", ") + ")" : ""}</p>
+      <p class="ayuda">${p.conceptos.map(c => `<code>${h(c)}</code>`).join(" ")}</p>
+      <button class="btn" data-vivo="${i}" type="button">Aplicar esta</button></div>`).join("")}
+    ${g.divergencia != null && g.divergencia < 12 ? `<p class="aviso">Las tres se parecen mucho en color (divergencia ${fmt(g.divergencia)} ΔE). ${$("#vivo-voces").checked ? (lec ? "La captura ancla mucho la paleta a los modelos pequeños: prueba un modelo más grande, o sin captura para explorar más lejos." : "Prueba un modelo más grande.") : "Con modelos pequeños ayuda el modo «voz a voz» o un modelo más grande."}</p>` : ""}
+    <p class="fila" id="vivo-compartir"></p>`;
+  vivo.propuestas = ps.map(deCompacta);
+  if (window.BATALLA_ENLACE) {
+    const enlace = await BATALLA_ENLACE({ titulo: brief_corto(), propuestas: ps });
+    $("#vivo-compartir").innerHTML = `<a class="btn" href="${h(enlace)}" target="_blank" rel="noopener">Compartir batalla</a> <span class="ayuda">las tres lado a lado en un enlace</span>`;
+  }
+  // Con tu página abierta, el bucle se cierra: las tres se pintan sobre ella, lado a lado
+  if (L.tuPagina.proyecto()) {
+    const items = vivo.propuestas.map((p, i) => { aplicarPropuesta(p); return { est: String(i), titulo: ps[i].nombre, voz: ps[i].voz, nota: ps[i].por_que, config: L.tuPagina.config("rediseno") }; });
+    aplicarPropuesta(vivo.propuestas[0]);
+    await L.tuPagina.triptico(items, i => aplicarPropuesta(vivo.propuestas[+i]));
+  }
+}
+const brief_corto = () => ($("#vivo-brief").value.trim() || $("#emp-idea").value.trim() || "Consejo en vivo").slice(0, 70);
+$("#vivo-res").addEventListener("click", e => { const b = e.target.closest("[data-vivo]"); if (b) { aplicarPropuesta(vivo.propuestas[+b.dataset.vivo]); L.toast("Propuesta aplicada"); } });
+vivoEstado();
+
 /* =====================================================================
  * 8. IMPORTAR: imagen, URL y código
  * ===================================================================== */

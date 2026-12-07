@@ -129,3 +129,12 @@ details.mas summary { cursor:pointer; color:var(--ui-mut); font:11px var(--ui-mo
 /* Exprés: la puerta de entrada más rápida */
 .grupo.expres { border:1px solid var(--ui-acc); padding:12px 14px; background:color-mix(in srgb, var(--ui-acc) 6%, transparent); }
 .grupo.expres .chip-sug { margin:2px 2px 0 0; }
+
+/* Consejo en vivo */
+.grupo.vivo { border:1px dashed var(--ui-acc); padding:12px 14px; }
+.grupo.vivo textarea { width:100%; resize:vertical; font:inherit; }
+.vivo-p { margin-top:10px; }
+.vivo-p .voz { display:block; font:600 10px/1.4 var(--ui-mono); letter-spacing:.1em; text-transform:uppercase; opacity:.8; }
+.paleta { display:inline-flex; gap:3px; vertical-align:middle; }
+.paleta i { width:16px; height:16px; border-radius:50%; border:1px solid var(--ui-line, #888); display:inline-block; }
+.vivo-lectura ul { margin:6px 0; padding-left:18px; }

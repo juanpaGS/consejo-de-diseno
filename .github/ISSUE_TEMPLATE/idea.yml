@@ -1,0 +1,15 @@
+name: Idea o mejora
+description: Algo que haría el consejo, el laboratorio o las evaluaciones más útiles.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: La idea
+    validations:
+      required: true
+  - type: textarea
+    id: para_quien
+    attributes:
+      label: A quién ayuda y cómo lo notaríamos
+      description: Si se puede medir (evals/, tests, una captura), mejor.

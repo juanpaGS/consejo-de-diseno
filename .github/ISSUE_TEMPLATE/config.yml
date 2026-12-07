@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Un problema de seguridad
+    url: https://github.com/juanpaGS/consejo-de-diseno/security/advisories/new
+    about: No lo abras en público; sigue SECURITY.md.

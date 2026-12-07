@@ -65,6 +65,9 @@ tres tarjetas. Este repositorio hace lo contrario:
 - **Un contrato, no solo texto.** Cada propuesta termina en un JSON `consejo-de-diseno/propuesta@1`
   con tokens en formato W3C (DTCG), validado con contraste AA. El laboratorio lo aplica a tu página
   y lo exporta a CSS, Tailwind v4 y Figma Variables desde un único generador probado.
+- **Úsalo desde cualquier agente o en vivo.** Servidor MCP propio (buscar, ficha, analizar una web,
+  exportar tokens) y un consejo en vivo en el laboratorio con Ollama en tu equipo o con Claude, que
+  también lee una captura de tu web y parte de ella.
 - **Medido, no prometido.** 20 briefs fijos y métricas deterministas (contraste WCAG, divergencia de
   color en OKLab entre propuestas, tópicos de la interfaz por defecto, `id` válidos) que bloquean el CI.
   La tabla pública [«Consejo frente a un prompt plano»](ejemplos/RESULTADOS.md) compara las dos con el
@@ -84,7 +87,8 @@ commands/                /disenar · /personalizar · /buscar-diseno · /estilo-
 conocimiento/            Atlas en JSON: estilos, movimiento, transiciones, interacciones, efectos,
                          tipografía, color, layout, tipos de producto, glosario, fuentes y
                          webs famosas (553 entradas)
-herramientas/            buscar.py · analizar_web.py · servidor.py · validar.py · contrato.py · versionar.py ·
+herramientas/            buscar.py · busqueda.py · mcp_servidor.py · consejo_vivo.py · analizar_web.py ·
+                         servidor.py · validar.py · contrato.py · versionar.py ·
                          grabar_demo.mjs · construir_explorador.py · generar_*.py
 explorador/              Atlas visual navegable (HTML estático, apto para GitHub Pages)
 laboratorio/             Laboratorio y asistente: vista previa en vivo, importación, contenido propio,
@@ -114,6 +118,15 @@ O simplemente pide en lenguaje natural "convoca al consejo de diseño para mi la
 Clona el repo y apunta tu agente a [`AGENTS.md`](AGENTS.md): describe el proceso y los roles en
 texto plano. Los agentes son Markdown y la base de conocimiento es JSON, sin dependencias.
 
+### Como servidor MCP (Claude Desktop, Cursor, Codex o cualquier cliente MCP)
+El plugin lo registra solo. En otros clientes, añade a su configuración:
+```json
+{"mcpServers": {"consejo-de-diseno": {"command": "python3", "args": ["/ruta/a/consejo-de-diseno/herramientas/mcp_servidor.py"]}}}
+```
+Herramientas: `buscar` (búsqueda híbrida en las 553 entradas), `ficha` (la entrada completa de un id),
+`analizar_web` (ADN visual de una web pública) y `exportar_tokens` (DTCG, CSS, Tailwind v4 o Figma
+Variables con contraste AA). Sin dependencias: Python 3 y, para exportar, Node.
+
 ### Buscar conceptos desde la terminal
 ```bash
 python3 herramientas/buscar.py "transicion cinematografica"
@@ -122,6 +135,9 @@ python3 herramientas/buscar.py --agente retrofuturista
 python3 herramientas/buscar.py --id tra-view-transitions
 python3 herramientas/buscar.py --categorias
 ```
+La búsqueda es **híbrida**: BM25 sobre palabras y vectores de trigramas de caracteres (toleran erratas
+y mezclas de español e inglés), fusionados por rango recíproco. Con `CONSEJO_EMBEDDINGS=ollama` suma
+embeddings semánticos de un modelo local.
 
 ### El laboratorio: tu asistente de diseño en el navegador
 ```bash
@@ -132,7 +148,15 @@ escucha en tu equipo y permite que el laboratorio lea webs por URL (los navegado
 hacer directamente). Sin él, todo lo demás funciona igual, también publicado en GitHub Pages.
 
 Con `--abrir` se abre solo en el navegador (`--abrir brujula` arranca con una web de ejemplo en
-tres direcciones). El laboratorio se organiza en siete pasos, con un **modo guiado** para empezar y un **modo
+tres direcciones).
+
+**Consejo en vivo.** En ① Empezar, tres voces proponen de verdad para tu brief con un modelo de IA:
+con [Ollama](https://ollama.com) todo ocurre en tu equipo, sin conexión ni claves; con Claude, la clave
+se queda solo en la memoria del servidor local (ni disco ni navegador) y se olvida al cerrarlo
+(`pip install anthropic`). Si subes una **captura** de tu web o app, el consejo la lee (paleta,
+tipografía, lo que ya funciona), propone tres direcciones a partir de ella, las pinta sobre tu página
+y compara contraste y color con el original. El modo **voz a voz** hace una llamada por voz para que
+los modelos pequeños no repitan la misma paleta. El laboratorio se organiza en siete pasos, con un **modo guiado** para empezar y un **modo
 profesional** con todo el control:
 
 | Pestaña | Qué haces |

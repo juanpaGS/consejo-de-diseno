@@ -9,17 +9,19 @@ import json
 MODELO = "claude-opus-5-5"
 
 
-def cliente():
+def cliente(api_key=None):
+    """Cliente del SDK. Sin `api_key` usa las credenciales del entorno (`ant auth login` o ANTHROPIC_API_KEY)."""
     try:
         import anthropic
     except ImportError:
         raise SystemExit("Hace falta el SDK de Anthropic: pip install anthropic") from None
-    return anthropic.Anthropic()
+    return anthropic.Anthropic(api_key=api_key) if api_key else anthropic.Anthropic()
 
 
 def pedir_json(sistema, usuario, esquema, modelo=MODELO, esfuerzo="high", cli=None):
     """Pide una respuesta que cumple `esquema` (salidas estructuradas) y la devuelve como dict.
 
+    `usuario` puede ser texto o una lista de bloques (por ejemplo, una imagen y un texto).
     El sistema va con caché porque se repite en cada brief. Si el modelo rechaza la petición,
     la API la reintenta sola con el modelo de respaldo por defecto (`fallbacks`).
     """

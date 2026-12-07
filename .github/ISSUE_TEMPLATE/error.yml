@@ -1,0 +1,26 @@
+name: Algo no funciona
+description: El laboratorio, el servidor, el consejo o una herramienta no hacen lo que esperabas.
+labels: [error]
+body:
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué pasó
+      description: Qué hiciste, qué esperabas y qué ocurrió.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo reproducirlo
+      placeholder: "1. python3 herramientas/servidor.py --abrir\n2. …"
+  - type: input
+    id: entorno
+    attributes:
+      label: Navegador, sistema y versión de Python
+      placeholder: Firefox 133 · macOS 15 · Python 3.12
+  - type: textarea
+    id: consola
+    attributes:
+      label: Mensajes de la consola o del servidor (si los hay)
+      render: text

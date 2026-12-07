@@ -1,0 +1,29 @@
+name: Nueva entrada para el atlas
+description: Un estilo, técnica de animación, transición, efecto, paleta, web famosa o fuente que falta.
+labels: [atlas, good first issue]
+body:
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Categoría
+      options: [estilo, movimiento, transicion, interaccion, efecto, tipografia, color, layout, producto, concepto, fuente, sitio]
+    validations:
+      required: true
+  - type: input
+    id: nombre
+    attributes:
+      label: Nombre (español e inglés)
+      placeholder: Corte cinematográfico · Cinematic cut
+    validations:
+      required: true
+  - type: textarea
+    id: por_que
+    attributes:
+      label: Por qué atrae y dónde brilla
+      description: En positivo, como el resto del atlas. Parámetros concretos si los tienes (hex, fuentes libres, duraciones, easings).
+    validations:
+      required: true
+  - type: input
+    id: referencia
+    attributes:
+      label: Una referencia pública (opcional)

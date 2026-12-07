@@ -62,6 +62,9 @@ cards. This repository does the opposite:
 - **Learn from websites famous for their design.** 78 sites with their visual DNA explained, a
   preview of that DNA in the lab and a prompt to adapt it to your project — always with original
   content, never their brand.
+- **Use it from any agent, or live.** Its own MCP server (search, entry, analyse a website, export
+  tokens) and a live council in the lab with Ollama on your machine or with Claude, which can also read
+  a screenshot of your site and start from it.
 - **Measured, not promised.** 20 fixed briefs and deterministic metrics (WCAG contrast, OKLab colour
   divergence between proposals, default-UI clichés, valid ids) that block CI. The public table
   ["Council vs a plain prompt"](ejemplos/RESULTADOS.md) compares both with the same model and briefs,
@@ -106,6 +109,15 @@ Then, inside any project (prompts work in English too; the council answers in yo
 Clone the repo and point your agent to [`AGENTS.md`](AGENTS.md): it describes the process and the
 roles in plain text. Agents are Markdown and the knowledge base is JSON, with no dependencies.
 
+### As an MCP server (Claude Desktop, Cursor, Codex or any MCP client)
+The plugin registers it automatically. In other clients, add to their configuration:
+```json
+{"mcpServers": {"consejo-de-diseno": {"command": "python3", "args": ["/path/to/consejo-de-diseno/herramientas/mcp_servidor.py"]}}}
+```
+Tools: `buscar` (hybrid search over the 553 entries), `ficha` (the full entry for an id),
+`analizar_web` (visual DNA of a public website) and `exportar_tokens` (DTCG, CSS, Tailwind v4 or Figma
+Variables with AA contrast). No dependencies: Python 3 and, to export, Node.
+
 ### Search concepts from the terminal
 ```bash
 python3 herramientas/buscar.py "cinematic transition"
@@ -114,6 +126,14 @@ python3 herramientas/buscar.py --agente retrofuturista
 ```
 
 ### The lab
+**Live council.** In ① Empezar, three voices really propose for your brief with an AI model: with
+[Ollama](https://ollama.com) everything happens on your machine, offline and without keys; with Claude,
+your key stays only in the local server's memory (never on disk or in the browser) and is forgotten when
+it stops (`pip install anthropic`). Upload a **screenshot** of your site or app and the council reads it
+(palette, typography, what already works), proposes three directions from it, paints them on your page
+and compares contrast and colour with the original. **Voz a voz** (voice by voice) mode makes one call per
+voice so small models don't repeat the same palette.
+
 ```bash
 python3 herramientas/servidor.py --abrir          # opens http://localhost:8000/laboratorio/
 python3 herramientas/servidor.py --abrir brujula  # starts with a sample site in three directions

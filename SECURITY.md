@@ -18,6 +18,8 @@ reproducirlo. Responderemos lo antes posible.
 | Archivos de tu disco | Leer fuera de la carpeta del proyecto (`../`) o archivos ocultos (`.git`, `.env`) | Cada ruta se resuelve y se comprueba dentro de la carpeta; los segmentos que empiezan por `.` dan 404; no hay listados de carpetas |
 | Tu red local (router, servicios internos, metadatos de la nube) | SSRF: pedir a `/api/pagina` que lea `http://192.168.1.1` | Solo IP globales (`ip.is_global`, también IPv4 mapeada y CGNAT); la conexión va a la IP ya comprobada (sin segunda resolución, contra el *DNS rebinding*); cada redirección se vuelve a comprobar; sin proxies del sistema |
 | El servidor local | Otra web que visitas llama a `localhost` (*CSRF*, *DNS rebinding*) | Solo se acepta la cabecera `Host` de este equipo; `/api` exige `Sec-Fetch-Site` del mismo origen y un `Origin` del propio laboratorio |
+| Tu clave de Claude (consejo en vivo) | Que quede guardada o que otra web la use | Vive solo en la memoria del servidor local (`CLAVE`), nunca en disco, `localStorage` ni cookies; se olvida al cerrarlo o con «Olvidar clave». Los `POST` exigen un `Origin` del propio laboratorio y `Content-Type: application/json`; el servidor nunca escribe la clave ni el cuerpo en sus registros |
+| El consejo en vivo y el servidor MCP | Que un modelo devuelva HTML o CSS malicioso | Las propuestas se reducen a un formato compacto validado (hex, números, nombres de fuente); los ids salen de la base, no del modelo; las capturas solo se aceptan como PNG, JPEG, WebP o GIF de hasta 6 MB |
 | El laboratorio | XSS a través de textos, imágenes o un `.json` compartido | Todo el texto pasa por `h()` o `textContent`; al abrir un proyecto solo se aceptan imágenes `data:image/…;base64` |
 
 ## Aislamiento de «Tu página»

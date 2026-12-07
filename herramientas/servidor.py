@@ -14,11 +14,15 @@ Endpoints (sólo para el propio laboratorio):
   GET /api/pagina?url=https://…    → {"html": …, "css": …, "final": …}
   GET /api/analizar?url=https://…  → resumen JSON (colores, tipografías, estructura)
   GET /api/proyectos               → [{"nombre", "url", "origen", "carpeta"}]
+  GET  /api/consejo/estado         → modelos de Ollama disponibles y si hay clave de Claude
+  POST /api/consejo/clave          → guarda tu clave de Claude SOLO en la memoria de este proceso
+  POST /api/consejo/proponer       → tres propuestas del consejo en vivo (Ollama o Claude, con captura opcional)
 
 Seguridad (ver SECURITY.md):
   · Sólo escucha en 127.0.0.1 y sólo acepta la cabecera Host de este equipo (contra DNS rebinding).
   · Nunca sirve archivos ni carpetas ocultas (.git, .env…) ni listados de carpetas.
   · /api sólo responde a peticiones del propio laboratorio (no a otras webs que visites).
+  · La clave de Claude vive solo en memoria: ni disco, ni navegador; se olvida al cerrar el servidor.
   · Tus proyectos se sirven en OTRO puerto, es decir, otro origen: su JavaScript no puede leer
     el laboratorio, su almacenamiento ni su API.
 """
@@ -26,6 +30,7 @@ import argparse
 import functools
 import http.server
 import json
+import os
 import pathlib
 import sys
 import threading
@@ -34,12 +39,15 @@ import urllib.parse
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import analizar_web  # noqa: E402
+import consejo_vivo  # noqa: E402
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 MOTOR = RAIZ / "laboratorio" / "tu-pagina-motor.js"
 PROYECTOS = {}  # nombre-en-url -> carpeta del usuario (sólo las que pasa con --proyecto)
 HOSTS = ("localhost", "127.0.0.1", "::1")
 PUERTOS = {"lab": 8000, "proyectos": 8001}
+CLAVE = {"claude": None}  # solo en memoria, nunca en disco
+MAX_CUERPO = 9_000_000
 
 
 def nombre_url(carpeta):
@@ -152,6 +160,9 @@ class Laboratorio(Base):
         if not self._mismo_origen():
             return self._json(403, {"error": "La API del laboratorio sólo responde al propio laboratorio"})
         try:
+            if partes.path == "/api/consejo/estado":
+                return self._json(200, {"ollama": consejo_vivo.modelos_ollama(), "claude": {
+                    "sdk": _hay_sdk(), "clave": bool(CLAVE["claude"]) or bool(os.environ.get("ANTHROPIC_API_KEY"))}})
             if partes.path == "/api/proyectos":
                 origen = f"http://{self._host() if self._host() != '::1' else 'localhost'}:{PUERTOS['proyectos']}"
                 return self._json(200, [{"nombre": n, "url": f"{origen}/proyecto/{n}/", "origen": origen, "carpeta": c.name} for n, c in PROYECTOS.items()])
@@ -169,6 +180,57 @@ class Laboratorio(Base):
         except Exception as e:  # nunca cortar la conexión con una traza
             sys.stderr.write(f"Error en {partes.path}: {e.__class__.__name__}: {e}\n")
             return self._json(500, {"error": "Error inesperado del servidor local"})
+
+
+    def do_POST(self):
+        if not self._permitido():
+            return
+        ruta = urllib.parse.urlparse(self.path).path
+        if not ruta.startswith("/api/consejo/"):
+            return self.send_error(405)
+        # Escribir exige venir del propio laboratorio: Origin presente y JSON (las webs ajenas no pueden fingirlo sin CORS)
+        if not self.headers.get("Origin") or not self._mismo_origen():
+            return self._json(403, {"error": "La API del laboratorio sólo responde al propio laboratorio"})
+        if not (self.headers.get("Content-Type") or "").startswith("application/json"):
+            return self._json(415, {"error": "Se espera JSON"})
+        try:
+            largo = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            largo = -1
+        if largo <= 0 or largo > MAX_CUERPO:
+            return self._json(413, {"error": "Petición vacía o demasiado grande"})
+        try:
+            datos = json.loads(self.rfile.read(largo))
+            if not isinstance(datos, dict):
+                raise ValueError
+        except ValueError:
+            return self._json(400, {"error": "JSON no válido"})
+        try:
+            if ruta == "/api/consejo/clave":
+                clave = str(datos.get("clave") or "").strip()
+                if clave and not (clave.startswith("sk-ant-") and len(clave) < 300):
+                    return self._json(400, {"error": "Eso no parece una clave de Claude (empieza por sk-ant-)"})
+                CLAVE["claude"] = clave or None
+                return self._json(200, {"clave": bool(clave)})
+            if ruta == "/api/consejo/proponer":
+                res = consejo_vivo.proponer(str(datos.get("proveedor", "")), str(datos.get("brief", "")),
+                                            datos.get("imagen") or None, str(datos.get("modelo", "")) or None, CLAVE["claude"],
+                                            por_voces=bool(datos.get("por_voces")))
+                return self._json(200, res)
+            return self._json(404, {"error": "No existe ese punto de la API"})
+        except consejo_vivo.ErrorConsejo as e:
+            return self._json(422, {"error": str(e)})
+        except Exception as e:
+            sys.stderr.write(f"Error en {ruta}: {e.__class__.__name__}\n")  # nunca la clave ni el cuerpo
+            return self._json(500, {"error": "Error inesperado del servidor local"})
+
+
+def _hay_sdk():
+    try:
+        import anthropic  # noqa: F401
+        return True
+    except ImportError:
+        return False
 
 
 class Proyectos(Base):

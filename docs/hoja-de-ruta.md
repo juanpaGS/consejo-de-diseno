@@ -59,7 +59,9 @@ Hecho: `evals/briefs.json` (20 briefs fijos), métricas deterministas gemelas en
 | Batalla de voces compartible por `#hash`: tres propuestas lado a lado con su puntuación | alto | M |
 | Regresión visual y E2E con Playwright y axe, también recorriendo solo con teclado | alto | M |
 
-## Hito 5: ecosistema y consejo en vivo
+## Hito 5: ecosistema y consejo en vivo ✅
+
+Hecho: servidor MCP sin dependencias (`buscar`, `ficha`, `analizar_web`, `exportar_tokens`) sobre una búsqueda híbrida (BM25 + vectores de trigramas, con embeddings de Ollama opcionales); consejo en vivo en el laboratorio con Ollama o con la clave en la memoria del servidor; bucle de visión desde una captura; modo «voz a voz»; release 1.0 con CHANGELOG, plantillas y primeras contribuciones. El lanzamiento público espera a que el repositorio se publique.
 
 | Tarea | Impacto | Esfuerzo |
 |---|---|---|

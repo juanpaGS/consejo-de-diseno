@@ -26,7 +26,8 @@ Sigue [`skills/personalizar-proyecto/SKILL.md`](skills/personalizar-proyecto/SKI
 
 ## Base de conocimiento
 - `conocimiento/*.json`, esquema en [`conocimiento/ESQUEMA.md`](conocimiento/ESQUEMA.md).
-- Búsqueda: `python3 herramientas/buscar.py "<consulta>" [--categoria X] [--agente Y] [--json]`.
+- Búsqueda: `python3 herramientas/buscar.py "<consulta>" [--categoria X] [--agente Y] [--json]` (híbrida, ver `herramientas/busqueda.py`).
+- Si tu herramienta admite MCP, usa el servidor `herramientas/mcp_servidor.py` (`buscar`, `ficha`, `analizar_web`, `exportar_tokens`).
 
 ## Si modificas el repositorio
 - Ejecuta `python3 herramientas/validar.py`, `python3 -m unittest discover -s tests` y `node --test tests/*.test.mjs` antes de terminar (deben salir sin errores).
@@ -39,4 +40,6 @@ Sigue [`skills/personalizar-proyecto/SKILL.md`](skills/personalizar-proyecto/SKI
 - Si cambias el README, mantén `README.en.md` al día.
 - Evaluaciones: `evals/metricas.py` y `laboratorio/metricas.js` son gemelas (cambia las dos; `tests/metricas.test.mjs` lo comprueba). Si añades o cambias una ejecución en `ejemplos/` (o las métricas), ejecuta `python3 evals/ejecutar.py` para regenerar `evals/resultados.json` y `ejemplos/RESULTADOS.md`; las ejecuciones no se sobrescriben, se añaden con otro nombre. Las E2E viven en `tests/e2e/` (Playwright y axe solo en el CI).
 - Las voces artísticas se generan desde `herramientas/agentes.json` con `herramientas/generar_agentes.py`; no edites a mano sus `.md`.
+- Consejo en vivo: `herramientas/consejo_vivo.py` (Ollama o Claude) y los `POST /api/consejo/*` de `servidor.py`. La clave de Claude nunca se guarda fuera de la memoria del servidor. Las consultas de referencia de la búsqueda están en `tests/test_hito5.py`: si cambias la búsqueda, deben seguir pasando.
+- Anota los cambios visibles en `CHANGELOG.md`.
 - Tono: siempre positivo, sin "debilidades" ni "contras"; nunca rechazar estilos.

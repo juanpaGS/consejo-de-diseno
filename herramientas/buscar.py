@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Buscador de la base de conocimiento del Consejo de Diseño.
 
-Sin dependencias: sólo Python 3.8+.
+Sin dependencias: sólo Python 3.8+. La búsqueda es híbrida (ver busqueda.py).
 
 Ejemplos:
   python3 herramientas/buscar.py "transicion cinematografica"
@@ -16,6 +16,9 @@ import json
 import pathlib
 import sys
 import unicodedata
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import busqueda  # noqa: E402
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 CONOCIMIENTO = RAIZ / "conocimiento"
@@ -143,10 +146,8 @@ def main():
     terminos = [t for t in consulta.split() if len(t) > 1]
 
     if terminos:
-        resultados = [(puntuar(e, terminos, consulta), e) for e in entradas]
-        resultados = [r for r in resultados if r[0] > 0]
-        resultados.sort(key=lambda r: -r[0])
-        elegidos = [e for _, e in resultados[: args.limite]]
+        # Búsqueda híbrida: BM25 + vectores de trigramas (+ embeddings de Ollama si los activas)
+        elegidos = busqueda.Indice(entradas).buscar(consulta, args.limite)
     else:
         elegidos = entradas[: args.limite]
 
