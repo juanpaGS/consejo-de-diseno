@@ -99,6 +99,7 @@ select:focus-visible, .btn:focus-visible, .chipx:focus-visible, .muestra:focus-v
 .cta { background:var(--acc); color:var(--bg); border:var(--borde); border-color:var(--acc); padding:14px 22px; font:600 15px var(--body); border-radius:var(--radio); box-shadow:var(--sombra); cursor:pointer; transition:transform .2s, box-shadow .2s; }
 .like { background:var(--sup); color:var(--fg); border:var(--borde); padding:13px 16px; border-radius:var(--radio); cursor:pointer; font:15px var(--body); position:relative; }
 .like.on { color:var(--acc); }
+.vh { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .hero { display:grid; grid-template-columns:repeat(12,1fr); gap:2cqi; align-items:end; padding:calc(6cqi * var(--dens,1)) 0 calc(5cqi * var(--dens,1)); position:relative; }
 .hero-texto { grid-column:1 / span 7; position:relative; z-index:2; }
 .hero-arte { grid-column:8 / span 5; }
@@ -308,8 +309,8 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
     <div class="herr" role="toolbar" aria-label="Herramientas">
       <button class="ico" id="btn-deshacer" title="Deshacer (Ctrl/⌘+Z)" aria-label="Deshacer">↶</button>
       <button class="ico" id="btn-rehacer" title="Rehacer (Ctrl/⌘+Mayús+Z)" aria-label="Rehacer">↷</button>
-      <button class="ico" id="btn-ui-menos" title="Texto del panel más pequeño" aria-label="Texto del panel más pequeño">A−</button>
-      <button class="ico" id="btn-ui-mas" title="Texto del panel más grande" aria-label="Texto del panel más grande">A+</button>
+      <button class="ico" id="btn-ui-menos" title="Texto del panel más pequeño" aria-label="A− (texto del panel más pequeño)">A−</button>
+      <button class="ico" id="btn-ui-mas" title="Texto del panel más grande" aria-label="A+ (texto del panel más grande)">A+</button>
       <button class="ico" id="btn-ui-tema" title="Panel claro u oscuro" aria-label="Alternar panel claro u oscuro">◐</button>
       <button class="ico" id="btn-ayuda" title="Ayuda y atajos (?)" aria-label="Ayuda y atajos">?</button>
     </div>
@@ -398,7 +399,7 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
 <dialog id="ayuda" aria-labelledby="ayuda-tit"></dialog>
 <dialog id="copia" aria-label="Texto para copiar"></dialog>
 
-<link rel="stylesheet" href="asistente.css?v=78e0e11c09">
+<link rel="stylesheet" href="asistente.css?v=9441f38d84">
 <script src="../explorador/datos.js"></script>
 <script>
 (() => {
@@ -492,7 +493,7 @@ const PAGINAS = {
         <span class="etq anim">${h(c.etiqueta)}</span>
         <h1 class="titular">${h(c.titular)}</h1>
         <p class="bajada anim">${h(c.bajada)}</p>
-        <div class="acciones anim"><button class="cta" data-ir="obra">${h(c.cta)}</button><button class="like" aria-label="Me gusta">♥ <span>128</span></button></div>
+        <div class="acciones anim"><button class="cta" data-ir="obra">${h(c.cta)}</button><button class="like" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="n">128</span><span class="vh"> me gusta</span></button></div>
       </div>
       <div class="hero-arte anim" data-par=".12">${arte(0)}</div>
     </section>
@@ -513,7 +514,7 @@ const PAGINAS = {
     <button class="volver" data-ir="obra">← Volver a ${h(c.nav[1].toLowerCase())}</button>
     <section class="detalle-pieza"><div class="hero-arte" style="view-transition-name:pieza-arte">${arte(i)}</div>
     <div><span class="etq anim">${h(p[1])}${p[2] ? " · " + h(p[2]) : ""}</span><h1 class="titular">${h(p[0])}</h1><p class="bajada anim">${h(c.detalle)}</p>
-    <div class="acciones anim"><button class="cta">${h(c.ctaDetalle)}</button><button class="like" aria-label="Me gusta">♥ <span>64</span></button></div></div></section>`; },
+    <div class="acciones anim"><button class="cta">${h(c.ctaDetalle)}</button><button class="like" aria-pressed="false"><span aria-hidden="true">♥</span> <span class="n">64</span><span class="vh"> me gusta</span></button></div></div></section>`; },
 };
 
 function renderPagina() {
@@ -704,7 +705,7 @@ esc.addEventListener("scroll", () => {
 });
 esc.addEventListener("click", e => {
   const like = e.target.closest(".like");
-  if (like) { like.classList.toggle("on"); const n = like.querySelector("span"); n.textContent = +n.textContent + (like.classList.contains("on") ? 1 : -1);
+  if (like) { like.classList.toggle("on"); like.setAttribute("aria-pressed", like.classList.contains("on")); const n = like.querySelector(".n"); n.textContent = +n.textContent + (like.classList.contains("on") ? 1 : -1);
     if (estado.interaccion.includes("int-explosion-like") && like.classList.contains("on") && !serena()) { const r = marco.getBoundingClientRect(), br = like.getBoundingClientRect();
       for (let i = 0; i < 14; i++) { const p = document.createElement("span"); p.className = "particula"; p.textContent = ["♥","✦","●"][i % 3]; p.style.left = (br.left - r.left + br.width / 2) + "px"; p.style.top = (br.top - r.top + br.height / 2) + "px"; marco.appendChild(p);
         const a = (i / 14) * Math.PI * 2, d = 50 + Math.random() * 50; p.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d}px)) scale(.4)`, opacity: 0 }], { duration: 700, easing: "cubic-bezier(.16,1,.3,1)" }).finished.then(() => p.remove()); } }

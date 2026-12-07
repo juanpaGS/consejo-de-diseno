@@ -18,6 +18,12 @@ y se mide a sí mismo.
   tres direcciones a partir de ella, las pinta sobre tu página y compara contraste y color con el original.
 - Plantillas de issues y de pull request, `CHANGELOG.md` y `docs/good-first-issues.md`.
 
+### Mejorado
+- Accesibilidad que encontró axe en el primer E2E: el subtítulo del selector de modo pasa AA (5,3:1),
+  «A−»/«A+» incluyen su texto visible en el nombre accesible y el «♥» de la vista previa es un botón
+  con `aria-pressed` cuyo nombre lleva el número.
+- CI y E2E se pueden lanzar a mano (`workflow_dispatch`); el informe de axe dice qué elementos revisar.
+
 ## [0.4.0] — Hito 4: el diferencial de IA, medido
 - `evals/` con 20 briefs fijos y métricas deterministas gemelas en Python y JS que bloquean el CI.
 - Primera tirada «consejo frente a prompt plano» en `ejemplos/` y su tabla pública.

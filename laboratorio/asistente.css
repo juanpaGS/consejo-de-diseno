@@ -14,7 +14,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visib
 
 .modo { display:grid; grid-template-columns:1fr 1fr; margin:12px 0 10px; border:1px solid var(--ui-line); }
 .modo button { background:none; border:0; color:var(--ui-mut); padding:8px 6px; font:600 13px "Space Grotesk",sans-serif; cursor:pointer; text-align:left; line-height:1.15; }
-.modo button small { display:block; font:400 10.5px var(--ui-mono); opacity:.8; }
+.modo button small { display:block; font:400 10.5px var(--ui-mono); }
 .modo button[aria-checked="true"] { background:var(--ui-acc-fondo); color:#fff; }
 
 .pestanas { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px; }
