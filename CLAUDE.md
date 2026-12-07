@@ -33,6 +33,6 @@ Sigue [`skills/personalizar-proyecto/SKILL.md`](skills/personalizar-proyecto/SKI
 - Si tocas `conocimiento/` o `agents/`, regenera el explorador: `python3 herramientas/construir_explorador.py`.
 - Si tocas `conocimiento/sitios-*.json`, regenera las skills de familia: `python3 herramientas/generar_skills_familias.py`.
 - Piezas nuevas para el laboratorio: añade el `id` a `laboratorio/soportados.json` y su CSS/JS en `laboratorio/index.html`.
-- El asistente del laboratorio (pestañas, importación, contenido, revisión, exportación) vive en `laboratorio/asistente.js` y `asistente.css`; usa la API `window.LAB` que expone `index.html`. Si cambias esos archivos, sube el `?v=` de sus enlaces en `index.html`.
+- El asistente del laboratorio (pestañas, importación, contenido, revisión, exportación) vive en `laboratorio/asistente.js` y `asistente.css`; usa la API `window.LAB` que expone `index.html`. La vista «Tu página» (el proyecto real del usuario con el diseño aplicado encima) vive en `laboratorio/tu-pagina.js`. Si cambias esos archivos, sube el `?v=` de sus enlaces en `index.html`.
 - Las voces artísticas se generan desde `herramientas/agentes.json` con `herramientas/generar_agentes.py`; no edites a mano sus `.md`.
 - Tono: siempre positivo, sin "debilidades" ni "contras"; nunca rechazar estilos.

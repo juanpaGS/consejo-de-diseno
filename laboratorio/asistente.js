@@ -310,6 +310,7 @@ tabImp.innerHTML = `
       <label class="btn prim" tabindex="0" role="button">Elegir carpeta<input type="file" id="imp-carpeta" webkitdirectory multiple hidden></label>
       <label class="btn" tabindex="0" role="button">Elegir archivos<input type="file" id="imp-ficheros" multiple accept=".html,.htm,.css,.scss,.sass,.less,.js,.jsx,.ts,.tsx,.vue,.svelte,.astro,.json,.xml,.dart,.swift,.kt" hidden></label>
     </div>
+    <div id="imp-servidos"></div>
     <div id="imp-local-res" aria-live="polite"></div>
   </div>
   <div class="grupo">
@@ -554,7 +555,13 @@ $("#imp-analizar").addEventListener("click", async () => {
   let url = $("#imp-url").value.trim(); if (!url) return L.toast("Escribe una dirección"); if (!/^https?:\/\//i.test(url)) url = "https://" + url; $("#imp-url").value = url;
   const out = $("#imp-url-res"); out.innerHTML = `<p class="ayuda">Analizando ${h(url)}…</p>`;
   const r = await traerPagina(url);
-  if (r?.html) return pintarAnalisis(analizarCodigo(r.html, r.css || ""), out, url);
+  if (r?.html) {
+    pintarAnalisis(analizarCodigo(r.html, r.css || ""), out, url);
+    const host = (() => { try { return new URL(r.final || url).hostname.replace(/^www\./, ""); } catch { return url; } })();
+    L.tuPagina?.cargar(L.tuPagina.desdeHTML(r.html, r.css || "", r.final || url, host, host));
+    out.insertAdjacentHTML("afterbegin", `<p class="ayuda">A la derecha ves <b>esa página</b> con el diseño elegido (sin sus scripts). Cambia entre <b>Original</b>, <b>Rediseño</b> y <b>Maqueta</b> arriba de la vista.</p>`);
+    return;
+  }
   out.innerHTML = `<div class="informe"><b>Tu navegador no deja leer otras webs directamente</b> (es una protección de seguridad). Tienes tres caminos sencillos:
     <ul><li>Abre el laboratorio con el servidor del repositorio, que sí puede leerla:<br><code>python3 herramientas/servidor.py</code><br>y entra en <code>http://localhost:8000/laboratorio/</code>.</li>
     <li>Haz una captura de la web o la app y súbela en <b>Desde una imagen</b>.</li>
@@ -567,7 +574,10 @@ const ESTILO = /\.(css|scss|sass|less)$/i, MARCADO = /\.(html?|jsx|tsx|vue|svelt
 async function importarArchivos(lista) {
   const out = $("#imp-local-res");
   const ruta = f => f.webkitRelativePath || f.name;
-  const files = [...lista].filter(f => !IGNORAR.test(ruta(f)) && (ESTILO.test(f.name) || MARCADO.test(f.name) || CODIGO.test(f.name)) && f.size < 1.5e6);
+  // Ignora dependencias y compilados dentro del proyecto (pero sí deja elegir la carpeta dist/build entera)
+  const interior = f => ruta(f).split("/").slice(1).join("/");
+  const todos = [...lista].filter(f => !IGNORAR.test(interior(f)));
+  const files = todos.filter(f => (ESTILO.test(f.name) || MARCADO.test(f.name) || CODIGO.test(f.name)) && f.size < 1.5e6);
   if (!files.length) { out.innerHTML = `<p class="ayuda">No encontré archivos de páginas o estilos (.html, .css, .jsx…). Prueba con otra carpeta o haz una captura y súbela como imagen.</p>`; return; }
   const raiz = (ruta(files[0]).split("/").length > 1 ? ruta(files[0]).split("/")[0] : "") || "mi-proyecto";
   out.innerHTML = `<p class="ayuda">Leyendo ${files.length} archivos de «${h(raiz)}»…</p>`;
@@ -582,9 +592,30 @@ async function importarArchivos(lista) {
   a.local = raiz; if (!a.marca) a.marca = raiz;
   pintarAnalisis(a, out, "carpeta " + raiz);
   const resumen = document.createElement("p"); resumen.className = "ayuda";
-  resumen.textContent = `Leídos: ${marc.length} de marcado, ${files.filter(f => ESTILO.test(f.name)).length} de estilos y ${files.filter(f => CODIGO.test(f.name)).length} de código. Como es tu proyecto, «Importar sus textos» pone tu contenido real en la vista previa.`;
+  resumen.textContent = `Leídos: ${marc.length} de marcado, ${files.filter(f => ESTILO.test(f.name)).length} de estilos y ${files.filter(f => CODIGO.test(f.name)).length} de código.`;
   out.prepend(resumen); $("#imp-mia").checked = true;
+  // Tu proyecto de verdad en la vista previa
+  const p = L.tuPagina && await L.tuPagina.desdeArchivos(todos, raiz);
+  const nota = document.createElement("p"); nota.className = "informe";
+  if (p) {
+    L.tuPagina.cargar(p);
+    const framework = /<script[^>]+src=["'][^"']*\.(jsx|tsx|vue|svelte)["']/i.test(html);
+    nota.innerHTML = `A la derecha ves <b>tu propia página</b> (${h(p.principal)}) con el diseño elegido. Cambia entre <b>Original</b>, <b>Rediseño</b> y <b>Maqueta</b> arriba de la vista; cada estilo, propuesta o ajuste que elijas se aplica sobre ella.`
+      + (framework ? `<br><br>Tu proyecto usa un framework que hay que compilar: ejecuta <code>npm run build</code> y elige aquí la carpeta <code>dist</code> o <code>build</code> resultante para verla completa.` : "");
+  } else nota.innerHTML = `No encontré un <code>.html</code> que abrir, así que uso la <b>maqueta</b> con tus colores y tipografías. Si es una app con framework, ejecuta <code>npm run build</code> y elige la carpeta <code>dist</code> o <code>build</code>.`;
+  resumen.after(nota);
 }
+async function pintarServidos() {
+  const caja = $("#imp-servidos"); if (!caja || !L.tuPagina) return;
+  const ps = await L.tuPagina.proyectosServidos(); if (!ps.length) return;
+  caja.innerHTML = `<p class="ayuda">Proyectos que sirve tu servidor local (con todo su JavaScript):</p><div class="fila">${ps.map((p, i) => `<button class="btn" data-servido="${i}">${h(p.nombre)}</button>`).join("")}</div>`;
+  caja.onclick = async e => { const b = e.target.closest("[data-servido]"); if (!b) return;
+    const out = $("#imp-local-res"); out.innerHTML = `<p class="ayuda">Abriendo ${h(ps[+b.dataset.servido].nombre)}…</p>`;
+    const r = await L.tuPagina.abrirServido(ps[+b.dataset.servido]);
+    const a = analizarCodigo(r.html, r.css); a.local = r.proyecto.nombre; if (!a.marca) a.marca = r.proyecto.nombre;
+    pintarAnalisis(a, out, "proyecto " + r.proyecto.nombre); $("#imp-mia").checked = true; L.tuPagina.cargar(r.proyecto); };
+}
+window.addEventListener("load", pintarServidos);
 $("#imp-carpeta").addEventListener("change", e => importarArchivos(e.target.files));
 $("#imp-ficheros").addEventListener("change", e => importarArchivos(e.target.files));
 tabImp.querySelectorAll('label.btn[role="button"]').forEach(l => l.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); l.querySelector("input").click(); } }));
@@ -592,7 +623,8 @@ L.importarArchivos = importarArchivos;
 $("#imp-url").addEventListener("keydown", e => { if (e.key === "Enter") $("#imp-analizar").click(); });
 $("#imp-codigo-btn").addEventListener("click", () => { const t = $("#imp-codigo").value.trim(); if (!t) return L.toast("Pega primero el código");
   let box = $("#imp-codigo-res"); if (!box) { box = document.createElement("div"); box.id = "imp-codigo-res"; $("#imp-codigo-btn").parentElement.after(box); }
-  pintarAnalisis(analizarCodigo(t), box, "código pegado"); });
+  pintarAnalisis(analizarCodigo(t), box, "código pegado");
+  if (/<(html|body|main|section|div|header)\b/i.test(t)) L.tuPagina?.cargar(L.tuPagina.desdeHTML(t, "", null, "código pegado", "codigo-pegado.local")); });
 
 /* =====================================================================
  * 9. CONTENIDO: tus textos y tus fotos
@@ -874,12 +906,21 @@ function pintarProyectos() {
   if (!$("#pr-nombre").value) $("#pr-nombre").value = estado.contenido.marca || "";
 }
 $("#pr-guardar").addEventListener("click", () => { const n = $("#pr-nombre").value.trim() || estado.contenido.marca || "Proyecto";
-  const ps = leer("proyectos", []).filter(p => p.nombre !== n); ps.unshift({ nombre: n, fecha: Date.now(), estado: foto() });
+  const ps = leer("proyectos", []).filter(p => p.nombre !== n); ps.unshift({ nombre: n, fecha: Date.now(), estado: foto(), pagina: L.tuPagina?.descriptor() || null });
   if (!guardar("proyectos", ps.slice(0, 30))) { ps[0].estado = JSON.stringify({ ...JSON.parse(ps[0].estado), contenido: { ...estado.contenido, imagenes: [] } }); guardar("proyectos", ps.slice(0, 30)); L.toast("Guardado sin fotos (no caben en el navegador); exporta el .json para conservarlas"); }
   else L.toast("Proyecto guardado"); pintarProyectos(); });
 $("#pr-lista").addEventListener("click", e => { const ps = leer("proyectos", []);
-  const c = e.target.closest("[data-pr-cargar]"); if (c) { const p = ps[+c.dataset.prCargar]; restaurar(p.estado, true); $("#pr-nombre").value = p.nombre; L.toast(`Abierto: ${p.nombre}`); return; }
+  const c = e.target.closest("[data-pr-cargar]"); if (c) { const p = ps[+c.dataset.prCargar]; restaurar(p.estado, true); $("#pr-nombre").value = p.nombre; abrirPaginaGuardada(p.pagina); L.toast(`Abierto: ${p.nombre}`); return; }
   const b = e.target.closest("[data-pr-borrar]"); if (b && confirm(`¿Borrar «${ps[+b.dataset.prBorrar].nombre}» de este navegador?`)) { ps.splice(+b.dataset.prBorrar, 1); guardar("proyectos", ps); pintarProyectos(); } });
+// Vuelve a abrir la página real de un proyecto guardado (servida, web publicada o carpeta)
+function abrirPaginaGuardada(pg) {
+  if (!L.tuPagina) return;
+  if (!pg) return L.tuPagina.cerrar();
+  if (pg.tipo === "servido" && pg.src) return L.tuPagina.cargar({ ...pg, scripts: true });
+  if (pg.tipo === "url" && pg.url) { abrirPestana("importar"); $("#imp-url").value = pg.url; return $("#imp-analizar").click(); }
+  L.tuPagina.cerrar();
+  if (pg.tipo === "archivos") L.toast(`Para ver «${pg.nombre}» de nuevo, elige su carpeta en Importar (los archivos no se guardan en el navegador)`);
+}
 // Proyecto nuevo: contenido y ajustes de ejemplo, sin importaciones (lo guardado sigue en «Tus proyectos»)
 function proyectoNuevo() {
   const v = JSON.parse(foto());
@@ -888,6 +929,7 @@ function proyectoNuevo() {
   ["#imp-url", "#emp-idea", "#pr-nombre"].forEach(s => { const el = $(s); if (el) el.value = ""; });
   $("#imp-mia").checked = false; $("#emp-producto").value = "";
   $$("#emp-sens [aria-pressed='true']").forEach(b => b.click());
+  L.tuPagina?.cerrar();
   abrirPestana("empezar"); L.toast("Proyecto nuevo: empieza desde cero");
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-nuevo]")) proyectoNuevo(); });

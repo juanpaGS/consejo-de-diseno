@@ -115,6 +115,29 @@ profesional** con todo el control:
 | ⑥ Revisar | Contraste WCAG, tamaño de lectura, tipografía, movimiento y móvil en vivo, con arreglos automáticos; ideas de experiencia según tu tipo de proyecto. |
 | ⑦ Llevártelo | Plan de cambios (Markdown), prompt para tu IA (`/personalizar` o `/disenar`), tokens CSS/JSON (W3C)/Tailwind y proyectos guardados o exportados en `.json`. Con **＋ Proyecto nuevo** varias personas (o varios encargos) trabajan en el mismo navegador, cada una con su proyecto guardado. |
 
+### Tu página, rediseñada (no una plantilla)
+En cuanto importas tu proyecto, la vista previa muestra **tu propia página o app** —su HTML, su
+CSS y su JavaScript— con el diseño elegido aplicado encima. Arriba de la vista cambias entre
+**Original**, **Rediseño** y **Maqueta** (la página de ejemplo). Sobre tu página, el laboratorio:
+
+- traduce cada color de tu CSS (también variables y SVG) a la nueva paleta **conservando su papel**:
+  fondos, superficies, bordes, textos secundarios y acentos siguen siendo lo que eran;
+- cambia tipografías, estilo de titulares, radios, y en estilos con carácter (neo-brutalismo,
+  Bauhaus, Memphis, glass…) añade sus bordes y sombras a las tarjetas que detecta por su aspecto;
+- añade el movimiento de entrada, los efectos (grano, papel, CRT) y las interacciones elegidas;
+- funciona con cada estilo, propuesta del consejo o ajuste fino, al momento, y en escritorio, tablet o móvil.
+
+Tres formas de traerla:
+
+| Desde | Cómo | Qué se ve |
+|---|---|---|
+| **Carpeta de tu ordenador** | ② Importar → *Elegir carpeta* | Todo, incluido su JavaScript (también módulos ES). Se lee en tu navegador. |
+| **Servidor local** | `python3 herramientas/servidor.py --proyecto ~/mi-web --proyecto ~/mi-app/dist` | Igual, servida como una web real; aparece como botón en ② Importar y se recuerda al guardar el proyecto. |
+| **Web publicada** | ② Importar → *Desde una web* (con `servidor.py`) | Su HTML y CSS (sin sus scripts, por seguridad). |
+
+Si tu app usa un framework que se compila (React, Vue, Svelte…), ejecuta `npm run build` y elige
+la carpeta `dist` o `build`. Cada proyecto guardado en *Tus proyectos* recuerda su página.
+
 Además: vista **escritorio/tablet/móvil**, **deshacer/rehacer** (Ctrl/⌘+Z), autoguardado,
 tamaño de texto del panel, panel claro u oscuro, ayuda con atajos (`?`) y versión serena.
 Tus imágenes y textos no salen de tu navegador.

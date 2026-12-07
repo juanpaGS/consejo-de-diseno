@@ -38,7 +38,9 @@ Pregunta solo lo imprescindible (qué no se puede tocar, plataforma, plazo) si n
   diagnóstico como brief: 3 voces (al menos una inesperada), debate «Sí, y…» y síntesis.
 - Si pide "que se parezca a <web conocida>", combina con la skill `adaptar-estilo`.
 - Ofrece siempre el enlace al laboratorio para verlo en vivo y con su propio contenido:
-  `laboratorio/index.html?estilo=<est-id>&color=<col-id>&tab=contenido` (o `?sitio=<sit-id>`).
+  `laboratorio/index.html?estilo=<est-id>&color=<col-id>&tab=importar` (o `?sitio=<sit-id>`). Allí puede
+  elegir la carpeta de su proyecto (o arrancar `python3 herramientas/servidor.py --proyecto <carpeta>`)
+  y ver **su propia página** rediseñada con cada dirección, comparando Original ↔ Rediseño.
 
 ## 3. Plan de cambios (más allá de lo visual)
 Entrega un plan con casillas, agrupado así (omite lo que no aplique):

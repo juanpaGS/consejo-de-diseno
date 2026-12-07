@@ -7,6 +7,8 @@ en tu propio equipo (127.0.0.1), descarga la página que pidas y se la entrega a
 Uso:
   python3 herramientas/servidor.py            → http://localhost:8000/laboratorio/
   python3 herramientas/servidor.py --puerto 9000
+  python3 herramientas/servidor.py --proyecto ~/mi-web --proyecto ~/mi-app/dist
+      → además sirve esas carpetas en /proyecto/<nombre>/ para rediseñarlas en el laboratorio
 
 Endpoints:
   GET /api/pagina?url=https://…    → {"html": …, "css": …, "final": …}
@@ -24,11 +26,34 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import analizar_web  # noqa: E402
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
+PROYECTOS = {}  # nombre-en-url -> carpeta del usuario (sólo las que pasa con --proyecto)
+
+
+def nombre_url(carpeta):
+    base = "".join(c if c.isalnum() else "-" for c in carpeta.name.lower()).strip("-") or "proyecto"
+    nombre, n = base, 2
+    while nombre in PROYECTOS:
+        nombre, n = f"{base}-{n}", n + 1
+    return nombre
 
 
 class Manejador(http.server.SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        ruta = urllib.parse.unquote(urllib.parse.urlparse(path).path)
+        if ruta.startswith("/proyecto/"):
+            nombre, _, resto = ruta[len("/proyecto/"):].partition("/")
+            carpeta = PROYECTOS.get(nombre)
+            if carpeta:
+                destino = (carpeta / resto).resolve()
+                if destino == carpeta or carpeta in destino.parents:  # nunca fuera de la carpeta elegida
+                    return str(destino)
+            return str(RAIZ / "__no_existe__")
+        return super().translate_path(path)
+
     def do_GET(self):
         partes = urllib.parse.urlparse(self.path)
+        if partes.path == "/api/proyectos":
+            return self._json(200, [{"nombre": n, "url": f"/proyecto/{n}/", "carpeta": c.name} for n, c in PROYECTOS.items()])
         if partes.path in ("/api/pagina", "/api/analizar"):
             url = urllib.parse.parse_qs(partes.query).get("url", [""])[0]
             try:
@@ -61,9 +86,18 @@ class Manejador(http.server.SimpleHTTPRequestHandler):
 def main():
     ap = argparse.ArgumentParser(description="Sirve el laboratorio y analiza webs para él.")
     ap.add_argument("--puerto", type=int, default=8000)
+    ap.add_argument("--proyecto", action="append", default=[], metavar="CARPETA",
+                    help="carpeta de tu web o app (sin publicar) para verla y rediseñarla en el laboratorio; puedes repetirlo")
     args = ap.parse_args()
+    for c in args.proyecto:
+        carpeta = pathlib.Path(c).expanduser().resolve()
+        if not carpeta.is_dir():
+            sys.exit(f"No encuentro la carpeta {carpeta}")
+        PROYECTOS[nombre_url(carpeta)] = carpeta
     servidor = http.server.ThreadingHTTPServer(("127.0.0.1", args.puerto), functools.partial(Manejador, directory=str(RAIZ)))
     print(f"✦ Consejo de Diseño en http://localhost:{args.puerto}/  (laboratorio: /laboratorio/)")
+    for n, c in PROYECTOS.items():
+        print(f"  Proyecto «{c.name}» en /proyecto/{n}/  → ábrelo en Importar · Desde tu ordenador")
     print("  Sólo accesible desde este equipo. Ctrl+C para parar.")
     try:
         servidor.serve_forever()
