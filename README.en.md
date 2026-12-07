@@ -56,6 +56,10 @@ cards. This repository does the opposite:
 - **A contract, not just prose.** Every proposal ends with a `consejo-de-diseno/propuesta@1` JSON
   block with W3C (DTCG) design tokens, validated for WCAG AA contrast. The lab applies it to your
   page and exports it to CSS, Tailwind v4 and Figma Variables from a single tested generator.
+- **See it live.** A lab applies any style, typeface, palette, layout, animation, transition,
+  effect or interaction to a demo website, instantly: 57 of the atlas's 65 styles and all 31 layouts
+  are playable, each style with its own combination of pieces. `python3 herramientas/cobertura.py`
+  lists what is not playable yet.
 - **Your own page, redesigned.** The lab restyles *your* real page or app from the inside (in an
   isolated frame), not a template: three directions side by side, a before/after slider, and a
   simulator for colour blindness, low vision and 200 % zoom.

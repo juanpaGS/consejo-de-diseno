@@ -49,7 +49,9 @@ tres tarjetas. Este repositorio hace lo contrario:
 - **Adaptado a tu idea.** Un estratega convierte tu concepto en un brief creativo antes de que
   nadie proponga nada.
 - **Míralo en vivo.** Un laboratorio aplica cualquier estilo, tipografía, paleta, layout,
-  animación, transición, efecto o interacción sobre una web de demostración, al instante.
+  animación, transición, efecto o interacción sobre una web de demostración, al instante: 57 de los
+  65 estilos del atlas y sus 31 layouts se pueden probar, cada estilo con su combinación de piezas.
+  `python3 herramientas/cobertura.py` dice qué queda por hacer jugable.
 - **Aprende de las webs más famosas por su diseño.** 78 webs (Apple, Stripe, Linear, Active
   Theory, Aesop, Balenciaga, Duolingo, The Pudding…) con su ADN visual explicado, una vista
   previa de ese ADN en el laboratorio y un prompt para adaptarlo a tu proyecto.
@@ -87,7 +89,7 @@ commands/                /disenar · /personalizar · /buscar-diseno · /estilo-
 conocimiento/            Atlas en JSON: estilos, movimiento, transiciones, interacciones, efectos,
                          tipografía, color, layout, tipos de producto, glosario, fuentes y
                          webs famosas (553 entradas)
-herramientas/            buscar.py · busqueda.py · mcp_servidor.py · consejo_vivo.py · analizar_web.py ·
+herramientas/            buscar.py · busqueda.py · cobertura.py · mcp_servidor.py · consejo_vivo.py · analizar_web.py ·
                          servidor.py · validar.py · contrato.py · versionar.py ·
                          grabar_demo.mjs · construir_explorador.py · generar_*.py
 explorador/              Atlas visual navegable (HTML estático, apto para GitHub Pages)

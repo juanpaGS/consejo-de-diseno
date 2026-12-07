@@ -2,6 +2,29 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versiones [SemVer](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+El laboratorio, jugable: lo que el atlas cuenta, ahora se puede ver.
+
+### Añadido
+- **41 estilos nuevos en el laboratorio** (de 16 a 57 de 65): constructivismo, art nouveau, pop art,
+  psicodelia, wabi-sabi, escandinavo, white cube, OS retro, vaporwave, cyberpunk, glitch, pixel 8-bit,
+  neumorfismo, liquid glass, aurora, Material You, isométrico, blueprint, cartografía, HUD, dark academia,
+  kawaii, mediterráneo, solarpunk, arte popular latinoamericano y más. Cada uno con su kit (tipografía,
+  paleta, layout, movimiento, transición, efectos e interacciones).
+- **Los 31 layouts del atlas** (antes 8): retícula modular, masonry, scroll horizontal, lienzo infinito
+  que se arrastra, columna narrativa, barra lateral fija, patrones Z/F, capas, pila de tarjetas sticky,
+  carrusel 3D, dashboard denso, proporción áurea, regla de tercios, radial, diagonal, container queries,
+  zona del pulgar, tab bar, scrollytelling, subgrid, índice con vista previa, layout intrínseco y
+  passe-partout. Todos con versión estrecha para móvil.
+- `herramientas/cobertura.py`: qué entradas del atlas se ven en vivo y cuáles no, por categoría.
+- `tests/test_laboratorio_cobertura.py`: cada pieza jugable existe en el atlas, tiene CSS y kit válido,
+  `soportados.json` refleja el laboratorio y la cobertura no baja de los mínimos.
+
+### Mejorado
+- El asistente «Empezar» tiene en cuenta los estilos nuevos en cada sensación.
+- Las decoraciones que sobresalen ya no crean scroll lateral en la vista previa.
+
 ## [1.0.0] — 2026-12-07
 
 La primera versión estable: el consejo se puede usar desde cualquier agente, en vivo en el laboratorio

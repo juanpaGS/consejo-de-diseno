@@ -193,15 +193,15 @@ function usarPlantilla(clave, { forzar = false } = {}) {
  * 7. EMPEZAR: asistente guiado con propuestas de varias voces
  * ===================================================================== */
 const SENSACIONES = {
-  confianza: ["Confianza y claridad", ["est-suizo-internacional", "est-minimalismo-ma", "est-glassmorphism", "est-editorial-revista"]],
-  lujo: ["Lujo y elegancia", ["est-lujo-haute-couture", "est-art-deco", "est-dark-cinematic", "est-editorial-revista"]],
-  divertido: ["Divertido y cercano", ["est-memphis", "est-claymorphism", "est-neo-brutalismo", "est-y2k"]],
-  tecnologico: ["Tecnológico y preciso", ["est-terminal-ascii", "est-dark-cinematic", "est-glassmorphism", "est-suizo-internacional"]],
-  calma: ["Natural y en calma", ["est-minimalismo-ma", "est-editorial-revista", "est-claymorphism", "est-risograph"]],
-  atrevido: ["Atrevido y con actitud", ["est-neo-brutalismo", "est-brutalismo-web", "est-synthwave", "est-bauhaus"]],
-  retro: ["Retro y nostálgico", ["est-synthwave", "est-y2k", "est-art-deco", "est-terminal-ascii"]],
-  artistico: ["Creativo y artístico", ["est-risograph", "est-bauhaus", "est-memphis", "est-editorial-revista"]],
-  cinematico: ["Cinematográfico e inmersivo", ["est-dark-cinematic", "est-synthwave", "est-lujo-haute-couture", "est-glassmorphism"]],
+  confianza: ["Confianza y claridad", ["est-suizo-internacional", "est-minimalismo-ma", "est-glassmorphism", "est-editorial-revista", "est-escandinavo", "est-flat-2"]],
+  lujo: ["Lujo y elegancia", ["est-lujo-haute-couture", "est-art-deco", "est-dark-cinematic", "est-editorial-revista", "est-white-cube", "est-dark-academia"]],
+  divertido: ["Divertido y cercano", ["est-memphis", "est-claymorphism", "est-neo-brutalismo", "est-y2k", "est-kawaii", "est-pop-art"]],
+  tecnologico: ["Tecnológico y preciso", ["est-terminal-ascii", "est-dark-cinematic", "est-glassmorphism", "est-suizo-internacional", "est-hud-sci-fi", "est-bento-grid"]],
+  calma: ["Natural y en calma", ["est-minimalismo-ma", "est-editorial-revista", "est-claymorphism", "est-risograph", "est-wabi-sabi", "est-botanico"]],
+  atrevido: ["Atrevido y con actitud", ["est-neo-brutalismo", "est-brutalismo-web", "est-synthwave", "est-bauhaus", "est-constructivismo-ruso", "est-zine-punk"]],
+  retro: ["Retro y nostálgico", ["est-synthwave", "est-y2k", "est-art-deco", "est-terminal-ascii", "est-os-retro", "est-vaporwave"]],
+  artistico: ["Creativo y artístico", ["est-risograph", "est-bauhaus", "est-memphis", "est-editorial-revista", "est-collage-scrapbook", "est-art-nouveau"]],
+  cinematico: ["Cinematográfico e inmersivo", ["est-dark-cinematic", "est-synthwave", "est-lujo-haute-couture", "est-glassmorphism", "est-aurora-mesh", "est-glitch"]],
 };
 const PRODUCTOS = TODAS.filter(e => e.categoria === "producto");
 const AGENTES = Object.fromEntries((L.D.agentes || []).map(a => [a.id, a]));
@@ -251,7 +251,7 @@ function puntuar() {
   const prod = POR_ID[$("#emp-producto").value], sens = $$('#emp-sens [aria-pressed="true"]').map(b => b.dataset.k);
   const idea = $("#emp-idea").value.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
   const pts = Object.fromEntries(SOPORTE.estilo.map(id => [id, 0]));
-  sens.forEach(k => SENSACIONES[k][1].forEach((id, i) => pts[id] += 3 - i * .6));
+  sens.forEach(k => SENSACIONES[k][1].forEach((id, i) => pts[id] += 3 - i * .45));
   if (prod) {
     for (const ref of prod.combina_con || []) { if (ref in pts) pts[ref] += 2.5; for (const [est, k] of Object.entries(KITS)) if (k.flat().includes(ref)) pts[est] += 1; }
     for (const est of SOPORTE.estilo) if ((POR_ID[est]?.agentes_afines || []).some(a => (prod.agentes_afines || []).includes(a))) pts[est] += 1;
