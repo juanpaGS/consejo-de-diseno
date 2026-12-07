@@ -1,0 +1,94 @@
+// El laboratorio de punta a punta: accesibilidad (axe), solo teclado, exprés y batalla compartida.
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+// Las fuentes de Google cambian con el tiempo: fuera de las pruebas para que las capturas sean estables
+test.beforeEach(async ({ page }) => {
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+});
+
+async function sinErrores(page) {
+  const errores = [];
+  page.on("pageerror", e => errores.push(e.message));
+  page.on("console", m => { if (m.type() === "error" && !/fonts\.g/.test(m.text())) errores.push(m.text()); });
+  return errores;
+}
+
+/** Pulsa Tab hasta que el foco esté en `selector` (como haría una persona sin ratón). */
+async function tabularHasta(page, selector, maximo = 60) {
+  for (let i = 0; i < maximo; i++) {
+    await page.keyboard.press("Tab");
+    if (await page.evaluate(s => document.activeElement?.matches(s), selector)) return;
+  }
+  throw new Error(`No se llega con el teclado a ${selector}`);
+}
+
+const axe = page => new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+  .exclude("iframe"); // la página del usuario va aislada en su marco: se revisa en la pestaña Revisar
+
+test("el laboratorio carga sin errores y sin fallos graves de accesibilidad", async ({ page }) => {
+  const errores = await sinErrores(page);
+  await page.goto("/laboratorio/");
+  await expect(page.locator('.pestanas [role="tab"]').first()).toBeVisible();
+  const { violations } = await axe(page).analyze();
+  const graves = violations.filter(v => ["critical", "serious"].includes(v.impact));
+  expect(graves.map(v => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+  expect(errores).toEqual([]);
+});
+
+test("solo con teclado: saltar a la vista previa y recorrer las pestañas con flechas", async ({ page }) => {
+  await page.goto("/laboratorio/");
+  await page.keyboard.press("Tab");
+  await expect(page.locator(":focus")).toHaveText(/Saltar a la vista previa/);
+  await tabularHasta(page, '.pestanas [role="tab"][aria-selected="true"]');
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#t-importar")).toBeFocused();
+  await expect(page.locator("#t-importar")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#tab-importar")).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(page.locator("#t-exportar")).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("Home");
+  await expect(page.locator("#t-empezar")).toHaveAttribute("aria-selected", "true");
+});
+
+test("exprés solo con teclado: una web de ejemplo en tres direcciones", async ({ page }) => {
+  const errores = await sinErrores(page);
+  await page.goto("/laboratorio/");
+  await tabularHasta(page, '[data-demo="brujula"]');
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#ex-estado")).toContainText("Tres direcciones", { timeout: 15_000 });
+  await expect(page.locator(".tp-vent iframe")).toHaveCount(3);
+  await expect(page.getByRole("link", { name: "Compartir batalla" })).toBeVisible();
+  expect(errores).toEqual([]);
+});
+
+test("la batalla compartida desde el exprés se abre con sus tres propuestas", async ({ page }) => {
+  await page.goto("/laboratorio/?demo=pulso");
+  const enlace = page.getByRole("link", { name: "Compartir batalla" });
+  await expect(enlace).toBeVisible({ timeout: 15_000 });
+  const href = await enlace.getAttribute("href");
+  expect(href).toMatch(/^batalla\.html#d=[\w-]+$/);
+  await page.goto("/laboratorio/" + href);
+  await expect(page.locator(".carta")).toHaveCount(3);
+  await expect(page.locator("#titulo")).toContainText("Pulso");
+});
+
+test("batalla: accesible, navegable con teclado y estable visualmente", async ({ page }) => {
+  await page.goto("/laboratorio/batalla.html#e=2026-12-consejo&b=b01-ceramica");
+  await expect(page.locator(".carta")).toHaveCount(3);
+  const { violations } = await axe(page).analyze();
+  expect(violations.filter(v => ["critical", "serious"].includes(v.impact)).map(v => v.id)).toEqual([]);
+  await page.keyboard.press("Tab");
+  await expect(page.locator(":focus")).toHaveText("Saltar a las propuestas");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#propuestas$/);
+  await page.goto("/laboratorio/batalla.html#e=2026-12-consejo&b=b01-ceramica");
+  await expect(page.locator(".carta")).toHaveCount(3);
+  await expect(page).toHaveScreenshot("batalla-ceramica.png", { fullPage: true });
+});
+
+test("simulador de visión: deuteranopia sobre la vista previa", async ({ page }) => {
+  await page.goto("/laboratorio/");
+  await page.selectOption("#sim", "deuteranopia");
+  await expect(page.locator("#vista")).toHaveAttribute("data-sim", "deuteranopia");
+});

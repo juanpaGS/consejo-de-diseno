@@ -339,11 +339,16 @@ async function expres(url, demo) {
     proponer();
     const ests = $$("#emp-propuestas .propuesta").map(c => c.dataset.est);
     const items = ests.map(est => { L.usarKit(est); L.aplicar(); const ev = evitaDe(est)[0];
-      return { est, titulo: nombre(est), voz: vozDe(est), nota: ev ? "Evita: " + ev.toLowerCase() : "", config: L.tuPagina.config("rediseno") }; });
+      return { est, titulo: nombre(est), voz: vozDe(est), nota: ev ? "Evita: " + ev.toLowerCase() : "", config: L.tuPagina.config("rediseno"),
+        compacta: window.METRICAS ? METRICAS.compacta(propuestaActual(), prod?.id || "") : null }; });
     L.usarKit(ests[0]); refrescar();
     await L.tuPagina.triptico(items, aplicarDireccion);
     const seg = Math.max(.1, (performance.now() - t0) / 1000).toLocaleString("es", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     out.innerHTML = `<p class="informe"><b>Tres direcciones en ${seg} s</b>${prod ? ` para «${h(prod.nombre.toLowerCase())}»` : ""}. A la derecha ves tu página con cada voz; elige una para afinarla, o usa <b>Comparar</b> para el antes y después.</p>`;
+    if (window.BATALLA_ENLACE) {
+      const enlace = await BATALLA_ENLACE({ titulo: a.marca || host, propuestas: items.map(i => i.compacta).filter(Boolean) });
+      out.insertAdjacentHTML("beforeend", `<p class="fila"><a class="btn" href="${h(enlace)}" target="_blank" rel="noopener">Compartir batalla</a> <span class="ayuda">las tres lado a lado, con sus métricas, en un enlace</span></p>`);
+    }
   } finally { boton.disabled = false; }
 }
 $("#ex-ir").addEventListener("click", () => { let u = $("#ex-url").value.trim(); if (!u) return L.toast("Escribe una dirección o prueba un ejemplo"); if (!/^https?:\/\//i.test(u)) u = "https://" + u; $("#ex-url").value = u; expres(u); });

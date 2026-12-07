@@ -48,7 +48,9 @@ Hecho: **Exprés** (una URL o una web de ejemplo → tres direcciones lado a lad
 | GitHub Pages desplegado desde el CI; GIF de cabecera grabado por Playwright; instalación en un comando; badges | alto | S |
 | README bilingüe, sin perder la seña «nativo en español» | alto | M |
 
-## Hito 4: el diferencial de IA, medido
+## Hito 4: el diferencial de IA, medido ✅
+
+Hecho: `evals/briefs.json` (20 briefs fijos), métricas deterministas gemelas en Python y JS (`evals/metricas.py`, `laboratorio/metricas.js`) con umbrales que bloquean el CI, la primera tirada «consejo frente a prompt plano» en `ejemplos/` con su tabla pública, el generador por API y el juez LLM a ciegas (`juez.yml`, a mano), la batalla de voces compartible por `#hash` y las pruebas E2E con Playwright y axe (`e2e.yml`). Resultado honesto de la primera tirada: el consejo evita más tópicos; el prompt plano varía más el color. Siguiente paso natural: subir la divergencia del consejo dentro de cada brief.
 
 | Tarea | Impacto | Esfuerzo |
 |---|---|---|

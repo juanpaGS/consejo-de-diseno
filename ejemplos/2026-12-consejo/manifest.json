@@ -1,0 +1,15 @@
+{
+  "condicion": "consejo",
+  "modelo": "claude-opus-5-5",
+  "commit": "745b775",
+  "fecha": "2026-12-07",
+  "briefs": [
+    "b01-ceramica",
+    "b02-fintech-jovenes",
+    "b03-clinica",
+    "b04-festival",
+    "b05-devtool"
+  ],
+  "metodo": "Proceso del consejo en modo compacto: brief del estratega, 3 voces opuestas por brief leyendo sus archivos y reglas duras, ids buscados en la base con buscar.py.",
+  "salida": "Mismo formato compacto en las dos condiciones (colores, tipografías, peso, radio, sombra, easing, duraciones, ids)."
+}

@@ -65,6 +65,11 @@ tres tarjetas. Este repositorio hace lo contrario:
 - **Un contrato, no solo texto.** Cada propuesta termina en un JSON `consejo-de-diseno/propuesta@1`
   con tokens en formato W3C (DTCG), validado con contraste AA. El laboratorio lo aplica a tu página
   y lo exporta a CSS, Tailwind v4 y Figma Variables desde un único generador probado.
+- **Medido, no prometido.** 20 briefs fijos y métricas deterministas (contraste WCAG, divergencia de
+  color en OKLab entre propuestas, tópicos de la interfaz por defecto, `id` válidos) que bloquean el CI.
+  La tabla pública [«Consejo frente a un prompt plano»](ejemplos/RESULTADOS.md) compara las dos con el
+  mismo modelo y los mismos briefs, y la **batalla de voces** pone tres propuestas lado a lado en un
+  enlace que se comparte.
 
 ## Qué contiene
 
@@ -85,6 +90,8 @@ explorador/              Atlas visual navegable (HTML estático, apto para GitHu
 laboratorio/             Laboratorio y asistente: vista previa en vivo, importación, contenido propio,
                          ajustes finos, revisión de accesibilidad y exportación
 docs/                    Reglas del consejo, formato y esquema de propuesta, ejemplos, hoja de ruta
+evals/                   20 briefs fijos, métricas deterministas, generador por API y juez LLM
+ejemplos/                Ejecuciones reproducibles (manifiesto, propuestas) y la tabla de resultados
 ```
 
 ## Uso
@@ -210,6 +217,26 @@ O en lenguaje natural: "quiero que mi app se sienta como Linear". Cada ficha de 
 Soporte: `estratega-de-concepto` (brief), `ingeniero-de-movimiento` (tokens y código de
 animación), `director-creativo` (síntesis).
 
+## ¿Funciona? Evaluaciones
+
+El consejo se mide con [`evals/`](evals): 20 briefs fijos y métricas que no opinan sobre el gusto,
+solo sobre lo que se puede comprobar. La primera tirada (5 briefs, 3 propuestas cada uno, mismo
+modelo en las dos condiciones) está en [ejemplos/RESULTADOS.md](ejemplos/RESULTADOS.md): el consejo
+cae en menos tópicos (genericidad 0,07 frente a 0,23), todos sus acentos se ven sobre el fondo y
+todos los conceptos que cita existen en la base; el prompt plano, en cambio, varía más el color
+entre sus tres propuestas. Es una muestra pequeña: cuenta una tendencia, no una conclusión.
+
+```bash
+python3 evals/ejecutar.py                                    # mide ejemplos/ y regenera la tabla
+pip install anthropic && ant auth login                      # solo para generar o juzgar (o ANTHROPIC_API_KEY)
+python3 evals/generar.py --condicion consejo --salida ejemplos/2027-01-consejo
+python3 evals/juez.py ejemplos/2026-12-consejo ejemplos/2026-12-plano   # juez LLM a ciegas (no bloquea)
+```
+
+La **batalla de voces** ([`laboratorio/batalla.html`](laboratorio/batalla.html)) enseña tres
+propuestas lado a lado con su contraste, su divergencia y los tópicos que evitan. Desde el flujo
+Exprés, *Compartir batalla* crea un enlace con todo dentro del `#hash` (comprimido, sin servidor).
+
 ## Calidad y seguridad
 
 ```bash
@@ -217,11 +244,14 @@ python3 herramientas/validar.py --estricto      # base de conocimiento, agentes,
 python3 -m unittest discover -s tests -v        # tests de Python (sin dependencias)
 node --test tests/*.test.mjs                    # tests del generador de tokens (node:test)
 python3 herramientas/contrato.py docs/ejemplos/*.json   # valida propuestas del consejo
+python3 evals/ejecutar.py --comprobar           # métricas del consejo dentro de los umbrales
 ```
 El [CI](.github/workflows/ci.yml) ejecuta todo en cada cambio, comprueba que los archivos generados
 (agentes, skills y explorador) y las versiones de caché (`?v=` por hash) están al día y revisa la
 sintaxis del JavaScript. [Pages](.github/workflows/pages.yml) publica la demo y graba el GIF con
-Playwright (`node herramientas/grabar_demo.mjs`). El modelo de
+Playwright (`node herramientas/grabar_demo.mjs`). [E2E](.github/workflows/e2e.yml) abre el laboratorio
+en un navegador real: accesibilidad con axe, recorrido solo con teclado, flujo exprés, batalla
+compartida y una captura de regresión visual (`tests/e2e/`). El modelo de
 amenazas y cómo informar de un problema están en [SECURITY.md](SECURITY.md). La
 [hoja de ruta](docs/hoja-de-ruta.md) recoge lo que viene.
 

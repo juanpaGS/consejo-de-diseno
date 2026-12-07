@@ -792,7 +792,17 @@ if (suelto === "int-hover-imagen-sigue") ir("obra");
 })();
 </script>
 <script src="tokens.js?v=7cae85d0ed"></script>
-<script src="asistente.js?v=b6b47e64a2"></script>
+<script src="metricas.js?v=5d29647519"></script>
+<script>
+  /* Enlace a la batalla de voces: el JSON va comprimido en el #hash, nunca a un servidor */
+  window.BATALLA_ENLACE = async datos => {
+    if (!window.CompressionStream) return "batalla.html";
+    const crudo = new TextEncoder().encode(JSON.stringify(datos));
+    const c = new Uint8Array(await new Response(new Blob([crudo]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
+    return "batalla.html#d=" + btoa(String.fromCharCode(...c)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+</script>
+<script src="asistente.js?v=fac718136d"></script>
 <script src="tu-pagina.js?v=0f33c64b42"></script>
 </body>
 </html>

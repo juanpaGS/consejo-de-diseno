@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batalla de voces · Consejo de Diseño</title>
+<meta name="description" content="Tres propuestas del Consejo de Diseño lado a lado, con sus métricas. Se comparte con un enlace.">
+<style>
+  :root { color-scheme: light dark; --tinta: #16130f; --papel: #f6f2ea; --suave: #5d5850; --linea: #d8d1c4; --foco: #b3401e; }
+  @media (prefers-color-scheme: dark) { :root { --tinta: #f1ece2; --papel: #15130f; --suave: #b3ab9c; --linea: #3a352d; --foco: #ff8a5c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--tinta); background: var(--papel); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  .salto { position: absolute; left: -999px; } .salto:focus { left: 12px; top: 12px; background: var(--papel); padding: 8px; z-index: 9; }
+  header, main, footer { max-width: 1240px; margin: 0 auto; padding: 20px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; }
+  h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+  .sub { color: var(--suave); margin: 4px 0 0; max-width: 60ch; }
+  .controles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, button { font: inherit; padding: 8px 12px; border: 1px solid var(--linea); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+  button.prim { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+  .resumen { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--linea); border-radius: 8px; }
+  .resumen b { font-variant-numeric: tabular-nums; }
+  .tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+  .carta { border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .muestra { background: var(--b-fondo); color: var(--b-texto); font-family: var(--b-body); padding: 28px 24px 24px; min-height: 260px; display: flex; flex-direction: column; gap: 14px; }
+  .muestra .voz { font: 600 .72rem/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+  .muestra h2 { font-family: var(--b-display); font-weight: var(--b-peso); font-size: 2rem; line-height: 1.05; margin: 0; }
+  .muestra p { margin: 0; max-width: 34ch; }
+  .muestra .tarjeta { background: var(--b-superficie); border-radius: var(--b-radio); box-shadow: var(--b-sombra); padding: 12px 14px; font-size: .9rem; }
+  .muestra .boton { align-self: start; background: var(--b-acento); color: var(--b-sobre); border: 0; border-radius: var(--b-radio); padding: 10px 18px; font-family: var(--b-body); font-weight: 600;
+    transition: transform var(--b-dur) var(--b-easing), box-shadow var(--b-dur) var(--b-easing); }
+  .muestra .boton:hover, .muestra .boton:focus-visible { transform: translateY(-3px); box-shadow: 0 6px 0 color-mix(in srgb, var(--b-acento) 40%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .muestra .boton { transition: none; } .muestra .boton:hover { transform: none; } }
+  .ficha { padding: 14px 16px 16px; display: grid; gap: 8px; font-size: .92rem; }
+  .ficha h3 { margin: 0; font-size: 1.05rem; }
+  .ficha .concepto { color: var(--suave); margin: 0; }
+  .paleta { display: flex; gap: 4px; } .paleta span { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--linea); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
+  dt { color: var(--suave); } dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .etiquetas li { font-size: .78rem; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--linea); }
+  .vacio { padding: 40px; border: 1px dashed var(--linea); border-radius: 10px; text-align: center; }
+  footer { color: var(--suave); font-size: .88rem; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<a class="salto" href="#propuestas">Saltar a las propuestas</a>
+<header>
+  <div>
+    <h1>Batalla de voces</h1>
+    <p class="sub" id="titulo">Tres direcciones lado a lado, con lo que se puede medir de cada una.</p>
+  </div>
+  <div class="controles">
+    <label for="brief" class="oculto">Brief</label>
+    <select id="brief" hidden></select>
+    <label for="ejecucion" class="oculto">Ejecución</label>
+    <select id="ejecucion" hidden></select>
+    <button class="prim" id="compartir" type="button">Copiar enlace</button>
+    <a href="./">Volver al laboratorio</a>
+  </div>
+</header>
+<main>
+  <div class="resumen" id="resumen" aria-live="polite"></div>
+  <ol class="tres" id="propuestas"></ol>
+  <p id="estado" role="status"></p>
+</main>
+<footer>
+  <p>Métricas deterministas de <code>metricas.js</code> (las mismas que <code>evals/metricas.py</code>): contraste WCAG, divergencia de color en OKLab entre las tres y tópicos de la interfaz por defecto. Todo el contenido llega en el propio enlace; no se guarda nada en ningún servidor.</p>
+</footer>
+<script src="metricas.js?v=5d29647519"></script>
+<script src="batalla.js?v=19ec8ea8f7"></script>
+</body>
+</html>

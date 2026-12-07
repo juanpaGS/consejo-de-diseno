@@ -62,6 +62,10 @@ cards. This repository does the opposite:
 - **Learn from websites famous for their design.** 78 sites with their visual DNA explained, a
   preview of that DNA in the lab and a prompt to adapt it to your project — always with original
   content, never their brand.
+- **Measured, not promised.** 20 fixed briefs and deterministic metrics (WCAG contrast, OKLab colour
+  divergence between proposals, default-UI clichés, valid ids) that block CI. The public table
+  ["Council vs a plain prompt"](ejemplos/RESULTADOS.md) compares both with the same model and briefs,
+  and the **voice battle** puts three proposals side by side in a shareable link.
 
 ## What's inside
 
@@ -80,6 +84,8 @@ explorador/              Browsable visual atlas (static HTML)
 laboratorio/             The lab: live preview, import, your content, fine tuning, accessibility
                          review and export (+ tokens.js, the single token generator)
 docs/                    Council rules, proposal format and JSON Schema, examples, roadmap
+evals/                   20 fixed briefs, deterministic metrics, API generator and LLM judge
+ejemplos/                Reproducible runs (manifest, proposals) and the results table
 ```
 
 ## Usage
@@ -158,6 +164,26 @@ Your page runs **isolated**: it never shares an origin with the lab, and the des
 Support: `estratega-de-concepto` (brief), `ingeniero-de-movimiento` (motion tokens and code),
 `director-creativo` (synthesis).
 
+## Does it work? Evaluations
+
+The council is measured with [`evals/`](evals): 20 fixed briefs and metrics that don't judge taste,
+only what can be checked. The first run (5 briefs, 3 proposals each, same model in both conditions)
+is in [ejemplos/RESULTADOS.md](ejemplos/RESULTADOS.md): the council falls into fewer clichés
+(genericity 0.07 vs 0.23), all its accents are visible on the background and every concept it cites
+exists in the knowledge base; the plain prompt, on the other hand, varies colour more across its
+three proposals. It is a small sample: it shows a trend, not a conclusion.
+
+```bash
+python3 evals/ejecutar.py                                    # measure ejemplos/ and rebuild the table
+pip install anthropic && ant auth login                      # only to generate or judge (or ANTHROPIC_API_KEY)
+python3 evals/generar.py --condicion consejo --salida ejemplos/2027-01-consejo
+python3 evals/juez.py ejemplos/2026-12-consejo ejemplos/2026-12-plano   # blind LLM judge (non-blocking)
+```
+
+The **voice battle** ([`laboratorio/batalla.html`](laboratorio/batalla.html)) shows three proposals
+side by side with their contrast, divergence and the clichés they avoid. From the Exprés flow,
+*Compartir batalla* (share battle) creates a link with everything inside the `#hash` (compressed, no server).
+
 ## Quality and security
 
 ```bash
@@ -165,10 +191,13 @@ python3 herramientas/validar.py --estricto      # knowledge base, agents, skills
 python3 -m unittest discover -s tests -v        # Python tests (no dependencies)
 node --test tests/*.test.mjs                    # token generator tests (node:test)
 python3 herramientas/contrato.py docs/ejemplos/*.json   # validate council proposals
+python3 evals/ejecutar.py --comprobar           # council metrics within thresholds
 ```
 [CI](.github/workflows/ci.yml) runs all of it on every change and checks that generated files and
 hashed cache versions are up to date. [Pages](.github/workflows/pages.yml) publishes the demo and
-records the GIF with Playwright. Threat model: [SECURITY.md](SECURITY.md). What comes next:
+records the GIF with Playwright. [E2E](.github/workflows/e2e.yml) opens the lab in a real browser:
+axe accessibility, keyboard-only navigation, the express flow, the shared battle and a visual
+regression screenshot (`tests/e2e/`). Threat model: [SECURITY.md](SECURITY.md). What comes next:
 [roadmap](docs/hoja-de-ruta.md) (in Spanish).
 
 ## Contributing

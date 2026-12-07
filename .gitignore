@@ -6,3 +6,6 @@ consejo/
 .claude/
 node_modules/
 docs/demo.webm
+tests/e2e/informe/
+test-results/
+evals/juez-*.json

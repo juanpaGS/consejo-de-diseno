@@ -40,6 +40,9 @@ jobs:
       - name: Ejemplos del contrato de propuesta
         run: python3 herramientas/contrato.py docs/ejemplos/*.json
 
+      - name: Evaluaciones (métricas deterministas del consejo frente al prompt plano)
+        run: python3 evals/ejecutar.py --comprobar
+
       - name: Tests de Python (sin dependencias)
         run: python3 -m unittest discover -s tests -v
 

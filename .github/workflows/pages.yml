@@ -43,7 +43,7 @@ jobs:
       - name: Montar el sitio
         run: |
           mkdir -p _site
-          cp -r index.html laboratorio explorador docs _site/
+          cp -r index.html laboratorio explorador docs ejemplos _site/
           cp README.md README.en.md LICENSE _site/ 2>/dev/null || true
           touch _site/.nojekyll
 

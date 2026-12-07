@@ -1,0 +1,38 @@
+name: E2E (Playwright + axe)
+
+# Pruebas en un navegador real: accesibilidad con axe, navegación solo con teclado, flujo exprés,
+# batalla compartida y una captura de regresión visual. Playwright se instala solo aquí.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar Playwright y axe (solo en el CI)
+        run: |
+          npm i --no-save --no-package-lock @playwright/test@1 @axe-core/playwright@4
+          npx playwright install --with-deps chromium
+      - name: Pruebas
+        # Si aún no hay captura de referencia, se crea y se sube como artefacto para revisarla y añadirla
+        run: npx playwright test -c tests/e2e --update-snapshots=missing
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: informe-e2e
+          path: |
+            tests/e2e/informe/
+            tests/e2e/capturas/

@@ -1,0 +1,15 @@
+{
+  "condicion": "plano",
+  "modelo": "claude-opus-5-5",
+  "commit": "745b775",
+  "fecha": "2026-12-07",
+  "briefs": [
+    "b01-ceramica",
+    "b02-fintech-jovenes",
+    "b03-clinica",
+    "b04-festival",
+    "b05-devtool"
+  ],
+  "metodo": "Prompt plano: «propón 3 direcciones de diseño distintas» para cada brief, sin acceso al repositorio ni a la web.",
+  "salida": "Mismo formato compacto en las dos condiciones (colores, tipografías, peso, radio, sombra, easing, duraciones, ids)."
+}
