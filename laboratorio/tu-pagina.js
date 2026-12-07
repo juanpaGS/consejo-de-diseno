@@ -50,6 +50,7 @@ modo.addEventListener("keydown", e => {
 /* ---------- Cargar un proyecto en el iframe ---------- */
 function cargar(p) {
   proyecto = p; doc = null; originales = []; raizOriginal = null;
+  L.guardarSesion?.();
   modo.hidden = false; aviso.hidden = true;
   // Código propio: puede ejecutar sus scripts. Webs ajenas: sin scripts (sólo HTML y CSS).
   ifr.setAttribute("sandbox", p.scripts ? "allow-same-origin allow-scripts allow-forms allow-modals allow-popups" : "allow-same-origin");
@@ -139,7 +140,7 @@ function preparar() {
   const cuenta = {};
   for (const o of originales) { RE_COLOR.lastIndex = 0; for (const m of o.v.match(RE_COLOR) || []) { const c = aRGBA(m); if (c[3] > .3 && sat(c) > .3 && luz(c) > .32 && luz(c) < .9) { const k = c.slice(0, 3).join(); cuenta[k] = (cuenta[k] || 0) + 1; } } }
   const acc = Object.entries(cuenta).sort((x, y) => y[1] - x[1])[0]?.[0].split(",").map(Number);
-  raizOriginal = { bg: fondoVis || [255, 255, 255, 1], fg: aRGBA(csB.color), acc: acc || aRGBA(csB.color), bgDeclarado: !!fondoVis };
+  raizOriginal ||= { bg: fondoVis || [255, 255, 255, 1], fg: aRGBA(csB.color), acc: acc || aRGBA(csB.color), bgDeclarado: !!fondoVis };
 }
 
 /* ---------- Pintar la capa de diseño ---------- */
@@ -235,7 +236,7 @@ function vigilar() {
   mo?.disconnect();
   mo = new MutationObserver(ms => {
     if (ms.every(m => [...m.addedNodes].every(n => n.id === "consejo-capa" || n.id === "consejo-velo" || (n.nodeName === "LINK" && /fonts\.googleapis/.test(n.href))))) return;
-    clearTimeout(espera); espera = setTimeout(() => { restaurar(); preparar(); pintarCapa(false); }, 400);
+    clearTimeout(espera); espera = setTimeout(() => { restaurar(); doc.getElementById("consejo-capa")?.remove(); doc.getElementById("consejo-velo")?.remove(); preparar(); pintarCapa(false); }, 400);
   });
   if (doc.head) mo.observe(doc.head, { childList: true });
   if (doc.body) mo.observe(doc.body, { childList: true, subtree: true });
@@ -257,7 +258,7 @@ async function desdeArchivos(files, nombre) {
     if (urls.has(p)) return urls.get(p); const f = mapa.get(p); if (!f || pila.has(p)) return null; pila.add(p);
     const ext = (p.split(".").pop() || "").toLowerCase(); let cuerpo = f;
     if (ext === "js" || ext === "mjs") {
-      const t = await reemplazar(await f.text(), /(\bimport\s*\(\s*|\bimport\s+(?:[\w*{}\s,$]+\s+from\s+)?|\bexport\s+[\w*{}\s,$]+\s+from\s+)(['"])([^'"]+)\2/g,
+      const t = await reemplazar(await f.text(), /(\bimport\s*\(\s*|\bimport\s*(?:[\w*{}\s,$]+?\s*from\s*)?|\bexport\s*[\w*{}\s,$]*?\s*from\s*)(['"])([^'"]+)\2/g,
         async (m, pre, q, ref) => { const r = resolver(p, ref); const u = r && await blobDe(r, pila); return u ? pre + q + u + q : m; });
       cuerpo = new Blob([t], { type: "text/javascript" });
     } else if (ext === "css") cuerpo = new Blob([await cssLocal(await f.text(), p, pila)], { type: "text/css" });
@@ -274,7 +275,7 @@ async function desdeArchivos(files, nombre) {
   for (const el of d.querySelectorAll("img[srcset], source[srcset]")) el.setAttribute("srcset", (await Promise.all(el.getAttribute("srcset").split(",").map(async s => { const [ref, w] = s.trim().split(/\s+/); const r = resolver(principal, ref); const u = r && await blobDe(r); return (u || ref) + (w ? " " + w : ""); }))).join(", "));
   for (const st of d.querySelectorAll("style")) st.textContent = await cssLocal(st.textContent, principal, new Set());
   for (const el of d.querySelectorAll("[style*='url(']")) el.setAttribute("style", await cssLocal(el.getAttribute("style"), principal, new Set()));
-  for (const sc of d.querySelectorAll("script:not([src])[type='module']")) sc.textContent = await reemplazar(sc.textContent, /(\bimport\s*\(\s*|\bimport\s+(?:[\w*{}\s,$]+\s+from\s+)?)(['"])([^'"]+)\2/g, async (m, pre, q, ref) => { const r = resolver(principal, ref); const u = r && await blobDe(r); return u ? pre + q + u + q : m; });
+  for (const sc of d.querySelectorAll("script:not([src])[type='module']")) sc.textContent = await reemplazar(sc.textContent, /(\bimport\s*\(\s*|\bimport\s*(?:[\w*{}\s,$]+?\s*from\s*)?|\bexport\s*[\w*{}\s,$]*?\s*from\s*)(['"])([^'"]+)\2/g, async (m, pre, q, ref) => { const r = resolver(principal, ref); const u = r && await blobDe(r); return u ? pre + q + u + q : m; });
   return { nombre, dominio: nombre.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".local", tipo: "archivos", scripts: true, srcdoc: "<!doctype html>\n" + d.documentElement.outerHTML, principal };
 }
 
@@ -309,19 +310,23 @@ st.textContent = `
   #vista[data-disp="movil"] #marco-tp { width:min(390px, 100%); align-self:center; border-radius:28px; border:8px solid #2a2723; }
   .tp-aviso { position:absolute; left:12px; bottom:12px; right:12px; margin:0; background:var(--ui-bg); color:var(--ui-fg); border:1px solid var(--ui-line); padding:8px 10px; font:12px var(--ui-mono); }
   .vista-modo[hidden] { display:none; }
-  .vista-modo button[data-ver="rediseno"][aria-checked="true"] { background:var(--ui-acc); color:#fff; }`;
+  .vista-modo button[data-ver="rediseno"][aria-checked="true"] { background:var(--ui-acc-fondo); color:#fff; }`;
 document.head.appendChild(st);
 
 /* ---------- API para asistente.js ---------- */
 let pendiente = 0;
 const prevAlAplicar = L.alAplicar;
-let ultimoDiseno = "";
+let ultimoDiseno = "", ultimoMov = "";
 L.alAplicar = () => {
   prevAlAplicar?.();
   // Sólo un cambio de diseño (no de dispositivo) pasa de «Original» a «Rediseño»
   const clave = JSON.stringify(["estilo", "tipografia", "color", "movimiento", "efecto", "interaccion", "oscuro", "serena", "ajustes"].map(k => estado[k]));
   if (!proyecto) { ultimoDiseno = clave; return; }
-  if (clave !== ultimoDiseno) { ultimoDiseno = clave; if (ver === "original") return ponerVista("rediseno"); clearTimeout(pendiente); pendiente = setTimeout(pintarCapa, 60); }
+  if (clave !== ultimoDiseno) {
+    ultimoDiseno = clave; if (ver === "original") return ponerVista("rediseno");
+    const mov = JSON.stringify(["estilo", "movimiento", "efecto", "interaccion", "serena"].map(k => estado[k])), anim = mov !== ultimoMov; ultimoMov = mov;
+    clearTimeout(pendiente); pendiente = setTimeout(() => pintarCapa(anim), 60);
+  }
 };
 Object.assign(L, {
   tuPagina: {
@@ -329,7 +334,7 @@ Object.assign(L, {
     ver: () => ver, ponerVista, proyecto: () => proyecto,
     // Lo que se guarda con cada proyecto para volver a abrir su página real
     descriptor() { if (!proyecto) return null; const { nombre, dominio, tipo, src, url } = proyecto; return { nombre, dominio, tipo, src, url }; },
-    cerrar() { proyecto = null; doc = null; ifr.removeAttribute("src"); ifr.removeAttribute("srcdoc"); modo.hidden = true; ponerVista("maqueta"); },
+    cerrar() { proyecto = null; doc = null; ifr.removeAttribute("src"); ifr.removeAttribute("srcdoc"); modo.hidden = true; ponerVista("maqueta"); L.guardarSesion?.(); },
   },
 });
 })();

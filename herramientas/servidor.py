@@ -50,7 +50,30 @@ class Manejador(http.server.SimpleHTTPRequestHandler):
             return str(RAIZ / "__no_existe__")
         return super().translate_path(path)
 
+    def _permitido(self):
+        # Contra «DNS rebinding»: sólo peticiones dirigidas a este equipo
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]").lower()
+        if host not in ("localhost", "127.0.0.1", "::1"):
+            self.send_error(403, "Sólo se admiten peticiones a localhost")
+            return False
+        # Nunca archivos ni carpetas ocultas (.git, .env, .claude…)
+        ruta = urllib.parse.unquote(urllib.parse.urlparse(self.path).path)
+        if any(p.startswith(".") for p in ruta.split("/") if p):
+            self.send_error(404)
+            return False
+        return True
+
+    def list_directory(self, path):  # sin listados de carpetas
+        self.send_error(404)
+        return None
+
+    def do_HEAD(self):
+        if self._permitido():
+            super().do_HEAD()
+
     def do_GET(self):
+        if not self._permitido():
+            return
         partes = urllib.parse.urlparse(self.path)
         if partes.path == "/api/proyectos":
             return self._json(200, [{"nombre": n, "url": f"/proyecto/{n}/", "carpeta": c.name} for n, c in PROYECTOS.items()])
@@ -79,7 +102,7 @@ class Manejador(http.server.SimpleHTTPRequestHandler):
         self.wfile.write(datos)
 
     def log_message(self, formato, *args):
-        if "/api/" in (args[0] if args else ""):
+        if "/api/" in str(args[0] if args else ""):  # args[0] puede ser un código (int) en errores
             sys.stderr.write("· " + (formato % args) + "\n")
 
 

@@ -61,26 +61,34 @@ $(".pestanas").addEventListener("keydown", e => {
 const CLAVES = ["estilo","tipografia","color","layout","movimiento","transicion","efecto","interaccion","sitio","oscuro","serena","contenido","ajustes","dispositivo"];
 const foto = () => JSON.stringify(Object.fromEntries(CLAVES.map(k => [k, estado[k]])));
 const hist = { pila: [foto()], i: 0, restaurando: false };
+const esFoto = s => typeof s === "string" && /^data:image\/(png|jpe?g|webp|gif|avif);base64,[a-z0-9+/=]+$/i.test(s);
 function restaurar(json, anim = false) {
   hist.restaurando = true;
   const v = JSON.parse(json); for (const k of CLAVES) if (k in v) estado[k] = v[k];
   estado.contenido = Object.assign(structuredClone(L.CONTENIDO_BASE), estado.contenido);
   estado.ajustes = Object.assign({ ...L.AJUSTES_BASE }, estado.ajustes);
+  // Sólo fotos incrustadas de verdad (un .json compartido no puede colar direcciones ni código)
+  estado.contenido.imagenes = (Array.isArray(estado.contenido.imagenes) ? estado.contenido.imagenes : []).filter(esFoto).slice(0, 8);
   if (estado.pagina === "pieza" && estado.pieza >= estado.contenido.items.length) estado.pagina = "inicio";
   $("#sel-sitio").value = estado.sitio || ""; if (!estado.sitio) $("#sitio-info").style.display = "none";
   refrescar(anim); sincronizarTodo(); hist.restaurando = false;
 }
 const registrar = debounce(() => {
-  if (hist.restaurando) return; const f = foto(); if (f === hist.pila[hist.i]) return;
-  hist.pila = hist.pila.slice(0, hist.i + 1); hist.pila.push(f); if (hist.pila.length > 60) hist.pila.shift(); hist.i = hist.pila.length - 1; botonesHist();
-  if (!guardar("autoguardado", { fecha: Date.now(), estado: f })) guardar("autoguardado", { fecha: Date.now(), estado: JSON.stringify({ ...JSON.parse(f), contenido: { ...estado.contenido, imagenes: [] } }) });
+  if (hist.restaurando) return; const f = foto();
+  if (f !== hist.pila[hist.i]) { hist.pila = hist.pila.slice(0, hist.i + 1); hist.pila.push(f); if (hist.pila.length > 60) hist.pila.shift(); hist.i = hist.pila.length - 1; botonesHist(); }
+  // El autoguardado también recuerda qué página real estás rediseñando, aunque el diseño no cambie
+  const pagina = L.tuPagina?.descriptor?.() || null;
+  if (!guardar("autoguardado", { fecha: Date.now(), estado: f, pagina })) guardar("autoguardado", { fecha: Date.now(), pagina, estado: JSON.stringify({ ...JSON.parse(f), contenido: { ...estado.contenido, imagenes: [] } }) });
 }, 300);
+// Cada proyecto tiene su propio historial: ⌘Z nunca devuelve el de otro
+function reiniciarHist() { hist.pila = [foto()]; hist.i = 0; botonesHist(); }
 function botonesHist() { $("#btn-deshacer").disabled = hist.i <= 0; $("#btn-rehacer").disabled = hist.i >= hist.pila.length - 1; }
 function deshacer() { if (hist.i > 0) { hist.i--; restaurar(hist.pila[hist.i]); botonesHist(); L.toast("Deshecho"); } }
 function rehacer() { if (hist.i < hist.pila.length - 1) { hist.i++; restaurar(hist.pila[hist.i]); botonesHist(); L.toast("Rehecho"); } }
 $("#btn-deshacer").addEventListener("click", deshacer); $("#btn-rehacer").addEventListener("click", rehacer);
 const revisarLuego = debounce(() => { if (!$("#tab-revisar").hidden) pintarRevision(); }, 250);
 L.alAplicar = () => { registrar(); revisarLuego(); };
+L.guardarSesion = registrar;
 
 /* =====================================================================
  * 4. Dispositivo, referencia superpuesta, atajos y ayuda
@@ -202,12 +210,13 @@ const paletaDe = id => POR_ID[id]?.parametros?.paleta || {};
 const grupos = arr => Object.entries(arr.reduce((m, e) => ((m[e.subcategoria || "otros"] ||= []).push(e), m), {}));
 
 const tabEmp = $("#tab-empezar");
-const auto = leer("autoguardado", null);
+const auto = leer("autoguardado", null) || leer("sesion-anterior", null);
+if (auto) guardar("sesion-anterior", auto);
 tabEmp.innerHTML = `
   <div class="bienvenida">
     <b>Hola. Diseñemos (o mejoremos) lo tuyo.</b>
     Sirve para una web, una app, una tienda, un panel o cualquier servicio. Responde tres preguntas y te enseño tres direcciones de voces distintas sobre tu propio contenido. Puedes cambiarlo todo después.
-    <div class="fila">${auto && L.urlInicial.length < 2 ? `<button class="btn" id="btn-continuar">↺ Continuar donde lo dejaste</button>` : ""}<button class="btn" data-nuevo>＋ Proyecto nuevo</button></div>
+    <div class="fila"><button class="btn prim" id="btn-continuar"${auto ? "" : " hidden"}>↺ Continuar donde lo dejaste</button><button class="btn" data-nuevo>＋ Proyecto nuevo</button></div>
     <small class="ayuda" style="display:block">¿Varias personas o varios proyectos? Guarda cada uno en <b>Llevártelo → Tus proyectos</b> y empieza otro desde cero.</small>
   </div>
   <div class="grupo">
@@ -231,7 +240,7 @@ tabEmp.innerHTML = `
     <div id="emp-propuestas" aria-live="polite"></div>
   </div>`;
 tabEmp.addEventListener("click", e => { const b = e.target.closest("[data-abrir]"); if (b) abrirPestana(b.dataset.abrir, true); });
-$("#btn-continuar")?.addEventListener("click", () => { restaurar(auto.estado, true); hist.pila = [foto()]; hist.i = 0; botonesHist(); L.toast("Proyecto recuperado"); });
+$("#btn-continuar")?.addEventListener("click", () => { const a = leer("sesion-anterior", null) || auto; if (!a) return; restaurar(a.estado, true); reiniciarHist(); abrirPaginaGuardada(a.pagina); L.toast("Proyecto recuperado"); });
 $("#emp-sens").addEventListener("click", e => { const b = e.target.closest(".chipx"); if (!b) return;
   const on = b.getAttribute("aria-pressed") === "true"; if (!on && $$('#emp-sens [aria-pressed="true"]').length >= 3) return L.toast("Elige como máximo tres");
   b.setAttribute("aria-pressed", !on); });
@@ -306,6 +315,7 @@ tabImp.innerHTML = `
   <div class="grupo">
     <p class="paso">Desde tu ordenador (sin publicar)</p>
     <p class="ayuda">Elige la carpeta de tu proyecto o algunos archivos (.html, .css, .jsx, .vue…). Se leen aquí mismo, en tu navegador: nada sale de tu equipo.</p>
+    <p class="aviso">Tu proyecto se ejecuta tal cual, con su JavaScript, para verlo de verdad. Abre sólo carpetas tuyas o de confianza (no código descargado de desconocidos).</p>
     <div class="fila">
       <label class="btn prim" tabindex="0" role="button">Elegir carpeta<input type="file" id="imp-carpeta" webkitdirectory multiple hidden></label>
       <label class="btn" tabindex="0" role="button">Elegir archivos<input type="file" id="imp-ficheros" multiple accept=".html,.htm,.css,.scss,.sass,.less,.js,.jsx,.ts,.tsx,.vue,.svelte,.astro,.json,.xml,.dart,.swift,.kt" hidden></label>
@@ -562,11 +572,13 @@ $("#imp-analizar").addEventListener("click", async () => {
     out.insertAdjacentHTML("afterbegin", `<p class="ayuda">A la derecha ves <b>esa página</b> con el diseño elegido (sin sus scripts). Cambia entre <b>Original</b>, <b>Rediseño</b> y <b>Maqueta</b> arriba de la vista.</p>`);
     return;
   }
-  out.innerHTML = `<div class="informe"><b>Tu navegador no deja leer otras webs directamente</b> (es una protección de seguridad). Tienes tres caminos sencillos:
-    <ul><li>Abre el laboratorio con el servidor del repositorio, que sí puede leerla:<br><code>python3 herramientas/servidor.py</code><br>y entra en <code>http://localhost:8000/laboratorio/</code>.</li>
-    <li>Haz una captura de la web o la app y súbela en <b>Desde una imagen</b>.</li>
-    <li>Pega su HTML o CSS en <b>Pegar código</b> (en el navegador: Ver código fuente → copiar).</li></ul>
-    ${r?.error ? `<small>Detalle: ${h(r.error)}</small>` : ""}</div>`;
+  // Con servidor, la web respondió pero no se pudo leer: explícalo primero. Sin servidor, cómo arrancarlo.
+  const otras = `<li>Haz una captura de la web o la app y súbela en <b>Desde una imagen</b>.</li>
+    <li>Pega su HTML o CSS en <b>Pegar código</b> (en el navegador: Ver código fuente → copiar).</li>`;
+  out.innerHTML = r?.error
+    ? `<div class="informe"><b>No he podido leer esa web:</b> ${h(r.error)}<br>Comprueba la dirección o prueba otro camino:<ul>${otras}</ul></div>`
+    : `<div class="informe"><b>Para leer otras webs hace falta el servidor del laboratorio</b> (tu navegador no lo permite por seguridad). Tienes tres caminos sencillos:
+    <ul><li>Arráncalo en una terminal, dentro de la carpeta del repositorio:<br><code>python3 herramientas/servidor.py</code><br>y entra en <code>${h(location.protocol === "file:" ? "http://localhost:8000" : location.origin)}/laboratorio/</code>.</li>${otras}</ul></div>`;
 });
 // ---- Archivos locales: proyectos sin publicar (todo se lee en el navegador) ----
 const IGNORAR = /(^|\/)(node_modules|\.git|dist|build|\.next|\.cache|vendor|coverage)\//;
@@ -671,7 +683,7 @@ function sincronizarContenido() {
   if (document.activeElement !== $("#con-items")) $("#con-items").value = c.items.map(r => r.filter((x, i) => x || i === 0).join(" | ")).join("\n");
   if (document.activeElement !== $("#con-parrafos")) $("#con-parrafos").value = c.p3.parrafos.join("\n");
   $("#con-plantilla").value = c.plantilla || "estudio";
-  $("#con-minis").innerHTML = c.imagenes.map((s, i) => `<figure><img src="${s}" alt="Foto ${i + 1}"><button data-quitar-foto="${i}" aria-label="Quitar foto ${i + 1}">×</button></figure>`).join("");
+  $("#con-minis").innerHTML = c.imagenes.map((s, i) => `<figure><img src="${h(s)}" alt="Foto ${i + 1}"><button data-quitar-foto="${i}" aria-label="Quitar foto ${i + 1}">×</button></figure>`).join("");
 }
 const alEditar = debounce(() => { estado.contenido.editado = true; const e = $("#escenario"), y = e.scrollTop; L.renderPagina(); e.scrollTop = y; L.aplicar(); }, 250);
 tabCon.addEventListener("input", e => {
@@ -910,7 +922,7 @@ $("#pr-guardar").addEventListener("click", () => { const n = $("#pr-nombre").val
   if (!guardar("proyectos", ps.slice(0, 30))) { ps[0].estado = JSON.stringify({ ...JSON.parse(ps[0].estado), contenido: { ...estado.contenido, imagenes: [] } }); guardar("proyectos", ps.slice(0, 30)); L.toast("Guardado sin fotos (no caben en el navegador); exporta el .json para conservarlas"); }
   else L.toast("Proyecto guardado"); pintarProyectos(); });
 $("#pr-lista").addEventListener("click", e => { const ps = leer("proyectos", []);
-  const c = e.target.closest("[data-pr-cargar]"); if (c) { const p = ps[+c.dataset.prCargar]; restaurar(p.estado, true); $("#pr-nombre").value = p.nombre; abrirPaginaGuardada(p.pagina); L.toast(`Abierto: ${p.nombre}`); return; }
+  const c = e.target.closest("[data-pr-cargar]"); if (c) { const p = ps[+c.dataset.prCargar]; restaurar(p.estado, true); reiniciarHist(); $("#pr-nombre").value = p.nombre; abrirPaginaGuardada(p.pagina); L.toast(`Abierto: ${p.nombre}`); return; }
   const b = e.target.closest("[data-pr-borrar]"); if (b && confirm(`¿Borrar «${ps[+b.dataset.prBorrar].nombre}» de este navegador?`)) { ps.splice(+b.dataset.prBorrar, 1); guardar("proyectos", ps); pintarProyectos(); } });
 // Vuelve a abrir la página real de un proyecto guardado (servida, web publicada o carpeta)
 function abrirPaginaGuardada(pg) {
@@ -924,18 +936,21 @@ function abrirPaginaGuardada(pg) {
 // Proyecto nuevo: contenido y ajustes de ejemplo, sin importaciones (lo guardado sigue en «Tus proyectos»)
 function proyectoNuevo() {
   const v = JSON.parse(foto());
+  // Lo anterior queda a salvo en «Continuar» de la pestaña Empezar
+  guardar("sesion-anterior", { fecha: Date.now(), estado: foto(), pagina: L.tuPagina?.descriptor?.() || null });
   restaurar(JSON.stringify({ ...v, contenido: structuredClone(L.CONTENIDO_BASE), ajustes: { ...L.AJUSTES_BASE }, sitio: "", dispositivo: "escritorio" }), true);
   ["#imp-resultado", "#imp-url-res", "#imp-local-res", "#imp-codigo-res", "#emp-propuestas", "#imp-minis"].forEach(s => { const el = $(s); if (el) el.innerHTML = ""; });
   ["#imp-url", "#emp-idea", "#pr-nombre"].forEach(s => { const el = $(s); if (el) el.value = ""; });
   $("#imp-mia").checked = false; $("#emp-producto").value = "";
   $$("#emp-sens [aria-pressed='true']").forEach(b => b.click());
   L.tuPagina?.cerrar();
-  abrirPestana("empezar"); L.toast("Proyecto nuevo: empieza desde cero");
+  reiniciarHist(); $("#btn-continuar")?.removeAttribute("hidden");
+  abrirPestana("empezar"); L.toast("Proyecto nuevo. El anterior sigue en «Continuar» de Empezar");
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-nuevo]")) proyectoNuevo(); });
 L.proyectoNuevo = proyectoNuevo;
 $("#pr-importar").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return;
-  try { const j = JSON.parse(await f.text()); if (!j.estado) throw 0; restaurar(JSON.stringify(j.estado), true); L.toast("Proyecto importado"); } catch { L.toast("Ese archivo no es un proyecto del laboratorio"); }
+  try { const j = JSON.parse(await f.text()); if (!j.estado) throw 0; restaurar(JSON.stringify(j.estado), true); reiniciarHist(); abrirPaginaGuardada(j.pagina); L.toast("Proyecto importado"); } catch { L.toast("Ese archivo no es un proyecto del laboratorio"); }
   e.target.value = ""; });
 
 /* =====================================================================
