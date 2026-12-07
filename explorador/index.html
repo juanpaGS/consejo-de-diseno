@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consejo de Diseño — Atlas de conceptos</title>
+<meta name="description" content="Atlas buscable de estilos, animaciones, transiciones, tipografías, paletas y conceptos de diseño del Consejo de Diseño.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papel: #f1ede4;
+    --tinta: #141210;
+    --gris: #6d675e;
+    --linea: #d6cfc1;
+    --acento: #ff3d00;
+    --display: "Instrument Serif", "Times New Roman", serif;
+    --texto: "Space Grotesk", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --ease: cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --papel: #12110f; --tinta: #efe9dd; --gris: #9a9387; --linea: #2c2924; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--papel); color: var(--tinta);
+    font: 16px/1.55 var(--texto);
+  }
+  /* Grano de papel */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; }
+  .envoltura { max-width: 1440px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); }
+
+  /* Cabecera editorial */
+  header { padding-top: clamp(32px, 6vw, 80px); border-bottom: 1px solid var(--tinta); }
+  .meta { display: flex; justify-content: space-between; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+  h1 {
+    font: 400 clamp(64px, 14vw, 220px)/.86 var(--display); letter-spacing: -.035em;
+    margin: .25em 0 .1em;
+  }
+  h1 em { color: var(--acento); }
+  h1 .linea { display: block; overflow: hidden; }
+  h1 .linea span { display: inline-block; animation: subir 1.1s var(--ease) both; }
+  h1 .linea:nth-child(2) span { animation-delay: .12s; }
+  @keyframes subir { from { transform: translateY(105%); } }
+  .entradilla { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; padding: 24px 0 40px; }
+  .entradilla p { grid-column: 1 / span 6; font-size: clamp(18px, 1.6vw, 22px); margin: 0; }
+  .entradilla .cifras { grid-column: 8 / span 5; display: flex; gap: 32px; justify-content: flex-end; align-items: end; }
+  .cifra b { display: block; font: 400 clamp(40px, 5vw, 72px)/1 var(--display); }
+  .cifra small { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--gris); }
+
+  /* Barra de búsqueda */
+  .controles { position: sticky; top: 0; z-index: 20; background: var(--papel); border-bottom: 1px solid var(--linea); padding: 16px 0; }
+  .buscar { display: flex; align-items: baseline; gap: 16px; }
+  .buscar label { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+  .buscar input {
+    flex: 1; border: 0; border-bottom: 2px solid var(--tinta); background: transparent; color: var(--tinta);
+    font: 400 clamp(28px, 3.4vw, 44px)/1.1 var(--display); padding: 4px 0; outline: none;
+  }
+  .buscar input:focus-visible { border-bottom-color: var(--acento); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .chip {
+    border: 1px solid var(--tinta); background: transparent; color: var(--tinta); border-radius: 0;
+    font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 7px 10px; cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .chip:hover { background: var(--tinta); color: var(--papel); }
+  .chip[aria-pressed="true"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .chip:focus-visible, .ficha:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  select.chip { appearance: none; padding-right: 22px; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E") no-repeat right 8px center; }
+
+  /* Rejilla de fichas */
+  .resultado { font: 500 12px var(--mono); color: var(--gris); text-transform: uppercase; letter-spacing: .08em; padding: 20px 0 12px; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-top: 1px solid var(--tinta); border-left: 1px solid var(--tinta); }
+  .ficha {
+    border-right: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); padding: 22px 22px 26px;
+    cursor: pointer; position: relative; background: var(--papel); text-align: left; color: inherit; font: inherit;
+    display: flex; flex-direction: column; gap: 10px; min-height: 240px;
+    animation: aparecer .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 18ms);
+  }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(14px); } }
+  .ficha::after { content: "↗"; position: absolute; top: 18px; right: 20px; font-size: 20px; transition: transform .3s var(--ease); }
+  .ficha:hover::after { transform: translate(4px, -4px); color: var(--acento); }
+  .ficha:hover h3 { font-style: italic; }
+  .ficha .cat { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--acento); }
+  .ficha h3 { font: 400 34px/1 var(--display); margin: 0; padding-right: 28px; }
+  .ficha .en { font: 400 12px var(--mono); color: var(--gris); }
+  .ficha p { margin: 0; font-size: 14.5px; color: var(--tinta); opacity: .85; }
+  .paleta { display: flex; height: 14px; margin-top: auto; }
+  .paleta i { flex: 1; }
+
+  /* Detalle */
+  dialog {
+    width: min(1100px, 100vw); max-height: 92vh; border: 1px solid var(--tinta); padding: 0;
+    background: var(--papel); color: var(--tinta);
+  }
+  dialog::backdrop { background: rgb(20 18 16 / .55); backdrop-filter: blur(4px); }
+  .detalle { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .detalle > div, .detalle .der > * { min-width: 0; overflow-wrap: anywhere; }
+  .detalle .izq { padding: 36px; border-right: 1px solid var(--tinta); }
+  .detalle .der { padding: 36px; display: grid; gap: 26px; align-content: start; }
+  .detalle h2 { font: 400 clamp(44px, 6vw, 84px)/.9 var(--display); margin: 10px 0 8px; letter-spacing: -.02em; }
+  .detalle h4 { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; margin: 0 0 8px; color: var(--gris); }
+  .detalle ul { margin: 0; padding-left: 18px; }
+  .detalle li { margin-bottom: 4px; }
+  .detalle pre { background: var(--tinta); color: var(--papel); padding: 16px; overflow: auto; font: 13px/1.5 var(--mono); margin: 0; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; }
+  .etiquetas button { font: 400 11px var(--mono); border: 1px solid var(--linea); background: none; color: inherit; padding: 4px 7px; cursor: pointer; }
+  .etiquetas button:hover { border-color: var(--acento); color: var(--acento); }
+  .cerrar { position: absolute; top: 14px; right: 16px; border: 0; background: none; color: inherit; font: 400 32px var(--display); cursor: pointer; }
+  .vacio { padding: 80px 0; font: 400 40px/1.1 var(--display); }
+  footer { padding: 60px 0; font: 500 12px var(--mono); color: var(--gris); text-transform: uppercase; letter-spacing: .08em; }
+
+  /* Transición de vista al abrir una ficha */
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: var(--ease); }
+
+  @media (max-width: 800px) {
+    .entradilla p, .entradilla .cifras { grid-column: 1 / -1; justify-content: flex-start; }
+    .detalle { grid-template-columns: minmax(0, 1fr); }
+    .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .chip { flex: none; }
+    .detalle .izq { border-right: 0; border-bottom: 1px solid var(--tinta); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="envoltura">
+    <div class="meta"><span>Consejo de Diseño</span><span>Atlas de conceptos · v0.1</span></div>
+    <h1><span class="linea"><span>Atlas del</span></span><span class="linea"><span><em>buen</em> diseño</span></span></h1>
+    <div class="entradilla">
+      <p>Estilos, animaciones, transiciones, tipografías, paletas, layouts y conceptos que usan los agentes del consejo para proponer diseños con autor. Busca en español o en inglés.</p>
+      <div class="cifras" id="cifras"></div>
+    </div>
+  </div>
+</header>
+
+<div class="controles">
+  <div class="envoltura">
+    <div class="buscar">
+      <label for="q">Buscar</label>
+      <input id="q" type="search" placeholder="lujo, glitch, scroll, papel, cinematic…" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+  </div>
+</div>
+
+<main class="envoltura">
+  <div class="resultado" id="resultado" aria-live="polite"></div>
+  <div class="rejilla" id="rejilla"></div>
+</main>
+
+<dialog id="detalle" aria-labelledby="detalle-titulo"></dialog>
+
+<footer class="envoltura">Base de conocimiento abierta · contribuciones en GitHub · <a href="../README.md">Léeme</a></footer>
+
+<script src="datos.js"></script>
+<script>
+(() => {
+  const D = window.DATOS || { categorias: [], agentes: [] };
+  const todas = D.categorias.flatMap(c => (c.entradas || []).map(e => ({ ...e, _titulo: c.titulo })));
+  const porId = Object.fromEntries(todas.map(e => [e.id, e]));
+  const agentes = Object.fromEntries(D.agentes.map(a => [a.id, a]));
+  const estado = { q: "", cat: "todas", agente: "" };
+  const $ = s => document.querySelector(s);
+  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const plano = v => typeof v === "object" && v ? Object.values(v).map(plano).join(" ") : String(v ?? "");
+  const vt = fn => document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? document.startViewTransition(fn) : fn();
+
+  // Cifras
+  $("#cifras").innerHTML = [
+    [todas.length, "conceptos"], [D.categorias.length, "categorías"], [D.agentes.length, "agentes"]
+  ].map(([n, t]) => `<div class="cifra"><b>${n}</b><small>${t}</small></div>`).join("");
+
+  // Chips
+  const CORTOS = { estilo: "Estilos", movimiento: "Movimiento", transicion: "Transiciones", interaccion: "Interacciones", efecto: "Efectos", tipografia: "Tipografía", color: "Color", layout: "Layout", producto: "Productos", concepto: "Conceptos", fuente: "Fuentes" };
+  const cats = [["todas", "Todo"], ...D.categorias.map(c => [c.categoria, CORTOS[c.categoria] || c.titulo])];
+  $("#chips").innerHTML = cats.map(([id, t]) =>
+    `<button class="chip" data-cat="${esc(id)}" aria-pressed="${id === "todas"}">${esc(t)}</button>`).join("") +
+    `<select class="chip" id="agente" aria-label="Filtrar por agente"><option value="">Todos los agentes</option>${
+      D.agentes.map(a => `<option value="${esc(a.id)}">${esc(a.id)}</option>`).join("")}</select>`;
+  $("#chips").addEventListener("click", e => {
+    const b = e.target.closest("[data-cat]"); if (!b) return;
+    estado.cat = b.dataset.cat;
+    document.querySelectorAll("[data-cat]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    vt(pintar);
+  });
+  $("#agente").addEventListener("change", e => { estado.agente = e.target.value; vt(pintar); });
+  let t; $("#q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { estado.q = e.target.value; pintar(); }, 120); });
+
+  function puntuar(e, terms) {
+    if (!terms.length) return 1;
+    const campos = [[e.nombre, 6], [e.nombre_en, 5], [e.etiquetas, 5], [e.id, 4], [e.subcategoria, 3], [e.resumen, 2], [e.esencia_visual, 2], [e.brilla_en, 2], [e.fortalezas, 1], [e.referentes, 1]];
+    let s = 0;
+    for (const [v, p] of campos) { const txt = norm(plano(v)); for (const t of terms) { if (txt.includes(t)) s += p; else if (t.length > 6 && txt.includes(t.slice(0, 6))) s += p / 2; } }
+    return s;
+  }
+  function paleta(e) {
+    const hex = plano(e.parametros).match(/#[0-9a-fA-F]{6}\b/g);
+    return hex ? `<div class="paleta" aria-hidden="true">${hex.slice(0, 7).map(h => `<i style="background:${h}"></i>`).join("")}</div>` : "";
+  }
+  function pintar() {
+    const terms = norm(estado.q).split(/\s+/).filter(x => x.length > 1);
+    const lista = todas
+      .filter(e => estado.cat === "todas" || e.categoria === estado.cat)
+      .filter(e => !estado.agente || (e.agentes_afines || []).includes(estado.agente))
+      .map(e => [puntuar(e, terms), e]).filter(([s]) => s > 0)
+      .sort((a, b) => b[0] - a[0]).map(([, e]) => e);
+    $("#resultado").textContent = `${lista.length} resultado${lista.length === 1 ? "" : "s"}`;
+    $("#rejilla").innerHTML = lista.length ? lista.map((e, i) => `
+      <button class="ficha" style="--i:${Math.min(i, 30)}" data-id="${esc(e.id)}">
+        <span class="cat">${esc(e.categoria)}${e.subcategoria ? " · " + esc(e.subcategoria) : ""}</span>
+        <h3>${esc(e.nombre)}</h3>
+        <span class="en">${esc(e.nombre_en)}</span>
+        <p>${esc(e.resumen)}</p>
+        ${paleta(e)}
+      </button>`).join("") : `<div class="vacio">Nada todavía con esa palabra. Prueba en inglés o con un sinónimo.</div>`;
+  }
+  const lista = (titulo, arr) => arr && arr.length ? `<div><h4>${titulo}</h4><ul>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+  function abrir(id) {
+    const e = porId[id]; if (!e) return;
+    const imp = e.implementacion || {};
+    const combina = (e.combina_con || []).filter(x => porId[x]);
+    $("#detalle").innerHTML = `
+      <button class="cerrar" aria-label="Cerrar">×</button>
+      <div class="detalle">
+        <div class="izq">
+          <span class="cat" style="font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--acento)">${esc(e._titulo)}</span>
+          <h2 id="detalle-titulo">${esc(e.nombre)}</h2>
+          <div class="en" style="font:12px var(--mono);color:var(--gris)">${esc(e.nombre_en)} · ${esc(e.id)}</div>
+          <p style="font-size:18px">${esc(e.resumen)}</p>
+          ${paleta(e)}
+          ${e.url ? `<p><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.url)} ↗</a></p>` : ""}
+          ${(e.agentes_afines || []).length ? `<h4 style="margin-top:24px">Lo defendería</h4>${e.agentes_afines.map(a => `<p style="margin:0 0 8px"><b>${esc(a)}</b><br><i>${esc(agentes[a]?.manifiesto || "")}</i></p>`).join("")}` : ""}
+          <h4 style="margin-top:24px">Etiquetas</h4>
+          <div class="etiquetas">${(e.etiquetas || []).map(t => `<button data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+        </div>
+        <div class="der">
+          ${lista("Por qué atrae", e.fortalezas)}
+          ${lista("Esencia visual", e.esencia_visual)}
+          ${lista("Brilla en", e.brilla_en)}
+          ${lista("Cómo llevarlo a su mejor versión", e.como_potenciarlo)}
+          ${lista("Técnicas", imp.tecnicas)}
+          ${lista("Librerías", imp.librerias)}
+          ${imp.snippet ? `<div><h4>Snippet</h4><pre><code>${esc(imp.snippet)}</code></pre></div>` : ""}
+          ${e.parametros ? `<div><h4>Parámetros</h4><pre><code>${esc(JSON.stringify(e.parametros, null, 2))}</code></pre></div>` : ""}
+          ${lista("Referentes", e.referentes)}
+          ${combina.length ? `<div><h4>Combina con</h4><div class="etiquetas">${combina.map(x => `<button data-ir="${esc(x)}">${esc(porId[x].nombre)}</button>`).join("")}</div></div>` : ""}
+        </div>
+      </div>`;
+    if (!$("#detalle").open) $("#detalle").showModal();
+    $("#detalle").scrollTop = 0;
+    history.replaceState(null, "", "#" + id);
+  }
+  $("#rejilla").addEventListener("click", e => { const f = e.target.closest(".ficha"); if (f) vt(() => abrir(f.dataset.id)); });
+  $("#detalle").addEventListener("click", e => {
+    if (e.target.closest(".cerrar") || e.target === $("#detalle")) { $("#detalle").close(); history.replaceState(null, "", location.pathname); return; }
+    const ir = e.target.closest("[data-ir]"); if (ir) return vt(() => abrir(ir.dataset.ir));
+    const tag = e.target.closest("[data-tag]");
+    if (tag) { $("#detalle").close(); $("#q").value = estado.q = tag.dataset.tag; vt(pintar); $("#q").scrollIntoView(); }
+  });
+  pintar();
+  if (location.hash && porId[location.hash.slice(1)]) abrir(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

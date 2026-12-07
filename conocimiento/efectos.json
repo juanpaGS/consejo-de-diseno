@@ -1,0 +1,2608 @@
+{
+  "categoria": "efecto",
+  "titulo": "Efectos visuales, texturas y materiales",
+  "descripcion": "Efectos de render, texturas, materiales y tratamientos de imagen —del grano analógico a los shaders WebGL— con su técnica, parámetros y oficio para llevarlos a su mejor versión.",
+  "entradas": [
+    {
+      "id": "efe-grano-ruido",
+      "nombre": "Grano y ruido",
+      "nombre_en": "Film grain & noise texture",
+      "categoria": "efecto",
+      "subcategoria": "textura",
+      "resumen": "Una capa de ruido fino superpuesta a fondos, degradados e imágenes que evoca la película analógica y el papel impreso. Rompe la perfección digital y aporta calidez táctil.",
+      "esencia_visual": [
+        "Ruido monocromático fino sobre toda la superficie",
+        "Degradados con grano que eliminan el banding",
+        "Animación sutil de grano en bucle (film flicker)",
+        "Mezcla en overlay o soft-light"
+      ],
+      "fortalezas": [
+        "Da calidez, materialidad y alma analógica",
+        "Elimina el banding en degradados amplios",
+        "Unifica imágenes de distintas fuentes bajo una misma atmósfera",
+        "Ligerísimo: un SVG de pocos bytes o una textura pequeña en bucle"
+      ],
+      "brilla_en": [
+        "Marcas de estilo de vida y moda",
+        "Portfolios editoriales",
+        "Música y cine",
+        "Heros con degradados",
+        "Productos con estética nostálgica"
+      ],
+      "como_potenciarlo": [
+        "Mantén la opacidad del grano entre 0.04 y 0.12 para que se perciba como textura",
+        "Genera el ruido con feTurbulence en un SVG data-URI o una textura de 128–256px en mosaico",
+        "Si lo animas, usa steps() para un parpadeo de película y detenlo con prefers-reduced-motion",
+        "Aplica pointer-events: none y una capa fija para que el compositor la gestione sin repintar"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG feTurbulence (fractalNoise)",
+          "Pseudo-elemento fijo con mix-blend-mode",
+          "Animación de background-position con steps()",
+          "Ruido en fragment shader"
+        ],
+        "librerias": [
+          "CSS",
+          "SVG",
+          "GLSL",
+          "Three.js FilmPass",
+          "Grained.js"
+        ],
+        "snippet": "body::after{content:'';position:fixed;inset:-50%;pointer-events:none;opacity:.08;mix-blend-mode:overlay;\nbackground:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\");\nanimation:grain 1s steps(6) infinite}\n@keyframes grain{50%{transform:translate(-5%,3%)}100%{transform:translate(3%,-4%)}}\n@media (prefers-reduced-motion:reduce){body::after{animation:none}}"
+      },
+      "parametros": {
+        "opacidad": "0.04–0.12",
+        "baseFrequency": "0.65–0.9",
+        "numOctaves": 3,
+        "blend": "overlay / soft-light",
+        "tamano_tile": "128–256px"
+      },
+      "combina_con": [
+        "efe-malla-gradiente-aurora",
+        "efe-luz-fugada",
+        "efe-duotono",
+        "efe-textura-papel",
+        "efe-webgl-shaders"
+      ],
+      "referentes": [
+        "Stripe gradients",
+        "Studio Lusion",
+        "Medium.design",
+        "Rauno Freiberg",
+        "Analog film photography"
+      ],
+      "etiquetas": [
+        "grano",
+        "grain",
+        "ruido",
+        "noise",
+        "film grain",
+        "textura",
+        "analogico",
+        "analog",
+        "pelicula",
+        "nostalgia",
+        "feturbulence",
+        "overlay"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "director-cinematico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "efe-semitono",
+      "nombre": "Semitono (halftone)",
+      "nombre_en": "Halftone",
+      "categoria": "efecto",
+      "subcategoria": "impresion",
+      "resumen": "La imagen se traduce en puntos de tamaño variable como en la imprenta, el cómic o el periódico. Un lenguaje gráfico que convierte fotografías en ilustración.",
+      "esencia_visual": [
+        "Puntos de distinto diámetro según la luminancia",
+        "Retículas en ángulo (15°, 45°, 75°)",
+        "Una o varias tintas planas",
+        "Ampliación visible del patrón como recurso gráfico"
+      ],
+      "fortalezas": [
+        "Transforma fotos genéricas en piezas con carácter gráfico",
+        "Conecta con pop art, cómic y prensa",
+        "Unifica imágenes heterogéneas en un estilo",
+        "Se anima de forma espectacular en hover o scroll"
+      ],
+      "brilla_en": [
+        "Marcas pop y juveniles",
+        "Publicaciones y editoriales",
+        "Música y festivales",
+        "Campañas con aire retro"
+      ],
+      "como_potenciarlo": [
+        "Usa un shader para halftone dinámico o prerenderiza los assets para máxima ligereza",
+        "Escala el tamaño de celda con el viewport para conservar el patrón legible",
+        "Mantén texto real sobre la imagen con contraste suficiente",
+        "Juega con el tamaño de punto en hover para revelar la foto original"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Fragment shader con grid rotado",
+          "CSS radial-gradient + mask",
+          "Prerender en Photoshop/Figma",
+          "SVG pattern"
+        ],
+        "librerias": [
+          "GLSL",
+          "OGL",
+          "Three.js postprocessing",
+          "CSS mask",
+          "p5.js"
+        ],
+        "snippet": "// GLSL halftone\nvec2 st=rotate(gl_FragCoord.xy,0.785)/uCell;vec2 c=fract(st)-.5;\nfloat l=dot(texture2D(uTex,vUv).rgb,vec3(.299,.587,.114));\nfloat r=sqrt(1.-l)*.7;gl_FragColor=vec4(vec3(step(r,length(c))),1.);"
+      },
+      "parametros": {
+        "tamano_celda": "6–14px",
+        "angulo": "45deg",
+        "tintas": "1–4 (CMYK)",
+        "colores": [
+          "#111111",
+          "#F2EDE4"
+        ]
+      },
+      "combina_con": [
+        "efe-risografia",
+        "efe-duotono",
+        "efe-modos-fusion",
+        "efe-webgl-shaders"
+      ],
+      "referentes": [
+        "Roy Lichtenstein",
+        "Ben-Day dots",
+        "Shepard Fairey",
+        "Spotify Wrapped"
+      ],
+      "etiquetas": [
+        "halftone",
+        "semitono",
+        "puntos",
+        "dots",
+        "pop art",
+        "comic",
+        "prensa",
+        "trama",
+        "impresion",
+        "ben day"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "brutalista-digital",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "efe-dithering",
+      "nombre": "Tramado (dithering)",
+      "nombre_en": "Dithering",
+      "categoria": "efecto",
+      "subcategoria": "pixel",
+      "resumen": "La imagen se reduce a pocos colores mediante patrones de píxeles ordenados o de difusión de error, como en los primeros ordenadores. Estética 1-bit con riqueza sorprendente.",
+      "esencia_visual": [
+        "Patrones Bayer ordenados o difusión Floyd–Steinberg",
+        "Paletas de 1–4 colores",
+        "Píxeles nítidos (image-rendering: pixelated)",
+        "Gradientes construidos con patrón"
+      ],
+      "fortalezas": [
+        "Identidad gráfica inmediata y nostálgica",
+        "Unifica cualquier imagen en un estilo coherente",
+        "Muy ligero en peso de archivo",
+        "Encaja con estéticas tech, indie y de videojuego"
+      ],
+      "brilla_en": [
+        "Sitios de desarrolladores y startups técnicas",
+        "Música electrónica",
+        "Juegos indie",
+        "Publicaciones de baja tecnología (low-tech)"
+      ],
+      "como_potenciarlo": [
+        "Usa image-rendering: pixelated para preservar la nitidez al escalar",
+        "Aplica el dithering en un shader para animarlo en tiempo real con la luz o el cursor",
+        "Elige una paleta de dos tonos con contraste alto para máxima legibilidad",
+        "Para sitios ligeros, prerenderiza imágenes dithered en PNG de paleta indexada"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Matriz Bayer 4x4/8x8",
+          "Floyd–Steinberg",
+          "Shader de cuantización"
+        ],
+        "librerias": [
+          "GLSL",
+          "Three.js postprocessing",
+          "Ditherpunk tools",
+          "p5.js",
+          "Figma plugins"
+        ],
+        "snippet": "const float b[16]=float[](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);\nivec2 p=ivec2(gl_FragCoord.xy)%4;float t=b[p.y*4+p.x]/16.;\nfloat l=dot(texture(uTex,vUv).rgb,vec3(.299,.587,.114));fragColor=vec4(mix(uDark,uLight,step(t,l)),1.);"
+      },
+      "parametros": {
+        "matriz": "Bayer 4x4 u 8x8",
+        "paleta": [
+          "#0F0F0F",
+          "#E8E6DF"
+        ],
+        "escala_pixel": "2–4x"
+      },
+      "combina_con": [
+        "efe-ascii",
+        "efe-scanlines-crt",
+        "efe-pixel-sorting",
+        "efe-webgl-shaders"
+      ],
+      "referentes": [
+        "Lucas Pope (Return of the Obra Dinn)",
+        "Low-tech Magazine",
+        "Surma (Ditherpunk)",
+        "Teenage Engineering"
+      ],
+      "etiquetas": [
+        "dithering",
+        "tramado",
+        "1-bit",
+        "bayer",
+        "floyd steinberg",
+        "pixel",
+        "retro",
+        "low tech",
+        "8-bit",
+        "paleta reducida"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "brutalista-digital",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "efe-risografia",
+      "nombre": "Sobreimpresión risográfica",
+      "nombre_en": "Risograph overprint",
+      "categoria": "efecto",
+      "subcategoria": "impresion",
+      "resumen": "Imita la impresión riso: tintas planas fluorescentes que se superponen en multiply, ligero desregistro y grano. Calidez de taller con colores vibrantes.",
+      "esencia_visual": [
+        "Tintas planas vivas (rosa flúor, azul, amarillo)",
+        "Superposición en multiply generando nuevos colores",
+        "Desregistro de 1–3px entre capas",
+        "Textura granulada y trama"
+      ],
+      "fortalezas": [
+        "Colores intensos con alma artesanal",
+        "Cercanía y sensación hecha a mano",
+        "Gran personalidad con paletas reducidas",
+        "Ilustraciones y fotos ganan carácter de fanzine"
+      ],
+      "brilla_en": [
+        "Editoriales y fanzines",
+        "Festivales y cultura",
+        "Estudios de diseño independientes",
+        "Marcas de alimentación artesanal"
+      ],
+      "como_potenciarlo": [
+        "Trabaja con 2–3 tintas reales riso (Fluorescent Pink #FF48B0, Blue #0078BF, Yellow #FFE800)",
+        "Usa mix-blend-mode: multiply entre capas para obtener los cruces de color",
+        "Añade un leve desregistro con transform y grano para completar la ilusión",
+        "Comprueba contraste de texto sobre las mezclas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "mix-blend-mode: multiply",
+          "Separación de canales",
+          "Offset de capas",
+          "Grano superpuesto"
+        ],
+        "librerias": [
+          "CSS",
+          "SVG filters",
+          "GLSL",
+          "Spectrolite",
+          "Photoshop actions"
+        ],
+        "snippet": ".riso{position:relative}.riso img{mix-blend-mode:multiply}\n.riso .pink{filter:url(#toPink)}.riso .blue{filter:url(#toBlue);transform:translate(2px,-1px)}"
+      },
+      "parametros": {
+        "tintas": [
+          "#FF48B0",
+          "#0078BF",
+          "#FFE800",
+          "#00A95C"
+        ],
+        "desregistro": "1–3px",
+        "papel": "#F5F0E6"
+      },
+      "combina_con": [
+        "efe-grano-ruido",
+        "efe-semitono",
+        "efe-textura-papel",
+        "efe-modos-fusion"
+      ],
+      "referentes": [
+        "Hato Press",
+        "Colorama",
+        "Risotto Studio",
+        "Spectrolite"
+      ],
+      "etiquetas": [
+        "riso",
+        "risograph",
+        "risografia",
+        "overprint",
+        "sobreimpresion",
+        "fanzine",
+        "multiply",
+        "fluor",
+        "tintas planas",
+        "impresion",
+        "zine"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "maximalista-pop",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "efe-textura-papel",
+      "nombre": "Textura de papel",
+      "nombre_en": "Paper texture",
+      "categoria": "efecto",
+      "subcategoria": "textura",
+      "resumen": "Fondos con fibras, arrugas y tonos cálidos de papel que convierten la pantalla en una superficie física. Lectura con tacto de libro o cuaderno.",
+      "esencia_visual": [
+        "Tonos crudo, marfil o kraft",
+        "Fibras y moteado sutil",
+        "Bordes rasgados o sombras de pliegue",
+        "Ilustraciones con trazo de lápiz o tinta"
+      ],
+      "fortalezas": [
+        "Aporta calidez, intimidad y artesanía",
+        "Ralentiza la lectura y la hace más agradable",
+        "Diferencia la marca de interfaces planas",
+        "Encaja con contenido narrativo y editorial"
+      ],
+      "brilla_en": [
+        "Editoriales y blogs de autor",
+        "Marcas artesanales y gastronomía",
+        "Educación infantil",
+        "Bodas y papelería"
+      ],
+      "como_potenciarlo": [
+        "Usa una textura en mosaico de 256–512px en WebP/AVIF con baja opacidad",
+        "Mantén el contraste del texto sobre el tono del papel (al menos 4.5:1)",
+        "Combínala con un tono base (#F4EFE6) para que la textura sea un matiz",
+        "Ofrece variante oscura con textura de cartón o pizarra"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Background tiling",
+          "SVG feTurbulence + feDiffuseLighting",
+          "Multiply sobre color base"
+        ],
+        "librerias": [
+          "CSS",
+          "SVG",
+          "Figma",
+          "Three.js (normal maps)"
+        ],
+        "snippet": "<filter id='paper'><feTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='5'/><feDiffuseLighting lighting-color='#f4efe6' surfaceScale='2'><feDistantLight azimuth='45' elevation='60'/></feDiffuseLighting></filter>"
+      },
+      "parametros": {
+        "color_base": "#F4EFE6",
+        "opacidad_textura": "0.3–0.6",
+        "baseFrequency": "0.03–0.05",
+        "tile": "512px"
+      },
+      "combina_con": [
+        "efe-grano-ruido",
+        "efe-risografia",
+        "efe-filtros-svg-turbulencia"
+      ],
+      "referentes": [
+        "Paper by WeTransfer",
+        "Notion illustrations",
+        "Field Notes",
+        "Kinfolk"
+      ],
+      "etiquetas": [
+        "papel",
+        "paper",
+        "textura",
+        "texture",
+        "kraft",
+        "analogico",
+        "artesanal",
+        "cuaderno",
+        "notebook",
+        "organico"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "efe-malla-gradiente-aurora",
+      "nombre": "Malla de degradado y aurora",
+      "nombre_en": "Gradient mesh & aurora",
+      "categoria": "efecto",
+      "subcategoria": "color",
+      "resumen": "Campos de color fluidos donde varios tonos se funden como una aurora boreal o un cielo al atardecer, a menudo animados lentamente. Atmósfera pura, emoción sin forma.",
+      "esencia_visual": [
+        "Manchas de color difuminadas que se mezclan",
+        "Movimiento lento y orgánico",
+        "Paletas saturadas o pastel",
+        "Frecuentemente combinadas con grano"
+      ],
+      "fortalezas": [
+        "Crea atmósfera emocional inmediata",
+        "Moderno, premium y luminoso",
+        "Perfecto como fondo que deja respirar al contenido",
+        "Personalizable para cada marca o estado"
+      ],
+      "brilla_en": [
+        "Startups tecnológicas y SaaS",
+        "Productos de IA",
+        "Música y bienestar",
+        "Heros de landing pages"
+      ],
+      "como_potenciarlo": [
+        "Genera el degradado en un shader o en un canvas pequeño escalado para animación fluida",
+        "Añade grano para eliminar el banding",
+        "Asegura contraste de texto con una capa de tinte o tipografía de peso alto",
+        "Ralentiza el ciclo (20–40 s) y pausa con prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Múltiples radial-gradient con blur",
+          "Shader con noise para desplazar colores",
+          "Mesh gradients en Figma/SwiftUI"
+        ],
+        "librerias": [
+          "CSS",
+          "Stripe minigl / WebGL",
+          "SwiftUI MeshGradient",
+          "Three.js",
+          "Paper Shaders"
+        ],
+        "snippet": ".aurora{background:radial-gradient(at 20% 30%,#7c3aed 0,transparent 50%),radial-gradient(at 80% 20%,#06b6d4 0,transparent 50%),radial-gradient(at 50% 80%,#f472b6 0,transparent 55%),#0b0b1a;filter:saturate(1.2)}\n// SwiftUI: MeshGradient(width:3,height:3,points:pts,colors:cols)"
+      },
+      "parametros": {
+        "colores": [
+          "#7C3AED",
+          "#06B6D4",
+          "#F472B6",
+          "#0B0B1A"
+        ],
+        "ciclo": "20–40s",
+        "blur": "60–120px"
+      },
+      "combina_con": [
+        "efe-grano-ruido",
+        "efe-vidrio-esmerilado",
+        "efe-webgl-shaders",
+        "efe-holografico"
+      ],
+      "referentes": [
+        "Stripe (2020 gradient)",
+        "Apple macOS wallpapers",
+        "Linear",
+        "Paper Design (Shaders)"
+      ],
+      "etiquetas": [
+        "gradiente",
+        "gradient",
+        "mesh gradient",
+        "malla",
+        "aurora",
+        "degradado",
+        "blob",
+        "fondo animado",
+        "atmosfera",
+        "color"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "maximalista-pop",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "efe-vidrio-esmerilado",
+      "nombre": "Vidrio esmerilado (glassmorphism)",
+      "nombre_en": "Frosted glass / backdrop blur",
+      "categoria": "efecto",
+      "subcategoria": "material",
+      "resumen": "Paneles translúcidos que desenfocan lo que hay detrás, con borde luminoso y sombra suave. Capas que flotan sobre el contenido con ligereza.",
+      "esencia_visual": [
+        "Fondo semitransparente con backdrop-filter: blur",
+        "Borde fino blanco translúcido",
+        "Sombras suaves",
+        "Fondos coloridos detrás para que el efecto luzca"
+      ],
+      "fortalezas": [
+        "Comunica jerarquía de capas con elegancia",
+        "Mantiene el contexto visible bajo los paneles",
+        "Sensación premium y contemporánea",
+        "Nativo en CSS y en plataformas (Material, iOS)"
+      ],
+      "brilla_en": [
+        "Barras de navegación y modales",
+        "Dashboards sobre fondos visuales",
+        "Apps de música y clima",
+        "Widgets y tarjetas flotantes"
+      ],
+      "como_potenciarlo": [
+        "Añade un tinte de fondo (rgba 0.6–0.75) para garantizar contraste de texto",
+        "Mantén el radio de blur en 12–24px y limita el número de capas con blur simultáneas",
+        "Proporciona un fallback sólido con @supports not (backdrop-filter: blur())",
+        "Aumenta opacidad con prefers-reduced-transparency"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "backdrop-filter: blur() saturate()",
+          "Borde con rgba blanco",
+          "Noise sobre el vidrio"
+        ],
+        "librerias": [
+          "CSS",
+          "SwiftUI .ultraThinMaterial",
+          "Flutter BackdropFilter",
+          "Tailwind backdrop-blur"
+        ],
+        "snippet": ".glass{background:rgb(255 255 255/.12);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgb(255 255 255/.25);border-radius:20px;box-shadow:0 8px 32px rgb(0 0 0/.18)}\n@media (prefers-reduced-transparency:reduce){.glass{background:rgb(20 20 30/.92)}}"
+      },
+      "parametros": {
+        "blur": "12–24px",
+        "saturate": "140–180%",
+        "opacidad_fondo": "0.1–0.25 (decorativo) / 0.6–0.75 (texto)",
+        "borde": "1px rgba(255,255,255,.25)"
+      },
+      "combina_con": [
+        "efe-malla-gradiente-aurora",
+        "efe-vidrio-liquido",
+        "efe-grano-ruido",
+        "int-navbar-morfica"
+      ],
+      "referentes": [
+        "Apple macOS Big Sur / visionOS",
+        "Microsoft Fluent Acrylic",
+        "Michal Malewicz (glassmorphism)"
+      ],
+      "etiquetas": [
+        "glassmorphism",
+        "vidrio",
+        "glass",
+        "frosted glass",
+        "backdrop filter",
+        "blur",
+        "desenfoque",
+        "translucido",
+        "material",
+        "capas"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "retrofuturista",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "efe-vidrio-liquido",
+      "nombre": "Vidrio líquido con refracción",
+      "nombre_en": "Liquid glass refraction",
+      "categoria": "efecto",
+      "subcategoria": "material",
+      "resumen": "Superficies de cristal que refractan y distorsionan lo que hay detrás, con bordes que curvan la luz como una lente y reflejos dinámicos. El material de interfaz más físico.",
+      "esencia_visual": [
+        "Distorsión de lente en los bordes",
+        "Reflejos especulares que reaccionan al movimiento",
+        "Aberración sutil en el contorno",
+        "Formas que se funden entre sí como gotas"
+      ],
+      "fortalezas": [
+        "Profundidad y materialidad de altísima calidad",
+        "Lenguaje actual alineado con Apple Liquid Glass",
+        "Integra los controles con el contenido sin taparlo",
+        "Expresivo y a la vez funcional"
+      ],
+      "brilla_en": [
+        "Apps iOS/macOS modernas",
+        "Controles flotantes sobre imagen o video",
+        "Experiencias de producto premium",
+        "Heros experimentales"
+      ],
+      "como_potenciarlo": [
+        "En la web, usa un SVG feDisplacementMap con mapa de lente en backdrop-filter (Chromium) o un shader WebGL como versión universal",
+        "Asegura legibilidad con un tinte y una sombra de texto suaves",
+        "Respeta prefers-reduced-transparency con una versión sólida",
+        "En SwiftUI usa .glassEffect() para obtener el material nativo"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "feDisplacementMap con mapa de normales",
+          "Shader de refracción (refract)",
+          "SDF para formas fusionables"
+        ],
+        "librerias": [
+          "SwiftUI glassEffect",
+          "SVG filters",
+          "Three.js MeshTransmissionMaterial",
+          "React Three Fiber drei",
+          "OGL"
+        ],
+        "snippet": "// SwiftUI (iOS 26)\nText(\"Play\").padding().glassEffect(.regular.interactive(), in: .capsule)\n// R3F\n<mesh><sphereGeometry/><MeshTransmissionMaterial thickness={0.5} roughness={0} ior={1.5} chromaticAberration={0.05}/></mesh>"
+      },
+      "parametros": {
+        "ior": "1.3–1.5",
+        "thickness": "0.3–1",
+        "chromaticAberration": "0.02–0.06",
+        "escala_desplazamiento": "20–60"
+      },
+      "combina_con": [
+        "efe-vidrio-esmerilado",
+        "efe-aberracion-cromatica",
+        "efe-metaballs",
+        "efe-modelos-3d-gltf"
+      ],
+      "referentes": [
+        "Apple Liquid Glass (WWDC25)",
+        "Shu Ding (liquid glass demos)",
+        "pmndrs drei"
+      ],
+      "etiquetas": [
+        "liquid glass",
+        "vidrio liquido",
+        "refraccion",
+        "refraction",
+        "lente",
+        "glass",
+        "transmission",
+        "apple",
+        "material",
+        "ios 26"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "arquitecto-espacial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "efe-aberracion-cromatica",
+      "nombre": "Aberración cromática",
+      "nombre_en": "Chromatic aberration",
+      "categoria": "efecto",
+      "subcategoria": "lente",
+      "resumen": "Separación de los canales rojo, verde y azul en los bordes, como en una lente imperfecta o una señal dañada. Energía, velocidad y un toque de glitch.",
+      "esencia_visual": [
+        "Contornos con halos rojos y cianes",
+        "Desplazamiento de canales proporcional al movimiento",
+        "Más intensa en los bordes del encuadre",
+        "Frecuente en transiciones de imagen"
+      ],
+      "fortalezas": [
+        "Transmite velocidad e impacto",
+        "Añade un acabado cinematográfico y óptico",
+        "Refuerza estéticas glitch y cyberpunk",
+        "Muy eficaz en momentos de transición"
+      ],
+      "brilla_en": [
+        "Videojuegos y esports",
+        "Música electrónica",
+        "Moda urbana",
+        "Transiciones de galerías"
+      ],
+      "como_potenciarlo": [
+        "Ata la intensidad a la velocidad de scroll o del cursor para que sea un acento dinámico",
+        "Mantén el texto de lectura limpio y aplica el efecto a imágenes y titulares display",
+        "Implementa en un pase de postprocesado para controlar todo en un shader",
+        "Desactiva la versión animada con prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Muestreo desplazado por canal",
+          "text-shadow RGB en titulares",
+          "Pase de postprocesado"
+        ],
+        "librerias": [
+          "GLSL",
+          "Three.js postprocessing (ChromaticAberrationEffect)",
+          "OGL",
+          "CSS"
+        ],
+        "snippet": "vec2 o=uAmount*(vUv-.5);\nfragColor=vec4(texture(uTex,vUv+o).r,texture(uTex,vUv).g,texture(uTex,vUv-o).b,1.);\n/* CSS titular: text-shadow:-2px 0 #ff004c,2px 0 #00e5ff */"
+      },
+      "parametros": {
+        "intensidad": "0.002–0.01 (uv)",
+        "desplazamiento_css": "1–3px",
+        "colores": [
+          "#FF004C",
+          "#00E5FF"
+        ]
+      },
+      "combina_con": [
+        "efe-distorsion-vhs",
+        "efe-scanlines-crt",
+        "efe-desplazamiento-hover",
+        "efe-webgl-shaders"
+      ],
+      "referentes": [
+        "Cyberpunk 2077",
+        "Active Theory",
+        "Akira titles",
+        "Codrops"
+      ],
+      "etiquetas": [
+        "aberracion cromatica",
+        "chromatic aberration",
+        "rgb split",
+        "glitch",
+        "lente",
+        "lens",
+        "canales rgb",
+        "cyberpunk",
+        "postprocessing"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "brutalista-digital",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "efe-scanlines-crt",
+      "nombre": "Líneas de escaneo CRT",
+      "nombre_en": "CRT scanlines",
+      "categoria": "efecto",
+      "subcategoria": "retro",
+      "resumen": "Líneas horizontales, curvatura de pantalla, viñeta y brillo de fósforo que recrean un monitor de tubo. La interfaz como terminal o arcade.",
+      "esencia_visual": [
+        "Líneas horizontales finas y regulares",
+        "Curvatura de barril y viñeta",
+        "Resplandor de fósforo verde o ámbar",
+        "Leve parpadeo"
+      ],
+      "fortalezas": [
+        "Inmersión retro instantánea",
+        "Encaja con terminales, arcade y sci-fi",
+        "Unifica tipografía monoespaciada y color en una atmósfera",
+        "Ligero en su versión CSS"
+      ],
+      "brilla_en": [
+        "Juegos retro y arcade",
+        "Portfolios de desarrolladores",
+        "Música synthwave",
+        "Experiencias sci-fi"
+      ],
+      "como_potenciarlo": [
+        "Aplica las líneas en un overlay con repeating-linear-gradient y opacidad baja",
+        "Reserva la curvatura para un pase de shader",
+        "Mantén el parpadeo muy sutil y quítalo con prefers-reduced-motion",
+        "Usa colores de fósforo con contraste alto sobre negro"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "repeating-linear-gradient",
+          "Barrel distortion en shader",
+          "Bloom para fósforo"
+        ],
+        "librerias": [
+          "CSS",
+          "GLSL",
+          "Three.js postprocessing",
+          "cool-retro-term (referencia)"
+        ],
+        "snippet": ".crt::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgb(0 0 0/.25) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgb(0 0 0/.5))}\n.crt{color:#33ff66;text-shadow:0 0 6px #33ff66aa;background:#050805}"
+      },
+      "parametros": {
+        "periodo_lineas": "3px",
+        "opacidad_lineas": "0.15–0.3",
+        "color_fosforo": [
+          "#33FF66",
+          "#FFB000"
+        ],
+        "curvatura": "0.03–0.08"
+      },
+      "combina_con": [
+        "efe-distorsion-vhs",
+        "efe-neon-glow",
+        "efe-ascii",
+        "efe-dithering"
+      ],
+      "referentes": [
+        "Fallout Pip-Boy",
+        "Alien (Nostromo UI)",
+        "cool-retro-term",
+        "Bruno Simon"
+      ],
+      "etiquetas": [
+        "crt",
+        "scanlines",
+        "lineas de escaneo",
+        "monitor",
+        "terminal",
+        "arcade",
+        "retro",
+        "fosforo",
+        "phosphor",
+        "pantalla de tubo"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "efe-distorsion-vhs",
+      "nombre": "Distorsión VHS",
+      "nombre_en": "VHS distortion",
+      "categoria": "efecto",
+      "subcategoria": "retro",
+      "resumen": "Bandas de tracking, ruido de cinta, colores corridos y temblor de imagen que evocan el videocasete. Nostalgia de los 80–90 con energía de glitch.",
+      "esencia_visual": [
+        "Bandas horizontales que se desplazan",
+        "Sangrado de color (color bleed)",
+        "Ruido y temblor vertical",
+        "Tipografía OSD (PLAY ▶, fecha)"
+      ],
+      "fortalezas": [
+        "Nostalgia potente y reconocible",
+        "Aporta crudeza y autenticidad",
+        "Ideal para transiciones y momentos de impacto",
+        "Encaja con cultura musical y urbana"
+      ],
+      "brilla_en": [
+        "Música y videoclips",
+        "Moda streetwear",
+        "Cine y series",
+        "Campañas retro"
+      ],
+      "como_potenciarlo": [
+        "Úsalo en ráfagas (transiciones, hover) y deja la lectura en estado limpio",
+        "Implementa en un shader con uniform de intensidad animable",
+        "Detén las ráfagas con prefers-reduced-motion y mantén los destellos por debajo de 3 por segundo (WCAG 2.3.1)",
+        "Combina con tipografía OSD monoespaciada para completar el lenguaje"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Desplazamiento horizontal por bandas de ruido",
+          "Separación de canales",
+          "Ruido temporal"
+        ],
+        "librerias": [
+          "GLSL",
+          "Three.js postprocessing",
+          "Shadertoy-style GLSL",
+          "After Effects (prerender)"
+        ],
+        "snippet": "float band=step(.98,fract(vUv.y*3.-uTime*.5));\nvec2 uv=vUv+vec2(band*.02*sin(uTime*40.),0.);\nvec3 c=vec3(texture(uTex,uv+vec2(.003,0)).r,texture(uTex,uv).g,texture(uTex,uv-vec2(.003,0)).b);"
+      },
+      "parametros": {
+        "intensidad": "0–1 animable",
+        "desplazamiento_banda": "0.01–0.03 uv",
+        "fuente_osd": "VCR OSD Mono"
+      },
+      "combina_con": [
+        "efe-scanlines-crt",
+        "efe-aberracion-cromatica",
+        "efe-grano-ruido",
+        "efe-luz-fugada"
+      ],
+      "referentes": [
+        "Stranger Things",
+        "Vaporwave",
+        "Kavinsky",
+        "Shadertoy VHS shaders"
+      ],
+      "etiquetas": [
+        "vhs",
+        "videocasete",
+        "tracking",
+        "glitch",
+        "retro",
+        "80s",
+        "90s",
+        "distorsion",
+        "nostalgia",
+        "cinta",
+        "vaporwave"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "director-cinematico",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "efe-duotono",
+      "nombre": "Imágenes en duotono",
+      "nombre_en": "Duotone images",
+      "categoria": "efecto",
+      "subcategoria": "color",
+      "resumen": "Las fotografías se reinterpretan en dos colores: sombras en uno, luces en otro. Coherencia cromática total y una firma gráfica inconfundible.",
+      "esencia_visual": [
+        "Mapeo de luminancia a dos colores",
+        "Contraste alto",
+        "Paletas de marca aplicadas a fotos",
+        "Variantes por sección o categoría"
+      ],
+      "fortalezas": [
+        "Unifica fotografías de cualquier origen",
+        "Imprime la paleta de marca en todo el contenido",
+        "Gráfico, audaz y memorable",
+        "Fácil de animar al hover hacia el color original"
+      ],
+      "brilla_en": [
+        "Campañas y festivales",
+        "Medios y editoriales",
+        "Música (Spotify)",
+        "ONGs y causas"
+      ],
+      "como_potenciarlo": [
+        "Implementa con SVG feColorMatrix + feComponentTransfer o con mix-blend-mode sobre capas de color",
+        "Elige un par oscuro/claro con contraste alto para mantener la lectura de la imagen",
+        "Revela la foto original al hover con transición de 400ms",
+        "Mantén el alt descriptivo de la imagen original"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "feComponentTransfer tableValues",
+          "Capas con mix-blend-mode: multiply/screen",
+          "Shader de gradient map"
+        ],
+        "librerias": [
+          "SVG",
+          "CSS",
+          "GLSL",
+          "Photoshop gradient map"
+        ],
+        "snippet": "<filter id='duo'><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncR type='table' tableValues='.1 1'/><feFuncG type='table' tableValues='.0 .85'/><feFuncB type='table' tableValues='.4 .2'/></feComponentTransfer></filter>\nimg{filter:url(#duo)}"
+      },
+      "parametros": {
+        "pares": [
+          [
+            "#1A0B3D",
+            "#FF7A59"
+          ],
+          [
+            "#0D1B2A",
+            "#7CFFCB"
+          ],
+          [
+            "#2B0F0E",
+            "#F5D547"
+          ]
+        ],
+        "transicion_hover": "400ms"
+      },
+      "combina_con": [
+        "efe-semitono",
+        "efe-grano-ruido",
+        "efe-modos-fusion",
+        "int-slider-antes-despues"
+      ],
+      "referentes": [
+        "Spotify (2015 campaign)",
+        "Pentagram",
+        "Saul Bass",
+        "Collins"
+      ],
+      "etiquetas": [
+        "duotono",
+        "duotone",
+        "dos colores",
+        "gradient map",
+        "mapa de degradado",
+        "foto",
+        "color de marca",
+        "spotify",
+        "monocromo"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "alta-costura-editorial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "efe-modos-fusion",
+      "nombre": "Modos de fusión",
+      "nombre_en": "Blend modes",
+      "categoria": "efecto",
+      "subcategoria": "color",
+      "resumen": "Capas que interactúan como en Photoshop —multiply, screen, difference, color-dodge— generando colores y contrastes nuevos al superponerse. Composición por química de capas.",
+      "esencia_visual": [
+        "Texto que se invierte sobre imágenes (difference)",
+        "Imágenes teñidas con multiply/screen",
+        "Superposiciones de color vibrante",
+        "Transiciones donde las capas reaccionan entre sí"
+      ],
+      "fortalezas": [
+        "Crea riqueza cromática a partir de pocos elementos",
+        "Integra texto e imagen de forma orgánica",
+        "Efectos dinámicos con CSS nativo",
+        "Gran potencial experimental y editorial"
+      ],
+      "brilla_en": [
+        "Portfolios y agencias",
+        "Editoriales y revistas",
+        "Campañas de moda",
+        "Música y arte"
+      ],
+      "como_potenciarlo": [
+        "Usa isolation: isolate para acotar el alcance de la mezcla",
+        "Verifica legibilidad en todos los tramos del fondo cuando el texto use difference",
+        "Prefiere mix-blend-mode en elementos con transform para que el compositor lo gestione",
+        "Combina con un color base controlado para resultados predecibles"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "mix-blend-mode",
+          "background-blend-mode",
+          "isolation",
+          "Blend en shaders"
+        ],
+        "librerias": [
+          "CSS",
+          "SVG feBlend",
+          "GLSL",
+          "Canvas globalCompositeOperation"
+        ],
+        "snippet": ".hero h1{color:#fff;mix-blend-mode:difference}\n.tint{background:url(photo.jpg),#ff3d00;background-blend-mode:multiply}\n.wrap{isolation:isolate}"
+      },
+      "parametros": {
+        "modos_clave": [
+          "multiply",
+          "screen",
+          "difference",
+          "overlay",
+          "color-dodge",
+          "luminosity"
+        ]
+      },
+      "combina_con": [
+        "efe-duotono",
+        "efe-risografia",
+        "efe-texto-mascara-video",
+        "int-cursor-personalizado"
+      ],
+      "referentes": [
+        "David Carson",
+        "Hello Monday",
+        "Studio Dumbar",
+        "Awwwards SOTD"
+      ],
+      "etiquetas": [
+        "blend modes",
+        "modos de fusion",
+        "mix blend mode",
+        "multiply",
+        "screen",
+        "difference",
+        "overlay",
+        "capas",
+        "composicion",
+        "photoshop"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "alta-costura-editorial",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "efe-filtros-svg-turbulencia",
+      "nombre": "Filtros SVG de turbulencia y desplazamiento",
+      "nombre_en": "SVG turbulence & displacement filters",
+      "categoria": "efecto",
+      "subcategoria": "distorsion",
+      "resumen": "feTurbulence y feDisplacementMap deforman texto e imágenes como agua, humo o papel arrugado, con efectos animables sin WebGL. Orgánico, líquido y nativo.",
+      "esencia_visual": [
+        "Bordes ondulantes y temblorosos",
+        "Texto que parece líquido o en llamas",
+        "Transiciones de disolución",
+        "Efecto de trazo dibujado a mano (wobble)"
+      ],
+      "fortalezas": [
+        "Distorsiones orgánicas sin dependencias",
+        "Aplicables a texto real, accesible y seleccionable",
+        "Animables con SMIL, CSS o JS",
+        "Encajan con estéticas artesanales y oníricas"
+      ],
+      "brilla_en": [
+        "Ilustración y storytelling",
+        "Marcas orgánicas y bienestar",
+        "Campañas artísticas",
+        "Transiciones de imagen"
+      ],
+      "como_potenciarlo": [
+        "Mantén baseFrequency bajo (0.005–0.03) para deformaciones suaves y elegantes",
+        "Anima la escala del desplazamiento en lugar de la turbulencia para mejor rendimiento",
+        "Acota el filtro a elementos pequeños o titulares para un repintado ligero",
+        "Con prefers-reduced-motion, congela el filtro en su estado final"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "feTurbulence + feDisplacementMap",
+          "Animación de seed o baseFrequency",
+          "Filtros encadenados con feGaussianBlur"
+        ],
+        "librerias": [
+          "SVG",
+          "GSAP (attr)",
+          "CSS filter: url()"
+        ],
+        "snippet": "<filter id='wave'><feTurbulence type='turbulence' baseFrequency='.01 .03' numOctaves='2' result='t'><animate attributeName='baseFrequency' dur='12s' values='.01 .03;.02 .05;.01 .03' repeatCount='indefinite'/></feTurbulence><feDisplacementMap in='SourceGraphic' in2='t' scale='18'/></filter>\nh1{filter:url(#wave)}"
+      },
+      "parametros": {
+        "baseFrequency": "0.005–0.03",
+        "scale": "8–40",
+        "numOctaves": "1–3",
+        "ciclo": "8–15s"
+      },
+      "combina_con": [
+        "efe-textura-papel",
+        "efe-metaballs",
+        "efe-desplazamiento-hover",
+        "efe-grano-ruido"
+      ],
+      "referentes": [
+        "Lucas Bebber (Codrops)",
+        "Sara Soueidan (SVG filters)",
+        "Yoksel (SVG filters)"
+      ],
+      "etiquetas": [
+        "svg filter",
+        "feturbulence",
+        "displacement",
+        "desplazamiento",
+        "turbulencia",
+        "distorsion",
+        "liquido",
+        "wobble",
+        "organico",
+        "agua"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "efe-metaballs",
+      "nombre": "Metaballs y formas gooey",
+      "nombre_en": "Metaballs & gooey blobs",
+      "categoria": "efecto",
+      "subcategoria": "forma",
+      "resumen": "Formas que se atraen y se funden como gotas de mercurio o lava, uniéndose y separándose con fluidez. Materia viva en la pantalla.",
+      "esencia_visual": [
+        "Círculos que se fusionan con puentes suaves",
+        "Movimiento orgánico y viscoso",
+        "Colores planos o reflejos metálicos",
+        "Interacción con el cursor"
+      ],
+      "fortalezas": [
+        "Transmite fluidez, vida y organicidad",
+        "Hipnótico e invita a interactuar",
+        "Perfecto para loaders y heros",
+        "Se logra con un truco CSS o con SDF en shader"
+      ],
+      "brilla_en": [
+        "Biotecnología y salud",
+        "Productos de IA",
+        "Loaders y botones",
+        "Música y arte"
+      ],
+      "como_potenciarlo": [
+        "Truco CSS: blur + contraste alto en el contenedor; para calidad máxima, SDF con smooth-min en shader",
+        "Mantén el número de blobs moderado (5–15) para fluidez",
+        "Anima con easings lentos y orgánicos",
+        "Pausa la simulación fuera de viewport"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "filter: blur + contrast (gooey)",
+          "SVG feColorMatrix alpha threshold",
+          "SDF smooth minimum (smin)",
+          "Marching squares"
+        ],
+        "librerias": [
+          "CSS",
+          "SVG",
+          "GLSL",
+          "Three.js MarchingCubes",
+          "OGL"
+        ],
+        "snippet": "<filter id='goo'><feGaussianBlur in='SourceGraphic' stdDeviation='10' result='b'/><feColorMatrix in='b' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -8'/></filter>\n// GLSL: float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}"
+      },
+      "parametros": {
+        "blur": "8–12px",
+        "umbral_alpha": "18 -7",
+        "k_smin": "0.2–0.5",
+        "blobs": "5–15"
+      },
+      "combina_con": [
+        "efe-vidrio-liquido",
+        "efe-ray-marching",
+        "efe-filtros-svg-turbulencia",
+        "efe-holografico"
+      ],
+      "referentes": [
+        "Lucas Bebber (Gooey effect)",
+        "Inigo Quilez (smin)",
+        "Studio Lusion"
+      ],
+      "etiquetas": [
+        "metaballs",
+        "gooey",
+        "blob",
+        "liquido",
+        "mercurio",
+        "fusion",
+        "organico",
+        "sdf",
+        "lava lamp",
+        "fluido"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "retrofuturista",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "efe-webgl-shaders",
+      "nombre": "Fondos con shaders WebGL",
+      "nombre_en": "WebGL shader backgrounds",
+      "categoria": "efecto",
+      "subcategoria": "shader",
+      "resumen": "Superficies generadas en la GPU con fragment shaders: campos de ruido que fluyen, ondas, gradientes vivos y patrones que reaccionan al cursor o al scroll. Pintura algorítmica en tiempo real.",
+      "esencia_visual": [
+        "Campos de ruido (simplex, fbm, domain warping)",
+        "Movimiento continuo y orgánico",
+        "Reacción al cursor, scroll o audio",
+        "Resolución infinita a cualquier tamaño"
+      ],
+      "fortalezas": [
+        "Atmósfera única e irrepetible para cada marca",
+        "Rendimiento excelente al ejecutarse en GPU",
+        "Animación infinita con pocos KB de código",
+        "Interactividad profunda sin assets pesados"
+      ],
+      "brilla_en": [
+        "Heros de startups y tecnología",
+        "Productos de IA",
+        "Portfolios de creative developers",
+        "Música y eventos",
+        "Lanzamientos de producto"
+      ],
+      "como_potenciarlo": [
+        "Renderiza a devicePixelRatio limitado (1–1.5) y a resolución reducida si el diseño lo permite",
+        "Pausa el render loop fuera de viewport con IntersectionObserver y cuando la pestaña está oculta",
+        "Ofrece un póster estático (imagen o CSS gradient) como estado inicial y con prefers-reduced-motion",
+        "Expón uniforms de color para que la paleta de marca gobierne el shader"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Fragment shader a pantalla completa",
+          "fbm / domain warping",
+          "Uniforms de tiempo, ratón y scroll",
+          "Quad único (full-screen triangle)"
+        ],
+        "librerias": [
+          "Shadertoy-style GLSL",
+          "OGL",
+          "Three.js",
+          "React Three Fiber",
+          "Paper Shaders",
+          "glslCanvas",
+          "TWGL"
+        ],
+        "snippet": "precision highp float;uniform float uTime;uniform vec2 uRes;uniform vec3 uA,uB;\nfloat h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}\nfloat n(vec2 p){vec2 i=floor(p),f=fract(p);f*=f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}\nfloat fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.;a*=.5;}return v;}\nvoid main(){vec2 uv=gl_FragCoord.xy/uRes;float f=fbm(uv*3.+fbm(uv*3.+uTime*.05));gl_FragColor=vec4(mix(uA,uB,f),1.);}"
+      },
+      "parametros": {
+        "dpr_max": 1.5,
+        "octavas_fbm": "4–6",
+        "velocidad_tiempo": "0.03–0.1",
+        "fps_objetivo": 60
+      },
+      "combina_con": [
+        "efe-grano-ruido",
+        "efe-malla-gradiente-aurora",
+        "efe-ray-marching",
+        "efe-particulas",
+        "int-trazo-raton"
+      ],
+      "referentes": [
+        "Inigo Quilez",
+        "Shadertoy",
+        "Patricio Gonzalez Vivo (The Book of Shaders)",
+        "Active Theory",
+        "Paper Design"
+      ],
+      "etiquetas": [
+        "shader",
+        "webgl",
+        "glsl",
+        "fragment shader",
+        "fondo animado",
+        "noise",
+        "fbm",
+        "gpu",
+        "shadertoy",
+        "generativo",
+        "creative coding"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "ingeniero-de-movimiento",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "efe-ray-marching",
+      "nombre": "Ray marching 3D en shader",
+      "nombre_en": "Ray-marched 3D (SDF)",
+      "categoria": "efecto",
+      "subcategoria": "shader",
+      "resumen": "Escenas 3D construidas con funciones de distancia firmadas dentro de un único shader: formas que se funden, se repiten al infinito y se iluminan con suavidad. Escultura matemática.",
+      "esencia_visual": [
+        "Formas suaves que se fusionan (smooth union)",
+        "Repetición infinita de dominios",
+        "Iluminación con sombras suaves y oclusión ambiental",
+        "Materiales iridiscentes o mate"
+      ],
+      "fortalezas": [
+        "Visuales 3D imposibles sin modelos ni assets",
+        "Fusiones y morfologías orgánicas únicas",
+        "Peso mínimo: todo es código",
+        "Estética muy distintiva de creative coding"
+      ],
+      "brilla_en": [
+        "Heros de laboratorios creativos",
+        "Productos científicos y de IA",
+        "Portfolios técnicos",
+        "Arte generativo"
+      ],
+      "como_potenciarlo": [
+        "Limita los pasos de marcha (64–100) y la resolución interna para mantener fluidez",
+        "Renderiza a la mitad de resolución y escala con un filtro suave cuando la pieza lo permita",
+        "Proporciona una captura estática como fallback y para reduced-motion",
+        "Reutiliza las primitivas SDF de Inigo Quilez como biblioteca de formas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Sphere tracing",
+          "SDF primitives + smin",
+          "Normales por diferencias",
+          "Soft shadows / AO"
+        ],
+        "librerias": [
+          "Shadertoy-style GLSL",
+          "OGL",
+          "Three.js (ShaderMaterial)",
+          "React Three Fiber",
+          "hg_sdf"
+        ],
+        "snippet": "float map(vec3 p){float s=length(p-vec3(sin(uTime),0,0))-1.;float b=length(max(abs(p)-.7,0.))-.1;return smin(s,b,.5);}\nfloat march(vec3 ro,vec3 rd){float t=0.;for(int i=0;i<80;i++){float d=map(ro+rd*t);if(d<.001)break;t+=d;if(t>20.)break;}return t;}"
+      },
+      "parametros": {
+        "pasos": "64–100",
+        "epsilon": 0.001,
+        "k_smin": "0.3–0.6",
+        "resolucion_interna": "0.5–1x"
+      },
+      "combina_con": [
+        "efe-webgl-shaders",
+        "efe-metaballs",
+        "efe-holografico",
+        "efe-profundidad-campo"
+      ],
+      "referentes": [
+        "Inigo Quilez",
+        "Shadertoy",
+        "Mercury demogroup (hg_sdf)",
+        "Yuri Artiukh"
+      ],
+      "etiquetas": [
+        "ray marching",
+        "raymarching",
+        "sdf",
+        "signed distance field",
+        "shader 3d",
+        "glsl",
+        "procedural",
+        "shadertoy",
+        "escultura",
+        "3d sin modelos"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "arquitecto-espacial",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "efe-particulas",
+      "nombre": "Sistemas de partículas",
+      "nombre_en": "Particle systems",
+      "categoria": "efecto",
+      "subcategoria": "generativo",
+      "resumen": "Miles de puntos que forman nubes, galaxias, logos o texto y reaccionan al cursor o al scroll dispersándose y recomponiéndose. Materia digital en suspensión.",
+      "esencia_visual": [
+        "Nubes de puntos que dibujan formas",
+        "Transiciones de morph entre siluetas",
+        "Reacción repulsiva o atractiva al cursor",
+        "Brillo aditivo y profundidad"
+      ],
+      "fortalezas": [
+        "Espectacular y memorable",
+        "Comunica transformación y conectividad",
+        "Escala de lo sutil (polvo) a lo épico (galaxias)",
+        "Muy eficiente en GPU con buffers"
+      ],
+      "brilla_en": [
+        "Productos de IA y datos",
+        "Lanzamientos tecnológicos",
+        "Música y eventos",
+        "Heros de marcas innovadoras"
+      ],
+      "como_potenciarlo": [
+        "Usa Points con BufferGeometry o simulación GPGPU para decenas de miles de partículas fluidas",
+        "Muestrea las posiciones desde la geometría del logo (MeshSurfaceSampler)",
+        "Ajusta la cantidad según el dispositivo (navigator.hardwareConcurrency, tamaño de pantalla)",
+        "Ofrece una imagen estática con prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "THREE.Points + ShaderMaterial",
+          "GPGPU (FBO) para simulación",
+          "Curl noise",
+          "Additive blending"
+        ],
+        "librerias": [
+          "Three.js",
+          "React Three Fiber",
+          "OGL",
+          "tsParticles",
+          "p5.js",
+          "WebGPU compute"
+        ],
+        "snippet": "const g=new THREE.BufferGeometry();const pos=new Float32Array(N*3);\nconst s=new MeshSurfaceSampler(logoMesh).build();const v=new THREE.Vector3();\nfor(let i=0;i<N;i++){s.sample(v);pos.set([v.x,v.y,v.z],i*3)}\ng.setAttribute('position',new THREE.BufferAttribute(pos,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({size:.015,blending:THREE.AdditiveBlending,depthWrite:false})));"
+      },
+      "parametros": {
+        "cantidad": "5k–200k",
+        "tamano_punto": "1–3px",
+        "blending": "additive",
+        "curl_noise_escala": "0.5–2"
+      },
+      "combina_con": [
+        "efe-webgl-shaders",
+        "efe-neon-glow",
+        "efe-modelos-3d-gltf",
+        "int-explosion-like"
+      ],
+      "referentes": [
+        "Active Theory",
+        "Lusion",
+        "Bruno Imbrizi",
+        "Refik Anadol"
+      ],
+      "etiquetas": [
+        "particulas",
+        "particles",
+        "nube de puntos",
+        "point cloud",
+        "gpgpu",
+        "three.js",
+        "galaxia",
+        "morph",
+        "generativo",
+        "webgl"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "maximalista-pop",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "efe-modelos-3d-gltf",
+      "nombre": "Modelos 3D (GLTF) con iluminación",
+      "nombre_en": "3D models (GLTF) with lighting",
+      "categoria": "efecto",
+      "subcategoria": "3d",
+      "resumen": "Objetos tridimensionales reales —productos, personajes, esculturas— integrados en la web con iluminación de estudio, sombras y materiales PBR, que giran o responden al scroll.",
+      "esencia_visual": [
+        "Producto flotando con sombras de contacto",
+        "Iluminación HDRI de estudio",
+        "Rotación ligada al scroll o al arrastre",
+        "Materiales PBR (metal, cristal, tela)"
+      ],
+      "fortalezas": [
+        "Muestra el producto con fidelidad y desde todos los ángulos",
+        "Impresiona y transmite inversión de marca",
+        "Interactividad tangible: el usuario manipula el objeto",
+        "Puente natural a AR (Quick Look, Scene Viewer)"
+      ],
+      "brilla_en": [
+        "Ecommerce de producto premium",
+        "Automoción y tecnología",
+        "Configuradores",
+        "Lanzamientos de hardware"
+      ],
+      "como_potenciarlo": [
+        "Comprime con Draco o Meshopt y texturas KTX2 para cargas ligeras",
+        "Hornea la iluminación y usa un HDRI pequeño para un render bonito y barato",
+        "Muestra un póster mientras carga y usa Suspense/loading progresivo",
+        "Ofrece una imagen alternativa con descripción y controles accesibles"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "GLTFLoader + DRACOLoader",
+          "Environment HDRI",
+          "ContactShadows",
+          "Scroll-linked camera"
+        ],
+        "librerias": [
+          "Three.js",
+          "React Three Fiber + drei",
+          "Spline",
+          "model-viewer",
+          "Babylon.js",
+          "SwiftUI RealityKit"
+        ],
+        "snippet": "import {useGLTF,Environment,ContactShadows,Float} from '@react-three/drei';\nfunction Product(){const {scene}=useGLTF('/shoe.glb');return <Float speed={1.5}><primitive object={scene}/></Float>}\n<Canvas dpr={[1,1.5]}><Product/><Environment preset='studio'/><ContactShadows opacity={.4} blur={2.5}/></Canvas>"
+      },
+      "parametros": {
+        "peso_modelo": "< 2–3 MB (Draco)",
+        "dpr": "[1, 1.5]",
+        "texturas": "KTX2 1–2k",
+        "exposicion": "1–1.2",
+        "tone_mapping": "ACES Filmic"
+      },
+      "combina_con": [
+        "efe-profundidad-campo",
+        "efe-particulas",
+        "efe-vidrio-liquido",
+        "int-camara-giroscopio"
+      ],
+      "referentes": [
+        "Apple product pages",
+        "Spline",
+        "Lusion",
+        "Bruno Simon",
+        "pmndrs"
+      ],
+      "etiquetas": [
+        "3d",
+        "gltf",
+        "glb",
+        "modelo 3d",
+        "three.js",
+        "react three fiber",
+        "spline",
+        "producto 3d",
+        "pbr",
+        "webgl",
+        "configurador"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "director-cinematico",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "efe-ascii",
+      "nombre": "Renderizado ASCII",
+      "nombre_en": "ASCII rendering",
+      "categoria": "efecto",
+      "subcategoria": "pixel",
+      "resumen": "Imágenes, video o escenas 3D traducidas a caracteres de texto según su luminosidad. Lo técnico convertido en arte tipográfico.",
+      "esencia_visual": [
+        "Rejilla de caracteres monoespaciados",
+        "Rampa de densidad ( .:-=+*#%@)",
+        "Monocromo o con color por celda",
+        "Animación en tiempo real de video o 3D"
+      ],
+      "fortalezas": [
+        "Estética técnica, poética y muy distintiva",
+        "Une tipografía e imagen en un solo lenguaje",
+        "Conecta con la cultura hacker y del código",
+        "Espectacular aplicado a 3D o webcam en vivo"
+      ],
+      "brilla_en": [
+        "Portfolios de desarrolladores",
+        "Productos para developers",
+        "Música electrónica",
+        "Arte generativo"
+      ],
+      "como_potenciarlo": [
+        "Implementa en shader con un atlas de glifos para animación fluida a pantalla completa",
+        "Usa una fuente monoespaciada con métricas consistentes",
+        "Mantén el contenido semántico en el DOM y marca el ASCII decorativo con aria-hidden",
+        "Ajusta el tamaño de celda (8–14px) para equilibrar detalle y legibilidad"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Mapeo luminancia → carácter",
+          "Atlas de glifos en textura",
+          "AsciiEffect de Three.js"
+        ],
+        "librerias": [
+          "Three.js AsciiEffect",
+          "GLSL",
+          "p5.js",
+          "ascii-art libraries",
+          "Canvas 2D"
+        ],
+        "snippet": "const ramp=' .:-=+*#%@';\nfor(let y=0;y<rows;y++){let line='';for(let x=0;x<cols;x++){const i=(y*cell*w+x*cell)*4;const l=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)/255;line+=ramp[Math.floor(l*(ramp.length-1))]}out+=line+'\\n'}"
+      },
+      "parametros": {
+        "rampa": " .:-=+*#%@",
+        "tamano_celda": "8–14px",
+        "fuente": "JetBrains Mono / IBM Plex Mono",
+        "colores": [
+          "#00FF7F",
+          "#0A0A0A"
+        ]
+      },
+      "combina_con": [
+        "efe-dithering",
+        "efe-scanlines-crt",
+        "int-texto-scramble",
+        "efe-modelos-3d-gltf"
+      ],
+      "referentes": [
+        "Andreas Gysin (play.core)",
+        "Vuk Cosic",
+        "Three.js AsciiEffect",
+        "Teenage Engineering"
+      ],
+      "etiquetas": [
+        "ascii",
+        "ascii art",
+        "caracteres",
+        "texto como imagen",
+        "monospace",
+        "terminal",
+        "hacker",
+        "tipografia",
+        "generativo",
+        "code art"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "retrofuturista",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "efe-pixel-sorting",
+      "nombre": "Pixel sorting",
+      "nombre_en": "Pixel sorting",
+      "categoria": "efecto",
+      "subcategoria": "glitch",
+      "resumen": "Los píxeles de una imagen se ordenan por brillo o tono a lo largo de filas o columnas, creando estelas y derrames de color. Glitch controlado con belleza pictórica.",
+      "esencia_visual": [
+        "Estelas verticales u horizontales de color",
+        "Zonas intactas junto a zonas fundidas",
+        "Umbrales de luminancia que definen el efecto",
+        "Sensación de imagen que se derrite"
+      ],
+      "fortalezas": [
+        "Transforma fotografías en piezas de arte digital",
+        "Lenguaje glitch sofisticado y pictórico",
+        "Cada imagen da un resultado único",
+        "Muy impactante en portadas y heros"
+      ],
+      "brilla_en": [
+        "Música y portadas de álbum",
+        "Moda experimental",
+        "Arte digital",
+        "Campañas de lanzamiento"
+      ],
+      "como_potenciarlo": [
+        "Prerenderiza las imágenes procesadas para máxima ligereza o usa un shader de sorting por bandas para versión animada",
+        "Define el umbral de brillo para conservar rostros o el sujeto principal",
+        "Anima la intensidad de forma lenta como transición entre imágenes",
+        "Mantén la versión original disponible como referencia"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Ordenación por intervalos de luminancia",
+          "Shader de sorting aproximado (odd-even)",
+          "Processing / p5.js"
+        ],
+        "librerias": [
+          "Processing",
+          "p5.js",
+          "GLSL",
+          "TouchDesigner",
+          "Python Pillow"
+        ],
+        "snippet": "// p5.js: ordena cada columna dentro del intervalo por brillo\nfor(let x=0;x<w;x++){let col=[];for(let y=y0;y<y1;y++)col.push(img.get(x,y));col.sort((a,b)=>brightness(a)-brightness(b));col.forEach((c,i)=>img.set(x,y0+i,c))}img.updatePixels();"
+      },
+      "parametros": {
+        "umbral_bajo": "0.25",
+        "umbral_alto": "0.8",
+        "direccion": "vertical / horizontal",
+        "criterio": "brillo, tono o saturación"
+      },
+      "combina_con": [
+        "efe-aberracion-cromatica",
+        "efe-dithering",
+        "efe-distorsion-vhs"
+      ],
+      "referentes": [
+        "Kim Asendorf (ASDFPixelSort)",
+        "Rosa Menkman",
+        "Glitch art movement"
+      ],
+      "etiquetas": [
+        "pixel sorting",
+        "glitch",
+        "glitch art",
+        "ordenar pixeles",
+        "derretir",
+        "datamosh",
+        "arte digital",
+        "experimental",
+        "processing"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "efe-neon-glow",
+      "nombre": "Brillo y neón",
+      "nombre_en": "Glow & neon",
+      "categoria": "efecto",
+      "subcategoria": "luz",
+      "resumen": "Tipografía y formas que emiten luz con halos de color saturado sobre fondos oscuros, como letreros de neón o interfaces sci-fi. Noche, energía y magnetismo.",
+      "esencia_visual": [
+        "Halos de text-shadow escalonados",
+        "Colores saturados (magenta, cian, lima)",
+        "Fondos oscuros profundos",
+        "Parpadeo de encendido"
+      ],
+      "fortalezas": [
+        "Atrae la mirada al instante",
+        "Crea atmósfera nocturna y vibrante",
+        "Aporta jerarquía luminosa",
+        "Nativo en CSS con text-shadow y drop-shadow"
+      ],
+      "brilla_en": [
+        "Gaming y esports",
+        "Música electrónica y nightlife",
+        "Productos cripto y tech",
+        "Modos oscuros expresivos"
+      ],
+      "como_potenciarlo": [
+        "Escala varias sombras (4px, 12px, 32px) para un halo realista",
+        "Mantén el núcleo del texto casi blanco para máxima legibilidad",
+        "Usa bloom en postprocesado para escenas WebGL",
+        "Limita el parpadeo a una entrada breve y quítalo con prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "text-shadow múltiple",
+          "filter: drop-shadow",
+          "Bloom (UnrealBloomPass)",
+          "Gradientes radiales"
+        ],
+        "librerias": [
+          "CSS",
+          "Three.js UnrealBloomPass",
+          "React Postprocessing Bloom",
+          "SVG feGaussianBlur"
+        ],
+        "snippet": ".neon{color:#fff0fb;text-shadow:0 0 4px #fff,0 0 12px #ff2bd6,0 0 32px #ff2bd6,0 0 64px #b100ff}\n@keyframes on{0%,18%,22%{opacity:.3}20%,24%,100%{opacity:1}}"
+      },
+      "parametros": {
+        "colores": [
+          "#FF2BD6",
+          "#00F0FF",
+          "#B6FF00",
+          "#0A0014"
+        ],
+        "capas_sombra": "3–4",
+        "radios": "4 / 12 / 32 / 64px",
+        "bloom_intensity": "1–2"
+      },
+      "combina_con": [
+        "efe-scanlines-crt",
+        "efe-particulas",
+        "efe-holografico",
+        "int-transicion-tema"
+      ],
+      "referentes": [
+        "Blade Runner",
+        "Tron: Legacy",
+        "Synthwave",
+        "Vegas signage"
+      ],
+      "etiquetas": [
+        "neon",
+        "glow",
+        "brillo",
+        "resplandor",
+        "bloom",
+        "cyberpunk",
+        "synthwave",
+        "luz",
+        "dark mode",
+        "letrero"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "maximalista-pop",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "efe-claymorphism",
+      "nombre": "Clay y sombras interiores",
+      "nombre_en": "Claymorphism & inner shadows",
+      "categoria": "efecto",
+      "subcategoria": "material",
+      "resumen": "Volúmenes suaves y mullidos como plastilina, con sombras interiores claras y oscuras que inflan las formas. Tacto amable, redondeado y juguetón.",
+      "esencia_visual": [
+        "Bordes muy redondeados (24–40px)",
+        "Sombra interior superior clara e inferior oscura",
+        "Colores pastel saturados",
+        "Ilustraciones 3D tipo arcilla"
+      ],
+      "fortalezas": [
+        "Interfaz amable, cercana y táctil",
+        "Gran atractivo para audiencias amplias",
+        "Volumen sin necesidad de 3D real",
+        "Encaja con ilustración 3D contemporánea"
+      ],
+      "brilla_en": [
+        "Apps infantiles y educación",
+        "Fintech amigable",
+        "Apps de bienestar y hábitos",
+        "Juegos casuales"
+      ],
+      "como_potenciarlo": [
+        "Combina inset shadows con una sombra exterior suave para el volumen completo",
+        "Mantén el contraste de texto sobre los pasteles con tipografía de peso medio-alto",
+        "Define bordes o cambios de forma en estados interactivos para reforzar la affordance",
+        "Crea tokens de sombra reutilizables (clay-sm, clay-md, clay-lg)"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "box-shadow inset múltiple",
+          "border-radius grande",
+          "Ilustración 3D (Blender, Spline)"
+        ],
+        "librerias": [
+          "CSS",
+          "Spline",
+          "Blender",
+          "Figma",
+          "SwiftUI shadows"
+        ],
+        "snippet": ".clay{background:#a5b4fc;border-radius:32px;box-shadow:12px 16px 32px rgb(79 70 229/.25),inset -8px -8px 16px rgb(67 56 202/.35),inset 8px 8px 16px rgb(255 255 255/.6)}"
+      },
+      "parametros": {
+        "radio": "24–40px",
+        "colores": [
+          "#A5B4FC",
+          "#FBCFE8",
+          "#BBF7D0",
+          "#FDE68A"
+        ],
+        "inset_claro": "8px 8px 16px rgba(255,255,255,.6)",
+        "inset_oscuro": "-8px -8px 16px"
+      },
+      "combina_con": [
+        "efe-modelos-3d-gltf",
+        "efe-holografico",
+        "int-toggle-con-personalidad"
+      ],
+      "referentes": [
+        "Michal Malewicz (claymorphism)",
+        "Spline 3D illustrations",
+        "Headspace",
+        "Duolingo"
+      ],
+      "etiquetas": [
+        "claymorphism",
+        "clay",
+        "arcilla",
+        "plastilina",
+        "inner shadow",
+        "sombra interior",
+        "neumorphism",
+        "soft ui",
+        "pastel",
+        "3d suave"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "efe-holografico",
+      "nombre": "Holográfico e iridiscente",
+      "nombre_en": "Holographic / iridescent foil",
+      "categoria": "efecto",
+      "subcategoria": "material",
+      "resumen": "Superficies que cambian de color según el ángulo de visión, como foil holográfico, pompas de jabón o tarjetas coleccionables. Brillo prismático y mágico.",
+      "esencia_visual": [
+        "Gradientes arcoíris que se desplazan con el cursor o la inclinación",
+        "Patrones de difracción y destellos",
+        "Mezcla en color-dodge u overlay",
+        "Bases cromadas o perladas"
+      ],
+      "fortalezas": [
+        "Aporta lujo, magia y valor coleccionable",
+        "Reacciona al usuario, invitando a jugar",
+        "Muy fotogénico y compartible",
+        "Combina retro Y2K con futurismo"
+      ],
+      "brilla_en": [
+        "Cartas y membresías digitales",
+        "Moda y belleza",
+        "Música y merch",
+        "Lanzamientos de producto especiales"
+      ],
+      "como_potenciarlo": [
+        "Liga la posición del gradiente a custom properties actualizadas por puntero o giroscopio",
+        "Usa mix-blend-mode: color-dodge con opacidad 0.4–0.7 para un brillo realista",
+        "Enmascara el efecto a zonas concretas (foil parcial) para dar contraste",
+        "Con prefers-reduced-motion, deja un estado estático elegante"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "conic/linear-gradient arcoíris",
+          "mix-blend-mode color-dodge",
+          "Thin-film interference en shader",
+          "Máscaras de textura"
+        ],
+        "librerias": [
+          "CSS",
+          "GLSL",
+          "Three.js MeshPhysicalMaterial (iridescence)",
+          "React Three Fiber",
+          "Spline"
+        ],
+        "snippet": ".holo::after{content:'';position:absolute;inset:0;border-radius:inherit;mix-blend-mode:color-dodge;opacity:.55;\nbackground:linear-gradient(115deg,transparent 20%,#ff8de1 35%,#8dfcff 45%,#fff38d 55%,#b28dff 65%,transparent 80%);background-size:250% 250%;background-position:var(--gx,50%) var(--gy,50%)}"
+      },
+      "parametros": {
+        "colores": [
+          "#FF8DE1",
+          "#8DFCFF",
+          "#FFF38D",
+          "#B28DFF"
+        ],
+        "opacidad": "0.4–0.7",
+        "iridescence_ior": "1.3",
+        "iridescenceThicknessRange": "[100, 400]"
+      },
+      "combina_con": [
+        "efe-malla-gradiente-aurora",
+        "efe-neon-glow",
+        "efe-claymorphism",
+        "int-tarjeta-tilt-3d"
+      ],
+      "referentes": [
+        "Pokémon Cards CSS (Simon Goellner)",
+        "Stripe Sessions cards",
+        "Y2K aesthetic",
+        "Apple Vision Pro marketing"
+      ],
+      "etiquetas": [
+        "holografico",
+        "holographic",
+        "iridiscente",
+        "iridescent",
+        "foil",
+        "arcoiris",
+        "prismatico",
+        "y2k",
+        "cromado",
+        "tarjeta coleccionable"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "retrofuturista",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "efe-luz-fugada",
+      "nombre": "Fugas de luz",
+      "nombre_en": "Light leaks",
+      "categoria": "efecto",
+      "subcategoria": "luz",
+      "resumen": "Destellos cálidos de luz anaranjada y rojiza que invaden el encuadre como en una película expuesta por accidente. Nostalgia, verano y emoción analógica.",
+      "esencia_visual": [
+        "Manchas de luz cálida en los bordes",
+        "Mezcla en screen o lighten",
+        "Movimiento lento y orgánico",
+        "Combinación con grano y viñeta"
+      ],
+      "fortalezas": [
+        "Evoca recuerdos, calidez y autenticidad",
+        "Aporta cinematografía a imágenes y vídeo",
+        "Suaviza y unifica composiciones",
+        "Muy eficaz en transiciones emocionales"
+      ],
+      "brilla_en": [
+        "Fotografía y bodas",
+        "Música indie y cine",
+        "Turismo y estilo de vida",
+        "Storytelling emocional"
+      ],
+      "como_potenciarlo": [
+        "Usa vídeos o imágenes de light leak en mix-blend-mode: screen con opacidad 0.3–0.6",
+        "Genera las fugas con gradientes radiales animados para máxima ligereza",
+        "Úsalas en transiciones y heros, dejando zonas de lectura limpias",
+        "Anima lentamente (8–15 s) y pausa con prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Overlay en screen",
+          "Gradientes radiales cálidos animados",
+          "Shader con noise de baja frecuencia"
+        ],
+        "librerias": [
+          "CSS",
+          "GLSL",
+          "After Effects",
+          "Video overlays (WebM con alpha)"
+        ],
+        "snippet": ".leak{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.45;\nbackground:radial-gradient(40% 60% at 0% 20%,#ff6a00cc,transparent 70%),radial-gradient(30% 50% at 100% 90%,#ff2e63aa,transparent 70%);animation:drift 12s ease-in-out infinite alternate}"
+      },
+      "parametros": {
+        "colores": [
+          "#FF6A00",
+          "#FF2E63",
+          "#FFC371"
+        ],
+        "opacidad": "0.3–0.6",
+        "ciclo": "8–15s",
+        "blend": "screen"
+      },
+      "combina_con": [
+        "efe-grano-ruido",
+        "efe-distorsion-vhs",
+        "efe-profundidad-campo",
+        "efe-duotono"
+      ],
+      "referentes": [
+        "Lomography",
+        "Wes Anderson / Sofia Coppola (paletas cálidas)",
+        "Analog film photography"
+      ],
+      "etiquetas": [
+        "light leak",
+        "fuga de luz",
+        "luz",
+        "pelicula",
+        "film",
+        "analogico",
+        "nostalgia",
+        "calido",
+        "cinematico",
+        "screen blend"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "efe-profundidad-campo",
+      "nombre": "Profundidad de campo",
+      "nombre_en": "Depth of field",
+      "categoria": "efecto",
+      "subcategoria": "lente",
+      "resumen": "Zonas enfocadas y desenfocadas que dirigen la mirada como una cámara de cine: primer plano nítido y fondo en bokeh, o enfoque que se desplaza con el scroll.",
+      "esencia_visual": [
+        "Desenfoque progresivo según la distancia",
+        "Bokeh suave en luces",
+        "Cambios de enfoque (rack focus) animados",
+        "Capas de paralaje con blur distinto"
+      ],
+      "fortalezas": [
+        "Dirige la atención con precisión cinematográfica",
+        "Aporta profundidad y escala",
+        "Separa contenido y fondo con elegancia",
+        "Da calidad fotográfica a escenas 3D"
+      ],
+      "brilla_en": [
+        "Heros de producto",
+        "Escenas 3D y WebGL",
+        "Storytelling cinematográfico",
+        "Galerías de fotografía"
+      ],
+      "como_potenciarlo": [
+        "En 3D usa el DepthOfField de postprocessing con bokehScale moderado",
+        "En 2D, aplica filter: blur a capas de paralaje con valores crecientes (0, 4, 10px)",
+        "Mantén nítido todo el texto y los controles",
+        "Anima el rack focus en transiciones clave, con duración de 0.8–1.2 s"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Postprocessing DoF / Bokeh",
+          "Blur por capas",
+          "Progressive blur con mask-image"
+        ],
+        "librerias": [
+          "React Postprocessing",
+          "Three.js BokehPass",
+          "CSS filter/backdrop-filter",
+          "SwiftUI blur"
+        ],
+        "snippet": "<EffectComposer><DepthOfField focusDistance={0.02} focalLength={0.05} bokehScale={3}/></EffectComposer>\n/* progressive blur */ .pb{backdrop-filter:blur(12px);mask-image:linear-gradient(to bottom,transparent,#000)}"
+      },
+      "parametros": {
+        "bokehScale": "2–4",
+        "blur_capas": "0 / 4 / 10px",
+        "rack_focus": "0.8–1.2s"
+      },
+      "combina_con": [
+        "efe-modelos-3d-gltf",
+        "efe-luz-fugada",
+        "efe-vidrio-esmerilado",
+        "efe-ray-marching"
+      ],
+      "referentes": [
+        "Roger Deakins",
+        "Apple product films",
+        "Lusion",
+        "pmndrs postprocessing"
+      ],
+      "etiquetas": [
+        "profundidad de campo",
+        "depth of field",
+        "dof",
+        "bokeh",
+        "desenfoque",
+        "blur",
+        "rack focus",
+        "enfoque",
+        "cinematico",
+        "progressive blur"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "efe-texto-mascara-video",
+      "nombre": "Texto con máscara de vídeo",
+      "nombre_en": "Video-masked text",
+      "categoria": "efecto",
+      "subcategoria": "tipografia",
+      "resumen": "Tipografía gigante que actúa como ventana a un vídeo o imagen en movimiento que se ve a través de las letras. El titular se vuelve escena.",
+      "esencia_visual": [
+        "Letras display muy pesadas a gran tamaño",
+        "Vídeo visible solo dentro de los glifos",
+        "Fondo sólido alrededor",
+        "Zoom de cámara a través de una letra en scroll"
+      ],
+      "fortalezas": [
+        "Fusión perfecta de tipografía e imagen",
+        "Impacto inmediato en heros",
+        "Transmite energía y movimiento",
+        "Genera transiciones espectaculares con scroll"
+      ],
+      "brilla_en": [
+        "Campañas de moda y deporte",
+        "Festivales y música",
+        "Lanzamientos de producto",
+        "Portfolios de video"
+      ],
+      "como_potenciarlo": [
+        "Usa background-clip: text con imagen o mix-blend-mode: screen/multiply sobre el vídeo para la versión con vídeo",
+        "Elige fuentes muy gruesas (Black, 800–900) para mostrar suficiente imagen",
+        "Mantén el texto real en el DOM y el vídeo muted, playsinline y con poster",
+        "Pausa el vídeo con prefers-reduced-motion y muestra el poster"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "background-clip: text",
+          "mix-blend-mode sobre video",
+          "SVG clipPath con text",
+          "Zoom con scroll (scale)"
+        ],
+        "librerias": [
+          "CSS",
+          "SVG",
+          "GSAP ScrollTrigger",
+          "WebGL (render target)"
+        ],
+        "snippet": ".mask{position:relative;background:#fff}.mask video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n.mask h1{position:relative;margin:0;font:900 22vw/0.85 'Anton',sans-serif;color:#000;background:#fff;mix-blend-mode:screen}"
+      },
+      "parametros": {
+        "peso_fuente": "800–900",
+        "tamano": "15–25vw",
+        "line_height": "0.8–0.9",
+        "video": "H.264/WebM < 4 MB, loop 6–12s"
+      },
+      "combina_con": [
+        "efe-modos-fusion",
+        "efe-tipografia-variable-animada",
+        "efe-duotono"
+      ],
+      "referentes": [
+        "Nike campaigns",
+        "Apple keynote titles",
+        "Saul Bass",
+        "Locomotive"
+      ],
+      "etiquetas": [
+        "texto mascara",
+        "video text",
+        "masked text",
+        "knockout text",
+        "background clip text",
+        "tipografia",
+        "hero",
+        "video",
+        "clip path"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "alta-costura-editorial",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "efe-tipografia-variable-animada",
+      "nombre": "Tipografía variable animada",
+      "nombre_en": "Animated variable fonts",
+      "categoria": "efecto",
+      "subcategoria": "tipografia",
+      "resumen": "Fuentes variables cuyos ejes —peso, anchura, inclinación, ejes propios— se animan con el cursor, el scroll o el sonido. Las letras respiran, se estiran y reaccionan.",
+      "esencia_visual": [
+        "Letras que engordan o se estrechan al hover",
+        "Ondas de peso que recorren un titular",
+        "Ejes personalizados (suavidad, contraste)",
+        "Respuesta al scroll o al audio"
+      ],
+      "fortalezas": [
+        "Tipografía viva sin perder texto real y accesible",
+        "Un solo archivo de fuente con infinitas variaciones",
+        "Expresividad extrema con control fino",
+        "Ideal para identidades dinámicas"
+      ],
+      "brilla_en": [
+        "Identidades de marca dinámicas",
+        "Festivales y cultura",
+        "Fundiciones tipográficas",
+        "Heros editoriales"
+      ],
+      "como_potenciarlo": [
+        "Anima font-variation-settings o font-weight con transiciones; usa custom properties registradas (@property) para interpolación suave",
+        "Reserva el efecto para titulares display y conserva el texto de lectura estable",
+        "Usa fuentes variables WOFF2 con subsetting para cargas ligeras",
+        "Con prefers-reduced-motion, fija un estado expresivo estático"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-variation-settings",
+          "@property para ejes",
+          "Split por letra con delay por índice",
+          "Mapeo de distancia del cursor a peso"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP SplitText",
+          "Splitting.js",
+          "Framer Motion",
+          "Flutter FontVariation"
+        ],
+        "snippet": "@property --w{syntax:'<number>';inherits:true;initial-value:300}\nh1 span{font-variation-settings:'wght' var(--w),'wdth' 100;transition:--w .4s}\nh1 span:hover{--w:900}"
+      },
+      "parametros": {
+        "rango_peso": "100–900",
+        "rango_anchura": "75–125",
+        "transicion": "300–500ms",
+        "fuentes": [
+          "Roboto Flex",
+          "Recursive",
+          "Inter Variable",
+          "Fraunces",
+          "Anybody"
+        ]
+      },
+      "combina_con": [
+        "efe-texto-mascara-video",
+        "int-texto-scramble",
+        "int-cursor-personalizado"
+      ],
+      "referentes": [
+        "Google Fonts (Roboto Flex)",
+        "DJR (Font of the Month)",
+        "Underware",
+        "Mandy Michael",
+        "Dinamo"
+      ],
+      "etiquetas": [
+        "tipografia variable",
+        "variable font",
+        "font variation",
+        "kinetic type",
+        "tipografia cinetica",
+        "animacion de texto",
+        "peso",
+        "weight",
+        "variable",
+        "typography"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "efe-patrones-generativos",
+      "nombre": "Patrones generativos",
+      "nombre_en": "Generative patterns",
+      "categoria": "efecto",
+      "subcategoria": "generativo",
+      "resumen": "Composiciones creadas por algoritmos —rejillas de Truchet, flow fields, teselados, formas aleatorias con semilla— que producen identidades únicas y variables. El sistema como diseñador.",
+      "esencia_visual": [
+        "Repetición con variación controlada",
+        "Paletas limitadas aplicadas por reglas",
+        "Semillas que generan variantes únicas",
+        "Formas geométricas o trazos fluidos"
+      ],
+      "fortalezas": [
+        "Identidad infinita y siempre coherente",
+        "Personalización por usuario, día o contenido",
+        "Riqueza visual sin assets pesados",
+        "Conecta con arte generativo y cultura del código"
+      ],
+      "brilla_en": [
+        "Identidades de marca dinámicas",
+        "Portadas y miniaturas automáticas",
+        "Eventos y festivales",
+        "Avatares y perfiles"
+      ],
+      "como_potenciarlo": [
+        "Usa una semilla determinista (por id o fecha) para que cada variante sea reproducible",
+        "Genera en SVG para nitidez o en canvas para miles de elementos",
+        "Define reglas de paleta y espaciado que mantengan la coherencia de marca",
+        "Marca los patrones como decorativos con aria-hidden"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Truchet tiles",
+          "Flow fields con Perlin noise",
+          "PRNG con semilla",
+          "Recursión y subdivisión"
+        ],
+        "librerias": [
+          "p5.js",
+          "Canvas 2D",
+          "SVG",
+          "canvas-sketch",
+          "Paper.js",
+          "TouchDesigner"
+        ],
+        "snippet": "const rnd=mulberry32(seed);for(let y=0;y<H;y+=s)for(let x=0;x<W;x+=s){ctx.beginPath();\nrnd()>.5?(ctx.arc(x,y,s/2,0,Math.PI/2),ctx.moveTo(x+s,y+s/2),ctx.arc(x+s,y+s,s/2,-Math.PI/2,Math.PI,true)):(ctx.arc(x+s,y,s/2,Math.PI/2,Math.PI),ctx.moveTo(x+s/2,y+s),ctx.arc(x,y+s,s/2,-Math.PI/2,0));ctx.stroke()}"
+      },
+      "parametros": {
+        "tamano_modulo": "24–64px",
+        "paleta": "3–5 colores",
+        "semilla": "hash(id)",
+        "grosor_trazo": "2–6px"
+      },
+      "combina_con": [
+        "efe-reticula-puntos",
+        "efe-webgl-shaders",
+        "efe-dithering",
+        "efe-particulas"
+      ],
+      "referentes": [
+        "Vera Molnár",
+        "Tyler Hobbs (Fidenza)",
+        "Matt DesLauriers",
+        "MIT Media Lab identity (Pentagram)"
+      ],
+      "etiquetas": [
+        "generativo",
+        "generative",
+        "patron",
+        "pattern",
+        "truchet",
+        "flow field",
+        "arte generativo",
+        "creative coding",
+        "algoritmico",
+        "semilla",
+        "identidad dinamica"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "tipografo-suizo",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "efe-reticula-puntos",
+      "nombre": "Fondo de rejilla de puntos y papel milimetrado",
+      "nombre_en": "Dot grid & graph paper backgrounds",
+      "categoria": "efecto",
+      "subcategoria": "textura",
+      "resumen": "Fondos con retículas de puntos o líneas finas que evocan cuadernos de ingeniería y lienzos de trabajo. Orden, precisión y espíritu de herramienta.",
+      "esencia_visual": [
+        "Puntos de 1px a intervalos regulares",
+        "Líneas finas de cuadrícula con subdivisiones",
+        "Desvanecimiento radial hacia los bordes",
+        "Reacción al cursor (puntos que se iluminan)"
+      ],
+      "fortalezas": [
+        "Transmite precisión, método y creatividad técnica",
+        "Estructura visual sutil que ordena el layout",
+        "Ultraligero en CSS puro",
+        "Encaja con herramientas, developer tools y diagramas"
+      ],
+      "brilla_en": [
+        "Herramientas de diseño y desarrollo",
+        "Productos de IA y SaaS técnicos",
+        "Portfolios de ingenieros y arquitectos",
+        "Documentación"
+      ],
+      "como_potenciarlo": [
+        "Mantén la opacidad baja (0.08–0.2) para que la rejilla sostenga sin competir",
+        "Desvanece con mask-image radial para centrar la atención",
+        "Alinea el tamaño de celda con la retícula de espaciado del sistema (8, 16, 24px)",
+        "Haz que los puntos reaccionen al cursor solo como acento opcional"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "radial-gradient repetido",
+          "linear-gradient doble para cuadrícula",
+          "mask-image radial",
+          "Canvas para rejillas interactivas"
+        ],
+        "librerias": [
+          "CSS",
+          "SVG pattern",
+          "Canvas 2D",
+          "React Flow background"
+        ],
+        "snippet": ".dots{background-image:radial-gradient(rgb(0 0 0/.18) 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse at center,#000 40%,transparent 80%)}\n.graph{background:linear-gradient(#0001 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,#0001 1px,transparent 1px) 0 0/16px 16px}"
+      },
+      "parametros": {
+        "espaciado": "16–32px",
+        "tamano_punto": "1–1.5px",
+        "opacidad": "0.08–0.2",
+        "color_linea_fuerte": "cada 4–5 celdas"
+      },
+      "combina_con": [
+        "efe-patrones-generativos",
+        "efe-grano-ruido",
+        "int-lienzo-infinito"
+      ],
+      "referentes": [
+        "Vercel",
+        "Figma / FigJam",
+        "Linear",
+        "Engineering notebooks"
+      ],
+      "etiquetas": [
+        "rejilla de puntos",
+        "dot grid",
+        "graph paper",
+        "papel milimetrado",
+        "cuadricula",
+        "grid background",
+        "blueprint",
+        "fondo",
+        "tecnico",
+        "canvas"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "minimalista-ma",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "efe-desplazamiento-hover",
+      "nombre": "Distorsión de imagen en hover (WebGL)",
+      "nombre_en": "WebGL image hover distortion",
+      "categoria": "efecto",
+      "subcategoria": "distorsion",
+      "resumen": "Las imágenes se ondulan, se licúan o transitan entre sí con mapas de desplazamiento al pasar el cursor o al hacer scroll. Las fotografías se comportan como líquido.",
+      "esencia_visual": [
+        "Ondulaciones que siguen al cursor",
+        "Transiciones entre imágenes con mapa de desplazamiento",
+        "Estiramiento proporcional a la velocidad de scroll",
+        "RGB shift en movimiento"
+      ],
+      "fortalezas": [
+        "Da vida y materialidad a la fotografía",
+        "Transiciones memorables entre proyectos",
+        "Señal de artesanía técnica premium",
+        "Mantiene el layout HTML intacto sobre un canvas sincronizado"
+      ],
+      "brilla_en": [
+        "Portfolios de fotógrafos y estudios",
+        "Moda y lujo",
+        "Galerías de proyectos",
+        "Lanzamientos editoriales"
+      ],
+      "como_potenciarlo": [
+        "Sincroniza planos WebGL con las imágenes del DOM (getBoundingClientRect) para que el HTML siga siendo la fuente de verdad",
+        "Carga texturas de forma diferida y reutiliza un solo canvas para toda la página",
+        "Mantén las <img> reales con alt para accesibilidad y SEO",
+        "Con prefers-reduced-motion, usa un fundido cruzado simple"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Displacement map transitions",
+          "Planos sincronizados con el DOM",
+          "Uniform de velocidad de scroll",
+          "Curl noise en UV"
+        ],
+        "librerias": [
+          "Three.js",
+          "OGL",
+          "Curtains.js",
+          "React Three Fiber",
+          "GSAP"
+        ],
+        "snippet": "uniform sampler2D t1,t2,disp;uniform float progress;\nvec4 d=texture2D(disp,vUv);\nvec2 a=vUv+vec2(d.r*progress*.3,0.),b=vUv-vec2(d.r*(1.-progress)*.3,0.);\ngl_FragColor=mix(texture2D(t1,a),texture2D(t2,b),progress);"
+      },
+      "parametros": {
+        "intensidad": "0.1–0.4",
+        "duracion_transicion": "0.8–1.2s power2.inOut",
+        "dpr": "[1, 2]"
+      },
+      "combina_con": [
+        "efe-aberracion-cromatica",
+        "efe-filtros-svg-turbulencia",
+        "efe-webgl-shaders",
+        "int-hover-imagen-sigue"
+      ],
+      "referentes": [
+        "Codrops (Robin Delaporte hover effects)",
+        "Martin Laxenaire (Curtains.js)",
+        "Aristide Benoist",
+        "Yuri Artiukh"
+      ],
+      "etiquetas": [
+        "distorsion",
+        "hover",
+        "webgl",
+        "displacement",
+        "transicion de imagen",
+        "liquid",
+        "ripple",
+        "ondulacion",
+        "curtains",
+        "image effect"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "ingeniero-de-movimiento",
+        "alta-costura-editorial"
+      ]
+    }
+  ]
+}

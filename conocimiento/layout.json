@@ -1,0 +1,2424 @@
+{
+  "categoria": "layout",
+  "titulo": "Layout y composición",
+  "descripcion": "Sistemas de retícula, patrones de composición y estructuras responsive con implementaciones en CSS Grid, Flexbox, subgrid y container queries.",
+  "entradas": [
+    {
+      "id": "lay-reticula-suiza-12",
+      "nombre": "Retícula suiza de 12 columnas",
+      "nombre_en": "Swiss 12-column grid",
+      "categoria": "layout",
+      "subcategoria": "reticula",
+      "resumen": "Retícula de 12 columnas con márgenes y medianiles fijos, alineación izquierda y jerarquía por posición. Orden objetivo y elegante que permite infinitas combinaciones.",
+      "esencia_visual": [
+        "12 columnas con medianil constante",
+        "contenido alineado a líneas de columna",
+        "asimetría controlada (7+5, 8+4)",
+        "baseline compartida"
+      ],
+      "fortalezas": [
+        "Coherencia total entre páginas",
+        "Divisible en 2, 3, 4 y 6 para composiciones flexibles",
+        "Facilita el trabajo entre diseño y desarrollo",
+        "Transmite rigor y profesionalidad"
+      ],
+      "brilla_en": [
+        "sitios corporativos y culturales",
+        "portfolios",
+        "editoriales",
+        "design systems",
+        "productos B2B"
+      ],
+      "como_potenciarlo": [
+        "Compón asimetrías (7/5, 8/4) para dinamismo dentro del orden",
+        "Usa medianiles fluidos con clamp() para respirar en cada pantalla",
+        "Reduce a 4 columnas en móvil y 8 en tablet manteniendo la lógica",
+        "Muestra la retícula en desarrollo con un overlay para alinear con precisión"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "CSS Grid",
+          "grid-template-columns: repeat(12, 1fr)",
+          "grid-column spans"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "Tailwind grid"
+        ],
+        "snippet": ".grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(1rem,2vw,2rem);padding-inline:clamp(1rem,4vw,4rem)}\n.titulo{grid-column:1/8}.lateral{grid-column:9/-1}\n@media (max-width:48rem){.grid{grid-template-columns:repeat(4,1fr)}.titulo,.lateral{grid-column:1/-1}}"
+      },
+      "parametros": {
+        "columnas": {
+          "movil": 4,
+          "tablet": 8,
+          "escritorio": 12
+        },
+        "medianil": "clamp(1rem, 2vw, 2rem)",
+        "margen": "clamp(1rem, 4vw, 4rem)",
+        "ancho_max": "1440px"
+      },
+      "combina_con": [
+        "tip-grotesk-suiza",
+        "tip-escala-modular",
+        "col-monocromo-acento-electrico",
+        "col-primarios-bauhaus",
+        "lay-subgrid-alineado"
+      ],
+      "referentes": [
+        "Josef Müller-Brockmann, Grid Systems in Graphic Design",
+        "Karl Gerstner",
+        "Massimo Vignelli (Unigrid)",
+        "Experimental Jetset"
+      ],
+      "etiquetas": [
+        "grid",
+        "retícula",
+        "12 columnas",
+        "12 column",
+        "swiss grid",
+        "estilo suizo",
+        "layout",
+        "columnas",
+        "orden"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "lay-reticula-modular",
+      "nombre": "Retícula modular",
+      "nombre_en": "Modular grid",
+      "categoria": "layout",
+      "subcategoria": "reticula",
+      "resumen": "Retícula de columnas y filas que forma módulos regulares donde se colocan textos, imágenes y datos. Orden bidimensional ideal para contenido variado.",
+      "esencia_visual": [
+        "módulos cuadrados o rectangulares iguales",
+        "filas y columnas explícitas",
+        "elementos que ocupan 1, 2 o 4 módulos",
+        "ritmo de tablero"
+      ],
+      "fortalezas": [
+        "Organiza contenido heterogéneo con armonía",
+        "Ritmo visual muy claro",
+        "Escala bien a catálogos y colecciones",
+        "Facilita composiciones tipo póster"
+      ],
+      "brilla_en": [
+        "catálogos y tiendas",
+        "museos y archivos",
+        "portfolios",
+        "landing de funcionalidades",
+        "señalética digital"
+      ],
+      "como_potenciarlo": [
+        "Define el módulo a partir del contenido más frecuente (la tarjeta tipo)",
+        "Usa grid-auto-rows con aspect-ratio para módulos consistentes",
+        "Permite que piezas destacadas ocupen 2×2 para jerarquía",
+        "Ordena el DOM por lectura y deja la colocación visual a Grid"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "grid-template-rows",
+          "grid-auto-flow: dense",
+          "aspect-ratio"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".modular{display:grid;grid-template-columns:repeat(auto-fill,minmax(12rem,1fr));grid-auto-rows:12rem;gap:1px;background:#111}\n.modular>*{background:#f4f4f2}\n.destacado{grid-column:span 2;grid-row:span 2}"
+      },
+      "parametros": {
+        "modulo": "12rem (o 1:1)",
+        "gap": "1px como filete o 1rem",
+        "destacados": "span 2 × 2"
+      },
+      "combina_con": [
+        "tip-mono-tecnica",
+        "tip-geometrica-bauhaus",
+        "col-brutalista-senaletica",
+        "col-nordica-escandinava",
+        "lay-bento-grid"
+      ],
+      "referentes": [
+        "Wim Crouwel",
+        "Otl Aicher (Múnich 72)",
+        "Karl Gerstner (Programmes)",
+        "Teenage Engineering"
+      ],
+      "etiquetas": [
+        "modular grid",
+        "retícula modular",
+        "módulos",
+        "tablero",
+        "grid",
+        "matriz",
+        "rows and columns",
+        "sistema"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "lay-bento-grid",
+      "nombre": "Bento grid",
+      "nombre_en": "Bento grid",
+      "categoria": "layout",
+      "subcategoria": "composicion",
+      "resumen": "Celdas de distintos tamaños encajadas como una caja bento, cada una con una funcionalidad, dato o imagen. Densidad agradable y escaneable.",
+      "esencia_visual": [
+        "tarjetas redondeadas de tamaños variados",
+        "una celda protagonista grande",
+        "mezcla de texto, gráficos y microanimaciones",
+        "gaps uniformes"
+      ],
+      "fortalezas": [
+        "Muestra muchas funcionalidades de un vistazo",
+        "Escaneable y muy visual",
+        "Se adapta bien a cualquier tamaño de pantalla",
+        "Cada celda es un pequeño escenario de producto"
+      ],
+      "brilla_en": [
+        "landing de producto SaaS",
+        "presentación de funcionalidades",
+        "perfiles y portfolios",
+        "dashboards personales",
+        "keynotes y resúmenes anuales"
+      ],
+      "como_potenciarlo": [
+        "Jerarquiza con una celda grande (2×2) y varias medianas para guiar el ojo",
+        "Usa grid-template-areas para composiciones legibles y fáciles de reordenar en móvil",
+        "Da a cada celda una única idea y una microinteracción opcional",
+        "En móvil apila en una columna manteniendo el orden de importancia"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "grid-template-areas",
+          "container queries por celda",
+          "border-radius coherente"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "Framer Motion para microinteracciones"
+        ],
+        "snippet": ".bento{display:grid;gap:1rem;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(10rem,auto);grid-template-areas:'a a b c' 'a a d d' 'e f f g'}\n.bento>*{border-radius:1.25rem;padding:1.5rem;container-type:inline-size}\n@media (max-width:40rem){.bento{grid-template-columns:1fr;grid-template-areas:none}}"
+      },
+      "parametros": {
+        "radio": "16–28px",
+        "gap": "12–20px",
+        "celdas": "6–9 por bloque",
+        "protagonista": "2×2"
+      },
+      "combina_con": [
+        "tip-numeros-tabulares",
+        "tip-redondeada-amigable",
+        "col-fintech-oscura",
+        "col-pastel-lavado",
+        "col-primarios-bauhaus",
+        "lay-container-queries"
+      ],
+      "referentes": [
+        "Apple (keynotes y páginas de producto)",
+        "Linear",
+        "Vercel",
+        "bentogrids.com",
+        "cajas bento japonesas"
+      ],
+      "etiquetas": [
+        "bento",
+        "bento grid",
+        "tarjetas",
+        "cards",
+        "features",
+        "grid",
+        "dashboard",
+        "mosaico",
+        "apple style"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "poeta-de-datos",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "lay-broken-grid",
+      "nombre": "Retícula rota asimétrica",
+      "nombre_en": "Broken grid asymmetric layout",
+      "categoria": "layout",
+      "subcategoria": "composicion",
+      "resumen": "Elementos que se salen deliberadamente de la retícula, se solapan y desalinean para crear tensión y movimiento. Libertad editorial sobre una estructura oculta.",
+      "esencia_visual": [
+        "imágenes que cruzan columnas y márgenes",
+        "textos superpuestos a fotos",
+        "desfases verticales",
+        "espacio negativo irregular"
+      ],
+      "fortalezas": [
+        "Composiciones dinámicas y memorables",
+        "Sensación editorial y artística",
+        "Guía el ojo con tensión visual",
+        "Diferencia al instante de layouts plantilla"
+      ],
+      "brilla_en": [
+        "portfolios creativos",
+        "moda",
+        "revistas digitales",
+        "agencias",
+        "campañas"
+      ],
+      "como_potenciarlo": [
+        "Rompe la retícula sobre una retícula real: usa líneas de Grid nombradas y luego solapa",
+        "Mantén el orden de lectura lógico en el DOM aunque la vista se desordene",
+        "Simplifica a una columna con pequeños desfases en móvil",
+        "Limita los solapes a 1–2 por pantalla para que tengan fuerza"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "grid con solapes por grid-area",
+          "z-index",
+          "translate para desfases",
+          "position: relative"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "GSAP ScrollTrigger (parallax sutil)"
+        ],
+        "snippet": ".roto{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(6,8vh)}\n.foto{grid-column:2/8;grid-row:1/6}\n.texto{grid-column:6/12;grid-row:4/7;z-index:2;background:var(--fondo);padding:2rem}"
+      },
+      "parametros": {
+        "solapes_por_vista": "1–2",
+        "desfase": "4–12vh",
+        "base": "retícula de 12 columnas"
+      },
+      "combina_con": [
+        "tip-mixta-collage",
+        "tip-vertical",
+        "col-risografia",
+        "col-ochentas-memphis",
+        "lay-capas-superpuestas",
+        "lay-editorial-revista"
+      ],
+      "referentes": [
+        "David Carson",
+        "Neville Brody (The Face)",
+        "Studio Feixen",
+        "Bureau Borsche"
+      ],
+      "etiquetas": [
+        "broken grid",
+        "retícula rota",
+        "asimétrico",
+        "asymmetric",
+        "solapado",
+        "overlap",
+        "editorial",
+        "experimental"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "maximalista-pop",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "lay-split-screen",
+      "nombre": "Pantalla dividida",
+      "nombre_en": "Split screen",
+      "categoria": "layout",
+      "subcategoria": "composicion",
+      "resumen": "La pantalla se divide en dos mitades con roles distintos: imagen y texto, dos opciones, antes y después. Dualidad clara y equilibrio.",
+      "esencia_visual": [
+        "dos columnas a altura completa",
+        "contraste de color o contenido entre mitades",
+        "una mitad fija y otra con scroll",
+        "simetría o proporción 60/40"
+      ],
+      "fortalezas": [
+        "Presenta dos ideas con igual peso",
+        "Ideal para elegir entre opciones",
+        "Composición equilibrada y potente",
+        "Aprovecha pantallas anchas de forma natural"
+      ],
+      "brilla_en": [
+        "moda (hombre/mujer)",
+        "login y registro",
+        "comparativas",
+        "portfolios",
+        "productos con dos públicos"
+      ],
+      "como_potenciarlo": [
+        "Haz que una mitad sea sticky para un scroll elegante",
+        "Usa proporciones 60/40 o 50/50 según la jerarquía",
+        "En móvil apila con la imagen primero y una altura contenida (50–60svh)",
+        "Usa unidades svh/dvh para alturas estables en móviles"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "grid 1fr 1fr",
+          "position: sticky",
+          "100svh"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".split{display:grid;grid-template-columns:1fr 1fr;min-height:100svh}\n.split .media{position:sticky;top:0;height:100svh}\n@media (max-width:48rem){.split{grid-template-columns:1fr}.split .media{position:relative;height:55svh}}"
+      },
+      "parametros": {
+        "proporciones": [
+          "50/50",
+          "60/40",
+          "golden 61.8/38.2"
+        ],
+        "altura": "100svh"
+      },
+      "combina_con": [
+        "col-duotono",
+        "col-sunset-gradiente",
+        "col-terracota-mediterranea",
+        "lay-sidebar-sticky",
+        "lay-proporcion-aurea"
+      ],
+      "referentes": [
+        "Jacquemus web",
+        "Aesop",
+        "campañas de Nike (dual)",
+        "Pentagram case studies"
+      ],
+      "etiquetas": [
+        "split screen",
+        "pantalla dividida",
+        "dos columnas",
+        "50/50",
+        "dual",
+        "half and half",
+        "mitades",
+        "sticky"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "lay-full-bleed-cinematico",
+      "nombre": "Full-bleed cinematográfico",
+      "nombre_en": "Cinematic full-bleed",
+      "categoria": "layout",
+      "subcategoria": "composicion",
+      "resumen": "Imágenes y vídeos a sangre que ocupan todo el viewport, con texto mínimo superpuesto como subtítulos o créditos. Inmersión y emoción de pantalla grande.",
+      "esencia_visual": [
+        "imagen o vídeo de borde a borde",
+        "formatos panorámicos (2.39:1)",
+        "texto pequeño en esquinas",
+        "transiciones de corte o fundido"
+      ],
+      "fortalezas": [
+        "Máxima inmersión emocional",
+        "Deja que la imagen cuente la historia",
+        "Sensación premium de producción",
+        "Gran impacto en el primer segundo"
+      ],
+      "brilla_en": [
+        "cine y productoras",
+        "moda y lujo",
+        "turismo",
+        "automoción",
+        "fotógrafos"
+      ],
+      "como_potenciarlo": [
+        "Usa object-fit: cover con object-position cuidado por breakpoint para mantener el foco",
+        "Superpón un degradado sutil donde vaya el texto para contraste",
+        "Sirve vídeo ligero (AV1/H.265, < 4MB) con poster y pausa accesible",
+        "Respeta prefers-reduced-motion con imagen fija"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "object-fit: cover",
+          "100svh",
+          "<video playsinline muted>",
+          "View Transitions"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "GSAP",
+          "Lenis"
+        ],
+        "snippet": ".bleed{position:relative;height:100svh}\n.bleed video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n.bleed::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,rgb(0 0 0/.6))}\n.bleed .creditos{position:absolute;inset:auto 2rem 2rem;z-index:1}"
+      },
+      "parametros": {
+        "proporciones": [
+          "16:9",
+          "2.39:1 (scope)",
+          "100svh"
+        ],
+        "peso_video": "< 4MB",
+        "degradado_texto": "0 → 60% negro"
+      },
+      "combina_con": [
+        "tip-tipo-como-imagen",
+        "tip-wide-extendida",
+        "col-oscura-cinematica",
+        "col-lujo-negro-oro-marfil",
+        "col-azul-klein",
+        "lay-scrollytelling-sticky"
+      ],
+      "referentes": [
+        "Apple product films",
+        "Rolex web",
+        "Roger Deakins",
+        "Hermès"
+      ],
+      "etiquetas": [
+        "full bleed",
+        "a sangre",
+        "cinematic",
+        "cinematográfico",
+        "hero video",
+        "inmersivo",
+        "fullscreen",
+        "fotografía"
+      ],
+      "agentes_afines": [
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "lay-editorial-revista",
+      "nombre": "Layout editorial de revista",
+      "nombre_en": "Magazine editorial layout",
+      "categoria": "layout",
+      "subcategoria": "editorial",
+      "resumen": "Composiciones inspiradas en revistas impresas: columnas de texto, citas destacadas, pies de foto, capitulares y portadas de sección. Lectura rica y ritmo de página.",
+      "esencia_visual": [
+        "múltiples columnas de texto",
+        "citas destacadas grandes",
+        "pies de foto y créditos",
+        "aperturas de sección con imagen dominante"
+      ],
+      "fortalezas": [
+        "Lectura profunda y placentera",
+        "Jerarquía rica con muchos niveles",
+        "Da autoridad al contenido",
+        "Cada página se siente diseñada a mano"
+      ],
+      "brilla_en": [
+        "revistas y periodismo",
+        "storytelling de marca",
+        "informes anuales",
+        "blogs de cultura",
+        "casos de estudio"
+      ],
+      "como_potenciarlo": [
+        "Usa columnas CSS (columns) sólo en textos cortos; en largos, prefiere una columna con elementos al margen",
+        "Varía la plantilla por artículo con 3–4 layouts base",
+        "Coloca notas y pies al margen con Grid para el sabor de revista",
+        "Aplica text-wrap: balance a titulares y pretty a párrafos"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "CSS Grid con áreas de margen",
+          "columns",
+          "shape-outside",
+          "initial-letter"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".articulo{display:grid;grid-template-columns:[full-start] 1fr [margen-start] 12rem [texto-start] minmax(0,40rem) [texto-end] 1fr [full-end];column-gap:2rem}\n.articulo>*{grid-column:texto}\n.nota{grid-column:margen;font-size:.8rem}\n.cita{grid-column:full;font-size:clamp(2rem,5vw,4rem)}"
+      },
+      "parametros": {
+        "medida_texto": "60–70ch",
+        "columna_margen": "10–14rem",
+        "plantillas_base": 4
+      },
+      "combina_con": [
+        "tip-serif-display-grotesk",
+        "tip-italica-editorial",
+        "tip-capitular",
+        "col-papel-y-tinta",
+        "lay-columna-narrativa"
+      ],
+      "referentes": [
+        "The New York Times Magazine",
+        "Bloomberg Businessweek",
+        "Kinfolk",
+        "Apartamento",
+        "Ruta Revista (México)"
+      ],
+      "etiquetas": [
+        "editorial",
+        "magazine",
+        "revista",
+        "columnas",
+        "pull quote",
+        "cita destacada",
+        "long read",
+        "periodismo"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "lay-masonry",
+      "nombre": "Masonry",
+      "nombre_en": "Masonry layout",
+      "categoria": "layout",
+      "subcategoria": "composicion",
+      "resumen": "Columnas de altura variable donde las piezas encajan como ladrillos, sin huecos verticales. Ideal para imágenes de proporciones diversas.",
+      "esencia_visual": [
+        "columnas de igual ancho",
+        "piezas de alturas distintas",
+        "flujo continuo sin filas",
+        "ritmo orgánico tipo muro"
+      ],
+      "fortalezas": [
+        "Respeta la proporción original de cada imagen",
+        "Exploración fluida y descubrimiento",
+        "Aprovecha muy bien el espacio",
+        "Sensación de colección viva"
+      ],
+      "brilla_en": [
+        "galerías de fotografía",
+        "moodboards y Pinterest-like",
+        "portfolios",
+        "recetas",
+        "inspiración y referencias"
+      ],
+      "como_potenciarlo": [
+        "Usa columns para un masonry simple y Grid masonry (grid-lanes) como mejora progresiva",
+        "Define aspect-ratio en las imágenes para un layout estable desde el primer render",
+        "Ordena en el DOM por relevancia, ya que el flujo es por columnas",
+        "Carga perezosa con loading='lazy' y tamaños responsive"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "columns",
+          "break-inside: avoid",
+          "display: grid-lanes (progresivo)",
+          "aspect-ratio"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "Masonry.js",
+          "react-masonry-css"
+        ],
+        "snippet": ".muro{columns:16rem;column-gap:1rem}\n.muro>*{break-inside:avoid;margin-bottom:1rem}\n@supports (display:grid-lanes){.muro{display:grid-lanes;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem;columns:auto}}"
+      },
+      "parametros": {
+        "ancho_columna": "14–18rem",
+        "gap": "1rem",
+        "carga": "lazy + srcset"
+      },
+      "combina_con": [
+        "col-verdes-botanicos",
+        "col-arte-popular-mexicano",
+        "col-andina-textil",
+        "lay-infinite-canvas"
+      ],
+      "referentes": [
+        "Pinterest",
+        "Are.na",
+        "Unsplash",
+        "Cosmos.so"
+      ],
+      "etiquetas": [
+        "masonry",
+        "mampostería",
+        "pinterest",
+        "muro",
+        "galería",
+        "gallery",
+        "moodboard",
+        "columnas variables"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "lay-scroll-horizontal",
+      "nombre": "Scroll horizontal",
+      "nombre_en": "Horizontal scroll",
+      "categoria": "layout",
+      "subcategoria": "navegacion",
+      "resumen": "Secciones que avanzan lateralmente, como una galería o un rollo de película, ya sea con scroll horizontal nativo o anclado al scroll vertical. Sorpresa y narrativa secuencial.",
+      "esencia_visual": [
+        "paneles que se desplazan a lo ancho",
+        "barra o contador de progreso",
+        "imágenes en tira",
+        "transición vertical → horizontal"
+      ],
+      "fortalezas": [
+        "Rompe la expectativa y genera sorpresa",
+        "Perfecto para secuencias y líneas de tiempo",
+        "Sensación de galería o exposición",
+        "Muy táctil en móvil con scroll-snap"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "líneas de tiempo",
+        "catálogos de colección",
+        "museos virtuales",
+        "storytelling de producto"
+      ],
+      "como_potenciarlo": [
+        "Usa scroll-snap nativo para un desplazamiento preciso y accesible con teclado",
+        "Si lo anclas al scroll vertical, indica el progreso y permite saltar la sección",
+        "Ofrece botones anterior/siguiente además del gesto",
+        "En móvil, aprovecha el swipe natural con overflow-x y snap"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "scroll-snap-type: x mandatory",
+          "position: sticky + transform",
+          "animation-timeline: scroll()"
+        ],
+        "librerias": [
+          "GSAP ScrollTrigger",
+          "Lenis",
+          "CSS nativo"
+        ],
+        "snippet": ".tira{display:grid;grid-auto-flow:column;grid-auto-columns:min(85vw,40rem);gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}\n.tira>*{scroll-snap-align:start}"
+      },
+      "parametros": {
+        "ancho_panel": "min(85vw, 40rem)",
+        "snap": "x mandatory",
+        "indicador": "barra de progreso o 01/08"
+      },
+      "combina_con": [
+        "tip-kinetica",
+        "tip-outline",
+        "col-tropical",
+        "lay-card-stack",
+        "lay-carrusel-3d"
+      ],
+      "referentes": [
+        "Locomotive",
+        "Awwwards SOTD horizontales",
+        "exposiciones de Google Arts & Culture",
+        "rollos de película"
+      ],
+      "etiquetas": [
+        "horizontal scroll",
+        "scroll horizontal",
+        "carrusel",
+        "galería",
+        "scroll snap",
+        "timeline",
+        "lateral",
+        "sideways"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "lay-infinite-canvas",
+      "nombre": "Lienzo infinito",
+      "nombre_en": "Infinite canvas",
+      "categoria": "layout",
+      "subcategoria": "navegacion",
+      "resumen": "Un espacio bidimensional que se explora arrastrando y haciendo zoom, como un tablero o una mesa de luz. Exploración libre y descubrimiento no lineal.",
+      "esencia_visual": [
+        "contenido distribuido en 2D",
+        "arrastre (pan) y zoom",
+        "minimapa u orientación",
+        "elementos dispersos como en una mesa"
+      ],
+      "fortalezas": [
+        "Experiencia exploratoria y lúdica",
+        "Muestra relaciones espaciales entre ideas",
+        "Muy memorable para portfolios",
+        "Invita a la curiosidad"
+      ],
+      "brilla_en": [
+        "portfolios experimentales",
+        "archivos y colecciones",
+        "mapas de ideas",
+        "herramientas colaborativas",
+        "museos digitales"
+      ],
+      "como_potenciarlo": [
+        "Ofrece una vista alternativa en lista para teclado y lectores de pantalla",
+        "Incluye controles visibles de zoom y un botón de volver al centro",
+        "Virtualiza el render (sólo lo visible) para fluidez",
+        "Usa inercia suave en el arrastre para sensación física"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "transform: translate/scale",
+          "pointer events",
+          "WebGL / canvas",
+          "virtualización"
+        ],
+        "librerias": [
+          "PixiJS",
+          "Three.js",
+          "tldraw",
+          "React Flow",
+          "Panzoom"
+        ],
+        "snippet": "let x=0,y=0,s=1;canvas.addEventListener('pointermove',e=>{if(e.buttons){x+=e.movementX;y+=e.movementY;mundo.style.transform=`translate(${x}px,${y}px) scale(${s})`}});\ncanvas.addEventListener('wheel',e=>{e.preventDefault();s=Math.min(3,Math.max(.3,s-e.deltaY*.001));mundo.style.transform=`translate(${x}px,${y}px) scale(${s})`},{passive:false});"
+      },
+      "parametros": {
+        "zoom": "0.3–3×",
+        "inercia": "fricción 0.92",
+        "vista_alternativa": "lista accesible"
+      },
+      "combina_con": [
+        "col-vaporwave",
+        "lay-masonry",
+        "lay-radial-circular"
+      ],
+      "referentes": [
+        "Figma / FigJam",
+        "Miro",
+        "tldraw",
+        "Cosmos.so",
+        "Gwern / Are.na canvas"
+      ],
+      "etiquetas": [
+        "infinite canvas",
+        "lienzo infinito",
+        "pan zoom",
+        "drag",
+        "arrastrar",
+        "mapa",
+        "exploración",
+        "2d",
+        "board"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "lay-columna-narrativa",
+      "nombre": "Columna única narrativa",
+      "nombre_en": "Single-column narrative",
+      "categoria": "layout",
+      "subcategoria": "editorial",
+      "resumen": "Una sola columna centrada de lectura cómoda, con imágenes que pueden expandirse más allá de ella. Foco total en la historia, sin distracciones.",
+      "esencia_visual": [
+        "columna de 60–70ch",
+        "imágenes que se expanden a ancho completo",
+        "espacio generoso entre bloques",
+        "navegación mínima"
+      ],
+      "fortalezas": [
+        "Lectura concentrada y fluida",
+        "Muy accesible y responsive por naturaleza",
+        "Pone el contenido en primer plano",
+        "Funciona perfecto en móvil"
+      ],
+      "brilla_en": [
+        "ensayos y blogs",
+        "newsletters web",
+        "documentación",
+        "manifiestos",
+        "landing de una sola idea"
+      ],
+      "como_potenciarlo": [
+        "Usa un grid de 3 pistas (margen, contenido, margen) para permitir piezas 'breakout'",
+        "Mantén el texto en 60–70ch y escala la tipografía con clamp",
+        "Introduce ritmo con imágenes a sangre cada 3–5 párrafos",
+        "Añade una tabla de contenidos sticky en pantallas anchas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "grid breakout con líneas nombradas",
+          "max-width en ch"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".prosa{display:grid;grid-template-columns:[full-start] minmax(1rem,1fr) [content-start] min(65ch,100% - 2rem) [content-end] minmax(1rem,1fr) [full-end]}\n.prosa>*{grid-column:content}\n.prosa>.ancho{grid-column:full}"
+      },
+      "parametros": {
+        "medida": "60–70ch",
+        "espaciado_bloques": "1.5–2.5em",
+        "breakouts": "cada 3–5 párrafos"
+      },
+      "combina_con": [
+        "tip-serif-lectura",
+        "tip-capitular",
+        "tip-humanista-sans",
+        "col-papel-y-tinta",
+        "col-alto-contraste-accesible",
+        "lay-editorial-revista"
+      ],
+      "referentes": [
+        "Medium",
+        "Craig Mod",
+        "Robin Sloan",
+        "Stripe Press"
+      ],
+      "etiquetas": [
+        "single column",
+        "columna única",
+        "narrativa",
+        "long form",
+        "lectura",
+        "blog",
+        "ensayo",
+        "centrado",
+        "breakout"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "lay-sidebar-sticky",
+      "nombre": "Barra lateral fija",
+      "nombre_en": "Sticky sidebar",
+      "categoria": "layout",
+      "subcategoria": "navegacion",
+      "resumen": "Una columna lateral que permanece visible mientras el contenido principal se desplaza: índice, filtros, resumen o título de sección. Orientación constante.",
+      "esencia_visual": [
+        "columna estrecha fija al hacer scroll",
+        "índice con sección activa resaltada",
+        "contenido principal amplio",
+        "separación por filete o color"
+      ],
+      "fortalezas": [
+        "El usuario siempre sabe dónde está",
+        "Acceso rápido a navegación y filtros",
+        "Aprovecha pantallas anchas",
+        "Estructura clara para contenido largo"
+      ],
+      "brilla_en": [
+        "documentación",
+        "e-commerce con filtros",
+        "casos de estudio",
+        "informes largos",
+        "configuradores de producto"
+      ],
+      "como_potenciarlo": [
+        "Usa position: sticky en lugar de JS para un rendimiento perfecto",
+        "Resalta la sección activa con IntersectionObserver o scroll-driven animations",
+        "En móvil convierte la barra en un menú desplegable o barra superior compacta",
+        "Limita su altura a 100svh con overflow propio si el índice es largo"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "position: sticky",
+          "IntersectionObserver",
+          "align-self: start"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".con-lateral{display:grid;grid-template-columns:16rem 1fr;gap:3rem}\n.lateral{position:sticky;top:2rem;align-self:start;max-height:calc(100svh - 4rem);overflow:auto}\n@media (max-width:56rem){.con-lateral{grid-template-columns:1fr}.lateral{position:static}}"
+      },
+      "parametros": {
+        "ancho_lateral": "14–18rem",
+        "offset": "top: 2rem"
+      },
+      "combina_con": [
+        "tip-vertical",
+        "lay-split-screen",
+        "lay-scrollytelling-sticky"
+      ],
+      "referentes": [
+        "Stripe Docs",
+        "MDN Web Docs",
+        "Apple Developer",
+        "Tailwind Docs"
+      ],
+      "etiquetas": [
+        "sticky sidebar",
+        "barra lateral",
+        "sidebar",
+        "índice",
+        "toc",
+        "table of contents",
+        "filtros",
+        "navegación"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "lay-patron-z-f",
+      "nombre": "Patrones de lectura Z y F",
+      "nombre_en": "Z and F reading patterns",
+      "categoria": "layout",
+      "subcategoria": "principio",
+      "resumen": "Organiza los elementos según cómo escanea el ojo: en Z para páginas visuales con poco texto y en F para contenido denso. Conduce la mirada hacia la acción.",
+      "esencia_visual": [
+        "Z: logo → nav → diagonal → CTA",
+        "F: titulares alineados a la izquierda",
+        "puntos de anclaje en esquinas",
+        "CTA al final del recorrido"
+      ],
+      "fortalezas": [
+        "Guía la mirada de forma natural",
+        "Mejora la conversión colocando la acción donde termina el ojo",
+        "Base sólida para cualquier landing",
+        "Fácil de explicar y aplicar"
+      ],
+      "brilla_en": [
+        "landing pages",
+        "páginas de producto",
+        "blogs y listados",
+        "resultados de búsqueda",
+        "emails"
+      ],
+      "como_potenciarlo": [
+        "En Z, coloca el CTA en la esquina inferior derecha del primer pantallazo",
+        "En F, empieza titulares y listas con las palabras clave a la izquierda",
+        "Rompe el patrón a propósito con un elemento de contraste para destacar algo",
+        "En idiomas RTL refleja el patrón con propiedades lógicas (inline-start)"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "propiedades lógicas",
+          "grid-template-areas"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".hero-z{display:grid;grid-template-areas:'logo nav' 'titulo titulo' 'imagen cta';grid-template-columns:1fr auto;gap:2rem;min-height:100svh}\n.cta{grid-area:cta;align-self:end;justify-self:end}"
+      },
+      "parametros": {
+        "z": "páginas visuales con poco texto",
+        "f": "contenido denso y listados"
+      },
+      "combina_con": [
+        "tip-escala-modular",
+        "lay-regla-tercios-hero",
+        "lay-reticula-suiza-12"
+      ],
+      "referentes": [
+        "Nielsen Norman Group (eye-tracking F-pattern, 2006)",
+        "Gutenberg diagram"
+      ],
+      "etiquetas": [
+        "z pattern",
+        "f pattern",
+        "patrón z",
+        "patrón f",
+        "lectura",
+        "eye tracking",
+        "escaneo",
+        "jerarquía",
+        "conversión"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "lay-capas-superpuestas",
+      "nombre": "Capas superpuestas",
+      "nombre_en": "Overlapping layers",
+      "categoria": "layout",
+      "subcategoria": "composicion",
+      "resumen": "Imágenes, textos y formas que se superponen en distintos planos de profundidad, a veces con parallax. Riqueza táctil, profundidad y collage.",
+      "esencia_visual": [
+        "elementos que se solapan",
+        "sombras y profundidad",
+        "parallax de distintas velocidades",
+        "recortes y stickers"
+      ],
+      "fortalezas": [
+        "Crea profundidad y riqueza visual",
+        "Sensación de collage hecho a mano",
+        "Invita a explorar con el scroll",
+        "Muy fotogénico"
+      ],
+      "brilla_en": [
+        "moda",
+        "música",
+        "portfolios",
+        "productos de consumo",
+        "campañas"
+      ],
+      "como_potenciarlo": [
+        "Usa Grid con varios elementos en la misma celda para superposiciones sin position absolute",
+        "Limita el parallax a 2–3 planos y desactívalo con prefers-reduced-motion",
+        "Asegura que el texto superpuesto tenga fondo o sombra para contraste",
+        "Controla el orden de apilamiento con isolation: isolate"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "grid-area compartida",
+          "z-index",
+          "isolation",
+          "animation-timeline: view()"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "GSAP ScrollTrigger"
+        ],
+        "snippet": ".pila{display:grid;isolation:isolate}\n.pila>*{grid-area:1/1}\n.pila .foto{width:70%;justify-self:end}\n.pila .titulo{align-self:center;z-index:2}\n.pila .sticker{width:8rem;align-self:start;rotate:-8deg}"
+      },
+      "parametros": {
+        "planos": "2–3",
+        "parallax": "0.8×–1.2× velocidad"
+      },
+      "combina_con": [
+        "tip-outline",
+        "tip-script-acento",
+        "tip-mixta-collage",
+        "col-risografia",
+        "col-vaporwave",
+        "lay-broken-grid"
+      ],
+      "referentes": [
+        "Hannah Höch (collage)",
+        "Bureau Borsche",
+        "Gucci (Alessandro Michele)",
+        "Spotify Wrapped"
+      ],
+      "etiquetas": [
+        "overlap",
+        "superposición",
+        "capas",
+        "layers",
+        "collage",
+        "parallax",
+        "profundidad",
+        "depth",
+        "z-index"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "lay-tipografico-gigante",
+      "nombre": "Layout tipográfico gigante",
+      "nombre_en": "Giant typographic layout",
+      "categoria": "layout",
+      "subcategoria": "composicion",
+      "resumen": "La tipografía a escala monumental es la estructura del layout: palabras que llenan el ancho, se cortan en el borde y organizan el espacio. La palabra es la arquitectura.",
+      "esencia_visual": [
+        "titulares de 15–30vw",
+        "palabras cortadas por el borde",
+        "texto pequeño en contrapunto",
+        "pocas imágenes"
+      ],
+      "fortalezas": [
+        "Impacto inmediato sin depender de fotografía",
+        "Carga ligera y nitidez absoluta",
+        "Identidad tipográfica fuerte",
+        "Muy adaptable a cualquier pantalla"
+      ],
+      "brilla_en": [
+        "estudios de diseño",
+        "eventos",
+        "marcas con mensaje fuerte",
+        "portfolios de tipógrafos",
+        "manifiestos"
+      ],
+      "como_potenciarlo": [
+        "Escala con container query units (cqi) para que la palabra encaje exacta en su contenedor",
+        "Combina con texto pequeño (12–14px) para máximo contraste de escala",
+        "Mantén el texto real seleccionable y semántico",
+        "Usa overflow: clip en el contenedor para los cortes deliberados"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "cqi units",
+          "overflow: clip",
+          "text-wrap: balance"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "fitty.js"
+        ],
+        "snippet": ".gigante{container-type:inline-size;overflow:clip}\n.gigante h1{font-size:22cqi;line-height:.82;letter-spacing:-.05em;margin-inline:-.04em;white-space:nowrap}"
+      },
+      "parametros": {
+        "tamano": "15–30vw o cqi",
+        "contraste_escala": "≥ 1:15 entre display y microtexto"
+      },
+      "combina_con": [
+        "tip-condensada-poster",
+        "tip-tipo-como-imagen",
+        "tip-serif-display-grotesk",
+        "tip-variable-expresiva",
+        "lay-museo-aire"
+      ],
+      "referentes": [
+        "Experimental Jetset",
+        "Wim Crouwel",
+        "Pentagram (Paula Scher)",
+        "Studio Dumbar"
+      ],
+      "etiquetas": [
+        "giant type",
+        "tipografía gigante",
+        "big type",
+        "oversized text",
+        "typographic layout",
+        "palabra",
+        "texto enorme",
+        "titular"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "brutalista-digital",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "lay-card-stack",
+      "nombre": "Pila de tarjetas",
+      "nombre_en": "Card stack",
+      "categoria": "layout",
+      "subcategoria": "interaccion",
+      "resumen": "Tarjetas que se apilan unas sobre otras al hacer scroll o al deslizar, como una baraja. Secuencia táctil y foco en un elemento a la vez.",
+      "esencia_visual": [
+        "tarjetas apiladas con desfase",
+        "cada tarjeta cubre a la anterior al scroll",
+        "gestos de swipe",
+        "sombras de profundidad"
+      ],
+      "fortalezas": [
+        "Foco en una idea a la vez",
+        "Sensación física y táctil",
+        "Narrativa secuencial clara",
+        "Muy natural en móvil"
+      ],
+      "brilla_en": [
+        "onboarding",
+        "presentación de funcionalidades",
+        "testimonios",
+        "apps de citas y descubrimiento",
+        "casos de estudio"
+      ],
+      "como_potenciarlo": [
+        "Logra el efecto de apilado con position: sticky y top escalonado, sin JS",
+        "Escala ligeramente las tarjetas anteriores (0.95) para profundidad",
+        "Mantén navegación con teclado y botones además del swipe",
+        "Limita la pila a 4–7 tarjetas para mantener el ritmo"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "position: sticky escalonado",
+          "animation-timeline: view()",
+          "gestos pointer"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "Framer Motion",
+          "GSAP"
+        ],
+        "snippet": ".pila-tarjetas>.tarjeta{position:sticky;top:calc(4rem + var(--i)*1.5rem);height:70svh;border-radius:1.5rem}\n.tarjeta{animation:encoge linear both;animation-timeline:view();animation-range:exit 0% exit 60%}\n@keyframes encoge{to{scale:.94;filter:brightness(.8)}}"
+      },
+      "parametros": {
+        "desfase": "1–1.5rem por tarjeta",
+        "escala_previa": 0.94,
+        "cantidad": "4–7"
+      },
+      "combina_con": [
+        "tip-redondeada-amigable",
+        "tip-serif-suave-retro",
+        "col-tierra-calida",
+        "col-pastel-lavado",
+        "col-infantil-ludica",
+        "lay-scroll-horizontal"
+      ],
+      "referentes": [
+        "Tinder (swipe)",
+        "Apple Wallet",
+        "Stripe Sessions",
+        "Rauno Freiberg"
+      ],
+      "etiquetas": [
+        "card stack",
+        "pila de tarjetas",
+        "stacked cards",
+        "sticky cards",
+        "swipe",
+        "baraja",
+        "deck",
+        "tarjetas"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "lay-carrusel-3d",
+      "nombre": "Carrusel 3D",
+      "nombre_en": "3D carousel",
+      "categoria": "layout",
+      "subcategoria": "interaccion",
+      "resumen": "Elementos dispuestos en un anillo o cilindro tridimensional que gira con el gesto o el scroll. Espectáculo, exploración y sensación de objeto.",
+      "esencia_visual": [
+        "anillo de tarjetas en perspectiva",
+        "elemento frontal destacado",
+        "rotación con inercia",
+        "profundidad con escala y opacidad"
+      ],
+      "fortalezas": [
+        "Efecto wow inmediato",
+        "Presenta colecciones de forma escénica",
+        "Interacción muy táctil",
+        "Sensación de objeto físico"
+      ],
+      "brilla_en": [
+        "lanzamientos de producto",
+        "portfolios",
+        "colecciones de moda",
+        "música (portadas)",
+        "experiencias de marca"
+      ],
+      "como_potenciarlo": [
+        "Construye con transform-style: preserve-3d y rotateY para un carrusel ligero sin WebGL",
+        "Ofrece flechas y teclado además del arrastre",
+        "Pausa la autorrotación al interactuar y con prefers-reduced-motion",
+        "Limita a 6–12 elementos para nitidez y rendimiento"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "perspective",
+          "transform-style: preserve-3d",
+          "rotateY + translateZ"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "Three.js",
+          "Swiper (efecto coverflow)",
+          "GSAP Draggable"
+        ],
+        "snippet": ".escena{perspective:1200px}\n.anillo{transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}\n.anillo>*{position:absolute;transform:rotateY(calc(var(--i)*45deg)) translateZ(28rem);backface-visibility:hidden}"
+      },
+      "parametros": {
+        "perspectiva": "1000–1600px",
+        "elementos": "6–12",
+        "radio": "translateZ(24–32rem)"
+      },
+      "combina_con": [
+        "col-neon-sobre-negro",
+        "col-oscura-cinematica",
+        "lay-scroll-horizontal",
+        "lay-radial-circular"
+      ],
+      "referentes": [
+        "Apple Cover Flow",
+        "Swiper coverflow",
+        "Active Theory",
+        "Lusion"
+      ],
+      "etiquetas": [
+        "3d carousel",
+        "carrusel 3d",
+        "coverflow",
+        "rotating",
+        "anillo",
+        "perspective",
+        "galería 3d",
+        "slider"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "lay-dashboard-denso",
+      "nombre": "Dashboard denso",
+      "nombre_en": "Dense dashboard layout",
+      "categoria": "layout",
+      "subcategoria": "producto",
+      "resumen": "Interfaz que muestra mucha información a la vez con jerarquía impecable: paneles, tablas, gráficos y KPIs ordenados para expertos. Densidad como virtud.",
+      "esencia_visual": [
+        "paneles redimensionables",
+        "tablas compactas",
+        "KPIs arriba, detalle abajo",
+        "tipografía pequeña y precisa"
+      ],
+      "fortalezas": [
+        "Permite decisiones rápidas con todo a la vista",
+        "Respeta el tiempo de usuarios expertos",
+        "Estética de instrumento de precisión",
+        "Escala con muchos datos"
+      ],
+      "brilla_en": [
+        "analítica",
+        "trading y fintech",
+        "operaciones y logística",
+        "herramientas dev",
+        "salud y monitorización"
+      ],
+      "como_potenciarlo": [
+        "Ofrece modos de densidad (compacto, cómodo) controlados por una variable de espaciado",
+        "Usa números tabulares y alineación a la derecha en todas las cifras",
+        "Agrupa con espacio y filetes sutiles en lugar de cajas con sombra",
+        "Usa container queries para que cada panel se adapte a su tamaño"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "grid-template-areas",
+          "container queries",
+          "resize panels",
+          "virtualización de tablas"
+        ],
+        "librerias": [
+          "TanStack Table",
+          "AG Grid",
+          "react-resizable-panels",
+          "Observable Plot"
+        ],
+        "snippet": ":root{--densidad:.5rem}\n.dash{display:grid;gap:var(--densidad);grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));grid-auto-rows:minmax(8rem,auto)}\n.panel{container-type:inline-size;padding:calc(var(--densidad)*2)}\n@container (max-width:20rem){.panel .grafico-secundario{display:none}}"
+      },
+      "parametros": {
+        "densidad": {
+          "compacto": "4px",
+          "comodo": "8px",
+          "espacioso": "12px"
+        },
+        "tamano_texto": "12–14px",
+        "kpis": "3–6 en la fila superior"
+      },
+      "combina_con": [
+        "tip-numeros-tabulares",
+        "tip-mono-tecnica",
+        "col-semantico-datos",
+        "col-fintech-oscura",
+        "col-cyberpunk",
+        "lay-container-queries"
+      ],
+      "referentes": [
+        "Bloomberg Terminal",
+        "Grafana",
+        "Linear",
+        "Datadog",
+        "Edward Tufte"
+      ],
+      "etiquetas": [
+        "dashboard",
+        "denso",
+        "dense",
+        "data",
+        "analytics",
+        "paneles",
+        "kpi",
+        "tablas",
+        "admin"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "lay-museo-aire",
+      "nombre": "Layout de museo con mucho aire",
+      "nombre_en": "Gallery whitespace layout",
+      "categoria": "layout",
+      "subcategoria": "composicion",
+      "resumen": "Pocos elementos colocados con precisión en un gran espacio vacío, como obras en la pared de una galería. Calma, contemplación y valor.",
+      "esencia_visual": [
+        "70–80% de espacio negativo",
+        "una obra o imagen por vista",
+        "cartelas pequeñas",
+        "márgenes enormes"
+      ],
+      "fortalezas": [
+        "Cada elemento se percibe como valioso",
+        "Ritmo pausado y contemplativo",
+        "Elegancia y lujo silencioso",
+        "Claridad absoluta de foco"
+      ],
+      "brilla_en": [
+        "galerías y museos",
+        "arquitectura",
+        "lujo y moda",
+        "fotógrafos",
+        "productos de diseño"
+      ],
+      "como_potenciarlo": [
+        "Define márgenes amplios con clamp (8–20vw) para que el aire escale con la pantalla",
+        "Usa microtexto de cartela (11–13px) como contrapunto a la imagen",
+        "Deja que el scroll marque el ritmo con secciones de 100svh",
+        "Asegura que el texto pequeño mantenga contraste alto"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "padding fluido",
+          "min-height: 100svh",
+          "place-items: center"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".sala{min-height:100svh;display:grid;place-items:center;padding:clamp(2rem,12vw,14rem)}\n.sala img{max-height:60svh;width:auto}\n.cartela{font-size:.75rem;letter-spacing:.04em;margin-top:1.5rem}"
+      },
+      "parametros": {
+        "espacio_negativo": "70–80%",
+        "margen": "clamp(2rem, 12vw, 14rem)",
+        "elementos_por_vista": "1–2"
+      },
+      "combina_con": [
+        "tip-mayusculas-espaciadas",
+        "tip-grotesk-suiza",
+        "tip-art-deco",
+        "col-monocromo-calido",
+        "col-nordica-escandinava",
+        "col-azul-klein"
+      ],
+      "referentes": [
+        "Tadao Ando",
+        "Dieter Rams",
+        "John Pawson",
+        "Museo Kolumba (Peter Zumthor)",
+        "Kenya Hara"
+      ],
+      "etiquetas": [
+        "whitespace",
+        "espacio negativo",
+        "aire",
+        "minimal",
+        "galería",
+        "museo",
+        "gallery",
+        "ma",
+        "calma",
+        "lujo"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "lay-proporcion-aurea",
+      "nombre": "Composición en proporción áurea",
+      "nombre_en": "Golden ratio composition",
+      "categoria": "layout",
+      "subcategoria": "principio",
+      "resumen": "Divisiones del espacio basadas en φ (1.618): columnas 61.8/38.2, rectángulos áureos anidados y espirales que ubican el foco. Armonía clásica medible.",
+      "esencia_visual": [
+        "columnas 1.618fr / 1fr",
+        "rectángulos áureos anidados",
+        "foco en el punto de la espiral",
+        "escalas tipográficas áureas"
+      ],
+      "fortalezas": [
+        "Armonía percibida de forma intuitiva",
+        "Base matemática para decisiones de composición",
+        "Conecta con la tradición clásica",
+        "Proporciones elegantes en cualquier escala"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "arquitectura",
+        "marcas premium",
+        "editoriales",
+        "landing de autor"
+      ],
+      "como_potenciarlo": [
+        "Usa fr con 1.618 para divisiones directas en Grid",
+        "Aplica el ratio también a la escala tipográfica y al espaciado para un sistema coherente",
+        "Úsalo como guía de partida y ajusta ópticamente",
+        "En móvil, conserva la proporción en las alturas de las secciones"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "grid-template-columns: 1.618fr 1fr",
+          "aspect-ratio: 1.618",
+          "custom properties"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{--phi:1.618}\n.aurea{display:grid;grid-template-columns:calc(var(--phi)*1fr) 1fr;gap:calc(1rem*var(--phi))}\n.aurea .media{aspect-ratio:1.618/1}"
+      },
+      "parametros": {
+        "phi": 1.618,
+        "division": "61.8% / 38.2%",
+        "espaciado": "1, 1.618, 2.618, 4.236 rem"
+      },
+      "combina_con": [
+        "tip-escala-modular",
+        "lay-regla-tercios-hero",
+        "lay-split-screen",
+        "lay-radial-circular"
+      ],
+      "referentes": [
+        "Le Corbusier (Modulor)",
+        "Partenón",
+        "Jan Tschichold (canon de página)",
+        "Leonardo da Vinci"
+      ],
+      "etiquetas": [
+        "golden ratio",
+        "proporción áurea",
+        "phi",
+        "1.618",
+        "fibonacci",
+        "espiral",
+        "armonía",
+        "composición clásica"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "lay-regla-tercios-hero",
+      "nombre": "Hero con regla de tercios",
+      "nombre_en": "Rule of thirds hero",
+      "categoria": "layout",
+      "subcategoria": "principio",
+      "resumen": "El hero se compone dividiendo el espacio en tercios y ubicando sujeto, titular y CTA en las intersecciones. Composición fotográfica aplicada a la interfaz.",
+      "esencia_visual": [
+        "sujeto en una intersección",
+        "titular en el tercio opuesto",
+        "horizonte en un tercio",
+        "espacio de respiración para el texto"
+      ],
+      "fortalezas": [
+        "Composición natural y equilibrada",
+        "Integra fotografía y texto sin conflicto",
+        "Dinámica sin perder armonía",
+        "Fácil de aplicar con Grid"
+      ],
+      "brilla_en": [
+        "landings con fotografía",
+        "turismo",
+        "moda",
+        "producto físico",
+        "restaurantes"
+      ],
+      "como_potenciarlo": [
+        "Crea una grid de 3×3 y coloca los elementos en las líneas",
+        "Ajusta object-position por breakpoint para mantener el sujeto en su tercio",
+        "Coloca el texto en el tercio con menos detalle de la foto para contraste",
+        "En vertical (móvil) reubica a tercios horizontales"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "grid 3×3",
+          "object-position",
+          "art direction con <picture>"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".hero{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);height:100svh}\n.hero img{grid-area:1/1/-1/-1;object-fit:cover;object-position:70% 40%}\n.hero h1{grid-area:2/1/3/3;align-self:end;z-index:1}"
+      },
+      "parametros": {
+        "grid": "3×3",
+        "object_position": "≈66% horizontal para sujetos a la derecha"
+      },
+      "combina_con": [
+        "tip-serif-display-grotesk",
+        "lay-patron-z-f",
+        "lay-proporcion-aurea",
+        "lay-full-bleed-cinematico"
+      ],
+      "referentes": [
+        "Henri Cartier-Bresson",
+        "Steve McCurry",
+        "National Geographic",
+        "Annie Leibovitz"
+      ],
+      "etiquetas": [
+        "rule of thirds",
+        "regla de tercios",
+        "hero",
+        "composición",
+        "fotografía",
+        "photography",
+        "tercios",
+        "equilibrio"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "lay-radial-circular",
+      "nombre": "Layout radial circular",
+      "nombre_en": "Radial circular layout",
+      "categoria": "layout",
+      "subcategoria": "composicion",
+      "resumen": "Elementos organizados alrededor de un centro, en círculos, órbitas o ruedas. Unidad, ciclo y exploración desde un núcleo.",
+      "esencia_visual": [
+        "elementos en órbita",
+        "centro protagonista",
+        "menús circulares",
+        "rotación al interactuar"
+      ],
+      "fortalezas": [
+        "Comunica unidad y relaciones con un núcleo",
+        "Composición inusual y memorable",
+        "Ideal para ciclos y ecosistemas",
+        "Muy lúdico al girar"
+      ],
+      "brilla_en": [
+        "ecosistemas de producto",
+        "ciclos y procesos",
+        "relojes y calendarios",
+        "música",
+        "educación"
+      ],
+      "como_potenciarlo": [
+        "Calcula posiciones con trigonometría CSS (sin(), cos()) y una variable de índice",
+        "Ofrece una lista lineal equivalente en móvil o para lectores de pantalla",
+        "Ordena el DOM en el sentido de lectura del círculo (horario desde las 12)",
+        "Anima las órbitas lentamente y respeta prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "sin() / cos() en CSS",
+          "offset-path",
+          "transform: rotate + translate"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "D3 (layouts radiales)"
+        ],
+        "snippet": ".orbita{position:relative;width:min(80vw,36rem);aspect-ratio:1}\n.orbita>*{--a:calc(var(--i)/var(--n)*360deg);position:absolute;left:50%;top:50%;translate:calc(cos(var(--a))*15rem - 50%) calc(sin(var(--a))*15rem - 50%)}"
+      },
+      "parametros": {
+        "radio": "40–45% del contenedor",
+        "elementos": "5–12",
+        "inicio": "-90deg (las 12)"
+      },
+      "combina_con": [
+        "tip-texto-circular",
+        "tip-geometrica-bauhaus",
+        "lay-infinite-canvas",
+        "lay-carrusel-3d"
+      ],
+      "referentes": [
+        "Bauhaus (círculo cromático de Itten)",
+        "iPod click wheel",
+        "Giorgia Lupi",
+        "Spotify Wrapped"
+      ],
+      "etiquetas": [
+        "radial",
+        "circular",
+        "órbita",
+        "orbit",
+        "rueda",
+        "wheel",
+        "circle layout",
+        "centro",
+        "ciclo"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "lay-diagonal-dinamico",
+      "nombre": "Diagonal dinámica",
+      "nombre_en": "Dynamic diagonal layout",
+      "categoria": "layout",
+      "subcategoria": "composicion",
+      "resumen": "Secciones cortadas en diagonal, elementos inclinados y ejes oblicuos que generan sensación de velocidad y avance. Energía constructivista.",
+      "esencia_visual": [
+        "bordes de sección inclinados",
+        "texto rotado en ángulo",
+        "ejes oblicuos",
+        "bandas diagonales de color"
+      ],
+      "fortalezas": [
+        "Transmite movimiento y energía",
+        "Rompe la monotonía horizontal",
+        "Muy deportivo y juvenil",
+        "Guía el ojo hacia adelante"
+      ],
+      "brilla_en": [
+        "deporte",
+        "eventos y festivales",
+        "gaming",
+        "campañas de lanzamiento",
+        "música"
+      ],
+      "como_potenciarlo": [
+        "Usa clip-path con ángulos coherentes (6–12°) en todo el sitio",
+        "Mantén el texto largo horizontal y deja lo diagonal para titulares y fondos",
+        "Compensa el recorte con padding para que el contenido no se corte",
+        "Usa la misma dirección de inclinación para indicar avance"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "clip-path: polygon",
+          "transform: skewY",
+          "rotate"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".diagonal{clip-path:polygon(0 0,100% 6vw,100% 100%,0 calc(100% - 6vw));padding-block:calc(6vw + 3rem)}\n.banda{rotate:-6deg;margin-inline:-5vw}"
+      },
+      "parametros": {
+        "angulo": "6–12°",
+        "corte": "4–8vw"
+      },
+      "combina_con": [
+        "tip-condensada-poster",
+        "col-cyberpunk",
+        "col-brutalista-senaletica",
+        "lay-capas-superpuestas"
+      ],
+      "referentes": [
+        "El Lissitzky",
+        "Aleksandr Ródchenko",
+        "Nike Running",
+        "Red Bull"
+      ],
+      "etiquetas": [
+        "diagonal",
+        "inclinado",
+        "slanted",
+        "dynamic",
+        "dinámico",
+        "constructivismo",
+        "skew",
+        "energía",
+        "velocidad"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "lay-container-queries",
+      "nombre": "Patrones responsive con container queries",
+      "nombre_en": "Container query responsive patterns",
+      "categoria": "layout",
+      "subcategoria": "tecnica",
+      "resumen": "Componentes que adaptan su layout según el tamaño de su contenedor, no del viewport. Una tarjeta se reorganiza sola en sidebar, grid o hero.",
+      "esencia_visual": [
+        "componentes que cambian de horizontal a vertical",
+        "tipografía en unidades cqi",
+        "estilos por tamaño de contenedor",
+        "un componente, muchos contextos"
+      ],
+      "fortalezas": [
+        "Componentes realmente reutilizables",
+        "Menos breakpoints globales que mantener",
+        "Diseño intrínseco y robusto",
+        "Perfecto para design systems"
+      ],
+      "brilla_en": [
+        "design systems",
+        "CMS con bloques",
+        "dashboards",
+        "e-commerce",
+        "apps con layouts flexibles"
+      ],
+      "como_potenciarlo": [
+        "Declara container-type: inline-size en los envoltorios, no en el componente mismo",
+        "Nombra contenedores (container-name) para consultas claras",
+        "Combina con unidades cqi para tipografía proporcional al componente",
+        "Diseña 2–3 estados por componente (compacto, medio, amplio)"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "@container",
+          "container-type",
+          "cqi / cqw units",
+          "style queries"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".tarjeta-wrap{container:tarjeta / inline-size}\n.tarjeta{display:grid;gap:1rem}\n@container tarjeta (min-width:28rem){.tarjeta{grid-template-columns:12rem 1fr}}\n@container tarjeta (min-width:48rem){.tarjeta h3{font-size:6cqi}}"
+      },
+      "parametros": {
+        "estados": [
+          "< 28rem compacto",
+          "28–48rem medio",
+          "> 48rem amplio"
+        ],
+        "unidades": "cqi, cqw, cqh"
+      },
+      "combina_con": [
+        "col-sistema-oklch",
+        "tip-condensada-poster",
+        "lay-bento-grid",
+        "lay-dashboard-denso",
+        "lay-layout-intrinseco"
+      ],
+      "referentes": [
+        "Miriam Suzanne (spec)",
+        "Una Kravets",
+        "Ahmad Shadeed",
+        "Every Layout"
+      ],
+      "etiquetas": [
+        "container queries",
+        "consultas de contenedor",
+        "responsive",
+        "componentes",
+        "@container",
+        "cqi",
+        "intrinsic design",
+        "adaptativo"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "lay-thumb-zone-movil",
+      "nombre": "Mobile-first por zona del pulgar",
+      "nombre_en": "Mobile-first thumb zone",
+      "categoria": "layout",
+      "subcategoria": "producto",
+      "resumen": "Layout móvil que coloca las acciones principales en la zona inferior que alcanza el pulgar, con contenido arriba y controles abajo. Ergonomía hecha diseño.",
+      "esencia_visual": [
+        "acciones principales abajo",
+        "botones grandes a ancho completo",
+        "hojas inferiores (bottom sheets)",
+        "contenido de consulta arriba"
+      ],
+      "fortalezas": [
+        "Uso cómodo con una sola mano",
+        "Acciones rápidas y sin esfuerzo",
+        "Sensación nativa y moderna",
+        "Mejora la conversión en móvil"
+      ],
+      "brilla_en": [
+        "apps de consumo",
+        "e-commerce móvil",
+        "fintech",
+        "delivery",
+        "formularios móviles"
+      ],
+      "como_potenciarlo": [
+        "Coloca el CTA primario en una barra inferior sticky respetando env(safe-area-inset-bottom)",
+        "Haz los objetivos táctiles de al menos 44–48px con 8px de separación",
+        "Usa bottom sheets para opciones en lugar de menús superiores",
+        "Diseña primero para 360–390px y luego expande"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "position: sticky bottom",
+          "env(safe-area-inset-bottom)",
+          "dvh/svh",
+          "<dialog> como bottom sheet"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "Vaul (drawer)",
+          "SwiftUI .sheet",
+          "Flutter showModalBottomSheet"
+        ],
+        "snippet": ".acciones{position:sticky;bottom:0;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom));background:var(--fondo)}\n.acciones button{width:100%;min-height:3rem;font-size:1rem}"
+      },
+      "parametros": {
+        "objetivo_tactil": "≥44pt iOS / ≥48dp Android",
+        "ancho_base": "360–390px",
+        "zona_comoda": "tercio inferior central"
+      },
+      "combina_con": [
+        "tip-sistema-nativa",
+        "col-clinica-confianza",
+        "col-alto-contraste-accesible",
+        "col-infantil-ludica",
+        "lay-tab-bar-app"
+      ],
+      "referentes": [
+        "Steven Hoober (How Do Users Really Hold Mobile Devices?)",
+        "Luke Wroblewski (Mobile First)",
+        "Apple HIG",
+        "Material Design"
+      ],
+      "etiquetas": [
+        "thumb zone",
+        "zona del pulgar",
+        "mobile first",
+        "móvil",
+        "ergonomía",
+        "bottom sheet",
+        "one handed",
+        "una mano"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "lay-tab-bar-app",
+      "nombre": "Patrones de tab bar en apps",
+      "nombre_en": "App tab bar patterns",
+      "categoria": "layout",
+      "subcategoria": "producto",
+      "resumen": "Barra de pestañas inferior con 3–5 destinos principales, siempre visible, que estructura toda la app. La columna vertebral de la navegación móvil.",
+      "esencia_visual": [
+        "3–5 iconos con etiqueta abajo",
+        "estado activo claro",
+        "acción central destacada opcional",
+        "se adapta a rail lateral en tablet"
+      ],
+      "fortalezas": [
+        "Navegación predecible y rápida",
+        "Los destinos principales siempre a un toque",
+        "Estándar familiar para todas las personas",
+        "Escala de móvil a tablet con un rail"
+      ],
+      "brilla_en": [
+        "apps de consumo",
+        "redes sociales",
+        "fintech",
+        "salud",
+        "productividad"
+      ],
+      "como_potenciarlo": [
+        "Incluye siempre etiqueta de texto junto al icono para claridad",
+        "Indica el estado activo con forma (pill) además de color",
+        "Convierte la barra en navigation rail a partir de 600dp de ancho",
+        "Conserva el estado de scroll de cada pestaña al volver a ella"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "position: fixed bottom",
+          "NavigationBar / NavigationRail",
+          "TabView (SwiftUI)"
+        ],
+        "librerias": [
+          "SwiftUI",
+          "Jetpack Compose",
+          "Flutter",
+          "React Navigation"
+        ],
+        "snippet": "nav.tabs{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);background:var(--superficie)}\nnav.tabs a[aria-current=page]{color:var(--acento)}\n@media (min-width:600px){nav.tabs{inset:0 auto 0 0;grid-template-columns:none;grid-auto-rows:4.5rem;width:5rem}}"
+      },
+      "parametros": {
+        "destinos": "3–5",
+        "altura": "56–80dp",
+        "breakpoint_rail": "600dp"
+      },
+      "combina_con": [
+        "tip-sistema-nativa",
+        "tip-redondeada-amigable",
+        "col-dinamica-material-you",
+        "lay-thumb-zone-movil"
+      ],
+      "referentes": [
+        "Apple HIG (Tab bars)",
+        "Material 3 Navigation bar",
+        "Instagram",
+        "Spotify"
+      ],
+      "etiquetas": [
+        "tab bar",
+        "barra de pestañas",
+        "bottom navigation",
+        "navegación inferior",
+        "navigation rail",
+        "app",
+        "ios",
+        "android"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "lay-scrollytelling-sticky",
+      "nombre": "Scrollytelling con elementos fijos",
+      "nombre_en": "Sticky scrollytelling",
+      "categoria": "layout",
+      "subcategoria": "narrativa",
+      "resumen": "Un gráfico, mapa o imagen queda fijo mientras los pasos de texto pasan a su lado, transformando la escena con cada paso. Narrativa guiada por el scroll.",
+      "esencia_visual": [
+        "visual fijo a un lado",
+        "bloques de texto que avanzan",
+        "transiciones de escena por paso",
+        "progreso visible"
+      ],
+      "fortalezas": [
+        "Explica ideas complejas paso a paso",
+        "Mantiene la atención con cambios constantes",
+        "Une texto y visual de forma inseparable",
+        "Gran formato para periodismo y producto"
+      ],
+      "brilla_en": [
+        "periodismo de datos",
+        "informes anuales",
+        "presentación de producto",
+        "educación",
+        "ONGs"
+      ],
+      "como_potenciarlo": [
+        "Usa position: sticky para el visual y IntersectionObserver o scroll-driven animations para los pasos",
+        "Haz que cada paso tenga sentido por sí mismo como texto",
+        "En móvil, superpón los pasos sobre el visual con fondo semitransparente",
+        "Ofrece un modo de lectura estática con prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "position: sticky",
+          "IntersectionObserver",
+          "animation-timeline: view()"
+        ],
+        "librerias": [
+          "Scrollama",
+          "GSAP ScrollTrigger",
+          "D3"
+        ],
+        "snippet": ".historia{display:grid;grid-template-columns:1fr 1fr}\n.visual{position:sticky;top:0;height:100svh}\n.paso{min-height:80svh;display:grid;align-items:center}\n/* JS */ new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&escena(e.target.dataset.paso)),{threshold:.6})"
+      },
+      "parametros": {
+        "altura_paso": "70–100svh",
+        "umbral": "0.5–0.6",
+        "pasos": "5–12"
+      },
+      "combina_con": [
+        "tip-kinetica",
+        "col-oscura-cinematica",
+        "col-oceano-profundo",
+        "lay-sidebar-sticky",
+        "lay-full-bleed-cinematico"
+      ],
+      "referentes": [
+        "The New York Times (Snow Fall)",
+        "The Pudding",
+        "Reuters Graphics",
+        "Bloomberg Graphics"
+      ],
+      "etiquetas": [
+        "scrollytelling",
+        "sticky",
+        "narrativa",
+        "storytelling",
+        "scroll",
+        "periodismo de datos",
+        "data story",
+        "pasos"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "director-cinematico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "lay-subgrid-alineado",
+      "nombre": "Alineación con subgrid",
+      "nombre_en": "Subgrid alignment",
+      "categoria": "layout",
+      "subcategoria": "tecnica",
+      "resumen": "Componentes anidados que heredan las pistas de la retícula padre con subgrid, alineando títulos, textos y botones entre tarjetas distintas. Precisión tipográfica en cualquier nivel.",
+      "esencia_visual": [
+        "títulos alineados entre tarjetas",
+        "botones en la misma línea",
+        "contenido anidado alineado a la retícula maestra",
+        "ritmo perfecto en filas"
+      ],
+      "fortalezas": [
+        "Alineaciones perfectas sin alturas fijas",
+        "Las tarjetas se ven ordenadas aunque varíe el contenido",
+        "Retícula coherente de arriba abajo",
+        "Menos CSS de ajuste manual"
+      ],
+      "brilla_en": [
+        "listados de productos",
+        "planes de precios",
+        "blogs",
+        "formularios complejos",
+        "design systems"
+      ],
+      "como_potenciarlo": [
+        "Define las filas en el padre y usa grid-row: span N con grid-template-rows: subgrid en cada tarjeta",
+        "Combínalo con la retícula de 12 columnas para alinear contenido interno a columnas",
+        "Usa gap en el padre: el subgrid lo hereda",
+        "Ideal para tablas de precios donde cada característica debe coincidir"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "grid-template-rows: subgrid",
+          "grid-template-columns: subgrid"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem}\n.tarjeta{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:.75rem}"
+      },
+      "parametros": {
+        "filas_por_tarjeta": "3–5 (imagen, título, texto, CTA)",
+        "soporte": "todos los navegadores modernos"
+      },
+      "combina_con": [
+        "tip-escala-modular",
+        "lay-reticula-suiza-12",
+        "lay-container-queries"
+      ],
+      "referentes": [
+        "Rachel Andrew",
+        "Jen Simmons",
+        "Every Layout",
+        "MDN"
+      ],
+      "etiquetas": [
+        "subgrid",
+        "alineación",
+        "alignment",
+        "css grid",
+        "tarjetas",
+        "cards",
+        "nested grid",
+        "retícula anidada"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "lay-indice-lista-hover",
+      "nombre": "Índice en lista con previsualización",
+      "nombre_en": "Index list with hover preview",
+      "categoria": "layout",
+      "subcategoria": "navegacion",
+      "resumen": "Proyectos o artículos presentados como una lista tipográfica limpia; al pasar el cursor aparece la imagen flotante. Sobriedad editorial con sorpresa.",
+      "esencia_visual": [
+        "lista de títulos a ancho completo",
+        "filetes entre filas",
+        "imagen que sigue al cursor",
+        "metadatos en columnas (año, tipo)"
+      ],
+      "fortalezas": [
+        "Elegancia tipográfica y orden",
+        "Escanear muchos proyectos de golpe",
+        "La imagen aparece como recompensa",
+        "Muy ligera de cargar"
+      ],
+      "brilla_en": [
+        "portfolios de estudios",
+        "archivos de proyectos",
+        "listados de artículos",
+        "discografías",
+        "menús de restaurante"
+      ],
+      "como_potenciarlo": [
+        "Muestra la imagen también al enfocar con teclado (:focus-visible), no sólo al hover",
+        "En táctil, muestra miniaturas en línea en lugar de imágenes flotantes",
+        "Usa pointer-events: none en la imagen flotante para no bloquear la lista",
+        "Precarga las imágenes ligeras para una aparición inmediata"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "pointermove",
+          "position: fixed",
+          "@media (hover: hover)"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "GSAP quickTo"
+        ],
+        "snippet": ".indice li{display:grid;grid-template-columns:1fr auto auto;gap:2rem;border-top:1px solid;padding-block:1rem;font-size:clamp(1.5rem,4vw,3rem)}\n.flotante{position:fixed;pointer-events:none;width:22rem;translate:-50% -50%;opacity:0;transition:opacity .2s}\n@media (hover:hover){li:is(:hover,:focus-within) .flotante{opacity:1}}"
+      },
+      "parametros": {
+        "tamano_titulo": "clamp(1.5rem, 4vw, 3rem)",
+        "imagen": "18–24rem",
+        "seguimiento": "lerp 0.15"
+      },
+      "combina_con": [
+        "tip-grotesk-suiza",
+        "tip-serif-display-grotesk",
+        "col-monocromo-acento-electrico",
+        "lay-reticula-suiza-12"
+      ],
+      "referentes": [
+        "Studio Dumbar",
+        "Pentagram (lista de proyectos)",
+        "Hey Studio",
+        "Dinamo"
+      ],
+      "etiquetas": [
+        "index",
+        "índice",
+        "lista",
+        "list view",
+        "hover preview",
+        "portfolio",
+        "proyectos",
+        "cursor",
+        "minimal"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "lay-layout-intrinseco",
+      "nombre": "Layout intrínseco sin breakpoints",
+      "nombre_en": "Intrinsic breakpoint-free layout",
+      "categoria": "layout",
+      "subcategoria": "tecnica",
+      "resumen": "Layouts que se adaptan solos según el espacio disponible usando auto-fit, minmax, flex-wrap y clamp(), sin media queries. Robustez elegante en cualquier pantalla.",
+      "esencia_visual": [
+        "grids que reorganizan columnas solas",
+        "cajas que se apilan al faltar espacio",
+        "espaciados fluidos",
+        "componentes que fluyen"
+      ],
+      "fortalezas": [
+        "Funciona en cualquier tamaño, incluso imprevisto",
+        "Mucho menos código responsive",
+        "Ideal para contenido dinámico",
+        "Robusto frente a traducciones y textos largos"
+      ],
+      "brilla_en": [
+        "design systems",
+        "blogs y CMS",
+        "landing pages",
+        "e-commerce",
+        "documentación"
+      ],
+      "como_potenciarlo": [
+        "Usa repeat(auto-fit, minmax(min(100%,16rem),1fr)) para grids que nunca desbordan",
+        "Aplica el patrón Switcher (flex-basis con calc) para cambiar de fila a columna según el ancho",
+        "Escala espaciados y tipografía con clamp()",
+        "Combina con container queries para casos que necesitan un cambio de diseño"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "auto-fit / minmax",
+          "flex-wrap",
+          "clamp()",
+          "min() en minmax"
+        ],
+        "librerias": [
+          "Every Layout",
+          "CSS nativo"
+        ],
+        "snippet": ".auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:clamp(1rem,3vw,2rem)}\n.switcher{display:flex;flex-wrap:wrap;gap:1rem}\n.switcher>*{flex-grow:1;flex-basis:calc((40rem - 100%)*999)}"
+      },
+      "parametros": {
+        "minimo_columna": "min(100%, 16rem)",
+        "umbral_switcher": "40rem",
+        "gap": "clamp(1rem, 3vw, 2rem)"
+      },
+      "combina_con": [
+        "tip-escala-modular",
+        "lay-container-queries",
+        "lay-bento-grid"
+      ],
+      "referentes": [
+        "Heydon Pickering y Andy Bell (Every Layout)",
+        "Jen Simmons (Intrinsic Web Design)",
+        "Jeremy Keith"
+      ],
+      "etiquetas": [
+        "intrinsic layout",
+        "layout intrínseco",
+        "auto-fit",
+        "minmax",
+        "sin breakpoints",
+        "fluid",
+        "responsive",
+        "every layout"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "lay-marco-passe-partout",
+      "nombre": "Marco passe-partout",
+      "nombre_en": "Framed passe-partout layout",
+      "categoria": "layout",
+      "subcategoria": "composicion",
+      "resumen": "Todo el sitio vive dentro de un marco con borde de color o papel alrededor del viewport, como una lámina enmarcada. Objeto cuidado, contenido como obra.",
+      "esencia_visual": [
+        "borde fijo alrededor de la pantalla",
+        "contenido enmarcado con esquinas redondeadas o rectas",
+        "navegación integrada en el marco",
+        "sensación de objeto"
+      ],
+      "fortalezas": [
+        "Da carácter de pieza única y cuidada",
+        "Contiene composiciones caóticas con orden",
+        "Recurso de marca muy reconocible",
+        "Encaja con portfolios y galerías"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "galerías y fotografía",
+        "marcas boutique",
+        "revistas digitales",
+        "estudios creativos"
+      ],
+      "como_potenciarlo": [
+        "Crea el marco con un borde fijo o padding en el body y el contenido con scroll interior",
+        "Integra metadatos y navegación en las cuatro bandas del marco",
+        "Reduce el grosor del marco en móvil (8–12px) para ganar espacio",
+        "Usa un color de marco que contraste con el contenido para definir el objeto"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "position: fixed con inset",
+          "border",
+          "overflow en contenedor interno"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": "body{padding:clamp(.5rem,2vw,1.5rem);background:var(--marco,#C4673F)}\nmain{height:calc(100svh - 2*clamp(.5rem,2vw,1.5rem));overflow:auto;background:var(--fondo);border-radius:.75rem}"
+      },
+      "parametros": {
+        "grosor_marco": "clamp(0.5rem, 2vw, 1.5rem)",
+        "radio_interior": "0–16px"
+      },
+      "combina_con": [
+        "tip-mayusculas-espaciadas",
+        "tip-vertical",
+        "col-terracota-mediterranea",
+        "col-papel-y-tinta",
+        "lay-museo-aire"
+      ],
+      "referentes": [
+        "láminas enmarcadas de museo",
+        "Polaroid",
+        "Teenage Engineering web",
+        "Readymag sitios de autor"
+      ],
+      "etiquetas": [
+        "frame",
+        "marco",
+        "passe-partout",
+        "borde",
+        "border layout",
+        "enmarcado",
+        "framed",
+        "galería",
+        "objeto"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    }
+  ]
+}

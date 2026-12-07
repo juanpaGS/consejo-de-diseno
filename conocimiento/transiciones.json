@@ -1,0 +1,2225 @@
+{
+  "categoria": "transicion",
+  "titulo": "Transiciones de página, escena y estado",
+  "descripcion": "Patrones de transición entre páginas, escenas y estados: APIs nativas (View Transitions), elementos compartidos, recursos cinematográficos, WebGL y patrones de plataforma (SwiftUI, Flutter, Material).",
+  "entradas": [
+    {
+      "id": "tra-view-transitions",
+      "nombre": "View Transitions API (mismo documento)",
+      "nombre_en": "View Transitions API (same-document)",
+      "categoria": "transicion",
+      "subcategoria": "nativa",
+      "resumen": "API nativa del navegador que captura el estado anterior y el nuevo del DOM y anima entre ambos con pseudo-elementos. Transiciones de app nativa en la web con muy poco código.",
+      "esencia_visual": [
+        "crossfade nativo por defecto",
+        "elementos con view-transition-name que se transforman",
+        "capturas old/new animables",
+        "continuidad entre estados"
+      ],
+      "fortalezas": [
+        "Transiciones fluidas con mínima complejidad",
+        "Totalmente personalizable con CSS",
+        "Rendimiento del compositor",
+        "Mejora progresiva natural"
+      ],
+      "brilla_en": [
+        "SPAs",
+        "filtros y reordenaciones de listas",
+        "cambios de tema",
+        "galerías",
+        "dashboards"
+      ],
+      "como_potenciarlo": [
+        "Asigna view-transition-name únicos a los elementos que deben viajar.",
+        "Personaliza ::view-transition-old/new con keyframes propios.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad. Usa @media (prefers-reduced-motion) para acortar ::view-transition-group(*).",
+        "Usa view-transition-class para estilizar grupos de elementos a la vez."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "document.startViewTransition()",
+          "view-transition-name",
+          "::view-transition-group/old/new",
+          "view-transition-class"
+        ],
+        "librerias": [
+          "CSS",
+          "View Transitions API",
+          "React (ViewTransition)",
+          "Astro",
+          "Next.js"
+        ],
+        "snippet": "function update(fn) {\n  if (!document.startViewTransition) return fn();\n  document.startViewTransition(() => fn());\n}\n::view-transition-group(*) { animation-duration: 350ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n.thumb { view-transition-name: hero-img; }"
+      },
+      "parametros": {
+        "duracion_ms": "250–450",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "combina_con": [
+        "tra-view-transitions-mpa",
+        "tra-morph-compartido",
+        "tra-fundido-cruzado",
+        "tra-tarjeta-expande"
+      ],
+      "referentes": [
+        "Jake Archibald",
+        "Chrome Developers",
+        "Bramus Van Damme",
+        "Astro"
+      ],
+      "etiquetas": [
+        "view transitions",
+        "view transition api",
+        "startviewtransition",
+        "transicion nativa",
+        "page transition",
+        "spa",
+        "css transitions",
+        "shared element"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "tra-view-transitions-mpa",
+      "nombre": "View Transitions entre documentos",
+      "nombre_en": "Cross-document View Transitions",
+      "categoria": "transicion",
+      "subcategoria": "nativa",
+      "resumen": "Transiciones animadas entre páginas reales de un sitio multipágina, activadas sólo con CSS. Un sitio estático gana continuidad de app sin router JavaScript.",
+      "esencia_visual": [
+        "navegación con continuidad",
+        "elementos que persisten entre páginas",
+        "crossfade entre documentos",
+        "cabeceras que se mantienen"
+      ],
+      "fortalezas": [
+        "Experiencia de app en sitios multipágina",
+        "Cero JavaScript necesario",
+        "Compatible con cualquier backend",
+        "Conserva la robustez del HTML clásico"
+      ],
+      "brilla_en": [
+        "blogs y editoriales",
+        "e-commerce",
+        "documentación",
+        "sitios corporativos",
+        "portfolios estáticos"
+      ],
+      "como_potenciarlo": [
+        "Declara @view-transition { navigation: auto; } en ambas páginas.",
+        "Comparte view-transition-name entre listado y detalle para un morph real.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Usa pageswap/pagereveal para ajustar nombres dinámicamente."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "@view-transition at-rule",
+          "pageswap / pagereveal events",
+          "view-transition-name compartido"
+        ],
+        "librerias": [
+          "CSS",
+          "View Transitions API",
+          "Astro",
+          "11ty"
+        ],
+        "snippet": "@view-transition { navigation: auto; }\n.site-header { view-transition-name: header; }\n@media (prefers-reduced-motion: reduce) {\n  ::view-transition-group(*) { animation: none; } }"
+      },
+      "parametros": {
+        "duracion_ms": "250–400",
+        "easing": "ease o cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "combina_con": [
+        "tra-view-transitions",
+        "tra-morph-compartido",
+        "tra-barba-swup"
+      ],
+      "referentes": [
+        "Chrome Developers",
+        "Bramus Van Damme",
+        "Dave Rupert"
+      ],
+      "etiquetas": [
+        "cross document",
+        "mpa",
+        "multi page",
+        "view transitions",
+        "navigation auto",
+        "transicion entre paginas",
+        "page transition css",
+        "sitio estatico"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "tra-morph-compartido",
+      "nombre": "Morph de elemento compartido",
+      "nombre_en": "Shared element / hero morph",
+      "categoria": "transicion",
+      "subcategoria": "continuidad",
+      "resumen": "Un elemento presente en ambas pantallas (miniatura, título, avatar) viaja y se transforma de su posición y tamaño originales a los nuevos. El ojo nunca pierde el hilo.",
+      "esencia_visual": [
+        "miniatura que se convierte en cabecera",
+        "interpolación de posición y tamaño",
+        "resto de la interfaz que se funde",
+        "continuidad espacial"
+      ],
+      "fortalezas": [
+        "Mantiene el contexto y la orientación",
+        "Sensación nativa y premium",
+        "Explica la relación listado-detalle sin palabras",
+        "Narrativa visual elegante"
+      ],
+      "brilla_en": [
+        "galerías y e-commerce",
+        "apps de contenido",
+        "portfolios",
+        "perfiles y contactos",
+        "música y vídeo"
+      ],
+      "como_potenciarlo": [
+        "Usa la técnica FLIP (First, Last, Invert, Play) para animar sólo transform.",
+        "Corrige la deformación de bordes y texto con contraescalas o capturas.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Mantén la duración entre 300 y 500 ms con easing de desaceleración."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "FLIP",
+          "view-transition-name",
+          "layoutId",
+          "matchedGeometryEffect",
+          "Hero"
+        ],
+        "librerias": [
+          "View Transitions API",
+          "Motion (layoutId)",
+          "GSAP (Flip)",
+          "SwiftUI",
+          "Flutter",
+          "Jetpack Compose (SharedTransitionLayout)"
+        ],
+        "snippet": "const state = Flip.getState('.thumb');\ndetail.appendChild(document.querySelector('.thumb'));\nFlip.from(state, { duration: 0.5, ease: 'expo.inOut', absolute: true });"
+      },
+      "parametros": {
+        "duracion_ms": "300–500",
+        "easing": "cubic-bezier(0.87, 0, 0.13, 1) o spring 0.45/0.85"
+      },
+      "combina_con": [
+        "tra-view-transitions",
+        "tra-animate-presence",
+        "tra-matched-geometry",
+        "tra-flutter-hero",
+        "tra-material-container-transform",
+        "tra-tarjeta-expande"
+      ],
+      "referentes": [
+        "Apple (App Store cards)",
+        "Google Material",
+        "GreenSock (Flip)",
+        "Paul Lewis (FLIP)"
+      ],
+      "etiquetas": [
+        "shared element",
+        "elemento compartido",
+        "hero animation",
+        "morph",
+        "flip",
+        "layoutid",
+        "continuidad",
+        "hero transition",
+        "listado detalle"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "tra-cortina-wipe",
+      "nombre": "Cortina y barrido",
+      "nombre_en": "Curtain & wipe",
+      "categoria": "transicion",
+      "subcategoria": "cinematica",
+      "resumen": "Un panel de color o imagen barre la pantalla para tapar la escena saliente y destapar la entrante. Corte limpio, gráfico y teatral.",
+      "esencia_visual": [
+        "panel que barre la pantalla",
+        "dirección marcada",
+        "color de marca como telón",
+        "ritmo en dos tiempos (cubrir/descubrir)"
+      ],
+      "fortalezas": [
+        "Transición clara y teatral",
+        "Oculta cargas con elegancia",
+        "Refuerza el color de marca",
+        "Muy versátil y ligera"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "agencias",
+        "moda",
+        "campañas",
+        "presentaciones"
+      ],
+      "como_potenciarlo": [
+        "Usa dos o tres paneles escalonados (40–80 ms) para riqueza de capas.",
+        "Cubre en 500 ms con ease-in y descubre en 600 ms con ease-out.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Anima transform, opacity y clip-path para sostener 60fps. Usa scaleY o translate para el panel."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "transform-origin conmutado",
+          "paneles escalonados",
+          "clip-path inset"
+        ],
+        "librerias": [
+          "GSAP",
+          "barba.js",
+          "CSS",
+          "Motion"
+        ],
+        "snippet": "const tl = gsap.timeline();\ntl.to('.curtain', { scaleY: 1, transformOrigin: 'bottom', duration: 0.5, ease: 'power4.in', stagger: 0.06 })\n  .add(() => swapContent())\n  .to('.curtain', { scaleY: 0, transformOrigin: 'top', duration: 0.6, ease: 'power4.out', stagger: 0.06 });"
+      },
+      "parametros": {
+        "cubrir_ms": "400–600",
+        "descubrir_ms": "500–700",
+        "stagger_ms": "40–80"
+      },
+      "combina_con": [
+        "tra-barba-swup",
+        "tra-inundacion-color",
+        "tra-persiana-rejilla",
+        "tra-loader-transicion"
+      ],
+      "referentes": [
+        "Star Wars (wipes de George Lucas)",
+        "Locomotive",
+        "Obys Agency"
+      ],
+      "etiquetas": [
+        "wipe",
+        "cortina",
+        "curtain",
+        "barrido",
+        "telon",
+        "panel",
+        "page transition",
+        "reveal"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "tra-iris",
+      "nombre": "Iris (apertura circular)",
+      "nombre_en": "Iris transition",
+      "categoria": "transicion",
+      "subcategoria": "cinematica",
+      "resumen": "Un círculo que se cierra sobre un punto y se abre en la nueva escena, heredero del cine mudo y los dibujos animados. Focaliza y despide con encanto.",
+      "esencia_visual": [
+        "círculo que se cierra o abre",
+        "origen en el punto de interacción",
+        "guiño al cine clásico",
+        "foco absoluto"
+      ],
+      "fortalezas": [
+        "Lleva la atención a un punto exacto",
+        "Encanto narrativo y lúdico",
+        "Origen contextual desde el clic",
+        "Muy ligera con clip-path"
+      ],
+      "brilla_en": [
+        "juegos",
+        "apps lúdicas",
+        "cambios de tema",
+        "campañas retro",
+        "onboarding"
+      ],
+      "como_potenciarlo": [
+        "Origina el círculo en las coordenadas del clic para continuidad causal.",
+        "Calcula el radio final con Math.hypot del punto a la esquina más lejana.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "clip-path: circle() se interpola con fluidez."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "clip-path: circle()",
+          "View Transitions + clip-path",
+          "coordenadas del evento"
+        ],
+        "librerias": [
+          "CSS",
+          "View Transitions API",
+          "GSAP"
+        ],
+        "snippet": "const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));\ndocument.startViewTransition(toggleTheme).ready.then(() =>\n  document.documentElement.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },\n    { duration: 550, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }));"
+      },
+      "parametros": {
+        "duracion_ms": "450–700",
+        "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+      },
+      "combina_con": [
+        "tra-view-transitions",
+        "tra-inundacion-color",
+        "tra-zoom-ui"
+      ],
+      "referentes": [
+        "Looney Tunes",
+        "D. W. Griffith",
+        "Telegram (cambio de tema)"
+      ],
+      "etiquetas": [
+        "iris",
+        "circulo",
+        "circle reveal",
+        "iris out",
+        "clip-path circle",
+        "cambio de tema",
+        "theme toggle",
+        "cine clasico"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "jugueton-ludico",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "tra-fundido-cruzado",
+      "nombre": "Fundido cruzado (disolución)",
+      "nombre_en": "Crossfade dissolve",
+      "categoria": "transicion",
+      "subcategoria": "clasica",
+      "resumen": "La escena saliente se desvanece mientras la entrante aparece, superpuestas por un instante. La transición más serena y universal.",
+      "esencia_visual": [
+        "superposición momentánea",
+        "opacidad que se intercambia",
+        "ritmo suave",
+        "sin dirección espacial"
+      ],
+      "fortalezas": [
+        "Elegancia discreta y universal",
+        "Mínima carga cognitiva",
+        "Perfecta como alternativa de movimiento reducido",
+        "Funciona en cualquier contexto"
+      ],
+      "brilla_en": [
+        "sistemas de diseño",
+        "cambios de contenido en el lugar",
+        "galerías",
+        "apps de lectura",
+        "alternativa accesible"
+      ],
+      "como_potenciarlo": [
+        "Mantén 150–300 ms en producto y 600–1200 ms en momentos editoriales.",
+        "Añade un ligero scale (0.98 → 1) o blur para un acabado cinematográfico.",
+        "Es la alternativa ideal para usuarios con prefers-reduced-motion.",
+        "Anima sólo opacity para máxima fluidez."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "opacity superpuesta",
+          "View Transitions por defecto",
+          "AnimatePresence mode=\"sync\""
+        ],
+        "librerias": [
+          "CSS",
+          "View Transitions API",
+          "Motion",
+          "SwiftUI (.transition(.opacity))",
+          "Flutter (AnimatedSwitcher)"
+        ],
+        "snippet": ".fade-enter { opacity: 0; } .fade-enter-active { opacity: 1; transition: opacity 250ms ease; }\n.fade-exit-active { opacity: 0; transition: opacity 200ms ease; }"
+      },
+      "parametros": {
+        "duracion_producto_ms": "150–300",
+        "duracion_editorial_ms": "600–1200",
+        "easing": "ease o linear"
+      },
+      "combina_con": [
+        "tra-material-fade-through",
+        "tra-view-transitions",
+        "tra-disolucion-pixel"
+      ],
+      "referentes": [
+        "Cine clásico (dissolve)",
+        "Apple HIG",
+        "Material Design"
+      ],
+      "etiquetas": [
+        "crossfade",
+        "fundido",
+        "dissolve",
+        "disolucion",
+        "fade",
+        "opacidad",
+        "cross dissolve",
+        "transicion suave"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "tra-push-pila",
+      "nombre": "Push en pila (navegación iOS)",
+      "nombre_en": "Slide / push navigation stack",
+      "categoria": "transicion",
+      "subcategoria": "espacial",
+      "resumen": "La nueva pantalla entra deslizándose desde la derecha mientras la anterior se desplaza parcialmente y se oscurece. El modelo mental de una pila de hojas.",
+      "esencia_visual": [
+        "entrada lateral",
+        "pantalla anterior con parallax y sombra",
+        "gesto de retroceso desde el borde",
+        "jerarquía en profundidad"
+      ],
+      "fortalezas": [
+        "Modelo mental clarísimo de avance y retroceso",
+        "Sensación nativa en móvil",
+        "Soporta gesto interactivo de vuelta",
+        "Coherencia con plataformas iOS y Android"
+      ],
+      "brilla_en": [
+        "apps móviles",
+        "flujos jerárquicos",
+        "ajustes",
+        "PWAs",
+        "checkout en pasos"
+      ],
+      "como_potenciarlo": [
+        "Desplaza la pantalla saliente un 25–30% con oscurecimiento para profundidad.",
+        "Haz el gesto de retroceso interactivo y cancelable.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Anima transform, opacity y clip-path para sostener 60fps."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "translateX con parallax",
+          "gesto de borde",
+          "NavigationStack"
+        ],
+        "librerias": [
+          "SwiftUI (NavigationStack)",
+          "UIKit",
+          "Jetpack Compose Navigation",
+          "Flutter (CupertinoPageRoute)",
+          "Ionic",
+          "View Transitions API"
+        ],
+        "snippet": "::view-transition-old(root) { animation: 350ms cubic-bezier(0.2, 0.8, 0.2, 1) both slide-out; }\n::view-transition-new(root) { animation: 350ms cubic-bezier(0.2, 0.8, 0.2, 1) both slide-in; }\n@keyframes slide-out { to { transform: translateX(-30%); filter: brightness(0.8); } }\n@keyframes slide-in { from { transform: translateX(100%); } }"
+      },
+      "parametros": {
+        "duracion_ms": "300–400",
+        "easing": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "parallax_saliente": "-25% a -30%"
+      },
+      "combina_con": [
+        "tra-modal-sheet",
+        "tra-material-shared-axis",
+        "tra-view-transitions"
+      ],
+      "referentes": [
+        "Apple iOS (UINavigationController)",
+        "Ionic",
+        "Android Predictive Back"
+      ],
+      "etiquetas": [
+        "push",
+        "slide",
+        "navigation stack",
+        "pila",
+        "deslizar",
+        "ios navigation",
+        "back gesture",
+        "navegacion"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "tra-tarjeta-expande",
+      "nombre": "Tarjeta que se expande a página",
+      "nombre_en": "Card expand to page",
+      "categoria": "transicion",
+      "subcategoria": "continuidad",
+      "resumen": "Una tarjeta crece desde su posición hasta ocupar la pantalla completa y se convierte en la vista de detalle, como en las historias de la App Store.",
+      "esencia_visual": [
+        "tarjeta que crece a pantalla completa",
+        "esquinas que pasan de redondeadas a rectas",
+        "contenido que se despliega dentro",
+        "cierre que la devuelve a su lugar"
+      ],
+      "fortalezas": [
+        "Continuidad espacial impecable",
+        "Sensación de profundidad y exploración",
+        "Contenido rico sin perder contexto",
+        "Altamente satisfactorio al tacto"
+      ],
+      "brilla_en": [
+        "App Store y editoriales",
+        "e-commerce",
+        "portfolios",
+        "apps de viajes",
+        "feeds de contenido"
+      ],
+      "como_potenciarlo": [
+        "Interpola el border-radius junto al tamaño para una transformación natural.",
+        "Revela el contenido interno con un stagger tras la expansión.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Usa FLIP o layoutId para animar sólo transform con máxima fluidez."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "FLIP",
+          "layoutId",
+          "container transform"
+        ],
+        "librerias": [
+          "Motion (layoutId)",
+          "GSAP (Flip)",
+          "View Transitions API",
+          "SwiftUI",
+          "Jetpack Compose"
+        ],
+        "snippet": "<motion.article layoutId={`card-${id}`} style={{ borderRadius: open ? 0 : 24 }}\n  transition={{ type: 'spring', stiffness: 300, damping: 32 }}>\n  {open && <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} />}\n</motion.article>"
+      },
+      "parametros": {
+        "duracion_ms": "400–550",
+        "radio": "24px → 0",
+        "spring": "stiffness 300, damping 32"
+      },
+      "combina_con": [
+        "tra-morph-compartido",
+        "tra-material-container-transform",
+        "tra-animate-presence",
+        "tra-modal-sheet"
+      ],
+      "referentes": [
+        "Apple App Store (Today)",
+        "Material Design (container transform)",
+        "Framer"
+      ],
+      "etiquetas": [
+        "card expand",
+        "tarjeta expandible",
+        "expand to fullscreen",
+        "app store",
+        "container transform",
+        "detalle",
+        "card to page",
+        "morph"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "tra-tinta-liquida",
+      "nombre": "Transición de tinta o líquido",
+      "nombre_en": "Ink & liquid fill transition",
+      "categoria": "transicion",
+      "subcategoria": "organica",
+      "resumen": "La nueva escena se derrama sobre la pantalla como tinta, pintura o agua: bordes orgánicos que fluyen y lo inundan todo.",
+      "esencia_visual": [
+        "bordes líquidos que avanzan",
+        "manchas de tinta",
+        "ondulación orgánica",
+        "relleno total"
+      ],
+      "fortalezas": [
+        "Transición sensorial y artesanal",
+        "Diferenciación muy alta",
+        "Refuerza marcas orgánicas o artísticas",
+        "Narrativa de transformación"
+      ],
+      "brilla_en": [
+        "marcas de arte y cultura",
+        "cosmética",
+        "bebidas",
+        "portfolios de ilustradores",
+        "campañas creativas"
+      ],
+      "como_potenciarlo": [
+        "Usa máscaras de vídeo o sprite sheets de tinta real para textura auténtica.",
+        "En WebGL, avanza un umbral de ruido para bordes vivos.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Cubre la carga de la página siguiente con la propia transición."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "mask-image con sprite sheet",
+          "SVG morph de blob",
+          "shader de ruido con threshold"
+        ],
+        "librerias": [
+          "CSS (mask sprite)",
+          "GSAP (MorphSVG)",
+          "Three.js",
+          "barba.js"
+        ],
+        "snippet": ".ink { mask-image: url(ink-sprite.png); mask-size: 2300% 100%;\n  animation: ink 1s steps(22) forwards; }\n@keyframes ink { from { mask-position: 0 0; } to { mask-position: 100% 0; } }"
+      },
+      "parametros": {
+        "duracion_ms": "800–1400",
+        "fotogramas_sprite": "20–30",
+        "umbral_ruido": "0 → 1"
+      },
+      "combina_con": [
+        "tra-inundacion-color",
+        "tra-desplazamiento-webgl",
+        "tra-cortina-wipe"
+      ],
+      "referentes": [
+        "Codrops (Ink Transition)",
+        "Lusion",
+        "Studio Ghibli (acuarelas)"
+      ],
+      "etiquetas": [
+        "ink",
+        "tinta",
+        "liquid",
+        "liquido",
+        "paint",
+        "pintura",
+        "organic transition",
+        "fill",
+        "derrame"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "tra-disolucion-pixel",
+      "nombre": "Disolución pixelada",
+      "nombre_en": "Pixel dissolve",
+      "categoria": "transicion",
+      "subcategoria": "digital",
+      "resumen": "La escena se descompone en bloques o píxeles que desaparecen en orden aleatorio o en patrón, revelando la siguiente. Nostalgia digital y precisión de retícula.",
+      "esencia_visual": [
+        "bloques que aparecen o desaparecen",
+        "patrón aleatorio o en ola",
+        "pixelado progresivo",
+        "estética 8-bit"
+      ],
+      "fortalezas": [
+        "Guiño nostálgico a lo digital",
+        "Ritmo gráfico y modular",
+        "Encaja con marcas tech y gaming",
+        "Muy reconocible"
+      ],
+      "brilla_en": [
+        "gaming",
+        "marcas tech",
+        "retro computing",
+        "portfolios digitales",
+        "eventos"
+      ],
+      "como_potenciarlo": [
+        "Usa una rejilla de 10–20 columnas con stagger aleatorio.",
+        "En shader, cuantiza las UV y avanza un umbral por celda.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Con canvas o WebGL obtienes miles de celdas a 60fps."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "rejilla de celdas con stagger random",
+          "uv quantization en shader",
+          "steps()"
+        ],
+        "librerias": [
+          "GSAP",
+          "Three.js",
+          "PixiJS",
+          "CSS"
+        ],
+        "snippet": "gsap.to('.pixel', { opacity: 1, duration: 0.01,\n  stagger: { each: 0.004, from: 'random', grid: 'auto' },\n  onComplete: () => { swap(); gsap.to('.pixel', { opacity: 0, duration: 0.01, stagger: { each: 0.004, from: 'random' } }); } });"
+      },
+      "parametros": {
+        "celdas": "10×10 a 40×24",
+        "stagger_ms": "2–8 por celda",
+        "duracion_total_ms": "500–900"
+      },
+      "combina_con": [
+        "tra-corte-glitch",
+        "tra-persiana-rejilla",
+        "tra-fundido-cruzado"
+      ],
+      "referentes": [
+        "Videojuegos de 8 y 16 bits",
+        "PowerPoint (Dissolve) reinterpretado",
+        "Codrops"
+      ],
+      "etiquetas": [
+        "pixel",
+        "pixelado",
+        "dissolve",
+        "disolucion",
+        "8-bit",
+        "retro",
+        "bloques",
+        "grid transition",
+        "mosaico"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "tra-corte-glitch",
+      "nombre": "Corte glitch",
+      "nombre_en": "Glitch cut",
+      "categoria": "transicion",
+      "subcategoria": "digital",
+      "resumen": "Cambio de escena con un instante de interferencia: desplazamiento RGB, cortes horizontales, ruido de señal. Energía eléctrica y estética del error.",
+      "esencia_visual": [
+        "separación RGB",
+        "franjas desplazadas",
+        "ruido y scanlines",
+        "corte brusco y breve"
+      ],
+      "fortalezas": [
+        "Energía y tensión inmediatas",
+        "Estética digital contemporánea",
+        "Muy memorable en música y tech",
+        "Transición rápida con mucho carácter"
+      ],
+      "brilla_en": [
+        "música electrónica",
+        "gaming",
+        "ciberseguridad",
+        "moda urbana",
+        "eventos"
+      ],
+      "como_potenciarlo": [
+        "Mantén el glitch breve (150–400 ms) para máxima contundencia.",
+        "Usa clip-path con franjas aleatorias y translateX por capa.",
+        "Con prefers-reduced-motion, sustituye por un corte seco o fundido suave.",
+        "Controla el parpadeo por debajo de 3 destellos por segundo (WCAG 2.3.1)."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "clip-path en franjas",
+          "capas RGB desplazadas",
+          "shader de glitch"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP",
+          "Three.js (GlitchPass)",
+          "PixiJS filters"
+        ],
+        "snippet": ".glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; }\n.glitch::before { color: #0ff; animation: g1 .3s steps(2) 2; }\n.glitch::after { color: #f0f; animation: g2 .3s steps(2) 2; }\n@keyframes g1 { 50% { clip-path: inset(20% 0 60% 0); transform: translateX(-6px); } }\n@keyframes g2 { 50% { clip-path: inset(60% 0 10% 0); transform: translateX(6px); } }"
+      },
+      "parametros": {
+        "duracion_ms": "150–400",
+        "desplazamiento_px": "4–12",
+        "colores": "#00FFFF / #FF00FF"
+      },
+      "combina_con": [
+        "tra-disolucion-pixel",
+        "tra-corte-cinematico",
+        "tra-desplazamiento-webgl"
+      ],
+      "referentes": [
+        "Rosa Menkman (Glitch Studies)",
+        "Mr. Robot",
+        "Active Theory"
+      ],
+      "etiquetas": [
+        "glitch",
+        "error",
+        "rgb split",
+        "interferencia",
+        "corte",
+        "digital",
+        "cyberpunk",
+        "datamosh",
+        "scanlines"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "tra-desplazamiento-webgl",
+      "nombre": "Transición WebGL por desplazamiento",
+      "nombre_en": "WebGL displacement transition",
+      "categoria": "transicion",
+      "subcategoria": "webgl",
+      "resumen": "Dos imágenes se mezclan a través de un mapa de desplazamiento en un shader: la primera se deforma, se derrite o se rompe y la segunda emerge. Transiciones imposibles en CSS.",
+      "esencia_visual": [
+        "deformación guiada por textura",
+        "mezcla fluida entre imágenes",
+        "texturas de ruido, ondas o vidrio",
+        "resultado cinematográfico"
+      ],
+      "fortalezas": [
+        "Transiciones únicas e infinitamente variables",
+        "Calidad de postproducción en tiempo real",
+        "Diferenciación visual absoluta",
+        "Un mismo shader sirve a toda la galería"
+      ],
+      "brilla_en": [
+        "sliders de portfolio",
+        "moda y fotografía",
+        "sitios inmersivos",
+        "campañas",
+        "heros de producto"
+      ],
+      "como_potenciarlo": [
+        "Cambia el mapa de desplazamiento para cambiar la personalidad (ruido, ondas, cristal).",
+        "Anima un único uniform de progreso con GSAP.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Precarga texturas y reutiliza un solo canvas."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "mix() entre texturas",
+          "displacement map",
+          "uniform uProgress"
+        ],
+        "librerias": [
+          "Three.js",
+          "OGL",
+          "PixiJS",
+          "Curtains.js",
+          "GSAP"
+        ],
+        "snippet": "// fragment\nuniform sampler2D t1, t2, disp; uniform float p; varying vec2 vUv;\nvoid main() { float d = texture2D(disp, vUv).r;\n  vec4 a = texture2D(t1, vUv + vec2(d * p * 0.4, 0.));\n  vec4 b = texture2D(t2, vUv - vec2(d * (1. - p) * 0.4, 0.));\n  gl_FragColor = mix(a, b, p); }\n// gsap.to(material.uniforms.p, { value: 1, duration: 1.4, ease: 'expo.inOut' });"
+      },
+      "parametros": {
+        "duracion_ms": "1000–1600",
+        "intensidad": "0.2–0.6",
+        "easing": "cubic-bezier(0.87, 0, 0.13, 1)"
+      },
+      "combina_con": [
+        "tra-tinta-liquida",
+        "tra-corte-glitch",
+        "tra-loader-transicion",
+        "tra-disolucion-pixel"
+      ],
+      "referentes": [
+        "Codrops (Robin Delaporte, WebGL Distortion Hover)",
+        "Lusion",
+        "Active Theory",
+        "gl-transitions.com"
+      ],
+      "etiquetas": [
+        "webgl",
+        "displacement",
+        "desplazamiento",
+        "shader",
+        "transicion de imagen",
+        "slider",
+        "glsl",
+        "distortion",
+        "gl-transitions"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "retrofuturista",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "tra-pagina-papel",
+      "nombre": "Paso de página (papel)",
+      "nombre_en": "Page flip / paper",
+      "categoria": "transicion",
+      "subcategoria": "fisica",
+      "resumen": "La página se curva y pasa como en un libro o revista, con sombra y pliegue. Materialidad editorial en pantalla.",
+      "esencia_visual": [
+        "pliegue curvado",
+        "sombra dinámica bajo la hoja",
+        "doble página",
+        "papel con textura"
+      ],
+      "fortalezas": [
+        "Evoca la experiencia táctil del libro",
+        "Ideal para contenido secuencial",
+        "Encanto artesanal y editorial",
+        "Gesto intuitivo de arrastre"
+      ],
+      "brilla_en": [
+        "revistas digitales",
+        "catálogos",
+        "libros infantiles",
+        "portfolios editoriales",
+        "menús de restaurante"
+      ],
+      "como_potenciarlo": [
+        "Permite arrastrar la esquina para un control táctil completo.",
+        "Añade una sombra en gradiente que crece con el pliegue.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad. En reducido, cambia de página con un desplazamiento simple.",
+        "Usa perspective y rotateY con backface-visibility para un flip 3D ligero."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "rotateY con preserve-3d",
+          "curl en WebGL",
+          "canvas page curl"
+        ],
+        "librerias": [
+          "StPageFlip",
+          "Turn.js",
+          "CSS 3D",
+          "Three.js"
+        ],
+        "snippet": ".page { transform-style: preserve-3d; transform-origin: left center;\n  transition: transform 900ms cubic-bezier(0.645, 0.045, 0.355, 1); }\n.page.flipped { transform: perspective(1600px) rotateY(-180deg); }\n.page__front, .page__back { backface-visibility: hidden; }"
+      },
+      "parametros": {
+        "duracion_ms": "700–1000",
+        "perspective_px": "1200–2000",
+        "easing": "cubic-bezier(0.645, 0.045, 0.355, 1)"
+      },
+      "combina_con": [
+        "tra-cortina-wipe",
+        "tra-push-pila",
+        "tra-zoom-ui"
+      ],
+      "referentes": [
+        "Apple iBooks (page curl)",
+        "Issuu",
+        "FlipHTML5"
+      ],
+      "etiquetas": [
+        "page flip",
+        "paso de pagina",
+        "papel",
+        "paper",
+        "libro",
+        "book",
+        "revista",
+        "page curl",
+        "flipbook"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "tra-zoom-ui",
+      "nombre": "Zoom hacia el elemento (Zoom UI)",
+      "nombre_en": "Zoom into element (zoomable UI)",
+      "categoria": "transicion",
+      "subcategoria": "espacial",
+      "resumen": "La navegación ocurre acercándose: se hace zoom sobre un elemento y dentro aparece el siguiente nivel de detalle. El espacio es el mapa de la información.",
+      "esencia_visual": [
+        "acercamiento continuo",
+        "niveles anidados",
+        "contexto que se mantiene alrededor",
+        "escala como jerarquía"
+      ],
+      "fortalezas": [
+        "Modelo espacial intuitivo de jerarquía",
+        "Mantiene la orientación del usuario",
+        "Exploración profunda y fluida",
+        "Narrativa de descubrimiento"
+      ],
+      "brilla_en": [
+        "mapas y visualización de datos",
+        "lienzos colaborativos",
+        "portfolios",
+        "presentaciones (Prezi)",
+        "catálogos"
+      ],
+      "como_potenciarlo": [
+        "Haz zoom hacia el punto de interés con transform-origin calculado.",
+        "Cambia el nivel de detalle progresivamente (semantic zoom).",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad. En reducido, cambia de nivel con fundido.",
+        "Escala contenedores vectoriales o re-renderiza al final para nitidez."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "scale + translate al foco",
+          "semantic zoom",
+          "d3-zoom"
+        ],
+        "librerias": [
+          "d3-zoom",
+          "GSAP",
+          "Motion",
+          "Three.js"
+        ],
+        "snippet": "const r = el.getBoundingClientRect(), s = innerWidth / r.width;\ngsap.to('.world', { scale: s, x: -(r.left - (innerWidth - r.width) / 2) * s,\n  y: -(r.top - (innerHeight - r.height) / 2) * s, duration: 0.9, ease: 'expo.inOut', transformOrigin: '50% 50%' });"
+      },
+      "parametros": {
+        "duracion_ms": "700–1100",
+        "easing": "cubic-bezier(0.87, 0, 0.13, 1)"
+      },
+      "combina_con": [
+        "tra-morph-compartido",
+        "tra-iris",
+        "tra-escena-scroll",
+        "tra-tarjeta-expande"
+      ],
+      "referentes": [
+        "Jef Raskin (ZUI)",
+        "Ken Perlin (Pad)",
+        "Prezi",
+        "Figma",
+        "Google Maps"
+      ],
+      "etiquetas": [
+        "zoom",
+        "zoom ui",
+        "zui",
+        "zoomable",
+        "acercar",
+        "semantic zoom",
+        "mapa",
+        "escala",
+        "drill down"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "tra-corte-cinematico",
+      "nombre": "Corte cinematográfico (match cut)",
+      "nombre_en": "Cinematic match cut",
+      "categoria": "transicion",
+      "subcategoria": "cinematica",
+      "resumen": "Gramática del montaje aplicada a la interfaz: un match cut une dos escenas por una forma, color o movimiento compartido, de modo que el cambio parece inevitable.",
+      "esencia_visual": [
+        "forma que rima entre escenas",
+        "color o composición compartidos",
+        "corte seco con continuidad",
+        "ritmo de montaje"
+      ],
+      "fortalezas": [
+        "Transiciones con significado narrativo",
+        "Elegancia de lenguaje cinematográfico",
+        "Une ideas por asociación visual",
+        "Memorable y sorprendente"
+      ],
+      "brilla_en": [
+        "storytelling de marca",
+        "lanzamientos",
+        "portfolios de dirección",
+        "campañas",
+        "presentaciones"
+      ],
+      "como_potenciarlo": [
+        "Alinea la forma protagonista en el mismo lugar de pantalla en ambas escenas.",
+        "Combina un corte seco con un leve movimiento continuo para suavizar.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Planifica las escenas como storyboard antes de implementar."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "composición alineada entre vistas",
+          "corte con continuidad de movimiento",
+          "view-transition-name para la forma común"
+        ],
+        "librerias": [
+          "GSAP",
+          "View Transitions API",
+          "Three.js"
+        ],
+        "snippet": "// La forma común comparte nombre; el resto corta en seco\n.circle-sun, .circle-plate { view-transition-name: rhyme; }\n::view-transition-old(root), ::view-transition-new(root) { animation: none; }\n::view-transition-group(rhyme) { animation-duration: 600ms; }"
+      },
+      "parametros": {
+        "duracion_ms": "0–600",
+        "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+      },
+      "combina_con": [
+        "tra-corte-anticipado",
+        "tra-morph-compartido",
+        "tra-escena-scroll"
+      ],
+      "referentes": [
+        "Stanley Kubrick (2001: hueso a satélite)",
+        "Edgar Wright",
+        "Walter Murch"
+      ],
+      "etiquetas": [
+        "match cut",
+        "corte",
+        "montaje",
+        "editing",
+        "cinematico",
+        "raccord",
+        "continuidad",
+        "transicion narrativa"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "tra-corte-anticipado",
+      "nombre": "Corte anticipado (análogo J-cut / L-cut)",
+      "nombre_en": "Anticipatory cut (J-cut / L-cut analog)",
+      "categoria": "transicion",
+      "subcategoria": "cinematica",
+      "resumen": "Traducción del J-cut y L-cut del montaje: un elemento de la escena siguiente (sonido, titular, color) llega antes del corte, o uno de la anterior se queda después. La transición se siente fluida y orgánica.",
+      "esencia_visual": [
+        "elemento entrante que se adelanta",
+        "elemento saliente que permanece",
+        "solapamiento de capas",
+        "continuidad sonora o tipográfica"
+      ],
+      "fortalezas": [
+        "Suaviza los cambios de escena con naturalidad",
+        "Crea anticipación y expectativa",
+        "Une capítulos con hilo conductor",
+        "Lenguaje cinematográfico sofisticado"
+      ],
+      "brilla_en": [
+        "experiencias con audio",
+        "scrollytelling",
+        "documentales web",
+        "presentaciones de producto",
+        "portfolios de cine"
+      ],
+      "como_potenciarlo": [
+        "Adelanta el titular o el audio 200–400 ms antes del cambio visual.",
+        "Mantén un elemento ancla (logo, número) que cruce el corte.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Orquesta con timelines y posiciones negativas ('-=0.3')."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "timelines con solapamiento negativo",
+          "audio con Web Audio / Howler",
+          "elementos persistentes"
+        ],
+        "librerias": [
+          "GSAP",
+          "Howler.js",
+          "Web Audio API",
+          "barba.js"
+        ],
+        "snippet": "gsap.timeline()\n  .to('.next-title', { opacity: 1, y: 0, duration: 0.6 })          // J: lo siguiente llega antes\n  .to('.scene-a', { opacity: 0, duration: 0.5 }, '-=0.2')\n  .to('.scene-b', { opacity: 1, duration: 0.5 }, '<');"
+      },
+      "parametros": {
+        "adelanto_ms": "200–400",
+        "solapamiento": "20–40%"
+      },
+      "combina_con": [
+        "tra-corte-cinematico",
+        "tra-escena-scroll",
+        "tra-fundido-cruzado"
+      ],
+      "referentes": [
+        "Walter Murch (In the Blink of an Eye)",
+        "Apple keynotes",
+        "NYT interactivos"
+      ],
+      "etiquetas": [
+        "j-cut",
+        "l-cut",
+        "montaje",
+        "anticipacion",
+        "solapamiento",
+        "overlap",
+        "sound bridge",
+        "edicion",
+        "cinematico"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "tra-barba-swup",
+      "nombre": "Transiciones de página con barba.js, Swup o Highway",
+      "nombre_en": "Page transitions with barba.js, Swup or Highway",
+      "categoria": "transicion",
+      "subcategoria": "librerias",
+      "resumen": "Librerías que interceptan la navegación de un sitio multipágina, cargan la siguiente página por AJAX y permiten animar la salida y la entrada con total libertad.",
+      "esencia_visual": [
+        "salida y entrada coreografiadas",
+        "contenedor que se intercambia",
+        "persistencia de cabecera y audio",
+        "precarga al hover"
+      ],
+      "fortalezas": [
+        "Transiciones a medida en sitios multipágina",
+        "Mantiene estado (audio, WebGL) entre páginas",
+        "Precarga para navegación instantánea",
+        "Control creativo total"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "sitios de agencias",
+        "marcas con WebGL persistente",
+        "editoriales"
+      ],
+      "como_potenciarlo": [
+        "Usa hooks leave/enter que devuelvan promesas de GSAP.",
+        "Precarga con @barba/prefetch o el plugin de Swup.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Restablece scroll, foco y anuncia el cambio a lectores de pantalla."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "pjax",
+          "hooks leave/enter",
+          "prefetch",
+          "containers persistentes"
+        ],
+        "librerias": [
+          "barba.js",
+          "Swup",
+          "Highway",
+          "GSAP"
+        ],
+        "snippet": "barba.init({ transitions: [{ name: 'fade',\n  leave: ({ current }) => gsap.to(current.container, { opacity: 0, y: -40, duration: 0.5, ease: 'power3.in' }),\n  enter: ({ next }) => gsap.from(next.container, { opacity: 0, y: 40, duration: 0.7, ease: 'expo.out' }) }] });"
+      },
+      "parametros": {
+        "leave_ms": "400–600",
+        "enter_ms": "600–900"
+      },
+      "combina_con": [
+        "tra-cortina-wipe",
+        "tra-loader-transicion",
+        "tra-view-transitions-mpa",
+        "tra-inundacion-color"
+      ],
+      "referentes": [
+        "Luigi De Rosa (barba.js)",
+        "Locomotive",
+        "Dogstudio (Highway)"
+      ],
+      "etiquetas": [
+        "barba",
+        "barba.js",
+        "swup",
+        "highway",
+        "pjax",
+        "page transition",
+        "transicion de pagina",
+        "ajax navigation"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "tra-animate-presence",
+      "nombre": "AnimatePresence y layoutId (Motion)",
+      "nombre_en": "Framer Motion AnimatePresence & layoutId",
+      "categoria": "transicion",
+      "subcategoria": "librerias",
+      "resumen": "En React, AnimatePresence anima componentes que salen del árbol y layoutId conecta elementos entre vistas para morphs automáticos. Transiciones declarativas y robustas.",
+      "esencia_visual": [
+        "salidas animadas de componentes",
+        "morph automático entre layouts",
+        "indicadores que se deslizan entre pestañas",
+        "modos wait/popLayout"
+      ],
+      "fortalezas": [
+        "Transiciones complejas con código declarativo",
+        "Morph de layout automático",
+        "Interrumpible y basado en springs",
+        "Integración natural con React y routers"
+      ],
+      "brilla_en": [
+        "apps React y Next.js",
+        "tabs y navegación",
+        "modales",
+        "listas reordenables",
+        "galerías"
+      ],
+      "como_potenciarlo": [
+        "Usa mode=\"wait\" para transiciones de ruta secuenciales y popLayout para listas.",
+        "Agrupa con LayoutGroup para coordinar varios layoutId.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad. Usa MotionConfig reducedMotion=\"user\".",
+        "Motion anima transform automáticamente para máxima fluidez."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "AnimatePresence",
+          "layoutId",
+          "LayoutGroup",
+          "MotionConfig reducedMotion"
+        ],
+        "librerias": [
+          "Motion (Framer Motion)",
+          "React",
+          "Next.js"
+        ],
+        "snippet": "<MotionConfig reducedMotion=\"user\">\n  <AnimatePresence mode=\"wait\">\n    <motion.main key={pathname} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}\n      exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }} />\n  </AnimatePresence>\n  {tabs.map(t => t === active && <motion.span layoutId=\"underline\" className=\"indicator\" />)}\n</MotionConfig>"
+      },
+      "parametros": {
+        "duracion_ms": "250–400",
+        "easing": "[0.16, 1, 0.3, 1]",
+        "spring": "stiffness 400, damping 30"
+      },
+      "combina_con": [
+        "tra-morph-compartido",
+        "tra-tarjeta-expande",
+        "tra-modal-sheet",
+        "tra-fundido-cruzado"
+      ],
+      "referentes": [
+        "Framer",
+        "Matt Perry (Motion)",
+        "Vercel",
+        "Linear"
+      ],
+      "etiquetas": [
+        "framer motion",
+        "motion",
+        "animatepresence",
+        "layoutid",
+        "react",
+        "exit animation",
+        "layout animation",
+        "shared layout"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "tra-matched-geometry",
+      "nombre": "matchedGeometryEffect (SwiftUI)",
+      "nombre_en": "SwiftUI matchedGeometryEffect",
+      "categoria": "transicion",
+      "subcategoria": "nativa",
+      "resumen": "Modificador de SwiftUI que vincula dos vistas por un identificador en un namespace para que una se transforme en la otra al cambiar de estado. Morph nativo con springs de Apple.",
+      "esencia_visual": [
+        "vistas que comparten geometría",
+        "springs nativos",
+        "transición zoom de navegación (iOS 18)",
+        "fluidez de sistema"
+      ],
+      "fortalezas": [
+        "Morphs nativos con muy poco código",
+        "Springs del sistema con tacto Apple",
+        "Interrumpible y fluido",
+        "Coherente con las apps de Apple"
+      ],
+      "brilla_en": [
+        "apps iOS, iPadOS, macOS y visionOS",
+        "galerías",
+        "reproductores de música",
+        "tarjetas expandibles"
+      ],
+      "como_potenciarlo": [
+        "Declara @Namespace y usa el mismo id en ambas vistas.",
+        "En iOS 18+, usa .navigationTransition(.zoom(sourceID:in:)) para zoom de navegación.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad. Lee accessibilityReduceMotion para simplificar.",
+        "Usa .spring(response: 0.45, dampingFraction: 0.85) como base."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "@Namespace",
+          "matchedGeometryEffect",
+          "navigationTransition(.zoom)",
+          "matchedTransitionSource"
+        ],
+        "librerias": [
+          "SwiftUI"
+        ],
+        "snippet": "@Namespace var ns\nif expanded {\n  Image(item.img).matchedGeometryEffect(id: item.id, in: ns).frame(maxWidth: .infinity)\n} else {\n  Image(item.img).matchedGeometryEffect(id: item.id, in: ns).frame(width: 80, height: 80)\n}\n// .onTapGesture { withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) { expanded.toggle() } }"
+      },
+      "parametros": {
+        "response": "0.35–0.55",
+        "dampingFraction": "0.75–0.9"
+      },
+      "combina_con": [
+        "tra-morph-compartido",
+        "tra-flutter-hero",
+        "tra-tarjeta-expande",
+        "tra-modal-sheet"
+      ],
+      "referentes": [
+        "Apple WWDC",
+        "Apple Music (mini player)",
+        "Paul Hudson (Hacking with Swift)"
+      ],
+      "etiquetas": [
+        "swiftui",
+        "matchedgeometryeffect",
+        "namespace",
+        "ios",
+        "morph",
+        "zoom transition",
+        "apple",
+        "shared element"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "tra-flutter-hero",
+      "nombre": "Hero de Flutter",
+      "nombre_en": "Flutter Hero animation",
+      "categoria": "transicion",
+      "subcategoria": "nativa",
+      "resumen": "Widget Hero de Flutter que hace volar un elemento con el mismo tag entre dos rutas. Continuidad de elemento compartido multiplataforma de serie.",
+      "esencia_visual": [
+        "widget que vuela entre rutas",
+        "tag compartido",
+        "curva de trayectoria personalizable",
+        "multiplataforma"
+      ],
+      "fortalezas": [
+        "Elemento compartido con una línea de código",
+        "Funciona en iOS, Android, web y escritorio",
+        "Personalizable con flightShuttleBuilder",
+        "Integración directa con Navigator"
+      ],
+      "brilla_en": [
+        "apps Flutter",
+        "catálogos de producto",
+        "galerías",
+        "perfiles",
+        "apps de recetas"
+      ],
+      "como_potenciarlo": [
+        "Envuelve en Material para conservar estilos de texto durante el vuelo.",
+        "Usa createRectTween con MaterialRectArcTween para trayectorias en arco.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad. Consulta MediaQuery.disableAnimationsOf(context).",
+        "Combina con FadeTransition del resto de la ruta para una escena coherente."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Hero tag",
+          "flightShuttleBuilder",
+          "PageRouteBuilder",
+          "animations package"
+        ],
+        "librerias": [
+          "Flutter",
+          "animations (package)"
+        ],
+        "snippet": "Hero(tag: 'product-${p.id}',\n  createRectTween: (b, e) => MaterialRectArcTween(begin: b, end: e),\n  child: Material(type: MaterialType.transparency, child: Image.network(p.img)))"
+      },
+      "parametros": {
+        "duracion_ms": "300 (por defecto)",
+        "curva": "Curves.fastOutSlowIn"
+      },
+      "combina_con": [
+        "tra-morph-compartido",
+        "tra-matched-geometry",
+        "tra-material-container-transform"
+      ],
+      "referentes": [
+        "Flutter team (Google)",
+        "Material Design"
+      ],
+      "etiquetas": [
+        "flutter",
+        "hero",
+        "hero animation",
+        "shared element",
+        "dart",
+        "ruta",
+        "navigator",
+        "multiplataforma"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "tra-material-container-transform",
+      "nombre": "Container transform (Material)",
+      "nombre_en": "Material container transform",
+      "categoria": "transicion",
+      "subcategoria": "material",
+      "resumen": "Patrón de Material Motion donde un contenedor (tarjeta, botón FAB, fila) se transforma en la pantalla de destino, morfando bordes, tamaño y contenido con un fundido interno.",
+      "esencia_visual": [
+        "contenedor que crece y cambia de forma",
+        "contenido interno que se funde",
+        "conexión visual fuerte",
+        "esquinas que se interpolan"
+      ],
+      "fortalezas": [
+        "Relación origen-destino explícita",
+        "Sensación de continuidad física",
+        "Patrón estandarizado y reconocible",
+        "Disponible en todas las plataformas Material"
+      ],
+      "brilla_en": [
+        "apps Android",
+        "búsqueda que se expande",
+        "FAB a formulario",
+        "listas a detalle",
+        "tarjetas de contenido"
+      ],
+      "como_potenciarlo": [
+        "Usa fadeMode through o cross según el contraste entre contenidos.",
+        "Mantén 300 ms al entrar y 250 ms al salir.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "En Compose, usa SharedTransitionLayout con sharedBounds."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "container transform",
+          "fade mode in/out/cross/through",
+          "sharedBounds"
+        ],
+        "librerias": [
+          "Jetpack Compose",
+          "Material Components Android",
+          "Flutter (animations: OpenContainer)",
+          "Motion (web)"
+        ],
+        "snippet": "// Flutter\nOpenContainer(transitionDuration: const Duration(milliseconds: 300),\n  closedShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),\n  closedBuilder: (_, open) => ProductCard(onTap: open),\n  openBuilder: (_, __) => ProductDetail());"
+      },
+      "parametros": {
+        "entrada_ms": 300,
+        "salida_ms": 250,
+        "easing": "cubic-bezier(0.2, 0, 0, 1) (emphasized)"
+      },
+      "combina_con": [
+        "tra-tarjeta-expande",
+        "tra-morph-compartido",
+        "tra-material-shared-axis",
+        "tra-material-fade-through"
+      ],
+      "referentes": [
+        "Material Design (Material Motion)",
+        "Google"
+      ],
+      "etiquetas": [
+        "container transform",
+        "material",
+        "android",
+        "material motion",
+        "compose",
+        "opencontainer",
+        "fab",
+        "transformar contenedor"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "tra-material-shared-axis",
+      "nombre": "Eje compartido (Material)",
+      "nombre_en": "Material shared axis",
+      "categoria": "transicion",
+      "subcategoria": "material",
+      "resumen": "Patrón de Material Motion para elementos con relación espacial o de navegación: la escena entra y sale a lo largo de un eje (X, Y o Z) con fundido coordinado.",
+      "esencia_visual": [
+        "desplazamiento en un eje con fundido",
+        "X para pasos, Y para listas, Z para jerarquía",
+        "movimiento corto y preciso",
+        "dirección significativa"
+      ],
+      "fortalezas": [
+        "Comunica relación espacial y orden",
+        "Ideal para flujos en pasos",
+        "Consistente y predecible",
+        "Elegante sin protagonismo excesivo"
+      ],
+      "brilla_en": [
+        "onboarding",
+        "formularios en pasos",
+        "pestañas",
+        "navegación jerárquica",
+        "configuración"
+      ],
+      "como_potenciarlo": [
+        "Desplaza sólo 30 dp con fundido para un gesto contenido.",
+        "Invierte la dirección al retroceder para reforzar el modelo mental.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Anima transform, opacity y clip-path para sostener 60fps."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "translate + fade en eje",
+          "Z como scale 0.8 ↔ 1.1"
+        ],
+        "librerias": [
+          "Jetpack Compose",
+          "Material Components Android",
+          "Flutter (SharedAxisTransition)",
+          "CSS"
+        ],
+        "snippet": "@keyframes axis-out { to { opacity: 0; transform: translateX(-30px); } }\n@keyframes axis-in { from { opacity: 0; transform: translateX(30px); } }\n::view-transition-old(root) { animation: 90ms cubic-bezier(0.4,0,1,1) both axis-out; }\n::view-transition-new(root) { animation: 210ms cubic-bezier(0,0,0.2,1) 90ms both axis-in; }"
+      },
+      "parametros": {
+        "duracion_total_ms": 300,
+        "desplazamiento_dp": 30,
+        "escala_z": "0.8 → 1 / 1 → 1.1"
+      },
+      "combina_con": [
+        "tra-push-pila",
+        "tra-material-fade-through",
+        "tra-material-container-transform"
+      ],
+      "referentes": [
+        "Material Design (Material Motion)",
+        "Google"
+      ],
+      "etiquetas": [
+        "shared axis",
+        "eje compartido",
+        "material",
+        "x axis",
+        "z axis",
+        "android",
+        "pasos",
+        "stepper",
+        "material motion"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "tra-material-fade-through",
+      "nombre": "Fade through (Material)",
+      "nombre_en": "Material fade through",
+      "categoria": "transicion",
+      "subcategoria": "material",
+      "resumen": "Patrón de Material Motion para elementos sin relación directa: la escena saliente se desvanece por completo y la entrante aparece con fundido y una leve escala. Cambio limpio y calmado.",
+      "esencia_visual": [
+        "fundido secuencial (no superpuesto)",
+        "leve escala de entrada 0.92 → 1",
+        "sin dirección espacial",
+        "limpieza visual"
+      ],
+      "fortalezas": [
+        "Cambios de contexto limpios y serenos",
+        "Lectura nítida sin superposiciones",
+        "Perfecto para navegación inferior",
+        "Sencillo y universal"
+      ],
+      "brilla_en": [
+        "bottom navigation",
+        "cambios de sección",
+        "dashboards",
+        "apps de productividad"
+      ],
+      "como_potenciarlo": [
+        "Sal en 90 ms y entra en 210 ms con escala 0.92 → 1.",
+        "Úsalo cuando las pantallas no tengan relación jerárquica.",
+        "Con prefers-reduced-motion, elimina la escala y conserva el fundido.",
+        "Anima opacity y transform para máxima fluidez."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "fade out + fade/scale in secuencial"
+        ],
+        "librerias": [
+          "Jetpack Compose",
+          "Material Components Android",
+          "Flutter (FadeThroughTransition)",
+          "CSS"
+        ],
+        "snippet": "::view-transition-old(root) { animation: 90ms linear both fade-out; }\n::view-transition-new(root) { animation: 210ms cubic-bezier(0,0,0.2,1) 90ms both fade-scale-in; }\n@keyframes fade-out { to { opacity: 0; } }\n@keyframes fade-scale-in { from { opacity: 0; transform: scale(0.92); } }"
+      },
+      "parametros": {
+        "salida_ms": 90,
+        "entrada_ms": 210,
+        "escala_inicial": 0.92
+      },
+      "combina_con": [
+        "tra-fundido-cruzado",
+        "tra-material-shared-axis",
+        "tra-view-transitions"
+      ],
+      "referentes": [
+        "Material Design (Material Motion)",
+        "Google"
+      ],
+      "etiquetas": [
+        "fade through",
+        "material",
+        "fundido",
+        "bottom navigation",
+        "android",
+        "cambio de seccion",
+        "material motion",
+        "fade"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "tra-modal-sheet",
+      "nombre": "Transiciones de modal y hoja",
+      "nombre_en": "Modal & bottom sheet transitions",
+      "categoria": "transicion",
+      "subcategoria": "superposicion",
+      "resumen": "Modales que emergen con escala y fundido, hojas que suben desde abajo y se pueden arrastrar, fondos que retroceden. La capa temporal aparece sin romper el contexto.",
+      "esencia_visual": [
+        "hoja que sube desde abajo",
+        "fondo que retrocede y se oscurece",
+        "arrastre para cerrar",
+        "detents de altura"
+      ],
+      "fortalezas": [
+        "Mantiene el contexto visible detrás",
+        "Gesto natural de cierre",
+        "Jerarquía de capas clara",
+        "Patrón familiar en todas las plataformas"
+      ],
+      "brilla_en": [
+        "apps móviles",
+        "checkout",
+        "filtros",
+        "detalles rápidos",
+        "confirmaciones"
+      ],
+      "como_potenciarlo": [
+        "Escala el fondo a 0.94 con esquinas redondeadas para el efecto 'tarjeta' de iOS.",
+        "Usa springs para el arrastre y el cierre interrumpibles.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad. Gestiona el foco y cierra con Escape.",
+        "Usa <dialog> con @starting-style y transition-behavior: allow-discrete para modales nativos."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "<dialog> + @starting-style",
+          "drag con dragConstraints",
+          "presentationDetents"
+        ],
+        "librerias": [
+          "CSS",
+          "Motion",
+          "Vaul",
+          "SwiftUI (.sheet, presentationDetents)",
+          "Jetpack Compose (ModalBottomSheet)",
+          "Flutter (showModalBottomSheet)"
+        ],
+        "snippet": "dialog { opacity: 0; transform: translateY(24px) scale(0.98);\n  transition: opacity .3s, transform .3s cubic-bezier(.16,1,.3,1), display .3s allow-discrete, overlay .3s allow-discrete; }\ndialog[open] { opacity: 1; transform: none; }\n@starting-style { dialog[open] { opacity: 0; transform: translateY(24px) scale(0.98); } }"
+      },
+      "parametros": {
+        "duracion_ms": "250–400",
+        "escala_fondo": 0.94,
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "spring": "stiffness 400, damping 40"
+      },
+      "combina_con": [
+        "tra-push-pila",
+        "tra-tarjeta-expande",
+        "tra-animate-presence"
+      ],
+      "referentes": [
+        "Apple iOS (sheets)",
+        "Emil Kowalski (Vaul)",
+        "Material Design"
+      ],
+      "etiquetas": [
+        "modal",
+        "sheet",
+        "bottom sheet",
+        "hoja",
+        "dialog",
+        "popup",
+        "overlay",
+        "drawer",
+        "starting-style"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "tra-escena-scroll",
+      "nombre": "Cambio de escena por scroll",
+      "nombre_en": "Scroll-to-section scene change",
+      "categoria": "transicion",
+      "subcategoria": "scroll",
+      "resumen": "El scroll no desplaza la página: dispara cambios de escena completos, como pasar de plano en una película. Cada gesto de rueda es un corte de capítulo.",
+      "esencia_visual": [
+        "secciones a pantalla completa",
+        "cambio de escena por gesto",
+        "fondos y paletas que cambian",
+        "indicador de capítulos"
+      ],
+      "fortalezas": [
+        "Ritmo de presentación cinematográfico",
+        "Cada sección tiene protagonismo total",
+        "Control preciso de la narrativa",
+        "Ideal para pocas escenas de alto impacto"
+      ],
+      "brilla_en": [
+        "lanzamientos de producto",
+        "presentaciones",
+        "portfolios",
+        "campañas",
+        "experiencias de marca"
+      ],
+      "como_potenciarlo": [
+        "Usa GSAP Observer o scroll-snap para detectar la intención con precisión, una escena por gesto.",
+        "Muestra navegación por capítulos y soporte de teclado.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad. En reducido, permite scroll nativo con snap.",
+        "Anima fondos de color con transición de 600–900 ms para atmósferas cambiantes."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Observer (wheel/touch)",
+          "scroll-snap-type",
+          "timelines por escena"
+        ],
+        "librerias": [
+          "GSAP (Observer)",
+          "CSS scroll-snap",
+          "fullPage.js",
+          "Lenis"
+        ],
+        "snippet": "let i = 0, animating = false;\nObserver.create({ type: 'wheel,touch', wheelSpeed: -1, tolerance: 10, preventDefault: true,\n  onUp: () => go(i + 1), onDown: () => go(i - 1) });\nfunction go(n) { if (animating || n < 0 || n >= scenes.length) return; animating = true;\n  gsap.timeline({ onComplete: () => { i = n; animating = false; } })\n    .to(scenes[i], { yPercent: -100, duration: 1, ease: 'expo.inOut' })\n    .fromTo(scenes[n], { yPercent: 100 }, { yPercent: 0, duration: 1, ease: 'expo.inOut' }, 0); }"
+      },
+      "parametros": {
+        "duracion_ms": "900–1200",
+        "easing": "cubic-bezier(0.87, 0, 0.13, 1)",
+        "tolerancia_px": 10
+      },
+      "combina_con": [
+        "tra-corte-cinematico",
+        "tra-inundacion-color",
+        "tra-pantalla-dividida",
+        "tra-zoom-ui"
+      ],
+      "referentes": [
+        "Apple keynote-style pages",
+        "GreenSock (Observer demos)",
+        "Active Theory"
+      ],
+      "etiquetas": [
+        "scroll scene",
+        "cambio de escena",
+        "fullpage",
+        "section scroll",
+        "scroll snap",
+        "capitulos",
+        "slides",
+        "escenas"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "tra-loader-transicion",
+      "nombre": "Loader como transición",
+      "nombre_en": "Loader-as-transition",
+      "categoria": "transicion",
+      "subcategoria": "carga",
+      "resumen": "El loader no es una pantalla aparte: es la propia transición. Cubre la salida, muestra progreso con identidad y se abre revelando la nueva página.",
+      "esencia_visual": [
+        "telón con logo o contador",
+        "progreso integrado",
+        "apertura que revela contenido",
+        "continuidad de marca"
+      ],
+      "fortalezas": [
+        "Convierte la espera en parte del relato",
+        "Oculta la carga con elegancia",
+        "Refuerza la identidad en cada navegación",
+        "Una sola pieza resuelve carga y transición"
+      ],
+      "brilla_en": [
+        "sitios WebGL",
+        "portfolios",
+        "campañas",
+        "sitios con assets pesados"
+      ],
+      "como_potenciarlo": [
+        "Garantiza una duración mínima (~400 ms) y máxima coherente con la carga real.",
+        "Reutiliza el mismo elemento para la primera carga y las navegaciones.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad. En reducido, usa una barra sobria.",
+        "Inicia la precarga de la página siguiente al hover del enlace."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "promesa de carga + timeline",
+          "Promise.all con mínimo de tiempo"
+        ],
+        "librerias": [
+          "GSAP",
+          "barba.js",
+          "Swup",
+          "Lottie",
+          "Rive"
+        ],
+        "snippet": "const minTime = new Promise(r => setTimeout(r, 400));\nawait gsap.to('.veil', { yPercent: 0, duration: 0.6, ease: 'expo.in' });\nawait Promise.all([loadNext(), minTime]);\ngsap.to('.veil', { yPercent: -100, duration: 0.9, ease: 'expo.out' });"
+      },
+      "parametros": {
+        "minimo_ms": 400,
+        "cubrir_ms": "500–700",
+        "revelar_ms": "800–1000"
+      },
+      "combina_con": [
+        "tra-cortina-wipe",
+        "tra-barba-swup",
+        "tra-desplazamiento-webgl",
+        "tra-inundacion-color"
+      ],
+      "referentes": [
+        "Active Theory",
+        "Locomotive",
+        "Resn"
+      ],
+      "etiquetas": [
+        "loader",
+        "transicion de carga",
+        "preloader",
+        "page loader",
+        "telon",
+        "veil",
+        "loading transition",
+        "carga"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "tra-inundacion-color",
+      "nombre": "Inundación de color",
+      "nombre_en": "Color flood",
+      "categoria": "transicion",
+      "subcategoria": "grafica",
+      "resumen": "Un color de marca se expande desde el punto de interacción hasta llenar la pantalla y cede paso a la nueva escena. Contundente, gráfica y emocional.",
+      "esencia_visual": [
+        "círculo o forma de color que se expande",
+        "origen en el clic",
+        "color plano de marca",
+        "cambio de atmósfera"
+      ],
+      "fortalezas": [
+        "Identidad de marca a pantalla completa",
+        "Causalidad clara desde el gesto",
+        "Cambio emocional inmediato",
+        "Muy ligera"
+      ],
+      "brilla_en": [
+        "marcas con color protagonista",
+        "cambios de sección",
+        "campañas",
+        "apps lúdicas",
+        "portfolios"
+      ],
+      "como_potenciarlo": [
+        "Origina la expansión en el punto de clic para relación causa-efecto.",
+        "Escala un círculo con transform: scale en lugar de animar width/height.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Usa colores de contraste AA con el texto que aparece encima."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "scale de un círculo desde el clic",
+          "clip-path circle",
+          "View Transitions"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP",
+          "View Transitions API"
+        ],
+        "snippet": "const d = Math.hypot(innerWidth, innerHeight) * 2;\nObject.assign(flood.style, { left: `${e.clientX}px`, top: `${e.clientY}px`, width: `${d}px`, height: `${d}px` });\ngsap.fromTo(flood, { scale: 0, xPercent: -50, yPercent: -50 }, { scale: 1, duration: 0.7, ease: 'power3.inOut', onComplete: navigate });"
+      },
+      "parametros": {
+        "duracion_ms": "500–800",
+        "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+      },
+      "combina_con": [
+        "tra-iris",
+        "tra-cortina-wipe",
+        "tra-tinta-liquida",
+        "tra-escena-scroll"
+      ],
+      "referentes": [
+        "Material Design (ripple / reveal)",
+        "Pentagram",
+        "Locomotive"
+      ],
+      "etiquetas": [
+        "color flood",
+        "inundacion",
+        "color fill",
+        "reveal",
+        "circle expand",
+        "color de marca",
+        "ripple",
+        "takeover"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "tra-pantalla-dividida",
+      "nombre": "Revelado en pantalla dividida",
+      "nombre_en": "Split-screen reveal",
+      "categoria": "transicion",
+      "subcategoria": "grafica",
+      "resumen": "La pantalla se parte en dos o más mitades que se separan como puertas correderas, revelando la nueva escena en el hueco. Dramática y arquitectónica.",
+      "esencia_visual": [
+        "mitades que se separan",
+        "línea de corte nítida",
+        "direcciones opuestas",
+        "revelado central"
+      ],
+      "fortalezas": [
+        "Gran dramatismo con geometría simple",
+        "Sensación de apertura y bienvenida",
+        "Encaja con composiciones simétricas",
+        "Excelente como transición de capítulo"
+      ],
+      "brilla_en": [
+        "lanzamientos",
+        "moda y lujo",
+        "arquitectura",
+        "comparativas",
+        "portfolios"
+      ],
+      "como_potenciarlo": [
+        "Usa clip-path inset en dos capas para dividir una misma imagen.",
+        "Desfasa las mitades 40–60 ms para riqueza dinámica.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Anima transform, opacity y clip-path para sostener 60fps."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "dos capas con clip-path complementario",
+          "translateX/Y opuestos"
+        ],
+        "librerias": [
+          "GSAP",
+          "CSS",
+          "Motion"
+        ],
+        "snippet": "gsap.timeline()\n  .to('.half--left', { xPercent: -100, duration: 1, ease: 'expo.inOut' })\n  .to('.half--right', { xPercent: 100, duration: 1, ease: 'expo.inOut' }, 0.05)\n  .from('.next-scene', { scale: 1.15, duration: 1.4, ease: 'expo.out' }, 0.2);"
+      },
+      "parametros": {
+        "duracion_ms": "900–1300",
+        "desfase_ms": "40–60",
+        "easing": "cubic-bezier(0.87, 0, 0.13, 1)"
+      },
+      "combina_con": [
+        "tra-cortina-wipe",
+        "tra-persiana-rejilla",
+        "tra-escena-scroll"
+      ],
+      "referentes": [
+        "Saul Bass",
+        "Obys Agency",
+        "Wes Anderson (simetría)"
+      ],
+      "etiquetas": [
+        "split screen",
+        "pantalla dividida",
+        "puertas",
+        "doors",
+        "split reveal",
+        "mitades",
+        "apertura",
+        "simetria"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "tra-persiana-rejilla",
+      "nombre": "Persianas y rejilla de bloques",
+      "nombre_en": "Blinds & tile grid transition",
+      "categoria": "transicion",
+      "subcategoria": "grafica",
+      "resumen": "La escena se cubre o descubre con franjas o celdas que giran, escalan o se deslizan en cascada, como persianas o fichas de dominó. Ritmo modular y preciso.",
+      "esencia_visual": [
+        "franjas o celdas en cascada",
+        "stagger por posición",
+        "giro o escala de cada pieza",
+        "patrón geométrico"
+      ],
+      "fortalezas": [
+        "Ritmo gráfico rico y ordenado",
+        "Encaja con sistemas de retícula",
+        "Alta personalidad con elementos simples",
+        "Muy configurable (dirección, forma, orden)"
+      ],
+      "brilla_en": [
+        "agencias",
+        "marcas con retícula fuerte",
+        "portfolios",
+        "eventos y festivales"
+      ],
+      "como_potenciarlo": [
+        "Usa stagger desde un borde o desde el centro según la narrativa.",
+        "8–16 franjas ofrecen un equilibrio entre ritmo y nitidez.",
+        "Ofrece una versión prefers-reduced-motion: crossfade breve (150–200 ms) que conserve la continuidad.",
+        "Anima transform, opacity y clip-path para sostener 60fps. Escala cada franja con scaleY o scaleX."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "stagger grid",
+          "scaleY por franja",
+          "rotateX por celda"
+        ],
+        "librerias": [
+          "GSAP",
+          "CSS",
+          "Motion"
+        ],
+        "snippet": "gsap.to('.blind', { scaleY: 1, transformOrigin: 'top', duration: 0.5, ease: 'power3.inOut',\n  stagger: { each: 0.04, from: 'start' }, onComplete: swap });"
+      },
+      "parametros": {
+        "franjas": "8–16",
+        "stagger_ms": "30–60",
+        "duracion_pieza_ms": "400–600"
+      },
+      "combina_con": [
+        "tra-cortina-wipe",
+        "tra-disolucion-pixel",
+        "tra-pantalla-dividida"
+      ],
+      "referentes": [
+        "Josef Müller-Brockmann (retícula)",
+        "Studio Dumbar",
+        "Codrops"
+      ],
+      "etiquetas": [
+        "blinds",
+        "persianas",
+        "grid transition",
+        "tiles",
+        "celdas",
+        "stagger",
+        "franjas",
+        "domino",
+        "venetian"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "brutalista-digital"
+      ]
+    }
+  ]
+}

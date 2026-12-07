@@ -1,0 +1,11 @@
+{
+  "name": "consejo-de-diseno",
+  "owner": { "name": "Consejo de Diseño" },
+  "plugins": [
+    {
+      "name": "consejo-de-diseno",
+      "source": "./",
+      "description": "Consejo de agentes diseñadores con estilos artísticos distintos + base de conocimiento de diseño buscable."
+    }
+  ]
+}

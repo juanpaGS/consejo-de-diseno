@@ -1,0 +1,2899 @@
+{
+  "categoria": "color",
+  "titulo": "Color y paletas",
+  "descripcion": "Estrategias cromáticas y paletas con nombre, roles y códigos hex, con notas de contraste WCAG para llevar cada una a su mejor versión.",
+  "entradas": [
+    {
+      "id": "col-monocromo-acento-electrico",
+      "nombre": "Monocromo con un acento eléctrico",
+      "nombre_en": "Monochrome with electric accent",
+      "categoria": "color",
+      "subcategoria": "estrategia",
+      "resumen": "Una base de negros, blancos y grises casi neutros donde un único color saturado señala lo importante. Precisión, foco y personalidad con un solo gesto cromático.",
+      "esencia_visual": [
+        "95% escala de grises",
+        "un acento saturado único",
+        "acento sólo en acciones y datos clave",
+        "superficies planas sin degradados"
+      ],
+      "fortalezas": [
+        "La atención va exactamente donde quieres",
+        "Sistema simple de mantener y escalar",
+        "Identidad reconocible con un solo color",
+        "Se adapta con facilidad a modo claro y oscuro"
+      ],
+      "brilla_en": [
+        "productos SaaS",
+        "portfolios",
+        "herramientas de desarrollo",
+        "landing de producto",
+        "editoriales minimalistas"
+      ],
+      "como_potenciarlo": [
+        "Reserva el acento para acciones primarias, estado activo y un dato clave por vista",
+        "Genera la escala de grises con un leve tinte del acento (chroma 0.005–0.01 en OKLCH) para cohesión",
+        "Comprueba el acento en ambos modos y aclara un paso en oscuro",
+        "Usa el acento también en el anillo de foco para un sistema coherente"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#F4F4F2;\n  --superficie:#FFFFFF;\n  --texto:#111111;\n  --texto-secundario:#5C5C5C;\n  --borde:#D9D9D6;\n  --acento:#3B2BFF;\n}\n.btn-primario{background:var(--acento);color:#fff}\n:focus-visible{outline:2px solid var(--acento);outline-offset:3px}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#F4F4F2",
+          "superficie": "#FFFFFF",
+          "texto": "#111111",
+          "texto_secundario": "#5C5C5C",
+          "borde": "#D9D9D6",
+          "acento": "#3B2BFF"
+        },
+        "contraste_wcag": [
+          "texto #111111 sobre fondo #F4F4F2: 17.1:1 (AAA)",
+          "acento #3B2BFF sobre fondo: 6.4:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "variante_oscura": {
+          "fondo": "#0E0E0E",
+          "texto": "#EDEDED",
+          "acento": "#7A6CFF"
+        },
+        "proporcion": "60-30-10 → aquí 90-9-1"
+      },
+      "combina_con": [
+        "tip-grotesk-suiza",
+        "tip-mono-tecnica",
+        "lay-reticula-suiza-12",
+        "lay-museo-aire",
+        "col-alto-contraste-accesible"
+      ],
+      "referentes": [
+        "Klim Type Foundry web",
+        "Linear",
+        "Teenage Engineering",
+        "Vercel"
+      ],
+      "etiquetas": [
+        "monocromo",
+        "monochrome",
+        "acento",
+        "accent color",
+        "electric",
+        "eléctrico",
+        "minimal",
+        "escala de grises",
+        "single accent",
+        "foco"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "tipografo-suizo",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "col-tierra-calida",
+      "nombre": "Paleta tierra cálida",
+      "nombre_en": "Warm earth palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Ocres, arcillas, cafés y cremas inspirados en barro, madera y cuero. Transmite calidez, origen y artesanía.",
+      "esencia_visual": [
+        "fondos crema y arena",
+        "acentos terracota y ocre",
+        "textos café oscuro en lugar de negro",
+        "texturas naturales"
+      ],
+      "fortalezas": [
+        "Sensación acogedora y honesta",
+        "Comunica sostenibilidad y origen",
+        "Muy agradable para lecturas largas",
+        "Combina de forma natural con fotografía de producto artesanal"
+      ],
+      "brilla_en": [
+        "cafeterías y gastronomía",
+        "cosmética natural",
+        "artesanía y decoración",
+        "turismo rural",
+        "marcas sostenibles"
+      ],
+      "como_potenciarlo": [
+        "Usa café oscuro (#2B1D14) para el texto: mantiene el contraste y suaviza la composición",
+        "Añade una textura de grano sutil (2–4% de opacidad) para materialidad",
+        "Reserva el ocre para elementos grandes y la arcilla oscura para enlaces",
+        "Fotografía con luz cálida para que imagen y paleta conversen"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#F3E9DC;\n  --superficie:#FBF6EF;\n  --texto:#2B1D14;\n  --texto-secundario:#6B5443;\n  --acento:#B5542D;\n  --secundario:#C9A227;\n  --apoyo:#7A8450;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#F3E9DC",
+          "superficie": "#FBF6EF",
+          "texto": "#2B1D14",
+          "texto_secundario": "#6B5443",
+          "acento": "#B5542D",
+          "secundario": "#C9A227",
+          "apoyo": "#7A8450"
+        },
+        "contraste_wcag": [
+          "texto #2B1D14 sobre fondo #F3E9DC: 13.6:1 (AAA)",
+          "acento #B5542D sobre fondo: 4.1:1, perfecto para iconos, bordes de foco y titulares grandes"
+        ],
+        "temperatura": "cálida",
+        "inspiracion": "barro, cuero, maíz, olivo"
+      },
+      "combina_con": [
+        "tip-slab-retro",
+        "tip-serif-suave-retro",
+        "tip-script-acento",
+        "lay-card-stack",
+        "lay-columna-narrativa"
+      ],
+      "referentes": [
+        "Aesop",
+        "Kinfolk",
+        "Patagonia Provisions",
+        "cerámica de Mata Ortiz"
+      ],
+      "etiquetas": [
+        "earth tones",
+        "tierra",
+        "cálido",
+        "warm",
+        "terracota",
+        "ocre",
+        "natural",
+        "orgánico",
+        "artesanal",
+        "café"
+      ],
+      "agentes_afines": [
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "col-pastel-lavado",
+      "nombre": "Pastel lavado",
+      "nombre_en": "Washed pastel palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Tonos pastel desaturados, como pintados a la acuarela o desteñidos al sol, con un texto profundo que da estructura. Suavidad, calma y frescura.",
+      "esencia_visual": [
+        "lavandas, melocotones y mentas desaturadas",
+        "fondos casi blancos teñidos",
+        "bloques de color suaves",
+        "texto azul noche o ciruela"
+      ],
+      "fortalezas": [
+        "Ambiente sereno y amable",
+        "Muy versátil para ilustración",
+        "Aporta frescura sin estridencia",
+        "Tendencia atemporal en productos de bienestar"
+      ],
+      "brilla_en": [
+        "bienestar y salud mental",
+        "cosmética",
+        "productos para bebés",
+        "apps de productividad personal",
+        "papelería y regalos"
+      ],
+      "como_potenciarlo": [
+        "Usa un texto muy oscuro y teñido (ciruela, azul noche) para un contraste alto con alma",
+        "Define cada pastel también en una versión 'profunda' para texto y bordes",
+        "Diferencia estados con forma o icono además del color pastel",
+        "En modo oscuro, convierte los pasteles en acentos sobre fondos ciruela profundos"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#FBF8F4;\n  --texto:#2A2340;\n  --lavanda:#D9CFF2;\n  --melocoton:#F8D9C4;\n  --menta:#CDEBDF;\n  --cielo:#CFE3F5;\n  --acento:#6B4FD8;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FBF8F4",
+          "texto": "#2A2340",
+          "lavanda": "#D9CFF2",
+          "melocoton": "#F8D9C4",
+          "menta": "#CDEBDF",
+          "cielo": "#CFE3F5",
+          "acento": "#6B4FD8"
+        },
+        "contraste_wcag": [
+          "texto #2A2340 sobre fondo #FBF8F4: 14.0:1 (AAA)",
+          "acento #6B4FD8 sobre fondo: 5.3:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "variante_profunda": {
+          "lavanda": "#5B45B0",
+          "menta": "#2F7A5E",
+          "melocoton": "#A5532A"
+        }
+      },
+      "combina_con": [
+        "tip-redondeada-amigable",
+        "lay-bento-grid",
+        "lay-card-stack",
+        "col-infantil-ludica"
+      ],
+      "referentes": [
+        "Headspace",
+        "Notion ilustraciones",
+        "Wes Anderson (Grand Budapest Hotel)",
+        "Glossier"
+      ],
+      "etiquetas": [
+        "pastel",
+        "pasteles",
+        "soft colors",
+        "lavado",
+        "washed",
+        "desaturado",
+        "calma",
+        "suave",
+        "lavanda",
+        "menta"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "col-neon-sobre-negro",
+      "nombre": "Neón sobre negro",
+      "nombre_en": "Neon on black",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Colores fluorescentes y saturados brillando sobre negro profundo, como letreros nocturnos o interfaces de sci-fi. Energía, noche y tecnología.",
+      "esencia_visual": [
+        "negro profundo de fondo",
+        "verdes, magentas y cianes fluorescentes",
+        "brillos (glow) sutiles",
+        "líneas finas luminosas"
+      ],
+      "fortalezas": [
+        "Impacto visual máximo",
+        "Atmósfera nocturna inmersiva",
+        "Los acentos se leen con contraste muy alto",
+        "Encaja con música, gaming y tech"
+      ],
+      "brilla_en": [
+        "música electrónica y clubs",
+        "gaming y esports",
+        "web3 y cripto-arte",
+        "eventos nocturnos",
+        "productos de ciberseguridad"
+      ],
+      "como_potenciarlo": [
+        "Usa un negro ligeramente teñido (#0A0A0F) para que el neón vibre sin fatigar",
+        "Aplica glow con text-shadow suave (8–24px) sólo en elementos destacados",
+        "Reserva el texto largo en blanco roto y deja el neón para titulares y datos",
+        "Ofrece pausa del parpadeo con prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#0A0A0F;\n  --superficie:#15151F;\n  --texto:#EDEDF5;\n  --acento:#39FF14;\n  --magenta:#FF2BD6;\n  --cian:#00E5FF;\n}\n.neon{color:var(--acento);text-shadow:0 0 12px color-mix(in oklch,var(--acento) 70%,transparent)}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#0A0A0F",
+          "superficie": "#15151F",
+          "texto": "#EDEDF5",
+          "acento": "#39FF14",
+          "magenta": "#FF2BD6",
+          "cian": "#00E5FF"
+        },
+        "contraste_wcag": [
+          "texto #EDEDF5 sobre fondo #0A0A0F: 17.0:1 (AAA)",
+          "acento #39FF14 sobre fondo: 14.6:1 (AAA), apto para enlaces y botones de texto"
+        ],
+        "glow": "text-shadow: 0 0 12px color-mix(in oklch, var(--acento) 70%, transparent)"
+      },
+      "combina_con": [
+        "tip-kinetica",
+        "tip-outline",
+        "tip-pixel-bitmap",
+        "lay-full-bleed-cinematico",
+        "col-cyberpunk"
+      ],
+      "referentes": [
+        "Blade Runner (paleta)",
+        "Tokyo nocturno",
+        "Tron Legacy",
+        "carteles de neón de Las Vegas"
+      ],
+      "etiquetas": [
+        "neon",
+        "neón",
+        "fluorescente",
+        "glow",
+        "dark mode",
+        "nocturno",
+        "cyber",
+        "vibrante",
+        "negro"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "col-duotono",
+      "nombre": "Duotono",
+      "nombre_en": "Duotone",
+      "categoria": "color",
+      "subcategoria": "estrategia",
+      "resumen": "Dos colores contrastados aplicados a imágenes y superficies, mapeando sombras y luces de cada foto a la pareja de marca. Unifica todo el material visual con una firma cromática.",
+      "esencia_visual": [
+        "fotos mapeadas a dos colores",
+        "pareja oscuro + vibrante",
+        "consistencia entre imágenes diversas",
+        "estética de cartel serigrafiado"
+      ],
+      "fortalezas": [
+        "Unifica fotografías de fuentes distintas",
+        "Identidad muy reconocible",
+        "Aporta energía de cartel",
+        "Simplifica la paleta a lo esencial"
+      ],
+      "brilla_en": [
+        "festivales",
+        "campañas",
+        "marcas de música",
+        "editoriales",
+        "ONGs con fotos de archivo"
+      ],
+      "como_potenciarlo": [
+        "Elige un tono oscuro para sombras y uno claro y vibrante para luces para preservar el detalle",
+        "Aplica el duotono con SVG feColorMatrix o mix-blend-mode para mantener la imagen original",
+        "Coloca el texto sobre las zonas oscuras de la imagen para contraste alto",
+        "Varía la pareja por sección para crear subsistemas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG feColorMatrix",
+          "mix-blend-mode",
+          "filter: url(#duotono)"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#1B1B3A;\n  --texto:#FFFFFF;\n  --acento:#FF5E5B;\n  --luz:#FFD23F;\n}\n.duo{position:relative;background:var(--acento)}\n.duo img{mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1)}\n.duo::after{content:'';position:absolute;inset:0;background:var(--fondo);mix-blend-mode:lighten}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#1B1B3A",
+          "texto": "#FFFFFF",
+          "acento": "#FF5E5B",
+          "luz": "#FFD23F"
+        },
+        "contraste_wcag": [
+          "texto #FFFFFF sobre fondo #1B1B3A: 16.6:1 (AAA)",
+          "acento #FF5E5B sobre fondo: 5.5:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "metodo": "SVG feComponentTransfer / mix-blend-mode: multiply + screen",
+        "parejas_alternativas": [
+          [
+            "#0B3D2E",
+            "#C6F432"
+          ],
+          [
+            "#2D0A4E",
+            "#FF8FAB"
+          ],
+          [
+            "#002B5B",
+            "#7DF9FF"
+          ]
+        ]
+      },
+      "combina_con": [
+        "tip-tipo-como-imagen",
+        "tip-condensada-poster",
+        "lay-full-bleed-cinematico",
+        "lay-split-screen"
+      ],
+      "referentes": [
+        "Spotify (campañas 2015)",
+        "carteles de Saul Bass",
+        "serigrafía de Andy Warhol"
+      ],
+      "etiquetas": [
+        "duotone",
+        "duotono",
+        "dos colores",
+        "two color",
+        "spotify",
+        "mapeo de color",
+        "fotografía",
+        "serigrafía"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "col-primarios-bauhaus",
+      "nombre": "Primarios Bauhaus",
+      "nombre_en": "Bauhaus primaries",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Rojo, amarillo y azul puros con negro y blanco, como en Mondrian y la Bauhaus. Claridad constructiva, optimismo y fuerza gráfica.",
+      "esencia_visual": [
+        "rojo, amarillo y azul puros",
+        "bloques de color planos",
+        "líneas negras gruesas",
+        "formas geométricas básicas"
+      ],
+      "fortalezas": [
+        "Lenguaje universal y directo",
+        "Alta energía con orden",
+        "Ideal para sistemas modulares",
+        "Referencia cultural reconocible"
+      ],
+      "brilla_en": [
+        "museos y educación",
+        "juguetes y productos infantiles",
+        "estudios de diseño",
+        "eventos culturales",
+        "marcas de arquitectura"
+      ],
+      "como_potenciarlo": [
+        "Usa los primarios como superficies y el negro como texto principal",
+        "Coloca texto negro sobre amarillo y blanco sobre rojo y azul para contraste alto",
+        "Mantén mucho blanco para que los bloques respiren",
+        "Asocia cada primario a una sección o función para orientar"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#F5F1E6;\n  --texto:#111111;\n  --acento:#E63022;\n  --amarillo:#F7C21B;\n  --azul:#1E4FB5;\n  --blanco:#FFFFFF;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#F5F1E6",
+          "texto": "#111111",
+          "acento": "#E63022",
+          "amarillo": "#F7C21B",
+          "azul": "#1E4FB5",
+          "blanco": "#FFFFFF"
+        },
+        "contraste_wcag": [
+          "texto #111111 sobre fondo #F5F1E6: 16.7:1 (AAA)",
+          "acento #E63022 sobre fondo: 3.9:1, perfecto para iconos, bordes de foco y titulares grandes"
+        ],
+        "reglas": "negro sobre amarillo, blanco sobre rojo y azul"
+      },
+      "combina_con": [
+        "tip-geometrica-bauhaus",
+        "tip-grotesk-suiza",
+        "tip-condensada-poster",
+        "lay-reticula-modular",
+        "lay-bento-grid"
+      ],
+      "referentes": [
+        "Piet Mondrian",
+        "Bauhaus Dessau",
+        "Herbert Bayer",
+        "Josef Albers",
+        "Ellsworth Kelly"
+      ],
+      "etiquetas": [
+        "bauhaus",
+        "primarios",
+        "primary colors",
+        "mondrian",
+        "rojo amarillo azul",
+        "de stijl",
+        "geométrico",
+        "constructivista"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "col-lujo-negro-oro-marfil",
+      "nombre": "Lujo negro, oro y marfil",
+      "nombre_en": "Black, gold and ivory luxury",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Negros profundos, dorados apagados y marfiles cálidos que remiten a joyería, hoteles clásicos y empaques premium. Elegancia silenciosa.",
+      "esencia_visual": [
+        "negro profundo y marfil",
+        "dorado mate en detalles",
+        "filetes finos",
+        "mucho espacio negativo"
+      ],
+      "fortalezas": [
+        "Comunica exclusividad al instante",
+        "Atemporal y sobria",
+        "Realza fotografía de producto",
+        "Funciona en claro (marfil) y oscuro (negro)"
+      ],
+      "brilla_en": [
+        "joyería y relojería",
+        "hoteles y restaurantes de lujo",
+        "perfumería",
+        "vinos y destilados",
+        "inmobiliaria premium"
+      ],
+      "como_potenciarlo": [
+        "Usa el dorado para filetes, iconos y titulares grandes y el marfil para el texto sobre negro",
+        "Simula metal con un degradado sutil de 3 paradas en vez de un dorado plano",
+        "Mantén el oro por debajo del 5% de la superficie para que conserve su valor",
+        "Elige marfil cálido (#F4EFE6) en vez de blanco puro"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#0C0B0A;\n  --superficie:#1A1816;\n  --texto:#F4EFE6;\n  --acento:#C9A961;\n  --oro-profundo:#8C6D2C;\n  --marfil:#F4EFE6;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#0C0B0A",
+          "superficie": "#1A1816",
+          "texto": "#F4EFE6",
+          "acento": "#C9A961",
+          "oro_profundo": "#8C6D2C",
+          "marfil": "#F4EFE6"
+        },
+        "contraste_wcag": [
+          "texto #F4EFE6 sobre fondo #0C0B0A: 17.2:1 (AAA)",
+          "acento #C9A961 sobre fondo: 8.7:1 (AAA), apto para enlaces y botones de texto"
+        ],
+        "degradado_oro": "linear-gradient(135deg,#8C6D2C,#E8D29B 50%,#A88542)",
+        "proporcion_oro": "≤5%"
+      },
+      "combina_con": [
+        "tip-art-deco",
+        "tip-mayusculas-espaciadas",
+        "tip-serif-display-grotesk",
+        "lay-museo-aire",
+        "lay-full-bleed-cinematico"
+      ],
+      "referentes": [
+        "Cartier",
+        "Rolex",
+        "Aman Resorts",
+        "Chanel N°5 packaging"
+      ],
+      "etiquetas": [
+        "luxury",
+        "lujo",
+        "oro",
+        "gold",
+        "negro",
+        "black",
+        "marfil",
+        "ivory",
+        "premium",
+        "elegante"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "col-verdes-botanicos",
+      "nombre": "Verdes botánicos",
+      "nombre_en": "Botanical greens",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Gama de verdes de hoja, musgo, salvia y eucalipto sobre crema, con un floral como acento. Vitalidad, frescura y conexión con la naturaleza.",
+      "esencia_visual": [
+        "varios verdes de distinta temperatura",
+        "fondos crema o papel",
+        "acento floral (rosa o coral)",
+        "ilustración botánica"
+      ],
+      "fortalezas": [
+        "Transmite salud y sostenibilidad",
+        "Relaja la vista en sesiones largas",
+        "Muy versátil para fotografía de plantas y alimentos",
+        "Expresa crecimiento y renovación"
+      ],
+      "brilla_en": [
+        "viveros y jardinería",
+        "alimentación saludable",
+        "cosmética natural",
+        "ONGs ambientales",
+        "bienestar"
+      ],
+      "como_potenciarlo": [
+        "Usa el verde bosque más oscuro para texto y el salvia para superficies",
+        "Diferencia verdes por temperatura (amarillento vs azulado) para jerarquía",
+        "El acento coral aporta vida a CTAs y destaca junto al verde complementario",
+        "Revisa que los estados de éxito no se confundan con la marca usando icono y texto"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#F2F0E6;\n  --texto:#1F3B2C;\n  --acento:#2F6B45;\n  --salvia:#A7B89A;\n  --musgo:#6B7F3A;\n  --coral:#E8755A;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#F2F0E6",
+          "texto": "#1F3B2C",
+          "acento": "#2F6B45",
+          "salvia": "#A7B89A",
+          "musgo": "#6B7F3A",
+          "coral": "#E8755A"
+        },
+        "contraste_wcag": [
+          "texto #1F3B2C sobre fondo #F2F0E6: 10.7:1 (AAA)",
+          "acento #2F6B45 sobre fondo: 5.6:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "inspiracion": "invernadero, herbario, eucalipto"
+      },
+      "combina_con": [
+        "tip-serif-lectura",
+        "tip-humanista-sans",
+        "lay-masonry",
+        "lay-columna-narrativa"
+      ],
+      "referentes": [
+        "Kew Gardens",
+        "Ernst Haeckel (láminas)",
+        "Pierre-Joseph Redouté",
+        "Aesop jardines"
+      ],
+      "etiquetas": [
+        "green",
+        "verde",
+        "botánico",
+        "botanical",
+        "natural",
+        "plantas",
+        "sostenible",
+        "eco",
+        "salvia",
+        "musgo"
+      ],
+      "agentes_afines": [
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "col-arte-popular-mexicano",
+      "nombre": "Arte popular mexicano",
+      "nombre_en": "Mexican folk art palette",
+      "categoria": "color",
+      "subcategoria": "cultura",
+      "resumen": "Rosa mexicano, amarillo cempasúchil, turquesa, verde y añil inspirados en papel picado, alebrijes, textiles y la arquitectura de Luis Barragán. Alegría, celebración e identidad.",
+      "esencia_visual": [
+        "rosa mexicano intenso",
+        "amarillo cempasúchil",
+        "turquesa y añil",
+        "patrones de papel picado y bordado"
+      ],
+      "fortalezas": [
+        "Celebración y alegría contagiosas",
+        "Identidad cultural rica y reconocible",
+        "Muy memorable en campañas",
+        "Paleta con historia y significado"
+      ],
+      "brilla_en": [
+        "gastronomía mexicana",
+        "festivales y Día de Muertos",
+        "turismo cultural",
+        "artesanía",
+        "marcas latinoamericanas"
+      ],
+      "como_potenciarlo": [
+        "Usa un fondo neutro cálido y deja que los colores intensos vivan en bloques y patrones",
+        "Pon texto en añil profundo para contraste y coherencia cultural",
+        "Inspírate en artesanos reales y da crédito a su origen",
+        "Combina 3 colores por vista para mantener la fiesta ordenada"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#FFF6E9;\n  --texto:#1D1E4E;\n  --acento:#E4007C;\n  --cempasuchil:#FFA400;\n  --turquesa:#00A6A6;\n  --verde:#2E8B3D;\n  --anil:#2B3A8C;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FFF6E9",
+          "texto": "#1D1E4E",
+          "acento": "#E4007C",
+          "cempasuchil": "#FFA400",
+          "turquesa": "#00A6A6",
+          "verde": "#2E8B3D",
+          "anil": "#2B3A8C"
+        },
+        "contraste_wcag": [
+          "texto #1D1E4E sobre fondo #FFF6E9: 14.5:1 (AAA)",
+          "acento #E4007C sobre fondo: 4.3:1, perfecto para iconos, bordes de foco y titulares grandes"
+        ],
+        "inspiracion": "papel picado, alebrijes, Casa Barragán, textiles de Tenancingo"
+      },
+      "combina_con": [
+        "tip-latinoamericana",
+        "tip-texto-circular",
+        "tip-mixta-collage",
+        "lay-bento-grid",
+        "lay-masonry"
+      ],
+      "referentes": [
+        "Luis Barragán",
+        "Frida Kahlo (Casa Azul)",
+        "Alebrijes de Pedro Linares",
+        "Chucho Reyes"
+      ],
+      "etiquetas": [
+        "mexicano",
+        "mexican",
+        "folk art",
+        "arte popular",
+        "rosa mexicano",
+        "barragán",
+        "colorido",
+        "fiesta",
+        "papel picado",
+        "latino"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "col-tropical",
+      "nombre": "Paleta tropical",
+      "nombre_en": "Tropical palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Verdes selva, rosas flamenco, naranjas mango y azules de laguna sobre arena clara. Calor, vacaciones y exuberancia vegetal.",
+      "esencia_visual": [
+        "verde selva profundo",
+        "rosa flamenco y coral",
+        "naranja mango",
+        "turquesa de laguna"
+      ],
+      "fortalezas": [
+        "Sensación de verano permanente",
+        "Energía positiva y vibrante",
+        "Muy fotogénica para hospitalidad",
+        "Aporta frescura a marcas de bebidas y moda"
+      ],
+      "brilla_en": [
+        "hoteles y turismo de playa",
+        "bebidas y heladerías",
+        "moda de baño",
+        "festivales de verano",
+        "restaurantes caribeños"
+      ],
+      "como_potenciarlo": [
+        "Ancla la paleta con el verde selva como color de texto y fondos oscuros",
+        "Usa patrones de hojas en baja opacidad para atmósfera",
+        "Combina máximo dos tonos cálidos por sección",
+        "En fotografía, refuerza con luz dorada de atardecer"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#FFF4E0;\n  --texto:#0F3D2E;\n  --acento:#FF5A7E;\n  --mango:#FF9F1C;\n  --laguna:#2EC4B6;\n  --selva:#1B5E3F;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FFF4E0",
+          "texto": "#0F3D2E",
+          "acento": "#FF5A7E",
+          "mango": "#FF9F1C",
+          "laguna": "#2EC4B6",
+          "selva": "#1B5E3F"
+        },
+        "contraste_wcag": [
+          "texto #0F3D2E sobre fondo #FFF4E0: 11.2:1 (AAA)",
+          "acento #FF5A7E brilla como superficie de color (botones, bandas, fondos de tarjeta) con texto #111111 encima a 6.3:1"
+        ],
+        "inspiracion": "Miami Art Déco, Tulum, Burle Marx"
+      },
+      "combina_con": [
+        "tip-serif-suave-retro",
+        "tip-script-acento",
+        "lay-full-bleed-cinematico",
+        "lay-scroll-horizontal"
+      ],
+      "referentes": [
+        "Roberto Burle Marx",
+        "Slim Aarons",
+        "Miami Beach Art Déco",
+        "Aperol campañas"
+      ],
+      "etiquetas": [
+        "tropical",
+        "verano",
+        "summer",
+        "selva",
+        "jungle",
+        "flamenco",
+        "mango",
+        "playa",
+        "beach",
+        "vibrante"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "col-papel-y-tinta",
+      "nombre": "Papel y tinta",
+      "nombre_en": "Paper and ink",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Fondos de papel cálido y texto de tinta casi negra, con un rojo de corrección o un azul de pluma como único acento. La serenidad del libro impreso en pantalla.",
+      "esencia_visual": [
+        "fondo crema o hueso",
+        "tinta azul-negra o sepia",
+        "acento rojo editorial",
+        "filetes finos y notas al margen"
+      ],
+      "fortalezas": [
+        "Lectura descansada y agradable",
+        "Atmósfera intelectual y editorial",
+        "Elegante sin esfuerzo",
+        "Excelente contraste para textos largos"
+      ],
+      "brilla_en": [
+        "blogs y ensayos",
+        "editoriales y librerías",
+        "newsletters",
+        "portfolios de escritores",
+        "documentación narrativa"
+      ],
+      "como_potenciarlo": [
+        "Usa un negro con tinte azul o café en lugar de #000 para un aspecto de tinta",
+        "Añade un grano de papel muy sutil o nada: el color ya cuenta la historia",
+        "Reserva el rojo para enlaces, notas y la capitular",
+        "Versión oscura: papel carbón (#1C1B19) con tinta hueso"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#F5F0E6;\n  --texto:#1A1A1F;\n  --texto-secundario:#5A5650;\n  --acento:#B3261E;\n  --pluma:#1F3A93;\n  --filete:#D8D0C0;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#F5F0E6",
+          "texto": "#1A1A1F",
+          "texto_secundario": "#5A5650",
+          "acento": "#B3261E",
+          "pluma": "#1F3A93",
+          "filete": "#D8D0C0"
+        },
+        "contraste_wcag": [
+          "texto #1A1A1F sobre fondo #F5F0E6: 15.3:1 (AAA)",
+          "acento #B3261E sobre fondo: 5.8:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "variante_oscura": {
+          "fondo": "#1C1B19",
+          "texto": "#EAE3D6",
+          "acento": "#E5735C"
+        }
+      },
+      "combina_con": [
+        "tip-serif-lectura",
+        "tip-capitular",
+        "tip-italica-editorial",
+        "tip-serif-display-grotesk",
+        "lay-columna-narrativa",
+        "lay-editorial-revista"
+      ],
+      "referentes": [
+        "Penguin Books",
+        "The Paris Review",
+        "Robin Rendle",
+        "Gwern.net"
+      ],
+      "etiquetas": [
+        "paper",
+        "papel",
+        "tinta",
+        "ink",
+        "editorial",
+        "libro",
+        "crema",
+        "lectura",
+        "sepia",
+        "book"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "col-sunset-gradiente",
+      "nombre": "Degradado atardecer",
+      "nombre_en": "Sunset gradient",
+      "categoria": "color",
+      "subcategoria": "estrategia",
+      "resumen": "Degradados de naranja, rosa, violeta y azul nocturno que recrean el cielo al anochecer. Emoción, optimismo y un brillo contemporáneo.",
+      "esencia_visual": [
+        "transición naranja → rosa → violeta",
+        "mesh gradients suaves",
+        "grano fino que suaviza las transiciones",
+        "texto blanco o azul noche"
+      ],
+      "fortalezas": [
+        "Evoca emoción y calidez inmediata",
+        "Fondo vivo sin necesidad de imágenes",
+        "Muy contemporáneo en productos digitales",
+        "Flexible para hero, tarjetas y fondos"
+      ],
+      "brilla_en": [
+        "apps de música y bienestar",
+        "turismo",
+        "productos de IA",
+        "eventos",
+        "redes sociales"
+      ],
+      "como_potenciarlo": [
+        "Interpola en OKLCH (in oklch) para transiciones luminosas y saturadas de principio a fin",
+        "Añade ruido de 2–3% para eliminar bandas de color",
+        "Coloca el texto sobre la zona más oscura del degradado o en una tarjeta translúcida",
+        "Anima el degradado muy lentamente (15–30s) si quieres vida sutil"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "linear-gradient in oklch",
+          "SVG feTurbulence para grano",
+          "@property para animar"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#1E1B4B;\n  --texto:#FFFFFF;\n  --acento:#FF7A59;\n  --rosa:#FF4D8D;\n  --violeta:#7B3FE4;\n  --dorado:#FFC857;\n}\n.hero{background:linear-gradient(160deg in oklch,var(--dorado),var(--acento) 30%,var(--rosa) 55%,var(--violeta) 80%,var(--fondo))}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#1E1B4B",
+          "texto": "#FFFFFF",
+          "acento": "#FF7A59",
+          "rosa": "#FF4D8D",
+          "violeta": "#7B3FE4",
+          "dorado": "#FFC857"
+        },
+        "contraste_wcag": [
+          "texto #FFFFFF sobre fondo #1E1B4B: 16.0:1 (AAA)",
+          "acento #FF7A59 sobre fondo: 6.2:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "degradado": "linear-gradient(160deg in oklch,#FFC857,#FF7A59 30%,#FF4D8D 55%,#7B3FE4 80%,#1E1B4B)"
+      },
+      "combina_con": [
+        "tip-texto-gradiente",
+        "lay-full-bleed-cinematico",
+        "lay-split-screen"
+      ],
+      "referentes": [
+        "Instagram logo 2016",
+        "James Turrell",
+        "Stripe gradientes",
+        "Olafur Eliasson (The Weather Project)"
+      ],
+      "etiquetas": [
+        "sunset",
+        "atardecer",
+        "gradient",
+        "degradado",
+        "mesh gradient",
+        "aurora",
+        "naranja",
+        "rosa",
+        "violeta"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "director-cinematico",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "col-clinica-confianza",
+      "nombre": "Clínica de confianza",
+      "nombre_en": "Clinical trust palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Azules serenos, verdes agua y blancos limpios con un toque cálido para humanizar. Claridad, higiene y confianza sin frialdad.",
+      "esencia_visual": [
+        "azul medio sereno",
+        "verde agua de apoyo",
+        "blancos y grises azulados",
+        "acento cálido coral o durazno"
+      ],
+      "fortalezas": [
+        "Transmite seguridad y profesionalidad",
+        "Calma en momentos de estrés",
+        "Excelente legibilidad para información crítica",
+        "Combina con ilustración humana y cálida"
+      ],
+      "brilla_en": [
+        "salud y telemedicina",
+        "seguros",
+        "farmacias",
+        "laboratorios",
+        "apps de bienestar"
+      ],
+      "como_potenciarlo": [
+        "Añade un acento cálido (durazno) para humanizar y sumar calidez cercana",
+        "Usa colores semánticos claros e independientes del azul de marca",
+        "Diseña para lectura fácil: texto 16–18px y contraste AAA en información médica",
+        "Acompaña el color con iconos y textos en alertas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#F5F9FC;\n  --superficie:#FFFFFF;\n  --texto:#0F2A43;\n  --acento:#1F6FB2;\n  --agua:#3FB8AF;\n  --durazno:#F4A582;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#F5F9FC",
+          "superficie": "#FFFFFF",
+          "texto": "#0F2A43",
+          "acento": "#1F6FB2",
+          "agua": "#3FB8AF",
+          "durazno": "#F4A582"
+        },
+        "contraste_wcag": [
+          "texto #0F2A43 sobre fondo #F5F9FC: 13.8:1 (AAA)",
+          "acento #1F6FB2 sobre fondo: 5.0:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "semanticos": {
+          "exito": "#1E7B4D",
+          "aviso": "#A15C00",
+          "error": "#B42318"
+        }
+      },
+      "combina_con": [
+        "tip-humanista-sans",
+        "tip-sistema-nativa",
+        "lay-columna-narrativa",
+        "lay-thumb-zone-movil"
+      ],
+      "referentes": [
+        "One Medical",
+        "Oscar Health",
+        "NHS Design System",
+        "Mayo Clinic"
+      ],
+      "etiquetas": [
+        "healthcare",
+        "salud",
+        "clínica",
+        "confianza",
+        "trust",
+        "azul",
+        "médico",
+        "medical",
+        "limpio",
+        "calma"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "col-oscura-cinematica",
+      "nombre": "Oscura cinematográfica",
+      "nombre_en": "Cinematic dark palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Negros azulados, grises carbón y un acento cálido de luz de tungsteno, como un plano de cine teal & orange. Profundidad, misterio y drama.",
+      "esencia_visual": [
+        "negros con tinte azul",
+        "acentos ámbar y tungsteno",
+        "grano de película",
+        "luz dirigida y viñetas"
+      ],
+      "fortalezas": [
+        "Inmersión total en el contenido",
+        "Hace brillar fotografía y vídeo",
+        "Sensación premium y narrativa",
+        "Reduce la fatiga en sesiones nocturnas"
+      ],
+      "brilla_en": [
+        "productoras y estudios de cine",
+        "streaming",
+        "videojuegos narrativos",
+        "fotógrafos",
+        "lanzamientos de producto"
+      ],
+      "como_potenciarlo": [
+        "Usa varias capas de negro (#0B0E13, #12161D, #1A2029) para crear profundidad",
+        "El texto en hueso cálido es más cómodo que el blanco puro",
+        "Reserva el ámbar para la luz narrativa: CTAs y momentos clave",
+        "Añade un grano animado muy sutil y desactívalo con prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#0B0E13;\n  --superficie:#151A22;\n  --texto:#E8E4DC;\n  --texto-secundario:#9AA3AF;\n  --acento:#F0A04B;\n  --teal:#2C6E74;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#0B0E13",
+          "superficie": "#151A22",
+          "texto": "#E8E4DC",
+          "texto_secundario": "#9AA3AF",
+          "acento": "#F0A04B",
+          "teal": "#2C6E74"
+        },
+        "contraste_wcag": [
+          "texto #E8E4DC sobre fondo #0B0E13: 15.2:1 (AAA)",
+          "acento #F0A04B sobre fondo: 9.1:1 (AAA), apto para enlaces y botones de texto"
+        ],
+        "look": "teal & orange",
+        "capas": [
+          "#0B0E13",
+          "#12161D",
+          "#1A2029"
+        ]
+      },
+      "combina_con": [
+        "tip-blackletter-moderno",
+        "tip-art-deco",
+        "tip-wide-extendida",
+        "lay-full-bleed-cinematico",
+        "lay-scrollytelling-sticky"
+      ],
+      "referentes": [
+        "Roger Deakins",
+        "Denis Villeneuve (Blade Runner 2049)",
+        "A24",
+        "Apple TV+"
+      ],
+      "etiquetas": [
+        "dark mode",
+        "oscuro",
+        "cinematic",
+        "cinematográfico",
+        "teal and orange",
+        "noir",
+        "cine",
+        "dramático",
+        "film"
+      ],
+      "agentes_afines": [
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "col-alto-contraste-accesible",
+      "nombre": "Alto contraste accesible",
+      "nombre_en": "High-contrast accessible palette",
+      "categoria": "color",
+      "subcategoria": "sistema",
+      "resumen": "Paleta diseñada desde el contraste: pares texto/fondo AAA, estados distinguibles sin color y foco siempre visible. Belleza al servicio de todas las personas.",
+      "esencia_visual": [
+        "negro y blanco con tintes mínimos",
+        "colores de estado intensos y oscuros",
+        "anillos de foco gruesos",
+        "bordes visibles en controles"
+      ],
+      "fortalezas": [
+        "Legible para la mayor cantidad de personas",
+        "Funciona a pleno sol y en pantallas pobres",
+        "Aporta claridad gráfica contundente",
+        "Facilita el cumplimiento normativo con estilo"
+      ],
+      "brilla_en": [
+        "gobierno y servicios públicos",
+        "banca",
+        "educación",
+        "salud",
+        "productos para mayores"
+      ],
+      "como_potenciarlo": [
+        "Apunta a 7:1 en texto de cuerpo y ≥3:1 en bordes de controles e iconos",
+        "Combina color con iconos, subrayados y texto en cada estado",
+        "Respeta forced-colors y prefers-contrast: more",
+        "Prueba con simuladores de daltonismo (protanopia, deuteranopia, tritanopia)"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "prefers-contrast",
+          "forced-colors",
+          "outline + box-shadow para foco"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#FFFFFF;\n  --texto:#0B0B0B;\n  --texto-secundario:#3D3D3D;\n  --acento:#0040C1;\n  --exito:#0B6B2E;\n  --error:#B00020;\n  --foco:#FFBF00;\n}\n:focus-visible{outline:3px solid var(--texto);box-shadow:0 0 0 6px var(--foco)}\n@media (forced-colors:active){.btn{border:2px solid ButtonText}}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FFFFFF",
+          "texto": "#0B0B0B",
+          "texto_secundario": "#3D3D3D",
+          "acento": "#0040C1",
+          "exito": "#0B6B2E",
+          "error": "#B00020",
+          "foco": "#FFBF00"
+        },
+        "contraste_wcag": [
+          "texto #0B0B0B sobre fondo #FFFFFF: 19.7:1 (AAA)",
+          "acento #0040C1 sobre fondo: 8.4:1 (AAA), apto para enlaces y botones de texto"
+        ],
+        "objetivos": "texto 7:1, UI 3:1",
+        "foco": "outline 3px #0B0B0B + halo #FFBF00"
+      },
+      "combina_con": [
+        "tip-humanista-sans",
+        "tip-brutalista-sistema",
+        "lay-columna-narrativa",
+        "lay-thumb-zone-movil"
+      ],
+      "referentes": [
+        "GOV.UK Design System",
+        "Atkinson Hyperlegible",
+        "W3C WAI",
+        "Apple Accessibility"
+      ],
+      "etiquetas": [
+        "accesible",
+        "accessibility",
+        "a11y",
+        "alto contraste",
+        "high contrast",
+        "wcag",
+        "aaa",
+        "inclusivo",
+        "daltonismo"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "col-temporada",
+      "nombre": "Color por temporada",
+      "nombre_en": "Seasonal color system",
+      "categoria": "color",
+      "subcategoria": "sistema",
+      "resumen": "Un sistema que rota el acento y las superficies según la estación o campaña, manteniendo la base de marca intacta. El sitio se siente vivo y en sintonía con el calendario.",
+      "esencia_visual": [
+        "base neutra fija",
+        "acento que cambia cada estación",
+        "ilustraciones y fotos acordes",
+        "transiciones suaves de tema"
+      ],
+      "fortalezas": [
+        "Mantiene la marca fresca todo el año",
+        "Refuerza campañas sin rediseñar",
+        "Crea expectación por el siguiente cambio",
+        "Sistema técnico simple con tokens"
+      ],
+      "brilla_en": [
+        "moda y retail",
+        "gastronomía de temporada",
+        "revistas",
+        "turismo",
+        "marcas de té y café"
+      ],
+      "como_potenciarlo": [
+        "Define los temas como conjuntos de tokens intercambiables con data-temporada",
+        "Valida el contraste de cada acento estacional sobre la base fija",
+        "Adapta el hemisferio: la primavera de Buenos Aires es el otoño de Madrid",
+        "Cambia también fotografía y microcopy para coherencia"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#FAF7F2;\n  --texto:#1E1E1E;\n  --acento:#2E7D32;\n  --primavera:#E8A0BF;\n  --verano:#F2A900;\n  --otono:#B5542D;\n  --invierno:#2F4F7F;\n}\n[data-temporada=otono]{--acento:var(--otono)}\n[data-temporada=invierno]{--acento:var(--invierno)}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FAF7F2",
+          "texto": "#1E1E1E",
+          "acento": "#2E7D32",
+          "primavera": "#E8A0BF",
+          "verano": "#F2A900",
+          "otono": "#B5542D",
+          "invierno": "#2F4F7F"
+        },
+        "contraste_wcag": [
+          "texto #1E1E1E sobre fondo #FAF7F2: 15.6:1 (AAA)",
+          "acento #2E7D32 sobre fondo: 4.8:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "rotacion": "por data-temporada en <html>",
+        "nota_hemisferio": "invertir estaciones entre norte y sur"
+      },
+      "combina_con": [
+        "tip-serif-suave-retro",
+        "lay-editorial-revista",
+        "lay-bento-grid"
+      ],
+      "referentes": [
+        "Google Doodles",
+        "Starbucks (temporadas)",
+        "Kinfolk (números estacionales)",
+        "Pantone Color of the Year"
+      ],
+      "etiquetas": [
+        "seasonal",
+        "temporada",
+        "estacional",
+        "campañas",
+        "theming",
+        "primavera",
+        "otoño",
+        "invierno",
+        "verano",
+        "rotación"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "col-semantico-datos",
+      "nombre": "Color semántico para datos",
+      "nombre_en": "Semantic data color",
+      "categoria": "color",
+      "subcategoria": "sistema",
+      "resumen": "Paletas categóricas, secuenciales y divergentes pensadas para visualización, seguras para daltonismo y coherentes con la marca. El color al servicio de la comprensión.",
+      "esencia_visual": [
+        "categóricas de 6–8 tonos distinguibles",
+        "secuenciales de un solo matiz",
+        "divergentes con centro neutro",
+        "gris para lo secundario"
+      ],
+      "fortalezas": [
+        "Hace que los datos se entiendan de inmediato",
+        "Inclusiva para daltonismo",
+        "Coherente entre gráficos y dashboards",
+        "Resalta la historia con un solo color"
+      ],
+      "brilla_en": [
+        "dashboards",
+        "periodismo de datos",
+        "informes",
+        "fintech",
+        "analítica de producto"
+      ],
+      "como_potenciarlo": [
+        "Usa gris para el contexto y color sólo para la serie protagonista",
+        "Elige paletas validadas (Okabe-Ito, Viridis) y prueba con simuladores",
+        "Etiqueta directamente las series para no depender de la leyenda",
+        "Mantén luminosidad creciente en secuenciales para que también funcionen en escala de grises"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "d3-scale-chromatic",
+          "custom properties por serie",
+          "oklch() secuencial"
+        ],
+        "librerias": [
+          "D3",
+          "Observable Plot",
+          "Chart.js",
+          "ColorBrewer"
+        ],
+        "snippet": ":root{\n  --fondo:#FFFFFF;\n  --texto:#1F2328;\n  --acento:#0072B2;\n  --naranja:#E69F00;\n  --celeste:#56B4E9;\n  --verde:#009E73;\n  --bermellon:#D55E00;\n  --purpura:#CC79A7;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FFFFFF",
+          "texto": "#1F2328",
+          "acento": "#0072B2",
+          "naranja": "#E69F00",
+          "celeste": "#56B4E9",
+          "verde": "#009E73",
+          "bermellon": "#D55E00",
+          "purpura": "#CC79A7"
+        },
+        "contraste_wcag": [
+          "texto #1F2328 sobre fondo #FFFFFF: 15.8:1 (AAA)",
+          "acento #0072B2 sobre fondo: 5.2:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "categorica": "Okabe-Ito",
+        "secuencial": "viridis / oklch con L de 0.95 a 0.35",
+        "divergente": [
+          "#B2182B",
+          "#F7F7F7",
+          "#2166AC"
+        ],
+        "contexto": "#BFC5CC"
+      },
+      "combina_con": [
+        "tip-numeros-tabulares",
+        "tip-mono-tecnica",
+        "lay-dashboard-denso",
+        "lay-bento-grid"
+      ],
+      "referentes": [
+        "Okabe & Ito (2008)",
+        "Cynthia Brewer (ColorBrewer)",
+        "Edward Tufte",
+        "The Pudding",
+        "Datawrapper"
+      ],
+      "etiquetas": [
+        "data visualization",
+        "visualización de datos",
+        "dataviz",
+        "colorblind safe",
+        "daltonismo",
+        "categórica",
+        "secuencial",
+        "divergente",
+        "charts"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "col-sistema-oklch",
+      "nombre": "Sistema de color en OKLCH",
+      "nombre_en": "OKLCH-based color system",
+      "categoria": "color",
+      "subcategoria": "sistema",
+      "resumen": "Paleta generada en OKLCH, un espacio perceptual donde la luminosidad es uniforme entre matices. Escalas predecibles, temas automáticos y acceso a colores P3 más vivos.",
+      "esencia_visual": [
+        "escalas de 50 a 950 con pasos perceptuales iguales",
+        "mismo L para distintos matices",
+        "colores P3 en pantallas compatibles",
+        "variantes generadas con relative color syntax"
+      ],
+      "fortalezas": [
+        "Contraste predecible en toda la escala",
+        "Genera temas y modo oscuro con matemáticas simples",
+        "Accede a colores más intensos en pantallas modernas",
+        "Degradados limpios sin zonas grises"
+      ],
+      "brilla_en": [
+        "design systems",
+        "productos SaaS",
+        "apps multi-tema",
+        "marcas con muchos submarcas",
+        "herramientas creativas"
+      ],
+      "como_potenciarlo": [
+        "Fija la luminosidad (L) de cada paso de la escala y varía sólo el matiz (H) entre colores",
+        "Usa la sintaxis relativa oklch(from var(--acento) calc(l - .1) c h) para estados hover",
+        "Ofrece fallback en hex para navegadores antiguos con @supports",
+        "Reduce el chroma en tonos muy claros u oscuros para mantenerte dentro de gamut"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "oklch()",
+          "relative color syntax",
+          "color-mix(in oklch)",
+          "@media (color-gamut: p3)"
+        ],
+        "librerias": [
+          "Culori",
+          "oklch.com",
+          "Tailwind v4",
+          "Radix Colors"
+        ],
+        "snippet": ":root{\n  --fondo:#FAFAFA;\n  --texto:#1A1A2E;\n  --acento:#5B3DF5;\n  --acento-oklch:oklch(0.52 0.25 280);\n  --exito-oklch:oklch(0.52 0.15 150);\n  --aviso-oklch:oklch(0.52 0.13 75);\n}\n.btn:hover{background:oklch(from var(--acento) calc(l - .08) c h)}\n@supports (color:oklch(0 0 0)){:root{--acento:oklch(0.52 0.25 280)}}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FAFAFA",
+          "texto": "#1A1A2E",
+          "acento": "#5B3DF5",
+          "acento_oklch": "oklch(0.52 0.25 280)",
+          "exito_oklch": "oklch(0.52 0.15 150)",
+          "aviso_oklch": "oklch(0.52 0.13 75)"
+        },
+        "contraste_wcag": [
+          "texto #1A1A2E sobre fondo #FAFAFA: 16.3:1 (AAA)",
+          "acento #5B3DF5 sobre fondo: 5.9:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "escala_L": {
+          "50": 0.97,
+          "100": 0.93,
+          "200": 0.86,
+          "300": 0.77,
+          "400": 0.67,
+          "500": 0.58,
+          "600": 0.5,
+          "700": 0.42,
+          "800": 0.34,
+          "900": 0.26,
+          "950": 0.18
+        },
+        "regla": "L ≤ 0.52 para texto sobre blanco"
+      },
+      "combina_con": [
+        "tip-escala-modular",
+        "tip-variable-expresiva",
+        "tip-texto-gradiente",
+        "col-dinamica-material-you",
+        "lay-container-queries"
+      ],
+      "referentes": [
+        "Evil Martians (OKLCH picker)",
+        "Radix Colors",
+        "Tailwind CSS v4",
+        "Björn Ottosson (Oklab)"
+      ],
+      "etiquetas": [
+        "oklch",
+        "oklab",
+        "color system",
+        "sistema de color",
+        "perceptual",
+        "p3",
+        "design tokens",
+        "escala",
+        "relative color"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "col-dinamica-material-you",
+      "nombre": "Paleta dinámica (Material You)",
+      "nombre_en": "Dynamic color (Material You)",
+      "categoria": "color",
+      "subcategoria": "sistema",
+      "resumen": "Esquema de color generado a partir del fondo de pantalla o una imagen de origen, con roles tonales (primary, secondary, tertiary, surface) calculados automáticamente. La interfaz se vuelve personal.",
+      "esencia_visual": [
+        "roles tonales derivados de una semilla",
+        "superficies con tinte del primario",
+        "contenedores tonales suaves",
+        "coherencia claro/oscuro automática"
+      ],
+      "fortalezas": [
+        "Personalización profunda para cada usuario",
+        "Accesibilidad garantizada por el algoritmo tonal",
+        "Coherencia con el ecosistema Android",
+        "Escala a cualquier color de marca"
+      ],
+      "brilla_en": [
+        "apps Android",
+        "apps de música y fotos",
+        "productos personalizables",
+        "PWAs",
+        "widgets"
+      ],
+      "como_potenciarlo": [
+        "Usa los roles (onPrimary, primaryContainer) en lugar de hex directos en componentes",
+        "Permite al usuario elegir entre color dinámico y color de marca",
+        "Genera también los esquemas de contraste medio y alto",
+        "Extrae la semilla de la portada o imagen de contenido para experiencias inmersivas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Material Color Utilities",
+          "ColorScheme.fromSeed (Flutter)",
+          "dynamicColor (Compose)"
+        ],
+        "librerias": [
+          "@material/material-color-utilities",
+          "Flutter",
+          "Jetpack Compose"
+        ],
+        "snippet": ":root{\n  --fondo:#FEF7FF;\n  --texto:#1D1B20;\n  --acento:#6750A4;\n  --primary-container:#EADDFF;\n  --secondary:#625B71;\n  --tertiary:#7D5260;\n  --surface-variant:#E7E0EC;\n}\n// Flutter\nThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Color(0xFF6750A4)))"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FEF7FF",
+          "texto": "#1D1B20",
+          "acento": "#6750A4",
+          "primary_container": "#EADDFF",
+          "secondary": "#625B71",
+          "tertiary": "#7D5260",
+          "surface_variant": "#E7E0EC"
+        },
+        "contraste_wcag": [
+          "texto #1D1B20 sobre fondo #FEF7FF: 16.2:1 (AAA)",
+          "acento #6750A4 sobre fondo: 6.1:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "semilla": "#6750A4",
+        "algoritmo": "HCT (Hue, Chroma, Tone)",
+        "tonos": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          95,
+          99,
+          100
+        ]
+      },
+      "combina_con": [
+        "tip-sistema-nativa",
+        "col-sistema-oklch",
+        "lay-tab-bar-app",
+        "lay-thumb-zone-movil"
+      ],
+      "referentes": [
+        "Material Design 3 (Google)",
+        "Android 12+",
+        "Material Theme Builder"
+      ],
+      "etiquetas": [
+        "material you",
+        "dynamic color",
+        "color dinámico",
+        "material 3",
+        "android",
+        "hct",
+        "theming",
+        "personalización",
+        "seed color"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "col-risografia",
+      "nombre": "Risografía",
+      "nombre_en": "Risograph palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Tintas planas de risógrafo —rosa fluorescente, azul medio, amarillo, verde— sobreimpresas con desajuste de registro y grano. Estética de fanzine artesanal y vibrante.",
+      "esencia_visual": [
+        "tintas planas sobreimpresas",
+        "desregistro intencional",
+        "grano y tramas de puntos",
+        "papel crudo de fondo"
+      ],
+      "fortalezas": [
+        "Calidez artesanal y vibrante",
+        "Muy distintiva frente a lo digital pulido",
+        "Las mezclas por sobreimpresión crean colores únicos",
+        "Conecta con la cultura indie y editorial"
+      ],
+      "brilla_en": [
+        "fanzines y editoriales independientes",
+        "festivales",
+        "estudios de ilustración",
+        "librerías",
+        "cafés culturales"
+      ],
+      "como_potenciarlo": [
+        "Simula la sobreimpresión con mix-blend-mode: multiply entre capas",
+        "Desplaza 1–3px las capas para el desregistro característico",
+        "Añade grano con SVG feTurbulence en baja opacidad",
+        "Mantén el texto largo en una tinta oscura (azul medio o negro)"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "mix-blend-mode: multiply",
+          "SVG feTurbulence",
+          "transform: translate para desregistro"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#F4EFE4;\n  --texto:#1B1B1B;\n  --acento:#FF48B0;\n  --azul:#0078BF;\n  --amarillo:#FFE800;\n  --verde:#00A95C;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#F4EFE4",
+          "texto": "#1B1B1B",
+          "acento": "#FF48B0",
+          "azul": "#0078BF",
+          "amarillo": "#FFE800",
+          "verde": "#00A95C"
+        },
+        "contraste_wcag": [
+          "texto #1B1B1B sobre fondo #F4EFE4: 15.0:1 (AAA)",
+          "acento #FF48B0 brilla como superficie de color (botones, bandas, fondos de tarjeta) con texto #111111 encima a 6.1:1"
+        ],
+        "tintas_riso": {
+          "fluorescent_pink": "#FF48B0",
+          "medium_blue": "#0078BF",
+          "yellow": "#FFE800",
+          "green": "#00A95C"
+        },
+        "desregistro": "1–3px"
+      },
+      "combina_con": [
+        "tip-mixta-collage",
+        "tip-condensada-poster",
+        "lay-broken-grid",
+        "lay-capas-superpuestas"
+      ],
+      "referentes": [
+        "Hato Press",
+        "Colorama",
+        "Risotto Studio",
+        "Nieves Books"
+      ],
+      "etiquetas": [
+        "risograph",
+        "risografía",
+        "riso",
+        "fanzine",
+        "zine",
+        "sobreimpresión",
+        "overprint",
+        "grano",
+        "indie",
+        "print"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "col-terracota-mediterranea",
+      "nombre": "Terracota mediterránea",
+      "nombre_en": "Mediterranean terracotta",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Terracotas, blancos de cal, azul cobalto y verde oliva que recuerdan casas encaladas, cerámica y mar. Sol, sobremesa y vida lenta.",
+      "esencia_visual": [
+        "blanco cal y arena",
+        "terracota y siena",
+        "azul cobalto de azulejo",
+        "verde oliva"
+      ],
+      "fortalezas": [
+        "Calidez luminosa y relajada",
+        "Evoca viaje, gastronomía y artesanía",
+        "Muy versátil para hospitalidad",
+        "Elegancia rústica"
+      ],
+      "brilla_en": [
+        "restaurantes y bodegas",
+        "hoteles boutique",
+        "cerámica y decoración",
+        "aceites y gourmet",
+        "turismo"
+      ],
+      "como_potenciarlo": [
+        "Usa el cobalto como color de texto y enlaces para frescura y contraste",
+        "Deja la terracota para superficies grandes y fotografía",
+        "Incorpora patrones de azulejo con baja opacidad como textura",
+        "Ajusta el blanco hacia el cálido para luz de tarde"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#FAF6EE;\n  --texto:#1E2A44;\n  --acento:#1F4FA0;\n  --terracota:#C4673F;\n  --oliva:#7C7A3A;\n  --arena:#E9DCC6;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FAF6EE",
+          "texto": "#1E2A44",
+          "acento": "#1F4FA0",
+          "terracota": "#C4673F",
+          "oliva": "#7C7A3A",
+          "arena": "#E9DCC6"
+        },
+        "contraste_wcag": [
+          "texto #1E2A44 sobre fondo #FAF6EE: 13.3:1 (AAA)",
+          "acento #1F4FA0 sobre fondo: 7.3:1 (AAA), apto para enlaces y botones de texto"
+        ],
+        "inspiracion": "Puglia, Andalucía, Santorini, azulejo de Talavera"
+      },
+      "combina_con": [
+        "tip-italica-editorial",
+        "tip-serif-suave-retro",
+        "tip-script-acento",
+        "lay-editorial-revista",
+        "lay-split-screen"
+      ],
+      "referentes": [
+        "Jacquemus",
+        "Josef Frank",
+        "Casa Mediterránea (Fernando Higueras)",
+        "Dolce & Gabbana Casa"
+      ],
+      "etiquetas": [
+        "mediterranean",
+        "mediterráneo",
+        "terracota",
+        "terracotta",
+        "cobalto",
+        "oliva",
+        "cal",
+        "verano",
+        "rústico",
+        "azulejo"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "col-nordica-escandinava",
+      "nombre": "Nórdica escandinava",
+      "nombre_en": "Scandinavian Nordic palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Blancos fríos, grises piedra, maderas claras y un acento apagado (azul fiordo o rosa empolvado). Luz suave, orden y calma funcional.",
+      "esencia_visual": [
+        "blancos y grises cálidos",
+        "madera clara y lino",
+        "acentos desaturados",
+        "mucho espacio vacío"
+      ],
+      "fortalezas": [
+        "Sensación de calma y orden",
+        "Elegancia funcional y honesta",
+        "Deja protagonismo al producto",
+        "Muy agradable para usos prolongados"
+      ],
+      "brilla_en": [
+        "muebles y decoración",
+        "arquitectura",
+        "productividad",
+        "moda minimal",
+        "bienestar"
+      ],
+      "como_potenciarlo": [
+        "Mantén 3–4 tonos neutros con pequeñas diferencias de temperatura para profundidad",
+        "Usa el acento desaturado en una sola función (CTA o estado activo)",
+        "Apóyate en fotografía con luz natural difusa",
+        "Asegura contraste del texto usando grafito oscuro, no gris medio"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#F6F5F2;\n  --superficie:#ECEAE4;\n  --texto:#22262A;\n  --acento:#3F5E74;\n  --rosa-empolvado:#D8B4A6;\n  --madera:#C8A97E;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#F6F5F2",
+          "superficie": "#ECEAE4",
+          "texto": "#22262A",
+          "acento": "#3F5E74",
+          "rosa_empolvado": "#D8B4A6",
+          "madera": "#C8A97E"
+        },
+        "contraste_wcag": [
+          "texto #22262A sobre fondo #F6F5F2: 14.0:1 (AAA)",
+          "acento #3F5E74 sobre fondo: 6.3:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "inspiracion": "hygge, lagom, luz de invierno nórdico"
+      },
+      "combina_con": [
+        "tip-vertical",
+        "tip-cjk-latin-mixta",
+        "tip-grotesk-suiza",
+        "lay-museo-aire",
+        "lay-reticula-modular"
+      ],
+      "referentes": [
+        "Hay",
+        "Muuto",
+        "Norm Architects",
+        "Arne Jacobsen",
+        "Ikea (catálogo editorial)"
+      ],
+      "etiquetas": [
+        "scandinavian",
+        "escandinavo",
+        "nórdico",
+        "nordic",
+        "minimal",
+        "hygge",
+        "japandi",
+        "calma",
+        "neutro",
+        "madera"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "col-vaporwave",
+      "nombre": "Vaporwave",
+      "nombre_en": "Vaporwave palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Rosas chicle, cianes, violetas y degradados de atardecer digital con rejillas y estatuas clásicas. Nostalgia irónica de internet de los 90.",
+      "esencia_visual": [
+        "rosa chicle y cian",
+        "degradados violeta a turquesa",
+        "rejillas en perspectiva",
+        "ventanas de sistema retro"
+      ],
+      "fortalezas": [
+        "Nostalgia instantánea e irónica",
+        "Muy compartible en redes",
+        "Identidad juguetona y artística",
+        "Conecta con cultura de internet"
+      ],
+      "brilla_en": [
+        "música y sellos independientes",
+        "eventos y fiestas",
+        "streetwear",
+        "portfolios creativos",
+        "merch digital"
+      ],
+      "como_potenciarlo": [
+        "Ancla con un violeta profundo como fondo para que los pastel neón brillen",
+        "Usa los degradados en fondos y deja el texto en blanco o violeta oscuro",
+        "Añade rejillas con perspectiva CSS para la firma del estilo",
+        "Dosifica los guiños (estatuas, ventanas) a 1–2 por vista"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#2A0E4A;\n  --texto:#FFFFFF;\n  --acento:#FF71CE;\n  --cian:#01CDFE;\n  --menta:#05FFA1;\n  --lavanda:#B967FF;\n  --amarillo:#FFFB96;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#2A0E4A",
+          "texto": "#FFFFFF",
+          "acento": "#FF71CE",
+          "cian": "#01CDFE",
+          "menta": "#05FFA1",
+          "lavanda": "#B967FF",
+          "amarillo": "#FFFB96"
+        },
+        "contraste_wcag": [
+          "texto #FFFFFF sobre fondo #2A0E4A: 16.7:1 (AAA)",
+          "acento #FF71CE sobre fondo: 6.7:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "degradado": "linear-gradient(180deg,#FF71CE,#B967FF 50%,#01CDFE)"
+      },
+      "combina_con": [
+        "tip-pixel-bitmap",
+        "tip-wide-extendida",
+        "lay-infinite-canvas",
+        "lay-capas-superpuestas"
+      ],
+      "referentes": [
+        "Macintosh Plus (Floral Shoppe)",
+        "Windows 95",
+        "Miami Vice",
+        "Daniel Lopatin"
+      ],
+      "etiquetas": [
+        "vaporwave",
+        "synthwave",
+        "retro",
+        "90s",
+        "y2k",
+        "rosa",
+        "cian",
+        "nostalgia",
+        "internet culture",
+        "outrun"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "col-ochentas-memphis",
+      "nombre": "Memphis de los 80",
+      "nombre_en": "80s Memphis palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Colores alegres y chocantes —turquesa, amarillo, rosa, negro— con patrones de squiggles, puntos y zigzags del grupo Memphis. Optimismo irreverente.",
+      "esencia_visual": [
+        "patrones geométricos y squiggles",
+        "colores saturados en contraste",
+        "negro como trazo gráfico",
+        "formas flotantes"
+      ],
+      "fortalezas": [
+        "Diversión pura y energía",
+        "Diferenciación inmediata",
+        "Excelente para ilustración y redes",
+        "Desenfado creativo"
+      ],
+      "brilla_en": [
+        "marcas para público joven",
+        "eventos y festivales",
+        "productos de diseño",
+        "educación creativa",
+        "snacks y bebidas"
+      ],
+      "como_potenciarlo": [
+        "Usa un fondo claro y deja los patrones en bordes o secciones para dar aire",
+        "Texto en negro sobre colores claros para alto contraste",
+        "Repite 3–4 formas para construir sistema",
+        "Anima las formas suavemente con flotación lenta"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#FFFBF0;\n  --texto:#111111;\n  --acento:#00A6A6;\n  --amarillo:#FFD100;\n  --rosa:#FF5FA2;\n  --violeta:#7D5BA6;\n  --rojo:#F2542D;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FFFBF0",
+          "texto": "#111111",
+          "acento": "#00A6A6",
+          "amarillo": "#FFD100",
+          "rosa": "#FF5FA2",
+          "violeta": "#7D5BA6",
+          "rojo": "#F2542D"
+        },
+        "contraste_wcag": [
+          "texto #111111 sobre fondo #FFFBF0: 18.3:1 (AAA)",
+          "acento #00A6A6 brilla como superficie de color (botones, bandas, fondos de tarjeta) con texto #111111 encima a 6.3:1"
+        ],
+        "patrones": [
+          "squiggle",
+          "confeti",
+          "zigzag",
+          "puntos"
+        ]
+      },
+      "combina_con": [
+        "tip-mixta-collage",
+        "tip-redondeada-amigable",
+        "lay-broken-grid",
+        "lay-capas-superpuestas"
+      ],
+      "referentes": [
+        "Ettore Sottsass",
+        "Grupo Memphis (Milán, 1981)",
+        "Nathalie Du Pasquier",
+        "Camille Walala"
+      ],
+      "etiquetas": [
+        "memphis",
+        "80s",
+        "ochentas",
+        "squiggle",
+        "patrones",
+        "colorido",
+        "pop",
+        "retro",
+        "playful",
+        "sottsass"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "col-azul-klein",
+      "nombre": "Azul Klein protagonista",
+      "nombre_en": "Klein blue hero",
+      "categoria": "color",
+      "subcategoria": "estrategia",
+      "resumen": "Un azul ultramar intenso como campo de color dominante, con blanco y negro como únicos acompañantes. Arte puro, audacia y profundidad.",
+      "esencia_visual": [
+        "campos de azul ultramar a sangre",
+        "texto blanco nítido",
+        "composición mínima",
+        "sensación de profundidad infinita"
+      ],
+      "fortalezas": [
+        "Presencia artística inconfundible",
+        "Contraste blanco/azul excelente",
+        "Hace memorable cualquier marca",
+        "Una sola decisión, enorme impacto"
+      ],
+      "brilla_en": [
+        "galerías y museos",
+        "estudios creativos",
+        "lanzamientos audaces",
+        "moda",
+        "música"
+      ],
+      "como_potenciarlo": [
+        "Usa el azul como fondo completo de secciones y el blanco para todo el texto",
+        "Alterna secciones azules y blancas para ritmo",
+        "Aprovecha el gamut P3 para un ultramar aún más vibrante",
+        "Acompaña con tipografía muy limpia para que el color sea el protagonista"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "@media (color-gamut: p3)",
+          "color(display-p3 …)"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#002FA7;\n  --texto:#FFFFFF;\n  --acento:#FFFFFF;\n  --negro:#0A0A0A;\n  --papel:#F4F4F0;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#002FA7",
+          "texto": "#FFFFFF",
+          "acento": "#FFFFFF",
+          "negro": "#0A0A0A",
+          "papel": "#F4F4F0"
+        },
+        "contraste_wcag": [
+          "texto #FFFFFF sobre fondo #002FA7: 10.7:1 (AAA)",
+          "acento #FFFFFF sobre fondo: 10.7:1 (AAA), apto para enlaces y botones de texto"
+        ],
+        "p3": "color(display-p3 0.05 0.18 0.72)",
+        "origen": "International Klein Blue (IKB 191)"
+      },
+      "combina_con": [
+        "tip-grotesk-suiza",
+        "tip-tipo-como-imagen",
+        "lay-full-bleed-cinematico",
+        "lay-museo-aire"
+      ],
+      "referentes": [
+        "Yves Klein (IKB)",
+        "Derek Jarman (Blue)",
+        "Anish Kapoor (pigmento puro)",
+        "Pantone Classic Blue"
+      ],
+      "etiquetas": [
+        "klein blue",
+        "azul klein",
+        "ultramar",
+        "ultramarine",
+        "ikb",
+        "azul",
+        "arte",
+        "bold color",
+        "monocromo"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "col-cyberpunk",
+      "nombre": "Cyberpunk",
+      "nombre_en": "Cyberpunk palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Amarillo de advertencia, cian eléctrico y magenta sobre negro y grises industriales, con glitch y textos de interfaz militar. Futuro distópico y adrenalina.",
+      "esencia_visual": [
+        "amarillo ácido sobre negro",
+        "cian y magenta como luces",
+        "glitch y scanlines",
+        "marcos angulares"
+      ],
+      "fortalezas": [
+        "Adrenalina y actitud",
+        "Mundo visual inmersivo",
+        "Ideal para gaming y tech",
+        "Los acentos tienen contraste altísimo"
+      ],
+      "brilla_en": [
+        "videojuegos",
+        "esports",
+        "ciberseguridad",
+        "eventos tech",
+        "música electrónica"
+      ],
+      "como_potenciarlo": [
+        "Usa el amarillo como superficie con texto negro: contraste altísimo y firma del estilo",
+        "Dosifica glitch y scanlines; ofrece versión estática con prefers-reduced-motion",
+        "Usa esquinas recortadas con clip-path para la forma característica",
+        "Mantén texto largo en gris claro sobre negro"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "clip-path",
+          "animación glitch con steps()",
+          "repeating-linear-gradient scanlines"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#0D0D0D;\n  --superficie:#1A1A1A;\n  --texto:#E6E6E6;\n  --acento:#FCEE0A;\n  --cian:#00F0FF;\n  --magenta:#FF003C;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#0D0D0D",
+          "superficie": "#1A1A1A",
+          "texto": "#E6E6E6",
+          "acento": "#FCEE0A",
+          "cian": "#00F0FF",
+          "magenta": "#FF003C"
+        },
+        "contraste_wcag": [
+          "texto #E6E6E6 sobre fondo #0D0D0D: 15.6:1 (AAA)",
+          "acento #FCEE0A sobre fondo: 16.1:1 (AAA), apto para enlaces y botones de texto"
+        ],
+        "clip_path": "polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))"
+      },
+      "combina_con": [
+        "tip-wide-extendida",
+        "tip-mono-tecnica",
+        "lay-dashboard-denso",
+        "lay-diagonal-dinamico",
+        "col-neon-sobre-negro"
+      ],
+      "referentes": [
+        "Cyberpunk 2077 (CD Projekt)",
+        "Ghost in the Shell",
+        "Akira",
+        "Syd Mead"
+      ],
+      "etiquetas": [
+        "cyberpunk",
+        "glitch",
+        "futurista",
+        "dystopian",
+        "distópico",
+        "neon",
+        "gaming",
+        "amarillo",
+        "sci-fi"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "col-andina-textil",
+      "nombre": "Andina textil",
+      "nombre_en": "Andean textile palette",
+      "categoria": "color",
+      "subcategoria": "cultura",
+      "resumen": "Rojos cochinilla, naranjas, magentas, amarillos y verdes intensos de los tejidos andinos, sobre fondos de lana cruda. Herencia, comunidad y color vivo.",
+      "esencia_visual": [
+        "rojo cochinilla y magenta",
+        "patrones geométricos de tejido",
+        "fondos de lana cruda",
+        "franjas y rombos"
+      ],
+      "fortalezas": [
+        "Riqueza cultural y vitalidad",
+        "Patrones con significado",
+        "Muy memorable y cálida",
+        "Conecta producto con origen y comunidad"
+      ],
+      "brilla_en": [
+        "turismo en Perú, Bolivia, Ecuador",
+        "moda y textiles de comercio justo",
+        "gastronomía andina",
+        "cultura y museos",
+        "cafés de origen"
+      ],
+      "como_potenciarlo": [
+        "Usa los patrones como bandas o bordes y deja el contenido sobre lana cruda",
+        "Texto en marrón profundo para calidez y contraste",
+        "Documenta y acredita a las comunidades tejedoras",
+        "Construye patrones con CSS o SVG para que escalen nítidos"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#F4EBDD;\n  --texto:#2A1A12;\n  --acento:#B0123C;\n  --magenta:#D4317E;\n  --naranja:#E86A17;\n  --amarillo:#F2B705;\n  --verde:#1C7C54;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#F4EBDD",
+          "texto": "#2A1A12",
+          "acento": "#B0123C",
+          "magenta": "#D4317E",
+          "naranja": "#E86A17",
+          "amarillo": "#F2B705",
+          "verde": "#1C7C54"
+        },
+        "contraste_wcag": [
+          "texto #2A1A12 sobre fondo #F4EBDD: 14.2:1 (AAA)",
+          "acento #B0123C sobre fondo: 5.9:1 (AA), apto para enlaces y botones de texto"
+        ],
+        "inspiracion": "tejidos de Chinchero, aguayo boliviano, tintes naturales (cochinilla, índigo, chilca)"
+      },
+      "combina_con": [
+        "tip-latinoamericana",
+        "tip-slab-retro",
+        "lay-masonry",
+        "lay-bento-grid"
+      ],
+      "referentes": [
+        "Centro de Textiles Tradicionales del Cusco",
+        "Museo Larco",
+        "Nilda Callañaupa",
+        "aguayo boliviano"
+      ],
+      "etiquetas": [
+        "andino",
+        "andean",
+        "textil",
+        "textile",
+        "aguayo",
+        "perú",
+        "bolivia",
+        "tejido",
+        "latino",
+        "cochinilla"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "col-monocromo-calido",
+      "nombre": "Monocromo cálido (greige)",
+      "nombre_en": "Warm greige monochrome",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Escala tonal de un solo matiz cálido entre hueso, piedra, topo y espresso. Sofisticación serena y táctil, sin colores que compitan.",
+      "esencia_visual": [
+        "un solo matiz en muchas luminosidades",
+        "tonos piedra, topo y café",
+        "texturas táctiles",
+        "contraste por luminosidad"
+      ],
+      "fortalezas": [
+        "Elegancia silenciosa y atemporal",
+        "Perfecta para fotografía de producto",
+        "Sensación de calma y calidad",
+        "Sistema muy fácil de mantener"
+      ],
+      "brilla_en": [
+        "interiorismo y arquitectura",
+        "moda minimal",
+        "cosmética de lujo",
+        "hoteles",
+        "estudios de fotografía"
+      ],
+      "como_potenciarlo": [
+        "Crea jerarquía con 5–7 pasos de luminosidad bien separados",
+        "Usa el espresso para texto y el topo para metadatos",
+        "Diferencia acciones con peso tipográfico y subrayado además del tono",
+        "Añade textura de lino o papel muy sutil para tactilidad"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#EFEAE3;\n  --superficie:#F7F4EF;\n  --texto:#2B2520;\n  --texto-secundario:#6E6359;\n  --acento:#8A7663;\n  --piedra:#CFC5B8;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#EFEAE3",
+          "superficie": "#F7F4EF",
+          "texto": "#2B2520",
+          "texto_secundario": "#6E6359",
+          "acento": "#8A7663",
+          "piedra": "#CFC5B8"
+        },
+        "contraste_wcag": [
+          "texto #2B2520 sobre fondo #EFEAE3: 12.6:1 (AAA)",
+          "acento #8A7663 sobre fondo: 3.6:1, perfecto para iconos, bordes de foco y titulares grandes"
+        ],
+        "escala": [
+          "#F7F4EF",
+          "#EFEAE3",
+          "#CFC5B8",
+          "#A89A8A",
+          "#8A7663",
+          "#6E6359",
+          "#2B2520"
+        ]
+      },
+      "combina_con": [
+        "tip-mayusculas-espaciadas",
+        "tip-cjk-latin-mixta",
+        "lay-museo-aire",
+        "lay-split-screen"
+      ],
+      "referentes": [
+        "The Row",
+        "Vincenzo De Cotiis",
+        "Kelly Wearstler",
+        "Axel Vervoordt"
+      ],
+      "etiquetas": [
+        "greige",
+        "monocromo",
+        "monochrome",
+        "beige",
+        "neutro",
+        "taupe",
+        "topo",
+        "quiet luxury",
+        "minimal",
+        "cálido"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "col-fintech-oscura",
+      "nombre": "Fintech oscura",
+      "nombre_en": "Dark fintech palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Azul marino profundo o negro grafito con verdes y violetas luminosos para datos y acciones. Precisión, modernidad y confianza tecnológica.",
+      "esencia_visual": [
+        "fondo marino-grafito",
+        "acento verde lima o menta",
+        "violeta para gráficos",
+        "tarjetas con bordes sutiles"
+      ],
+      "fortalezas": [
+        "Comunica tecnología y seguridad",
+        "Los datos resaltan con claridad",
+        "Sensación premium y actual",
+        "Cómoda en uso frecuente"
+      ],
+      "brilla_en": [
+        "banca digital",
+        "trading y cripto",
+        "SaaS financiero",
+        "dashboards",
+        "tarjetas y wallets"
+      ],
+      "como_potenciarlo": [
+        "Usa verde y rojo semánticos con iconos y signos (+/−) para no depender del color",
+        "Separa capas con bordes de 1px a 8% de blanco en lugar de sombras",
+        "Reserva el acento lima para la acción principal y la ganancia",
+        "Ofrece tema claro equivalente para quien lo prefiera"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#0B1020;\n  --superficie:#131A2E;\n  --texto:#E6EAF2;\n  --texto-secundario:#8E99B3;\n  --acento:#B6F36B;\n  --violeta:#8B7CFF;\n  --perdida:#FF6B6B;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#0B1020",
+          "superficie": "#131A2E",
+          "texto": "#E6EAF2",
+          "texto_secundario": "#8E99B3",
+          "acento": "#B6F36B",
+          "violeta": "#8B7CFF",
+          "perdida": "#FF6B6B"
+        },
+        "contraste_wcag": [
+          "texto #E6EAF2 sobre fondo #0B1020: 15.7:1 (AAA)",
+          "acento #B6F36B sobre fondo: 14.4:1 (AAA), apto para enlaces y botones de texto"
+        ],
+        "borde": "rgba(255,255,255,.08)"
+      },
+      "combina_con": [
+        "tip-numeros-tabulares",
+        "tip-wide-extendida",
+        "lay-dashboard-denso",
+        "lay-bento-grid"
+      ],
+      "referentes": [
+        "Revolut",
+        "Mercury",
+        "Ramp",
+        "Robinhood"
+      ],
+      "etiquetas": [
+        "fintech",
+        "banking",
+        "banca",
+        "dark",
+        "oscuro",
+        "dashboard",
+        "trading",
+        "crypto",
+        "lima",
+        "navy"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "col-infantil-ludica",
+      "nombre": "Infantil lúdica",
+      "nombre_en": "Playful kids palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Colores saturados pero amables —rojo tomate, amarillo sol, azul cielo, verde manzana— con fondos claros y formas grandes. Alegría y descubrimiento.",
+      "esencia_visual": [
+        "colores primarios suavizados",
+        "bloques grandes y redondeados",
+        "ilustraciones y personajes",
+        "fondos claros"
+      ],
+      "fortalezas": [
+        "Alegría inmediata",
+        "Facilita asociar color con sección o acción",
+        "Atractiva para familias",
+        "Gran claridad gráfica"
+      ],
+      "brilla_en": [
+        "educación infantil",
+        "juegos y juguetes",
+        "apps familiares",
+        "museos para niños",
+        "snacks"
+      ],
+      "como_potenciarlo": [
+        "Usa un azul marino como texto para un contraste fuerte con dulzura",
+        "Asocia cada color a una sección y mantén la asociación en todo el producto",
+        "Combina color con iconos y formas para pre-lectores",
+        "Botones grandes (≥48px) con colores sólidos y sombras planas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#FFFDF7;\n  --texto:#1B2A4A;\n  --acento:#FF5A36;\n  --sol:#FFC93C;\n  --cielo:#4CB8F5;\n  --manzana:#6CC551;\n  --uva:#9B6BDF;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FFFDF7",
+          "texto": "#1B2A4A",
+          "acento": "#FF5A36",
+          "sol": "#FFC93C",
+          "cielo": "#4CB8F5",
+          "manzana": "#6CC551",
+          "uva": "#9B6BDF"
+        },
+        "contraste_wcag": [
+          "texto #1B2A4A sobre fondo #FFFDF7: 14.0:1 (AAA)",
+          "acento #FF5A36 sobre fondo: 3.1:1, perfecto para iconos, bordes de foco y titulares grandes"
+        ],
+        "tamano_objetivo_tactil": "≥48px"
+      },
+      "combina_con": [
+        "tip-redondeada-amigable",
+        "tip-geometrica-bauhaus",
+        "lay-card-stack",
+        "lay-thumb-zone-movil",
+        "col-pastel-lavado"
+      ],
+      "referentes": [
+        "Toca Boca",
+        "Sesame Street",
+        "Duolingo",
+        "Lego"
+      ],
+      "etiquetas": [
+        "kids",
+        "niños",
+        "infantil",
+        "playful",
+        "lúdico",
+        "colorido",
+        "educativo",
+        "familia",
+        "alegre"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "col-oceano-profundo",
+      "nombre": "Océano profundo",
+      "nombre_en": "Deep ocean palette",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Azules abisales, petróleo y turquesa bioluminiscente con un toque coral. Profundidad, misterio sereno y frescura.",
+      "esencia_visual": [
+        "azules de muy oscuro a turquesa",
+        "brillos bioluminiscentes",
+        "degradados verticales de profundidad",
+        "acento coral"
+      ],
+      "fortalezas": [
+        "Sensación de calma profunda",
+        "Gran versatilidad claro/oscuro",
+        "Transmite confianza y exploración",
+        "Muy inmersiva en storytelling"
+      ],
+      "brilla_en": [
+        "ciencia y oceanografía",
+        "ONGs marinas",
+        "turismo de buceo",
+        "tecnología de datos",
+        "bienestar y sueño"
+      ],
+      "como_potenciarlo": [
+        "Usa un degradado vertical de superficie a abismo para narrar el scroll",
+        "Texto en espuma (#E6F4F1) sobre azules profundos",
+        "El turquesa brilla como acento en elementos interactivos",
+        "El coral funciona como alerta cálida y punto focal"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#04192B;\n  --superficie:#0A2A43;\n  --texto:#E6F4F1;\n  --acento:#2EE6D6;\n  --petroleo:#0F5E6E;\n  --coral:#FF7F6B;\n}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#04192B",
+          "superficie": "#0A2A43",
+          "texto": "#E6F4F1",
+          "acento": "#2EE6D6",
+          "petroleo": "#0F5E6E",
+          "coral": "#FF7F6B"
+        },
+        "contraste_wcag": [
+          "texto #E6F4F1 sobre fondo #04192B: 15.8:1 (AAA)",
+          "acento #2EE6D6 sobre fondo: 11.4:1 (AAA), apto para enlaces y botones de texto"
+        ],
+        "degradado_profundidad": "linear-gradient(180deg,#0F5E6E,#0A2A43 40%,#04192B)"
+      },
+      "combina_con": [
+        "tip-serif-lectura",
+        "lay-scrollytelling-sticky",
+        "lay-full-bleed-cinematico"
+      ],
+      "referentes": [
+        "The Deep (Claire Nouvian)",
+        "National Geographic",
+        "Monterey Bay Aquarium",
+        "James Cameron (Abyss)"
+      ],
+      "etiquetas": [
+        "ocean",
+        "océano",
+        "mar",
+        "deep blue",
+        "azul profundo",
+        "teal",
+        "bioluminiscente",
+        "agua",
+        "marine"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "col-brutalista-senaletica",
+      "nombre": "Brutalista de señalética",
+      "nombre_en": "Brutalist safety signage",
+      "categoria": "color",
+      "subcategoria": "paleta",
+      "resumen": "Amarillo de seguridad, negro, gris hormigón y naranja industrial, como cintas de obra y señales de fábrica. Contundencia funcional y actitud.",
+      "esencia_visual": [
+        "amarillo de seguridad",
+        "negro absoluto",
+        "gris hormigón",
+        "franjas diagonales de precaución"
+      ],
+      "fortalezas": [
+        "Contraste altísimo y directo",
+        "Comunica urgencia y acción",
+        "Actitud industrial memorable",
+        "Muy legible a distancia y en móvil"
+      ],
+      "brilla_en": [
+        "eventos y música",
+        "herramientas y construcción",
+        "streetwear",
+        "productos dev con carácter",
+        "campañas de impacto"
+      ],
+      "como_potenciarlo": [
+        "Negro sobre amarillo es una pareja de contraste excelente para texto y botones",
+        "Usa las franjas de precaución como divisor o borde, no como fondo de texto",
+        "Combina con tipografía grotesk o mono en mayúsculas",
+        "Mantén el gris hormigón para superficies secundarias"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "color-mix()",
+          "prefers-color-scheme"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ":root{\n  --fondo:#FFD600;\n  --texto:#0A0A0A;\n  --acento:#FF5F00;\n  --hormigon:#B8B5AE;\n  --negro:#0A0A0A;\n  --blanco:#FFFFFF;\n}\n.precaucion{height:12px;background:repeating-linear-gradient(-45deg,var(--negro) 0 16px,var(--fondo) 16px 32px)}"
+      },
+      "parametros": {
+        "paleta": {
+          "fondo": "#FFD600",
+          "texto": "#0A0A0A",
+          "acento": "#FF5F00",
+          "hormigon": "#B8B5AE",
+          "negro": "#0A0A0A",
+          "blanco": "#FFFFFF"
+        },
+        "contraste_wcag": [
+          "texto #0A0A0A sobre fondo #FFD600: 14.0:1 (AAA)",
+          "acento #FF5F00 brilla como superficie de color (botones, bandas, fondos de tarjeta) con texto #0A0A0A encima a 6.5:1"
+        ],
+        "franjas": "repeating-linear-gradient(-45deg,#0A0A0A 0 16px,#FFD600 16px 32px)"
+      },
+      "combina_con": [
+        "tip-brutalista-sistema",
+        "tip-condensada-poster",
+        "tip-mono-tecnica",
+        "lay-reticula-modular",
+        "lay-diagonal-dinamico"
+      ],
+      "referentes": [
+        "Otl Aicher (señalética)",
+        "Virgil Abloh (Off-White)",
+        "Lucas de Groot",
+        "señalización industrial ISO 3864"
+      ],
+      "etiquetas": [
+        "brutalist",
+        "brutalista",
+        "señalética",
+        "safety yellow",
+        "amarillo",
+        "industrial",
+        "precaución",
+        "hazard",
+        "warning"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "maximalista-pop"
+      ]
+    }
+  ]
+}

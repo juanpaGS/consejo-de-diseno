@@ -1,0 +1,3122 @@
+{
+  "categoria": "concepto",
+  "titulo": "Glosario de conceptos y principios de diseño",
+  "descripcion": "Principios de composición, leyes de la Gestalt y de UX, conceptos de movimiento, interfaz y dirección de arte que un usuario puede buscar para personalizar su diseño.",
+  "entradas": [
+    {
+      "id": "glo-jerarquia-visual",
+      "nombre": "Jerarquía visual",
+      "nombre_en": "Visual hierarchy",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "Organización de los elementos según su importancia mediante tamaño, peso, color y posición, para que el ojo recorra la pieza en el orden deseado.",
+      "fortalezas": [
+        "Guía la lectura sin esfuerzo",
+        "Hace evidente lo importante en segundos",
+        "Da sensación de control y oficio"
+      ],
+      "brilla_en": [
+        "Landing pages",
+        "Dashboards",
+        "Diseño editorial"
+      ],
+      "como_potenciarlo": [
+        "Define un solo protagonista por pantalla",
+        "Combina al menos dos variables (tamaño y peso, o color y posición)",
+        "Comprueba la jerarquía desenfocando la pantalla"
+      ],
+      "referentes": [
+        "Refactoring UI",
+        "Josef Müller-Brockmann"
+      ],
+      "etiquetas": [
+        "jerarquía visual",
+        "visual hierarchy",
+        "orden",
+        "importancia",
+        "lectura"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "director-creativo"
+      ],
+      "combina_con": [
+        "glo-contraste",
+        "glo-punto-focal",
+        "glo-escala-tipografica"
+      ]
+    },
+    {
+      "id": "glo-contraste",
+      "nombre": "Contraste",
+      "nombre_en": "Contrast",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "Diferencia marcada entre elementos (color, tamaño, forma, textura o tono) que crea interés y separa niveles de información.",
+      "fortalezas": [
+        "Genera energía e interés inmediato",
+        "Mejora la legibilidad",
+        "Separa con claridad niveles de información"
+      ],
+      "brilla_en": [
+        "Titulares y CTAs",
+        "Pósters digitales",
+        "Interfaces de alto impacto"
+      ],
+      "como_potenciarlo": [
+        "Mide contraste de color con criterios WCAG",
+        "Juega con contrastes de escala extremos para drama",
+        "Reserva el máximo contraste para lo esencial"
+      ],
+      "referentes": [
+        "Josef Albers",
+        "WCAG 2.2"
+      ],
+      "etiquetas": [
+        "contraste",
+        "contrast",
+        "diferencia",
+        "impacto",
+        "legibilidad"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "maximalista-pop",
+        "tipografo-suizo"
+      ],
+      "combina_con": [
+        "glo-jerarquia-visual",
+        "glo-accesibilidad",
+        "glo-peso-visual"
+      ]
+    },
+    {
+      "id": "glo-ritmo",
+      "nombre": "Ritmo",
+      "nombre_en": "Rhythm",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "Patrón de repetición y variación de elementos y espacios que crea un pulso visual, como en la música.",
+      "fortalezas": [
+        "Da cadencia y musicalidad al scroll",
+        "Hace previsible y cómoda la lectura",
+        "Permite sorprender con variaciones"
+      ],
+      "brilla_en": [
+        "Webs editoriales largas",
+        "Portfolios",
+        "Galerías"
+      ],
+      "como_potenciarlo": [
+        "Alterna secciones densas y respiradas",
+        "Usa una escala de espaciado coherente",
+        "Introduce un cambio de ritmo en el momento clave"
+      ],
+      "referentes": [
+        "Robert Bringhurst",
+        "Diseño editorial de revistas"
+      ],
+      "etiquetas": [
+        "ritmo",
+        "rhythm",
+        "cadencia",
+        "pulso",
+        "variación"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "director-cinematico"
+      ],
+      "combina_con": [
+        "glo-repeticion",
+        "glo-espacio-negativo",
+        "glo-stagger"
+      ]
+    },
+    {
+      "id": "glo-repeticion",
+      "nombre": "Repetición",
+      "nombre_en": "Repetition",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "Uso reiterado de colores, formas, tipografías o patrones para unificar y dar identidad a un diseño.",
+      "fortalezas": [
+        "Construye coherencia y reconocimiento",
+        "Refuerza la identidad de marca",
+        "Facilita el aprendizaje de la interfaz"
+      ],
+      "brilla_en": [
+        "Sistemas de diseño",
+        "Identidades visuales",
+        "Apps con muchas pantallas"
+      ],
+      "como_potenciarlo": [
+        "Repite con intención: componentes, tokens y motivos",
+        "Combina repetición con un acento único",
+        "Documenta los motivos en el sistema"
+      ],
+      "referentes": [
+        "Atomic Design",
+        "Material Design 3"
+      ],
+      "etiquetas": [
+        "repetición",
+        "repetition",
+        "consistencia",
+        "patrón",
+        "unidad"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "maximalista-pop"
+      ],
+      "combina_con": [
+        "glo-ritmo",
+        "glo-design-tokens",
+        "glo-gestalt-semejanza"
+      ]
+    },
+    {
+      "id": "glo-proximidad",
+      "nombre": "Proximidad",
+      "nombre_en": "Proximity",
+      "categoria": "concepto",
+      "subcategoria": "leyes de la gestalt",
+      "resumen": "Ley de la Gestalt: los elementos cercanos se perciben como un grupo relacionado.",
+      "fortalezas": [
+        "Agrupa sin necesidad de bordes ni cajas",
+        "Limpia visualmente la interfaz",
+        "Comunica relaciones de forma instantánea"
+      ],
+      "brilla_en": [
+        "Formularios",
+        "Tarjetas",
+        "Menús y listados"
+      ],
+      "como_potenciarlo": [
+        "Usa menos espacio dentro del grupo que entre grupos",
+        "Apóyate en una escala de espaciado",
+        "Retira separadores redundantes"
+      ],
+      "referentes": [
+        "Escuela de la Gestalt",
+        "Laws of UX"
+      ],
+      "etiquetas": [
+        "proximidad",
+        "proximity",
+        "gestalt",
+        "agrupación",
+        "espaciado"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "tipografo-suizo"
+      ],
+      "combina_con": [
+        "glo-espacio-negativo",
+        "glo-alineacion",
+        "glo-gestalt-region-comun"
+      ]
+    },
+    {
+      "id": "glo-alineacion",
+      "nombre": "Alineación",
+      "nombre_en": "Alignment",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "Disposición de los elementos sobre ejes comunes para crear orden, conexión visual y sensación de precisión.",
+      "fortalezas": [
+        "Transmite rigor y profesionalidad",
+        "Conecta elementos distantes",
+        "Facilita el escaneo"
+      ],
+      "brilla_en": [
+        "Diseño editorial",
+        "Dashboards",
+        "Webs corporativas"
+      ],
+      "como_potenciarlo": [
+        "Alinea a la retícula, también los textos con imágenes",
+        "Usa una alineación rota de forma deliberada para enfatizar",
+        "Revisa la alineación óptica, además de la matemática"
+      ],
+      "referentes": [
+        "Josef Müller-Brockmann",
+        "Estilo Tipográfico Internacional"
+      ],
+      "etiquetas": [
+        "alineación",
+        "alignment",
+        "ejes",
+        "orden",
+        "precisión"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "arquitecto-espacial"
+      ],
+      "combina_con": [
+        "glo-reticula",
+        "glo-proximidad"
+      ]
+    },
+    {
+      "id": "glo-espacio-negativo",
+      "nombre": "Espacio negativo",
+      "nombre_en": "Negative space",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "El área vacía alrededor y entre los elementos; un material activo que da aire, foco y elegancia.",
+      "fortalezas": [
+        "Transmite lujo y calma",
+        "Pone el foco en lo esencial",
+        "Mejora la legibilidad y la comprensión"
+      ],
+      "brilla_en": [
+        "Marcas premium",
+        "Portfolios",
+        "Interfaces de lectura"
+      ],
+      "como_potenciarlo": [
+        "Trátalo como un elemento compositivo con intención",
+        "Aumenta el espacio alrededor del protagonista",
+        "Equilibra el vacío con un elemento de peso"
+      ],
+      "referentes": [
+        "Concepto japonés de Ma",
+        "Dieter Rams",
+        "Apple"
+      ],
+      "etiquetas": [
+        "espacio negativo",
+        "negative space",
+        "whitespace",
+        "espacio en blanco",
+        "ma",
+        "aire"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "alta-costura-editorial"
+      ],
+      "combina_con": [
+        "glo-proximidad",
+        "glo-gestalt-figura-fondo",
+        "glo-punto-focal"
+      ]
+    },
+    {
+      "id": "glo-gestalt-semejanza",
+      "nombre": "Ley de semejanza",
+      "nombre_en": "Law of similarity",
+      "categoria": "concepto",
+      "subcategoria": "leyes de la gestalt",
+      "resumen": "Los elementos que comparten color, forma o tamaño se perciben como relacionados.",
+      "fortalezas": [
+        "Comunica funciones iguales sin palabras",
+        "Refuerza la coherencia del sistema",
+        "Permite destacar por diferencia"
+      ],
+      "brilla_en": [
+        "Navegación",
+        "Iconografía",
+        "Estados de componentes"
+      ],
+      "como_potenciarlo": [
+        "Da el mismo tratamiento a acciones equivalentes",
+        "Usa un rasgo distinto para lo especial",
+        "Codifica también con forma o texto, además de color"
+      ],
+      "referentes": [
+        "Escuela de la Gestalt"
+      ],
+      "etiquetas": [
+        "semejanza",
+        "similarity",
+        "gestalt",
+        "similitud",
+        "agrupación"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo"
+      ],
+      "combina_con": [
+        "glo-repeticion",
+        "glo-efecto-von-restorff"
+      ]
+    },
+    {
+      "id": "glo-gestalt-cierre",
+      "nombre": "Ley de cierre",
+      "nombre_en": "Law of closure",
+      "categoria": "concepto",
+      "subcategoria": "leyes de la gestalt",
+      "resumen": "La mente completa formas incompletas, percibiendo figuras enteras a partir de fragmentos.",
+      "fortalezas": [
+        "Permite logotipos e iconos ingeniosos",
+        "Implica activamente al espectador",
+        "Aporta elegancia y economía de medios"
+      ],
+      "brilla_en": [
+        "Logotipos",
+        "Iconografía",
+        "Ilustración minimal"
+      ],
+      "como_potenciarlo": [
+        "Deja la pista justa para que la forma se complete",
+        "Prueba el reconocimiento a tamaños pequeños"
+      ],
+      "referentes": [
+        "Logotipo de WWF",
+        "Escuela de la Gestalt"
+      ],
+      "etiquetas": [
+        "cierre",
+        "closure",
+        "gestalt",
+        "forma incompleta",
+        "logotipo"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "tipografo-suizo"
+      ],
+      "combina_con": [
+        "glo-espacio-negativo",
+        "glo-gestalt-figura-fondo"
+      ]
+    },
+    {
+      "id": "glo-gestalt-continuidad",
+      "nombre": "Ley de continuidad",
+      "nombre_en": "Law of continuity",
+      "categoria": "concepto",
+      "subcategoria": "leyes de la gestalt",
+      "resumen": "El ojo tiende a seguir líneas y curvas continuas, percibiendo elementos alineados como una trayectoria.",
+      "fortalezas": [
+        "Guía la mirada a través de la composición",
+        "Conecta secciones de forma fluida",
+        "Sugiere dirección y movimiento"
+      ],
+      "brilla_en": [
+        "Storytelling con scroll",
+        "Carruseles",
+        "Infografías"
+      ],
+      "como_potenciarlo": [
+        "Traza trayectorias que lleven al CTA",
+        "Usa elementos cortados en el borde para invitar al desplazamiento"
+      ],
+      "referentes": [
+        "Escuela de la Gestalt"
+      ],
+      "etiquetas": [
+        "continuidad",
+        "continuity",
+        "gestalt",
+        "trayectoria",
+        "dirección"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "poeta-de-datos"
+      ],
+      "combina_con": [
+        "glo-alineacion",
+        "glo-continuidad-movimiento"
+      ]
+    },
+    {
+      "id": "glo-gestalt-figura-fondo",
+      "nombre": "Figura y fondo",
+      "nombre_en": "Figure-ground",
+      "categoria": "concepto",
+      "subcategoria": "leyes de la gestalt",
+      "resumen": "Percepción que separa una figura de su fondo; jugar con ella crea dobles lecturas y profundidad.",
+      "fortalezas": [
+        "Genera imágenes con doble lectura",
+        "Crea profundidad y capas",
+        "Facilita el foco en modales y overlays"
+      ],
+      "brilla_en": [
+        "Logotipos",
+        "Modales y capas",
+        "Carteles conceptuales"
+      ],
+      "como_potenciarlo": [
+        "Asegura contraste suficiente entre figura y fondo",
+        "Usa desenfoque o atenuación para enviar el fondo atrás"
+      ],
+      "referentes": [
+        "Jarrón de Rubin",
+        "M. C. Escher"
+      ],
+      "etiquetas": [
+        "figura fondo",
+        "figure ground",
+        "gestalt",
+        "capas",
+        "profundidad"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "arquitecto-espacial"
+      ],
+      "combina_con": [
+        "glo-espacio-negativo",
+        "glo-gestalt-cierre"
+      ]
+    },
+    {
+      "id": "glo-gestalt-destino-comun",
+      "nombre": "Ley de destino común",
+      "nombre_en": "Law of common fate",
+      "categoria": "concepto",
+      "subcategoria": "leyes de la gestalt",
+      "resumen": "Los elementos que se mueven en la misma dirección o al mismo tiempo se perciben como grupo.",
+      "fortalezas": [
+        "Agrupa mediante movimiento",
+        "Clarifica relaciones en transiciones",
+        "Da coherencia a animaciones de listas"
+      ],
+      "brilla_en": [
+        "Animaciones de listas",
+        "Transiciones de pantalla",
+        "Visualización de datos animada"
+      ],
+      "como_potenciarlo": [
+        "Mueve juntos los elementos que pertenecen juntos",
+        "Usa stagger suave para mantener el grupo"
+      ],
+      "referentes": [
+        "Escuela de la Gestalt"
+      ],
+      "etiquetas": [
+        "destino común",
+        "common fate",
+        "gestalt",
+        "movimiento",
+        "agrupación"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "poeta-de-datos"
+      ],
+      "combina_con": [
+        "glo-coreografia",
+        "glo-stagger"
+      ]
+    },
+    {
+      "id": "glo-gestalt-region-comun",
+      "nombre": "Ley de región común",
+      "nombre_en": "Law of common region",
+      "categoria": "concepto",
+      "subcategoria": "leyes de la gestalt",
+      "resumen": "Los elementos dentro de un área delimitada se perciben como grupo.",
+      "fortalezas": [
+        "Organiza contenidos complejos",
+        "Base del diseño con tarjetas",
+        "Crea bloques claros"
+      ],
+      "brilla_en": [
+        "Tarjetas",
+        "Dashboards",
+        "Bento grids"
+      ],
+      "como_potenciarlo": [
+        "Usa fondos tonales sutiles en lugar de bordes pesados",
+        "Combina con proximidad para máxima claridad"
+      ],
+      "referentes": [
+        "Laws of UX"
+      ],
+      "etiquetas": [
+        "región común",
+        "common region",
+        "gestalt",
+        "tarjetas",
+        "bento"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "tipografo-suizo"
+      ],
+      "combina_con": [
+        "glo-proximidad",
+        "glo-reticula"
+      ]
+    },
+    {
+      "id": "glo-gestalt-pregnancia",
+      "nombre": "Ley de pregnancia",
+      "nombre_en": "Law of Prägnanz",
+      "categoria": "concepto",
+      "subcategoria": "leyes de la gestalt",
+      "resumen": "La mente interpreta las formas de la manera más simple posible; lo simple se recuerda mejor.",
+      "fortalezas": [
+        "Aumenta la memorabilidad",
+        "Favorece la comprensión inmediata",
+        "Fortalece iconos y marcas"
+      ],
+      "brilla_en": [
+        "Logotipos",
+        "Iconografía",
+        "Interfaces simples"
+      ],
+      "como_potenciarlo": [
+        "Reduce cada forma a su expresión esencial",
+        "Prueba la silueta en negro sólido"
+      ],
+      "referentes": [
+        "Escuela de la Gestalt",
+        "Paul Rand"
+      ],
+      "etiquetas": [
+        "pregnancia",
+        "prägnanz",
+        "simplicidad",
+        "gestalt",
+        "forma simple"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "tipografo-suizo"
+      ],
+      "combina_con": [
+        "glo-gestalt-cierre",
+        "glo-peso-visual"
+      ]
+    },
+    {
+      "id": "glo-regla-de-tercios",
+      "nombre": "Regla de los tercios",
+      "nombre_en": "Rule of thirds",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "División del encuadre en una cuadrícula de 3x3 para situar los elementos clave en las intersecciones, creando composiciones dinámicas.",
+      "fortalezas": [
+        "Composiciones más dinámicas que el centrado",
+        "Natural para el ojo",
+        "Fácil de aplicar"
+      ],
+      "brilla_en": [
+        "Imágenes hero",
+        "Fotografía de producto",
+        "Composición de portadas"
+      ],
+      "como_potenciarlo": [
+        "Sitúa el punto focal en una intersección",
+        "Deja el espacio libre en la dirección de la mirada"
+      ],
+      "referentes": [
+        "Fotografía clásica",
+        "Cine"
+      ],
+      "etiquetas": [
+        "regla de tercios",
+        "rule of thirds",
+        "composición",
+        "encuadre",
+        "fotografía"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "alta-costura-editorial"
+      ],
+      "combina_con": [
+        "glo-punto-focal",
+        "glo-proporcion-aurea"
+      ]
+    },
+    {
+      "id": "glo-proporcion-aurea",
+      "nombre": "Proporción áurea",
+      "nombre_en": "Golden ratio",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "Relación 1:1,618 presente en naturaleza y arte, usada para proporciones armónicas en layouts, escalas y formas.",
+      "fortalezas": [
+        "Aporta armonía clásica",
+        "Genera escalas tipográficas naturales",
+        "Conecta con la tradición artística"
+      ],
+      "brilla_en": [
+        "Layouts editoriales",
+        "Escalas tipográficas",
+        "Logotipos"
+      ],
+      "como_potenciarlo": [
+        "Úsala como punto de partida y ajusta ópticamente",
+        "Aplícala a escalas de espaciado y tipo"
+      ],
+      "referentes": [
+        "Le Corbusier — Modulor",
+        "Renacimiento"
+      ],
+      "etiquetas": [
+        "proporción áurea",
+        "golden ratio",
+        "phi",
+        "1.618",
+        "armonía"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "artesano-organico"
+      ],
+      "combina_con": [
+        "glo-escala-tipografica",
+        "glo-regla-de-tercios"
+      ]
+    },
+    {
+      "id": "glo-escala-tipografica",
+      "nombre": "Escala tipográfica",
+      "nombre_en": "Type scale",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "Serie de tamaños de texto relacionados por una razón constante (por ejemplo 1,25 o 1,333) que crea jerarquía coherente.",
+      "fortalezas": [
+        "Jerarquía coherente y profesional",
+        "Facilita decisiones de tamaño",
+        "Base para tokens tipográficos"
+      ],
+      "brilla_en": [
+        "Sistemas de diseño",
+        "Webs editoriales",
+        "Apps"
+      ],
+      "como_potenciarlo": [
+        "Elige la razón según el carácter: suave para producto, amplia para editorial",
+        "Usa tipografía fluida con clamp()",
+        "Ajusta interlineado por nivel"
+      ],
+      "referentes": [
+        "Robert Bringhurst",
+        "Tim Brown — Modular Scale"
+      ],
+      "etiquetas": [
+        "escala tipográfica",
+        "type scale",
+        "modular scale",
+        "tamaños",
+        "jerarquía"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial"
+      ],
+      "combina_con": [
+        "glo-jerarquia-visual",
+        "glo-design-tokens",
+        "glo-proporcion-aurea"
+      ]
+    },
+    {
+      "id": "glo-reticula",
+      "nombre": "Retícula",
+      "nombre_en": "Grid",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "Estructura de columnas, filas y márgenes que ordena el contenido y da coherencia a todas las páginas.",
+      "fortalezas": [
+        "Aporta orden y ritmo",
+        "Acelera las decisiones de layout",
+        "Permite romperla con intención"
+      ],
+      "brilla_en": [
+        "Editorial",
+        "Sistemas de diseño",
+        "Portfolios"
+      ],
+      "como_potenciarlo": [
+        "Define columnas, gutters y márgenes como tokens",
+        "Usa CSS Grid y subgrid",
+        "Rompe la retícula solo en momentos de énfasis"
+      ],
+      "referentes": [
+        "Josef Müller-Brockmann",
+        "Massimo Vignelli"
+      ],
+      "etiquetas": [
+        "retícula",
+        "grid",
+        "columnas",
+        "layout",
+        "css grid"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "arquitecto-espacial",
+        "alta-costura-editorial"
+      ],
+      "combina_con": [
+        "glo-alineacion",
+        "glo-ritmo"
+      ]
+    },
+    {
+      "id": "glo-peso-visual",
+      "nombre": "Peso visual",
+      "nombre_en": "Visual weight",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "Capacidad de un elemento para atraer la atención según su tamaño, color, densidad, contraste y posición.",
+      "fortalezas": [
+        "Permite equilibrar composiciones asimétricas",
+        "Dirige la atención con precisión",
+        "Da sensación de estabilidad o tensión"
+      ],
+      "brilla_en": [
+        "Composiciones asimétricas",
+        "Heros",
+        "Pósters"
+      ],
+      "como_potenciarlo": [
+        "Compensa un elemento grande con varios pequeños intensos",
+        "Usa color saturado para dar peso a lo pequeño"
+      ],
+      "referentes": [
+        "Rudolf Arnheim — Arte y percepción visual"
+      ],
+      "etiquetas": [
+        "peso visual",
+        "visual weight",
+        "equilibrio",
+        "balance",
+        "atención"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "maximalista-pop"
+      ],
+      "combina_con": [
+        "glo-tension",
+        "glo-punto-focal",
+        "glo-contraste"
+      ]
+    },
+    {
+      "id": "glo-tension",
+      "nombre": "Tensión",
+      "nombre_en": "Visual tension",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "Energía creada por elementos al borde, en diagonal, casi tocándose o en desequilibrio controlado.",
+      "fortalezas": [
+        "Aporta dinamismo y emoción",
+        "Atrapa la mirada",
+        "Hace memorables las composiciones"
+      ],
+      "brilla_en": [
+        "Campañas",
+        "Pósters digitales",
+        "Webs de moda y cultura"
+      ],
+      "como_potenciarlo": [
+        "Acerca elementos casi hasta tocarse",
+        "Usa diagonales y recortes en el borde",
+        "Ancla la tensión con una zona de calma"
+      ],
+      "referentes": [
+        "Constructivismo ruso",
+        "El Lissitzky"
+      ],
+      "etiquetas": [
+        "tensión",
+        "tension",
+        "dinamismo",
+        "diagonal",
+        "desequilibrio"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "maximalista-pop",
+        "director-cinematico"
+      ],
+      "combina_con": [
+        "glo-peso-visual",
+        "glo-contraste"
+      ]
+    },
+    {
+      "id": "glo-punto-focal",
+      "nombre": "Punto focal",
+      "nombre_en": "Focal point",
+      "categoria": "concepto",
+      "subcategoria": "principios de composicion",
+      "resumen": "El lugar donde se posa primero la mirada; ancla la composición y transmite el mensaje principal.",
+      "fortalezas": [
+        "Mensaje claro en segundos",
+        "Composición con propósito",
+        "Refuerza el CTA o el producto"
+      ],
+      "brilla_en": [
+        "Hero sections",
+        "Fichas de producto",
+        "Anuncios"
+      ],
+      "como_potenciarlo": [
+        "Crea un solo punto focal por vista",
+        "Aíslalo con espacio, contraste o movimiento"
+      ],
+      "referentes": [
+        "Fotografía publicitaria",
+        "Cine"
+      ],
+      "etiquetas": [
+        "punto focal",
+        "focal point",
+        "foco",
+        "atención",
+        "protagonista"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "director-cinematico"
+      ],
+      "combina_con": [
+        "glo-jerarquia-visual",
+        "glo-hero-moment",
+        "glo-espacio-negativo"
+      ]
+    },
+    {
+      "id": "glo-ley-de-fitts",
+      "nombre": "Ley de Fitts",
+      "nombre_en": "Fitts's law",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "El tiempo para alcanzar un objetivo depende de su tamaño y distancia: objetivos grandes y cercanos se alcanzan más rápido.",
+      "fortalezas": [
+        "Interacciones más rápidas y cómodas",
+        "Menos errores de pulsación",
+        "Sensación de fluidez"
+      ],
+      "brilla_en": [
+        "Botones principales",
+        "Móvil",
+        "Menús contextuales"
+      ],
+      "como_potenciarlo": [
+        "Da a las acciones principales objetivos amplios (44–48 px mínimo)",
+        "Coloca acciones cerca del punto de interacción",
+        "Aprovecha bordes y esquinas en escritorio"
+      ],
+      "referentes": [
+        "Paul Fitts (1954)",
+        "Laws of UX"
+      ],
+      "etiquetas": [
+        "ley de fitts",
+        "fitts law",
+        "objetivo táctil",
+        "tamaño de botón",
+        "target"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "jugueton-ludico"
+      ],
+      "combina_con": [
+        "glo-thumb-zone",
+        "glo-accesibilidad"
+      ]
+    },
+    {
+      "id": "glo-ley-de-hick",
+      "nombre": "Ley de Hick",
+      "nombre_en": "Hick's law",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "El tiempo de decisión crece con el número y la complejidad de las opciones.",
+      "fortalezas": [
+        "Decisiones más rápidas",
+        "Interfaces más serenas",
+        "Mayor conversión"
+      ],
+      "brilla_en": [
+        "Navegación",
+        "Onboarding",
+        "Precios"
+      ],
+      "como_potenciarlo": [
+        "Destaca una opción recomendada",
+        "Agrupa y divide las opciones en pasos",
+        "Usa divulgación progresiva"
+      ],
+      "referentes": [
+        "William Hick y Ray Hyman",
+        "Laws of UX"
+      ],
+      "etiquetas": [
+        "ley de hick",
+        "hick's law",
+        "decisión",
+        "opciones",
+        "simplicidad"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "estratega-de-concepto"
+      ],
+      "combina_con": [
+        "glo-divulgacion-progresiva",
+        "glo-ley-de-miller"
+      ]
+    },
+    {
+      "id": "glo-ley-de-jakob",
+      "nombre": "Ley de Jakob",
+      "nombre_en": "Jakob's law",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "Los usuarios pasan la mayor parte del tiempo en otros sitios y esperan que el tuyo funcione de forma similar.",
+      "fortalezas": [
+        "Aprendizaje instantáneo",
+        "Confianza desde el primer uso",
+        "Libera energía para innovar donde importa"
+      ],
+      "brilla_en": [
+        "E-commerce",
+        "Apps de productividad",
+        "Formularios"
+      ],
+      "como_potenciarlo": [
+        "Mantén convenciones en lo funcional y sé original en la expresión",
+        "Innova en la capa visual y en momentos de firma"
+      ],
+      "referentes": [
+        "Jakob Nielsen"
+      ],
+      "etiquetas": [
+        "ley de jakob",
+        "jakob's law",
+        "convenciones",
+        "familiaridad",
+        "expectativas"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "director-creativo"
+      ],
+      "combina_con": [
+        "glo-signature-interaction",
+        "glo-mapeo"
+      ]
+    },
+    {
+      "id": "glo-ley-de-miller",
+      "nombre": "Ley de Miller",
+      "nombre_en": "Miller's law",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "La memoria de trabajo retiene aproximadamente 7±2 elementos; agrupar en bloques facilita recordar.",
+      "fortalezas": [
+        "Información más digerible",
+        "Mejor retención",
+        "Formularios más amables"
+      ],
+      "brilla_en": [
+        "Formularios largos",
+        "Códigos y números",
+        "Navegación"
+      ],
+      "como_potenciarlo": [
+        "Agrupa información en bloques (chunking)",
+        "Divide procesos en pasos claros"
+      ],
+      "referentes": [
+        "George A. Miller (1956)"
+      ],
+      "etiquetas": [
+        "ley de miller",
+        "miller's law",
+        "memoria de trabajo",
+        "chunking",
+        "7 más menos 2"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "tipografo-suizo"
+      ],
+      "combina_con": [
+        "glo-ley-de-hick",
+        "glo-proximidad"
+      ]
+    },
+    {
+      "id": "glo-ley-de-tesler",
+      "nombre": "Ley de Tesler",
+      "nombre_en": "Tesler's law",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "Toda aplicación tiene una complejidad inherente que no se puede eliminar; el diseño decide quién la asume: el sistema o el usuario.",
+      "fortalezas": [
+        "Experiencias más simples para el usuario",
+        "Inteligencia en el sistema",
+        "Producto que se siente mágico"
+      ],
+      "brilla_en": [
+        "Herramientas profesionales",
+        "Checkout",
+        "Configuraciones"
+      ],
+      "como_potenciarlo": [
+        "Absorbe la complejidad con valores por defecto inteligentes",
+        "Automatiza lo predecible"
+      ],
+      "referentes": [
+        "Larry Tesler"
+      ],
+      "etiquetas": [
+        "ley de tesler",
+        "tesler's law",
+        "conservación de la complejidad",
+        "simplicidad"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "minimalista-ma"
+      ],
+      "combina_con": [
+        "glo-divulgacion-progresiva",
+        "glo-ui-optimista"
+      ]
+    },
+    {
+      "id": "glo-umbral-de-doherty",
+      "nombre": "Umbral de Doherty",
+      "nombre_en": "Doherty threshold",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "La productividad se dispara cuando el sistema responde en menos de unos 400 ms, manteniendo al usuario en flujo.",
+      "fortalezas": [
+        "Sensación de velocidad y fluidez",
+        "Mayor implicación",
+        "Interacción adictiva en el buen sentido"
+      ],
+      "brilla_en": [
+        "Apps de productividad",
+        "Búsqueda",
+        "E-commerce"
+      ],
+      "como_potenciarlo": [
+        "Responde visualmente en menos de 100 ms",
+        "Usa skeletons y UI optimista para cubrir esperas",
+        "Anima para dar continuidad mientras carga"
+      ],
+      "referentes": [
+        "Walter Doherty y Ahrvind Thadani (IBM, 1982)"
+      ],
+      "etiquetas": [
+        "umbral de doherty",
+        "doherty threshold",
+        "velocidad",
+        "latencia",
+        "respuesta"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento"
+      ],
+      "combina_con": [
+        "glo-skeleton",
+        "glo-ui-optimista",
+        "glo-feedback"
+      ]
+    },
+    {
+      "id": "glo-regla-pico-final",
+      "nombre": "Regla del pico y final",
+      "nombre_en": "Peak-end rule",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "Las personas juzgan una experiencia por su momento más intenso y por su final, más que por el promedio.",
+      "fortalezas": [
+        "Experiencias memorables",
+        "Fidelización emocional",
+        "Recomendación boca a boca"
+      ],
+      "brilla_en": [
+        "Confirmaciones de compra",
+        "Onboarding",
+        "Finales de flujo"
+      ],
+      "como_potenciarlo": [
+        "Diseña un pico emocional y un cierre cuidado",
+        "Celebra la finalización de tareas",
+        "Haz memorable la pantalla de éxito"
+      ],
+      "referentes": [
+        "Daniel Kahneman"
+      ],
+      "etiquetas": [
+        "pico final",
+        "peak-end rule",
+        "memoria",
+        "emoción",
+        "experiencia"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "jugueton-ludico",
+        "estratega-de-concepto"
+      ],
+      "combina_con": [
+        "glo-hero-moment",
+        "glo-signature-interaction",
+        "glo-storytelling"
+      ]
+    },
+    {
+      "id": "glo-efecto-von-restorff",
+      "nombre": "Efecto Von Restorff",
+      "nombre_en": "Von Restorff effect",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "Entre elementos similares, el que es diferente se recuerda más (efecto de aislamiento).",
+      "fortalezas": [
+        "Destaca lo importante",
+        "Aumenta la conversión del CTA",
+        "Mejora el recuerdo"
+      ],
+      "brilla_en": [
+        "CTAs",
+        "Planes recomendados",
+        "Alertas"
+      ],
+      "como_potenciarlo": [
+        "Haz distinto un solo elemento por vista",
+        "Acompaña el color con forma o etiqueta para todos los usuarios"
+      ],
+      "referentes": [
+        "Hedwig von Restorff (1933)"
+      ],
+      "etiquetas": [
+        "von restorff",
+        "isolation effect",
+        "efecto aislamiento",
+        "destacar",
+        "cta"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "director-creativo"
+      ],
+      "combina_con": [
+        "glo-contraste",
+        "glo-gestalt-semejanza",
+        "glo-punto-focal"
+      ]
+    },
+    {
+      "id": "glo-efecto-posicion-serial",
+      "nombre": "Efecto de posición serial",
+      "nombre_en": "Serial position effect",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "Se recuerdan mejor los primeros y los últimos elementos de una serie.",
+      "fortalezas": [
+        "Ubica lo clave donde más se recuerda",
+        "Mejora la navegación",
+        "Optimiza listas y menús"
+      ],
+      "brilla_en": [
+        "Barras de navegación",
+        "Listas",
+        "Presentaciones"
+      ],
+      "como_potenciarlo": [
+        "Coloca las acciones clave al inicio y al final",
+        "Abre y cierra secciones con mensajes fuertes"
+      ],
+      "referentes": [
+        "Hermann Ebbinghaus"
+      ],
+      "etiquetas": [
+        "posición serial",
+        "serial position effect",
+        "primacía",
+        "recencia",
+        "navegación"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "arquitecto-espacial"
+      ],
+      "combina_con": [
+        "glo-regla-pico-final"
+      ]
+    },
+    {
+      "id": "glo-efecto-estetica-usabilidad",
+      "nombre": "Efecto estética-usabilidad",
+      "nombre_en": "Aesthetic-usability effect",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "Los usuarios perciben los diseños bellos como más fáciles de usar y son más tolerantes con ellos.",
+      "fortalezas": [
+        "Más confianza y valor percibido",
+        "Mayor tolerancia y paciencia",
+        "Diferenciación de marca"
+      ],
+      "brilla_en": [
+        "Productos nuevos",
+        "Marcas premium",
+        "Portfolios"
+      ],
+      "como_potenciarlo": [
+        "Combina belleza con usabilidad medida en pruebas",
+        "Cuida los detalles de pulido: espaciado, tipografía, motion"
+      ],
+      "referentes": [
+        "Masaaki Kurosu y Kaori Kashimura (Hitachi, 1995)"
+      ],
+      "etiquetas": [
+        "estética usabilidad",
+        "aesthetic-usability effect",
+        "belleza",
+        "percepción",
+        "confianza"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "alta-costura-editorial"
+      ],
+      "combina_con": [
+        "glo-direccion-de-arte",
+        "glo-jerarquia-visual"
+      ]
+    },
+    {
+      "id": "glo-efecto-zeigarnik",
+      "nombre": "Efecto Zeigarnik",
+      "nombre_en": "Zeigarnik effect",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "Las tareas incompletas se recuerdan mejor que las terminadas, motivando a completarlas.",
+      "fortalezas": [
+        "Motiva a completar procesos",
+        "Aumenta el regreso de usuarios",
+        "Da sensación de progreso"
+      ],
+      "brilla_en": [
+        "Onboarding",
+        "Perfiles",
+        "Cursos y gamificación"
+      ],
+      "como_potenciarlo": [
+        "Muestra con claridad lo que falta y lo cerca que está",
+        "Celebra cada paso completado"
+      ],
+      "referentes": [
+        "Bluma Zeigarnik"
+      ],
+      "etiquetas": [
+        "zeigarnik",
+        "tareas incompletas",
+        "progreso",
+        "onboarding",
+        "motivación"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "estratega-de-concepto"
+      ],
+      "combina_con": [
+        "glo-gradiente-de-objetivo",
+        "glo-feedback"
+      ]
+    },
+    {
+      "id": "glo-gradiente-de-objetivo",
+      "nombre": "Efecto gradiente de objetivo",
+      "nombre_en": "Goal-gradient effect",
+      "categoria": "concepto",
+      "subcategoria": "leyes de ux",
+      "resumen": "La motivación aumenta a medida que la meta está más cerca.",
+      "fortalezas": [
+        "Impulsa la finalización",
+        "Hace los procesos más gratificantes",
+        "Fideliza"
+      ],
+      "brilla_en": [
+        "Barras de progreso",
+        "Programas de fidelidad",
+        "Checkout"
+      ],
+      "como_potenciarlo": [
+        "Muestra progreso visible desde el inicio",
+        "Da un avance inicial al usuario",
+        "Acelera la celebración cerca del final"
+      ],
+      "referentes": [
+        "Clark Hull (1932)"
+      ],
+      "etiquetas": [
+        "gradiente de objetivo",
+        "goal-gradient effect",
+        "progreso",
+        "motivación",
+        "fidelidad"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "poeta-de-datos"
+      ],
+      "combina_con": [
+        "glo-efecto-zeigarnik",
+        "glo-regla-pico-final"
+      ]
+    },
+    {
+      "id": "glo-easing",
+      "nombre": "Curvas de aceleración",
+      "nombre_en": "Easing",
+      "categoria": "concepto",
+      "subcategoria": "movimiento",
+      "resumen": "Variación de la velocidad de una animación a lo largo del tiempo; da naturalidad, peso y personalidad al movimiento.",
+      "fortalezas": [
+        "Movimiento natural y orgánico",
+        "Expresa la personalidad de la marca",
+        "Guía la atención con suavidad"
+      ],
+      "brilla_en": [
+        "Toda microinteracción",
+        "Transiciones de página",
+        "Motion de marca"
+      ],
+      "como_potenciarlo": [
+        "Usa ease-out para entradas y ease-in para salidas",
+        "Define curvas de marca como tokens",
+        "Explora cubic-bezier propios para dar carácter"
+      ],
+      "referentes": [
+        "Robert Penner",
+        "Material Design motion"
+      ],
+      "etiquetas": [
+        "easing",
+        "curva",
+        "cubic-bezier",
+        "ease-out",
+        "aceleración"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento"
+      ],
+      "combina_con": [
+        "glo-timing",
+        "glo-spring",
+        "glo-design-tokens"
+      ]
+    },
+    {
+      "id": "glo-timing",
+      "nombre": "Timing",
+      "nombre_en": "Timing",
+      "categoria": "concepto",
+      "subcategoria": "movimiento",
+      "resumen": "Duración y cadencia de una animación; determina si se percibe ágil, solemne, juguetona o cinematográfica.",
+      "fortalezas": [
+        "Comunica peso y emoción",
+        "Mantiene la interfaz ágil",
+        "Crea ritmo en la experiencia"
+      ],
+      "brilla_en": [
+        "Microinteracciones (150–300 ms)",
+        "Transiciones (300–500 ms)",
+        "Momentos cinematográficos"
+      ],
+      "como_potenciarlo": [
+        "Escala la duración con la distancia y el tamaño",
+        "Mantén las microinteracciones bajo 300 ms",
+        "Reserva duraciones largas para momentos hero"
+      ],
+      "referentes": [
+        "The Illusion of Life",
+        "Val Head"
+      ],
+      "etiquetas": [
+        "timing",
+        "duración",
+        "velocidad",
+        "cadencia",
+        "ms"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ],
+      "combina_con": [
+        "glo-easing",
+        "glo-offset-delay"
+      ]
+    },
+    {
+      "id": "glo-anticipacion",
+      "nombre": "Anticipación",
+      "nombre_en": "Anticipation",
+      "categoria": "concepto",
+      "subcategoria": "principios de animacion",
+      "resumen": "Pequeño movimiento previo en dirección contraria que prepara la acción principal y la hace más legible.",
+      "fortalezas": [
+        "Hace las acciones más comprensibles",
+        "Aporta vida y carácter",
+        "Genera expectación"
+      ],
+      "brilla_en": [
+        "Botones",
+        "Personajes",
+        "Transiciones lúdicas"
+      ],
+      "como_potenciarlo": [
+        "Mantenla sutil en interfaces de producto",
+        "Combínala con overshoot para un ciclo completo"
+      ],
+      "referentes": [
+        "The Illusion of Life — Disney"
+      ],
+      "etiquetas": [
+        "anticipación",
+        "anticipation",
+        "12 principios",
+        "preparación",
+        "animación"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento"
+      ],
+      "combina_con": [
+        "glo-overshoot",
+        "glo-doce-principios"
+      ]
+    },
+    {
+      "id": "glo-follow-through",
+      "nombre": "Acción continuada y superpuesta",
+      "nombre_en": "Follow-through and overlapping action",
+      "categoria": "concepto",
+      "subcategoria": "principios de animacion",
+      "resumen": "Las partes de un objeto siguen moviéndose y se detienen en momentos distintos tras la acción principal.",
+      "fortalezas": [
+        "Movimiento creíble y orgánico",
+        "Riqueza de detalle",
+        "Sensación de materia y peso"
+      ],
+      "brilla_en": [
+        "Personajes",
+        "Menús desplegables",
+        "Tarjetas con contenido"
+      ],
+      "como_potenciarlo": [
+        "Retrasa ligeramente los elementos secundarios",
+        "Usa springs para un asentamiento natural"
+      ],
+      "referentes": [
+        "The Illusion of Life — Disney"
+      ],
+      "etiquetas": [
+        "follow-through",
+        "acción continuada",
+        "overlapping action",
+        "superposición",
+        "inercia"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ],
+      "combina_con": [
+        "glo-spring",
+        "glo-stagger",
+        "glo-doce-principios"
+      ]
+    },
+    {
+      "id": "glo-stagger",
+      "nombre": "Escalonado",
+      "nombre_en": "Stagger",
+      "categoria": "concepto",
+      "subcategoria": "movimiento",
+      "resumen": "Animar varios elementos con un pequeño desfase sucesivo, creando una ola que guía la mirada.",
+      "fortalezas": [
+        "Da ritmo y elegancia a las entradas",
+        "Guía la lectura en orden",
+        "Hace las listas más vivas"
+      ],
+      "brilla_en": [
+        "Listas y grids",
+        "Menús",
+        "Entradas de titulares por palabra o letra"
+      ],
+      "como_potenciarlo": [
+        "Usa desfases de 20–60 ms",
+        "Limita la duración total para conservar agilidad",
+        "Respeta el orden de lectura"
+      ],
+      "referentes": [
+        "GSAP stagger",
+        "Motion stagger"
+      ],
+      "etiquetas": [
+        "stagger",
+        "escalonado",
+        "desfase",
+        "cascada",
+        "secuencia"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ],
+      "combina_con": [
+        "glo-coreografia",
+        "glo-offset-delay",
+        "glo-ritmo"
+      ]
+    },
+    {
+      "id": "glo-coreografia",
+      "nombre": "Coreografía",
+      "nombre_en": "Choreography",
+      "categoria": "concepto",
+      "subcategoria": "movimiento",
+      "resumen": "Orquestación de múltiples animaciones para que funcionen como una sola pieza coherente con jerarquía y dirección.",
+      "fortalezas": [
+        "Transiciones complejas pero claras",
+        "Sensación cinematográfica",
+        "Jerarquía también en el tiempo"
+      ],
+      "brilla_en": [
+        "Transiciones de página",
+        "Heros animados",
+        "Storytelling con scroll"
+      ],
+      "como_potenciarlo": [
+        "Define un protagonista que se mueve primero",
+        "Usa timelines para controlar la secuencia",
+        "Mantén una dirección de movimiento común"
+      ],
+      "referentes": [
+        "Material Design motion",
+        "GSAP timelines"
+      ],
+      "etiquetas": [
+        "coreografía",
+        "choreography",
+        "orquestación",
+        "timeline",
+        "secuencia"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ],
+      "combina_con": [
+        "glo-stagger",
+        "glo-continuidad-movimiento",
+        "glo-gestalt-destino-comun"
+      ]
+    },
+    {
+      "id": "glo-continuidad-movimiento",
+      "nombre": "Continuidad",
+      "nombre_en": "Continuity",
+      "categoria": "concepto",
+      "subcategoria": "movimiento",
+      "resumen": "Transiciones que conectan estados y vistas manteniendo los objetos persistentes, para que el usuario entienda de dónde viene y a dónde va.",
+      "fortalezas": [
+        "Orientación espacial clara",
+        "Experiencia fluida y premium",
+        "Reduce la carga cognitiva"
+      ],
+      "brilla_en": [
+        "Navegación entre vistas",
+        "Galerías y detalle de producto",
+        "Apps móviles"
+      ],
+      "como_potenciarlo": [
+        "Usa shared element transitions o View Transitions API",
+        "Mantén la forma y el color del elemento compartido"
+      ],
+      "referentes": [
+        "View Transitions API",
+        "Material container transform"
+      ],
+      "etiquetas": [
+        "continuidad",
+        "continuity",
+        "shared element",
+        "view transitions",
+        "transición"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "arquitecto-espacial"
+      ],
+      "combina_con": [
+        "glo-coreografia",
+        "glo-gestalt-continuidad"
+      ]
+    },
+    {
+      "id": "glo-offset-delay",
+      "nombre": "Desfase y retardo",
+      "nombre_en": "Offset and delay",
+      "categoria": "concepto",
+      "subcategoria": "movimiento",
+      "resumen": "Ajustar el momento de inicio de cada animación para construir relaciones y jerarquía temporal entre elementos.",
+      "fortalezas": [
+        "Jerarquía en el tiempo",
+        "Composición más rica",
+        "Lectura guiada"
+      ],
+      "brilla_en": [
+        "Heros",
+        "Tarjetas",
+        "Formularios animados"
+      ],
+      "como_potenciarlo": [
+        "Haz que lo importante empiece antes",
+        "Mantén los retardos cortos para preservar la respuesta"
+      ],
+      "referentes": [
+        "Google Material motion"
+      ],
+      "etiquetas": [
+        "offset",
+        "delay",
+        "retardo",
+        "desfase",
+        "secuencia"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento"
+      ],
+      "combina_con": [
+        "glo-stagger",
+        "glo-timing"
+      ]
+    },
+    {
+      "id": "glo-spring",
+      "nombre": "Animación por muelle",
+      "nombre_en": "Spring animation",
+      "categoria": "concepto",
+      "subcategoria": "movimiento",
+      "resumen": "Movimiento basado en física (rigidez, amortiguación, masa) que se siente natural e interrumpible.",
+      "fortalezas": [
+        "Movimiento orgánico y vivo",
+        "Interrumpible y responsivo al gesto",
+        "Personalidad ajustable"
+      ],
+      "brilla_en": [
+        "Gestos táctiles",
+        "Modales y hojas",
+        "Apps de iOS"
+      ],
+      "como_potenciarlo": [
+        "Ajusta rigidez y amortiguación según la marca",
+        "Úsalo para interacciones guiadas por gesto"
+      ],
+      "referentes": [
+        "SwiftUI springs",
+        "Motion (Framer Motion)",
+        "React Spring"
+      ],
+      "etiquetas": [
+        "spring",
+        "muelle",
+        "física",
+        "damping",
+        "stiffness"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ],
+      "combina_con": [
+        "glo-overshoot",
+        "glo-follow-through",
+        "glo-easing"
+      ]
+    },
+    {
+      "id": "glo-overshoot",
+      "nombre": "Sobrepaso",
+      "nombre_en": "Overshoot",
+      "categoria": "concepto",
+      "subcategoria": "movimiento",
+      "resumen": "El elemento sobrepasa ligeramente su destino y vuelve, aportando energía y elasticidad.",
+      "fortalezas": [
+        "Aporta alegría y energía",
+        "Llama la atención sobre el cambio",
+        "Personalidad lúdica"
+      ],
+      "brilla_en": [
+        "Notificaciones",
+        "Botones de acción",
+        "Marcas juveniles"
+      ],
+      "como_potenciarlo": [
+        "Mantén el sobrepaso pequeño (5–10 %)",
+        "Combínalo con anticipación para un ciclo completo"
+      ],
+      "referentes": [
+        "back easing de Robert Penner"
+      ],
+      "etiquetas": [
+        "overshoot",
+        "sobrepaso",
+        "elástico",
+        "bounce",
+        "back easing"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop"
+      ],
+      "combina_con": [
+        "glo-spring",
+        "glo-anticipacion"
+      ]
+    },
+    {
+      "id": "glo-motion-blur",
+      "nombre": "Desenfoque de movimiento",
+      "nombre_en": "Motion blur",
+      "categoria": "concepto",
+      "subcategoria": "movimiento",
+      "resumen": "Desenfoque direccional que sugiere velocidad y suaviza movimientos rápidos.",
+      "fortalezas": [
+        "Sensación de velocidad real",
+        "Transiciones más cinematográficas",
+        "Suaviza saltos rápidos"
+      ],
+      "brilla_en": [
+        "Transiciones rápidas",
+        "Carruseles",
+        "Experiencias WebGL"
+      ],
+      "como_potenciarlo": [
+        "Aplícalo en momentos breves de alta velocidad",
+        "Implementa con shaders o filtros SVG en movimientos clave"
+      ],
+      "referentes": [
+        "Cine",
+        "Motion graphics"
+      ],
+      "etiquetas": [
+        "motion blur",
+        "desenfoque",
+        "velocidad",
+        "cinematográfico",
+        "blur"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "ingeniero-de-movimiento"
+      ],
+      "combina_con": [
+        "glo-timing",
+        "glo-squash-stretch"
+      ]
+    },
+    {
+      "id": "glo-doce-principios",
+      "nombre": "Los 12 principios de la animación",
+      "nombre_en": "The 12 principles of animation",
+      "categoria": "concepto",
+      "subcategoria": "principios de animacion",
+      "resumen": "Fundamentos formulados por los animadores de Disney: aplastar y estirar, anticipación, puesta en escena, acción directa y pose a pose, acción continuada, aceleración y desaceleración, arcos, acción secundaria, timing, exageración, dibujo sólido y atractivo.",
+      "fortalezas": [
+        "Vocabulario común para motion",
+        "Movimiento con vida y personalidad",
+        "Base aplicable también a UI"
+      ],
+      "brilla_en": [
+        "Motion de marca",
+        "Microinteracciones",
+        "Personajes y mascotas"
+      ],
+      "como_potenciarlo": [
+        "Elige los principios que encajan con la personalidad del producto",
+        "Aplícalos con sutileza en interfaces funcionales"
+      ],
+      "referentes": [
+        "Frank Thomas y Ollie Johnston — The Illusion of Life"
+      ],
+      "etiquetas": [
+        "12 principios",
+        "twelve principles",
+        "disney",
+        "animación",
+        "motion"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico",
+        "director-cinematico"
+      ],
+      "combina_con": [
+        "glo-anticipacion",
+        "glo-squash-stretch",
+        "glo-arcos",
+        "glo-exageracion"
+      ]
+    },
+    {
+      "id": "glo-squash-stretch",
+      "nombre": "Aplastar y estirar",
+      "nombre_en": "Squash and stretch",
+      "categoria": "concepto",
+      "subcategoria": "principios de animacion",
+      "resumen": "Deformación de un objeto al moverse o impactar que transmite peso, flexibilidad y energía.",
+      "fortalezas": [
+        "Sensación de materia y elasticidad",
+        "Mucha personalidad",
+        "Animaciones memorables"
+      ],
+      "brilla_en": [
+        "Mascotas e ilustraciones",
+        "Botones lúdicos",
+        "Juegos"
+      ],
+      "como_potenciarlo": [
+        "Conserva el volumen al deformar",
+        "Dosifícalo según el tono de la marca"
+      ],
+      "referentes": [
+        "The Illusion of Life — Disney"
+      ],
+      "etiquetas": [
+        "squash and stretch",
+        "aplastar y estirar",
+        "elasticidad",
+        "deformación",
+        "cartoon"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico"
+      ],
+      "combina_con": [
+        "glo-doce-principios",
+        "glo-overshoot"
+      ]
+    },
+    {
+      "id": "glo-puesta-en-escena",
+      "nombre": "Puesta en escena",
+      "nombre_en": "Staging",
+      "categoria": "concepto",
+      "subcategoria": "principios de animacion",
+      "resumen": "Presentar una idea de forma que sea inequívoca: encuadre, foco y momento para que la acción se lea con claridad.",
+      "fortalezas": [
+        "Mensaje claro",
+        "Foco sin distracciones",
+        "Momentos con impacto"
+      ],
+      "brilla_en": [
+        "Heros",
+        "Presentación de producto",
+        "Storytelling"
+      ],
+      "como_potenciarlo": [
+        "Presenta una idea principal por momento",
+        "Atenúa el entorno mientras actúa el protagonista"
+      ],
+      "referentes": [
+        "The Illusion of Life — Disney",
+        "Cine"
+      ],
+      "etiquetas": [
+        "staging",
+        "puesta en escena",
+        "foco",
+        "encuadre",
+        "presentación"
+      ],
+      "agentes_afines": [
+        "director-cinematico"
+      ],
+      "combina_con": [
+        "glo-punto-focal",
+        "glo-hero-moment"
+      ]
+    },
+    {
+      "id": "glo-arcos",
+      "nombre": "Arcos",
+      "nombre_en": "Arcs",
+      "categoria": "concepto",
+      "subcategoria": "principios de animacion",
+      "resumen": "Los movimientos naturales siguen trayectorias curvas en lugar de líneas rectas.",
+      "fortalezas": [
+        "Movimiento orgánico",
+        "Mayor elegancia",
+        "Naturalidad"
+      ],
+      "brilla_en": [
+        "Elementos flotantes",
+        "Transiciones de iconos",
+        "Ilustraciones animadas"
+      ],
+      "como_potenciarlo": [
+        "Usa motion paths o combina ejes con easings distintos",
+        "Reserva los arcos para movimientos expresivos"
+      ],
+      "referentes": [
+        "The Illusion of Life — Disney"
+      ],
+      "etiquetas": [
+        "arcos",
+        "arcs",
+        "trayectoria curva",
+        "motion path",
+        "orgánico"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "ingeniero-de-movimiento"
+      ],
+      "combina_con": [
+        "glo-doce-principios",
+        "glo-easing"
+      ]
+    },
+    {
+      "id": "glo-exageracion",
+      "nombre": "Exageración",
+      "nombre_en": "Exaggeration",
+      "categoria": "concepto",
+      "subcategoria": "principios de animacion",
+      "resumen": "Amplificar movimientos o formas para dar claridad y emoción a una acción.",
+      "fortalezas": [
+        "Comunica emoción con claridad",
+        "Aporta humor y carácter",
+        "Hace memorable la marca"
+      ],
+      "brilla_en": [
+        "Marcas lúdicas",
+        "Celebraciones",
+        "Juegos"
+      ],
+      "como_potenciarlo": [
+        "Exagera en momentos de celebración y mantén calma en el uso diario"
+      ],
+      "referentes": [
+        "The Illusion of Life — Disney"
+      ],
+      "etiquetas": [
+        "exageración",
+        "exaggeration",
+        "énfasis",
+        "cartoon",
+        "emoción"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop"
+      ],
+      "combina_con": [
+        "glo-doce-principios",
+        "glo-regla-pico-final"
+      ]
+    },
+    {
+      "id": "glo-accion-secundaria",
+      "nombre": "Acción secundaria",
+      "nombre_en": "Secondary action",
+      "categoria": "concepto",
+      "subcategoria": "principios de animacion",
+      "resumen": "Movimientos de apoyo que enriquecen la acción principal sin competir con ella.",
+      "fortalezas": [
+        "Riqueza y detalle",
+        "Sensación de mundo vivo",
+        "Refuerza la acción principal"
+      ],
+      "brilla_en": [
+        "Ilustraciones animadas",
+        "Heros",
+        "Mascotas"
+      ],
+      "como_potenciarlo": [
+        "Mantén la acción secundaria más sutil que la principal"
+      ],
+      "referentes": [
+        "The Illusion of Life — Disney"
+      ],
+      "etiquetas": [
+        "acción secundaria",
+        "secondary action",
+        "detalle",
+        "apoyo",
+        "animación"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "director-cinematico"
+      ],
+      "combina_con": [
+        "glo-follow-through",
+        "glo-doce-principios"
+      ]
+    },
+    {
+      "id": "glo-affordance",
+      "nombre": "Affordance",
+      "nombre_en": "Affordance",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Propiedad de un objeto que sugiere cómo puede usarse; en pantalla, la apariencia que invita a una acción.",
+      "fortalezas": [
+        "Interfaces intuitivas",
+        "Menos instrucciones necesarias",
+        "Confianza al interactuar"
+      ],
+      "brilla_en": [
+        "Botones y controles",
+        "Interfaces táctiles",
+        "Productos innovadores"
+      ],
+      "como_potenciarlo": [
+        "Da a los elementos interactivos forma, estado y respuesta",
+        "Equilibra estilo visual y claridad de acción"
+      ],
+      "referentes": [
+        "Don Norman",
+        "James J. Gibson"
+      ],
+      "etiquetas": [
+        "affordance",
+        "asequibilidad",
+        "interacción",
+        "usabilidad",
+        "intuitivo"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "arquitecto-espacial"
+      ],
+      "combina_con": [
+        "glo-significante",
+        "glo-feedback",
+        "glo-mapeo"
+      ]
+    },
+    {
+      "id": "glo-significante",
+      "nombre": "Significante",
+      "nombre_en": "Signifier",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Señal perceptible que indica dónde y cómo actuar: un icono, un subrayado, una flecha, un cursor.",
+      "fortalezas": [
+        "Claridad inmediata",
+        "Descubrimiento de funciones",
+        "Menos errores"
+      ],
+      "brilla_en": [
+        "Navegación",
+        "Gestos ocultos",
+        "Interfaces minimalistas"
+      ],
+      "como_potenciarlo": [
+        "Hazlos visibles en interfaces minimalistas",
+        "Usa microanimaciones como significantes de gestos"
+      ],
+      "referentes": [
+        "Don Norman — The Design of Everyday Things"
+      ],
+      "etiquetas": [
+        "significante",
+        "signifier",
+        "señal",
+        "indicador",
+        "pista"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "minimalista-ma"
+      ],
+      "combina_con": [
+        "glo-affordance",
+        "glo-feedback"
+      ]
+    },
+    {
+      "id": "glo-feedback",
+      "nombre": "Feedback",
+      "nombre_en": "Feedback",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Respuesta inmediata del sistema a cada acción del usuario: visual, sonora o háptica.",
+      "fortalezas": [
+        "Sensación de control",
+        "Interfaz viva y responsiva",
+        "Confianza en el sistema"
+      ],
+      "brilla_en": [
+        "Botones y formularios",
+        "Gestos",
+        "Procesos largos"
+      ],
+      "como_potenciarlo": [
+        "Responde en menos de 100 ms",
+        "Combina canales: visual, háptico y sonoro",
+        "Ajusta la intensidad a la importancia de la acción"
+      ],
+      "referentes": [
+        "Don Norman",
+        "Apple HIG"
+      ],
+      "etiquetas": [
+        "feedback",
+        "respuesta",
+        "retroalimentación",
+        "háptica",
+        "microinteracción"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ],
+      "combina_con": [
+        "glo-umbral-de-doherty",
+        "glo-ui-optimista",
+        "glo-affordance"
+      ]
+    },
+    {
+      "id": "glo-mapeo",
+      "nombre": "Mapeo",
+      "nombre_en": "Mapping",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Relación entre los controles y sus efectos; un buen mapeo hace evidente qué control produce qué resultado.",
+      "fortalezas": [
+        "Uso sin aprendizaje",
+        "Sensación natural",
+        "Menos errores"
+      ],
+      "brilla_en": [
+        "Controles de medios",
+        "Configuradores",
+        "Interfaces espaciales"
+      ],
+      "como_potenciarlo": [
+        "Sitúa los controles cerca de lo que modifican",
+        "Usa correspondencias espaciales y culturales naturales"
+      ],
+      "referentes": [
+        "Don Norman"
+      ],
+      "etiquetas": [
+        "mapeo",
+        "mapping",
+        "controles",
+        "correspondencia",
+        "natural"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "estratega-de-concepto"
+      ],
+      "combina_con": [
+        "glo-affordance",
+        "glo-ley-de-jakob"
+      ]
+    },
+    {
+      "id": "glo-divulgacion-progresiva",
+      "nombre": "Divulgación progresiva",
+      "nombre_en": "Progressive disclosure",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Mostrar primero lo esencial y revelar las opciones avanzadas solo cuando se necesitan.",
+      "fortalezas": [
+        "Interfaces limpias y potentes a la vez",
+        "Aprendizaje gradual",
+        "Foco en la tarea principal"
+      ],
+      "brilla_en": [
+        "Herramientas profesionales",
+        "Formularios",
+        "Configuraciones"
+      ],
+      "como_potenciarlo": [
+        "Haz visible el camino hacia lo avanzado",
+        "Anima la revelación para mantener el contexto"
+      ],
+      "referentes": [
+        "Jakob Nielsen",
+        "Apple HIG"
+      ],
+      "etiquetas": [
+        "divulgación progresiva",
+        "progressive disclosure",
+        "revelar",
+        "simplificar",
+        "avanzado"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "estratega-de-concepto"
+      ],
+      "combina_con": [
+        "glo-ley-de-hick",
+        "glo-ley-de-tesler"
+      ]
+    },
+    {
+      "id": "glo-design-tokens",
+      "nombre": "Design tokens",
+      "nombre_en": "Design tokens",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Variables con nombre que almacenan decisiones de diseño (color, tipografía, espaciado, motion) y las comparten entre diseño y código.",
+      "fortalezas": [
+        "Consistencia entre plataformas",
+        "Temas y modo oscuro sencillos",
+        "Escala con el producto"
+      ],
+      "brilla_en": [
+        "Sistemas de diseño",
+        "Productos multiplataforma",
+        "Marcas con varios temas"
+      ],
+      "como_potenciarlo": [
+        "Organiza en niveles: primitivos, semánticos y de componente",
+        "Incluye tokens de motion: duraciones y easings",
+        "Sigue el formato del W3C Design Tokens Community Group"
+      ],
+      "referentes": [
+        "W3C Design Tokens Community Group",
+        "Material Design 3",
+        "Salesforce Lightning"
+      ],
+      "etiquetas": [
+        "design tokens",
+        "tokens",
+        "variables",
+        "sistema de diseño",
+        "theming"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "ingeniero-de-movimiento"
+      ],
+      "combina_con": [
+        "glo-atomic-design",
+        "glo-escala-tipografica",
+        "glo-easing"
+      ]
+    },
+    {
+      "id": "glo-atomic-design",
+      "nombre": "Atomic Design",
+      "nombre_en": "Atomic design",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Metodología de Brad Frost que construye interfaces de átomos a moléculas, organismos, plantillas y páginas.",
+      "fortalezas": [
+        "Sistemas modulares y escalables",
+        "Vocabulario compartido",
+        "Reutilización eficiente"
+      ],
+      "brilla_en": [
+        "Sistemas de diseño",
+        "Productos grandes",
+        "Equipos multidisciplinares"
+      ],
+      "como_potenciarlo": [
+        "Combínalo con tokens como capa base",
+        "Documenta cada nivel con ejemplos vivos"
+      ],
+      "referentes": [
+        "Brad Frost — Atomic Design"
+      ],
+      "etiquetas": [
+        "atomic design",
+        "átomos",
+        "componentes",
+        "sistema de diseño",
+        "brad frost"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "arquitecto-espacial"
+      ],
+      "combina_con": [
+        "glo-design-tokens",
+        "glo-repeticion"
+      ]
+    },
+    {
+      "id": "glo-diseno-honesto",
+      "nombre": "Diseño honesto",
+      "nombre_en": "Honest design",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Diseñar con transparencia y respeto a la autonomía del usuario: opciones claras, precios visibles y salidas fáciles, en lugar de patrones engañosos.",
+      "fortalezas": [
+        "Confianza y lealtad duradera",
+        "Reputación de marca sólida",
+        "Cumplimiento normativo"
+      ],
+      "brilla_en": [
+        "Suscripciones y pagos",
+        "Consentimientos de privacidad",
+        "Cancelaciones"
+      ],
+      "como_potenciarlo": [
+        "Da el mismo peso visual a aceptar y rechazar",
+        "Muestra precios y condiciones completos desde el inicio",
+        "Haz la cancelación tan sencilla como el alta"
+      ],
+      "referentes": [
+        "Harry Brignull — Deceptive Design",
+        "Dieter Rams — el buen diseño es honesto"
+      ],
+      "etiquetas": [
+        "diseño honesto",
+        "honest design",
+        "ética",
+        "transparencia",
+        "dark patterns",
+        "deceptive design"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "minimalista-ma",
+        "director-creativo"
+      ],
+      "combina_con": [
+        "glo-accesibilidad",
+        "glo-feedback"
+      ]
+    },
+    {
+      "id": "glo-accesibilidad",
+      "nombre": "Accesibilidad",
+      "nombre_en": "Accessibility",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Diseñar para que todas las personas, con cualquier capacidad, puedan percibir, entender y usar la interfaz.",
+      "fortalezas": [
+        "Alcanza a más personas",
+        "Mejora la usabilidad para todos",
+        "Cumplimiento legal y calidad"
+      ],
+      "brilla_en": [
+        "Todo producto digital",
+        "Sector público",
+        "Salud y educación"
+      ],
+      "como_potenciarlo": [
+        "Asegura contraste AA (4,5:1 en texto)",
+        "Etiqueta semánticamente y prueba con lector de pantalla",
+        "Ofrece alternativas al color y al movimiento"
+      ],
+      "referentes": [
+        "WCAG 2.2",
+        "Inclusive Design Principles"
+      ],
+      "etiquetas": [
+        "accesibilidad",
+        "accessibility",
+        "a11y",
+        "wcag",
+        "inclusivo"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "tipografo-suizo",
+        "ingeniero-de-movimiento"
+      ],
+      "combina_con": [
+        "glo-contraste",
+        "glo-reduced-motion",
+        "glo-focus-visible"
+      ]
+    },
+    {
+      "id": "glo-reduced-motion",
+      "nombre": "Movimiento reducido",
+      "nombre_en": "prefers-reduced-motion",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Preferencia del sistema que indica que el usuario desea menos movimiento; el diseño ofrece una versión serena equivalente.",
+      "fortalezas": [
+        "Experiencia cómoda para personas sensibles al movimiento",
+        "Demuestra cuidado y madurez",
+        "Permite usar motion ambicioso con tranquilidad"
+      ],
+      "brilla_en": [
+        "Webs con mucho motion",
+        "Parallax y WebGL",
+        "Apps animadas"
+      ],
+      "como_potenciarlo": [
+        "Sustituye desplazamientos y zooms por fundidos",
+        "Pausa animaciones automáticas",
+        "Pruébalo activando la preferencia del sistema"
+      ],
+      "referentes": [
+        "WCAG 2.2 — 2.3.3",
+        "MDN prefers-reduced-motion"
+      ],
+      "etiquetas": [
+        "prefers-reduced-motion",
+        "movimiento reducido",
+        "reduced motion",
+        "accesibilidad",
+        "vestibular"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ],
+      "combina_con": [
+        "glo-accesibilidad",
+        "glo-coreografia"
+      ]
+    },
+    {
+      "id": "glo-focus-visible",
+      "nombre": "Foco visible",
+      "nombre_en": "Focus visible",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Indicador claro del elemento con foco de teclado, esencial para la navegación sin ratón.",
+      "fortalezas": [
+        "Navegación por teclado fluida",
+        "Accesibilidad sólida",
+        "Oportunidad de detalle de marca"
+      ],
+      "brilla_en": [
+        "Formularios",
+        "Apps web",
+        "Herramientas profesionales"
+      ],
+      "como_potenciarlo": [
+        "Usa :focus-visible con un anillo de alto contraste",
+        "Diseña el foco con el estilo de la marca",
+        "Garantiza al menos 2 px y contraste 3:1"
+      ],
+      "referentes": [
+        "WCAG 2.2 — 2.4.7 y 2.4.11"
+      ],
+      "etiquetas": [
+        "focus visible",
+        "foco",
+        "teclado",
+        "accesibilidad",
+        ":focus-visible"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "director-creativo"
+      ],
+      "combina_con": [
+        "glo-accesibilidad",
+        "glo-contraste"
+      ]
+    },
+    {
+      "id": "glo-responsive-vs-adaptive",
+      "nombre": "Responsive y adaptativo",
+      "nombre_en": "Responsive vs adaptive design",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "El diseño responsive fluye continuamente con el espacio disponible; el adaptativo cambia entre layouts definidos para cada rango.",
+      "fortalezas": [
+        "Experiencia óptima en cualquier pantalla",
+        "Control fino en puntos clave",
+        "Un solo producto para todos los dispositivos"
+      ],
+      "brilla_en": [
+        "Webs de contenido",
+        "Apps multiplataforma",
+        "Tablets y plegables"
+      ],
+      "como_potenciarlo": [
+        "Usa container queries y tipografía fluida",
+        "Cambia de patrón de navegación según el ancho",
+        "Diseña para el contenido, no para dispositivos concretos"
+      ],
+      "referentes": [
+        "Ethan Marcotte — Responsive Web Design",
+        "Material window size classes"
+      ],
+      "etiquetas": [
+        "responsive",
+        "adaptativo",
+        "adaptive",
+        "container queries",
+        "breakpoints"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "tipografo-suizo"
+      ],
+      "combina_con": [
+        "glo-mobile-first",
+        "glo-reticula"
+      ]
+    },
+    {
+      "id": "glo-mobile-first",
+      "nombre": "Mobile first",
+      "nombre_en": "Mobile-first",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Diseñar primero para la pantalla pequeña y ampliar después, priorizando lo esencial.",
+      "fortalezas": [
+        "Prioridad clara del contenido",
+        "Rendimiento optimizado",
+        "Escala con naturalidad"
+      ],
+      "brilla_en": [
+        "Productos de consumo",
+        "E-commerce",
+        "Medios"
+      ],
+      "como_potenciarlo": [
+        "Define el contenido esencial antes que el layout",
+        "Aprovecha la pantalla grande para enriquecer, no solo estirar"
+      ],
+      "referentes": [
+        "Luke Wroblewski — Mobile First"
+      ],
+      "etiquetas": [
+        "mobile first",
+        "móvil primero",
+        "responsive",
+        "prioridad",
+        "contenido"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "estratega-de-concepto"
+      ],
+      "combina_con": [
+        "glo-responsive-vs-adaptive",
+        "glo-thumb-zone"
+      ]
+    },
+    {
+      "id": "glo-thumb-zone",
+      "nombre": "Zona del pulgar",
+      "nombre_en": "Thumb zone",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Área de la pantalla móvil que se alcanza con comodidad con el pulgar; guía la ubicación de las acciones principales.",
+      "fortalezas": [
+        "Uso cómodo con una mano",
+        "Interacciones más rápidas",
+        "Menos esfuerzo"
+      ],
+      "brilla_en": [
+        "Apps móviles",
+        "Navegación inferior",
+        "Checkout móvil"
+      ],
+      "como_potenciarlo": [
+        "Sitúa acciones frecuentes en la mitad inferior",
+        "Usa barras de navegación y hojas inferiores"
+      ],
+      "referentes": [
+        "Steven Hoober",
+        "Josh Clark — Designing for Touch"
+      ],
+      "etiquetas": [
+        "thumb zone",
+        "zona del pulgar",
+        "móvil",
+        "una mano",
+        "navegación inferior"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "jugueton-ludico"
+      ],
+      "combina_con": [
+        "glo-ley-de-fitts",
+        "glo-mobile-first"
+      ]
+    },
+    {
+      "id": "glo-skeleton",
+      "nombre": "Estados skeleton",
+      "nombre_en": "Skeleton screens",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Marcadores con la forma del contenido que aparecen mientras carga, para anticipar la estructura y reducir la espera percibida.",
+      "fortalezas": [
+        "Espera percibida más corta",
+        "Continuidad visual",
+        "Sensación de velocidad"
+      ],
+      "brilla_en": [
+        "Feeds",
+        "Dashboards",
+        "E-commerce"
+      ],
+      "como_potenciarlo": [
+        "Imita la estructura real del contenido",
+        "Usa un shimmer sutil y lento",
+        "Transiciona suavemente al contenido real"
+      ],
+      "referentes": [
+        "Luke Wroblewski",
+        "Facebook y LinkedIn"
+      ],
+      "etiquetas": [
+        "skeleton",
+        "esqueleto",
+        "carga",
+        "loading",
+        "placeholder"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "minimalista-ma"
+      ],
+      "combina_con": [
+        "glo-umbral-de-doherty",
+        "glo-ui-optimista"
+      ]
+    },
+    {
+      "id": "glo-ui-optimista",
+      "nombre": "UI optimista",
+      "nombre_en": "Optimistic UI",
+      "categoria": "concepto",
+      "subcategoria": "conceptos de interfaz",
+      "resumen": "Mostrar el resultado de una acción al instante, asumiendo éxito, mientras el servidor confirma en segundo plano.",
+      "fortalezas": [
+        "Interfaz instantánea",
+        "Sensación de fluidez extrema",
+        "Mayor satisfacción"
+      ],
+      "brilla_en": [
+        "Likes y favoritos",
+        "Mensajería",
+        "Listas de tareas"
+      ],
+      "como_potenciarlo": [
+        "Prepara una reversión elegante y clara si algo falla",
+        "Aplícalo a acciones con alta probabilidad de éxito"
+      ],
+      "referentes": [
+        "Apps de mensajería",
+        "React useOptimistic"
+      ],
+      "etiquetas": [
+        "ui optimista",
+        "optimistic ui",
+        "instantáneo",
+        "latencia",
+        "respuesta"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento"
+      ],
+      "combina_con": [
+        "glo-umbral-de-doherty",
+        "glo-feedback",
+        "glo-skeleton"
+      ]
+    },
+    {
+      "id": "glo-concepto-creativo",
+      "nombre": "Concepto creativo",
+      "nombre_en": "Creative concept",
+      "categoria": "concepto",
+      "subcategoria": "marca y direccion de arte",
+      "resumen": "La idea central que unifica todas las decisiones de diseño, desde el color hasta el movimiento, y da sentido al conjunto.",
+      "fortalezas": [
+        "Coherencia en cada decisión",
+        "Diseño memorable y con alma",
+        "Diferenciación frente a lo genérico"
+      ],
+      "brilla_en": [
+        "Lanzamientos",
+        "Branding",
+        "Campañas y webs de marca"
+      ],
+      "como_potenciarlo": [
+        "Formúlalo en una frase evocadora",
+        "Tradúcelo en reglas concretas de tipo, color y motion",
+        "Contrasta cada decisión con el concepto"
+      ],
+      "referentes": [
+        "Agencias de publicidad",
+        "Pentagram"
+      ],
+      "etiquetas": [
+        "concepto creativo",
+        "creative concept",
+        "idea",
+        "big idea",
+        "dirección"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "director-creativo"
+      ],
+      "combina_con": [
+        "glo-metafora-visual",
+        "glo-brand-world",
+        "glo-storytelling"
+      ]
+    },
+    {
+      "id": "glo-metafora-visual",
+      "nombre": "Metáfora visual",
+      "nombre_en": "Visual metaphor",
+      "categoria": "concepto",
+      "subcategoria": "marca y direccion de arte",
+      "resumen": "Representar una idea a través de una imagen o sistema de otro dominio, creando significado y sorpresa.",
+      "fortalezas": [
+        "Comunica ideas complejas al instante",
+        "Aporta poesía y sorpresa",
+        "Crea universos de marca únicos"
+      ],
+      "brilla_en": [
+        "Branding",
+        "Storytelling web",
+        "Ilustración editorial"
+      ],
+      "como_potenciarlo": [
+        "Elige una metáfora ligada al valor central del producto",
+        "Llévala a la interacción, además de la imagen"
+      ],
+      "referentes": [
+        "Ilustración editorial",
+        "Publicidad conceptual"
+      ],
+      "etiquetas": [
+        "metáfora visual",
+        "visual metaphor",
+        "simbolismo",
+        "concepto",
+        "idea"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "poeta-de-datos",
+        "artesano-organico"
+      ],
+      "combina_con": [
+        "glo-concepto-creativo",
+        "glo-brand-world"
+      ]
+    },
+    {
+      "id": "glo-moodboard",
+      "nombre": "Moodboard",
+      "nombre_en": "Moodboard",
+      "categoria": "concepto",
+      "subcategoria": "marca y direccion de arte",
+      "resumen": "Composición de referencias visuales que fija la atmósfera, el color, la tipografía y la textura antes de diseñar.",
+      "fortalezas": [
+        "Alinea al equipo y al cliente",
+        "Acelera decisiones",
+        "Hace tangible una atmósfera"
+      ],
+      "brilla_en": [
+        "Inicio de proyectos",
+        "Rebranding",
+        "Dirección de arte"
+      ],
+      "como_potenciarlo": [
+        "Incluye referencias de fuera del diseño web",
+        "Anota por qué está cada imagen",
+        "Crea dos o tres direcciones contrastadas"
+      ],
+      "referentes": [
+        "Savee",
+        "Are.na",
+        "Cosmos"
+      ],
+      "etiquetas": [
+        "moodboard",
+        "tablero de inspiración",
+        "referencias",
+        "atmósfera",
+        "mood"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "estratega-de-concepto",
+        "alta-costura-editorial"
+      ],
+      "combina_con": [
+        "glo-direccion-de-arte",
+        "glo-concepto-creativo"
+      ]
+    },
+    {
+      "id": "glo-direccion-de-arte",
+      "nombre": "Dirección de arte",
+      "nombre_en": "Art direction",
+      "categoria": "concepto",
+      "subcategoria": "marca y direccion de arte",
+      "resumen": "Supervisión del lenguaje visual completo (imagen, tipografía, color, composición y motion) para expresar un concepto con coherencia.",
+      "fortalezas": [
+        "Coherencia visual total",
+        "Carácter distintivo",
+        "Calidad de acabado"
+      ],
+      "brilla_en": [
+        "Campañas",
+        "Editorial",
+        "Webs de marca"
+      ],
+      "como_potenciarlo": [
+        "Define reglas y también excepciones deliberadas",
+        "Dirige la fotografía y la ilustración con el mismo criterio que la UI"
+      ],
+      "referentes": [
+        "Alexey Brodovitch",
+        "Fabien Baron"
+      ],
+      "etiquetas": [
+        "dirección de arte",
+        "art direction",
+        "lenguaje visual",
+        "coherencia"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "alta-costura-editorial"
+      ],
+      "combina_con": [
+        "glo-moodboard",
+        "glo-concepto-creativo",
+        "glo-tono-de-voz"
+      ]
+    },
+    {
+      "id": "glo-tono-de-voz",
+      "nombre": "Tono de voz",
+      "nombre_en": "Tone of voice",
+      "categoria": "concepto",
+      "subcategoria": "marca y direccion de arte",
+      "resumen": "La personalidad con la que una marca habla en todos sus textos, desde titulares hasta mensajes de error.",
+      "fortalezas": [
+        "Marca reconocible solo por sus palabras",
+        "Conexión emocional",
+        "Coherencia entre canales"
+      ],
+      "brilla_en": [
+        "Microcopy",
+        "Onboarding",
+        "Campañas"
+      ],
+      "como_potenciarlo": [
+        "Define tres rasgos y cómo se expresan",
+        "Adapta la intensidad según el momento",
+        "Alinea el tono con el motion y la tipografía"
+      ],
+      "referentes": [
+        "Mailchimp Content Style Guide"
+      ],
+      "etiquetas": [
+        "tono de voz",
+        "tone of voice",
+        "microcopy",
+        "personalidad",
+        "copy"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "director-creativo"
+      ],
+      "combina_con": [
+        "glo-concepto-creativo",
+        "glo-storytelling"
+      ]
+    },
+    {
+      "id": "glo-storytelling",
+      "nombre": "Storytelling",
+      "nombre_en": "Storytelling",
+      "categoria": "concepto",
+      "subcategoria": "marca y direccion de arte",
+      "resumen": "Estructurar la experiencia como un relato con planteamiento, desarrollo y clímax para emocionar y persuadir.",
+      "fortalezas": [
+        "Experiencias memorables",
+        "Mensaje persuasivo",
+        "Emoción y conexión"
+      ],
+      "brilla_en": [
+        "Webs de producto con scroll narrativo",
+        "Informes anuales",
+        "Campañas"
+      ],
+      "como_potenciarlo": [
+        "Ordena el contenido en actos",
+        "Usa el scroll como ritmo narrativo",
+        "Culmina con un clímax visual"
+      ],
+      "referentes": [
+        "Scrollytelling del New York Times",
+        "Apple product pages"
+      ],
+      "etiquetas": [
+        "storytelling",
+        "narrativa",
+        "scrollytelling",
+        "relato",
+        "historia"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "estratega-de-concepto",
+        "poeta-de-datos"
+      ],
+      "combina_con": [
+        "glo-hero-moment",
+        "glo-regla-pico-final",
+        "glo-coreografia"
+      ]
+    },
+    {
+      "id": "glo-hero-moment",
+      "nombre": "Momento hero",
+      "nombre_en": "Hero moment",
+      "categoria": "concepto",
+      "subcategoria": "marca y direccion de arte",
+      "resumen": "El instante culminante de una experiencia que concentra la mayor ambición visual y emocional.",
+      "fortalezas": [
+        "Primer impacto memorable",
+        "Concentra la identidad de marca",
+        "Genera conversación"
+      ],
+      "brilla_en": [
+        "Home pages",
+        "Lanzamientos",
+        "Presentación de producto"
+      ],
+      "como_potenciarlo": [
+        "Dedícale presupuesto de rendimiento y pulido",
+        "Rodéalo de calma para que destaque",
+        "Asegura una versión serena con reduced motion"
+      ],
+      "referentes": [
+        "Apple product launches",
+        "Awwwards Site of the Day"
+      ],
+      "etiquetas": [
+        "hero moment",
+        "momento hero",
+        "impacto",
+        "wow",
+        "clímax"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "director-creativo",
+        "maximalista-pop"
+      ],
+      "combina_con": [
+        "glo-punto-focal",
+        "glo-signature-interaction",
+        "glo-regla-pico-final"
+      ]
+    },
+    {
+      "id": "glo-signature-interaction",
+      "nombre": "Interacción de firma",
+      "nombre_en": "Signature interaction",
+      "categoria": "concepto",
+      "subcategoria": "marca y direccion de arte",
+      "resumen": "Una interacción única y reconocible que se convierte en sello del producto.",
+      "fortalezas": [
+        "Diferenciación inmediata",
+        "Recuerdo de marca",
+        "Placer de uso"
+      ],
+      "brilla_en": [
+        "Apps de consumo",
+        "Portfolios",
+        "Productos de marca"
+      ],
+      "como_potenciarlo": [
+        "Vincúlala al concepto creativo",
+        "Hazla rápida y repetible sin cansar",
+        "Pule cada fotograma"
+      ],
+      "referentes": [
+        "Pull to refresh de Tweetie",
+        "Portfolio de Bruno Simon"
+      ],
+      "etiquetas": [
+        "signature interaction",
+        "interacción de firma",
+        "sello",
+        "microinteracción",
+        "diferenciación"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento",
+        "director-creativo"
+      ],
+      "combina_con": [
+        "glo-hero-moment",
+        "glo-concepto-creativo",
+        "glo-ley-de-jakob"
+      ]
+    },
+    {
+      "id": "glo-brand-world",
+      "nombre": "Universo de marca",
+      "nombre_en": "Brand world",
+      "categoria": "concepto",
+      "subcategoria": "marca y direccion de arte",
+      "resumen": "Ecosistema completo de elementos visuales, verbales y sensoriales que hacen que una marca se sienta como un lugar habitable.",
+      "fortalezas": [
+        "Experiencia inmersiva y coherente",
+        "Gran capacidad de expansión",
+        "Fidelidad emocional"
+      ],
+      "brilla_en": [
+        "Marcas de estilo de vida",
+        "Entretenimiento",
+        "Productos de comunidad"
+      ],
+      "como_potenciarlo": [
+        "Define personajes, materiales, sonidos y reglas del mundo",
+        "Haz que cada punto de contacto aporte un fragmento del mundo"
+      ],
+      "referentes": [
+        "Universos de marca de Nike y Spotify Wrapped"
+      ],
+      "etiquetas": [
+        "brand world",
+        "universo de marca",
+        "ecosistema",
+        "identidad",
+        "inmersivo"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "estratega-de-concepto",
+        "maximalista-pop"
+      ],
+      "combina_con": [
+        "glo-concepto-creativo",
+        "glo-metafora-visual",
+        "glo-tono-de-voz"
+      ]
+    }
+  ]
+}

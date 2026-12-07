@@ -1,0 +1,2811 @@
+{
+  "categoria": "tipografia",
+  "titulo": "Tipografía con carácter",
+  "descripcion": "Estrategias tipográficas, parejas de fuentes libres, escalas y técnicas para dar voz propia a un producto digital más allá del look genérico.",
+  "entradas": [
+    {
+      "id": "tip-serif-display-grotesk",
+      "nombre": "Serif display gigante + grotesk",
+      "nombre_en": "Giant display serif with grotesk pairing",
+      "categoria": "tipografia",
+      "subcategoria": "pareja",
+      "resumen": "Titulares en una serif de alto contraste a tamaño monumental, sostenidos por una grotesk sobria para el texto e interfaz. Produce una tensión elegante entre tradición editorial y precisión contemporánea.",
+      "esencia_visual": [
+        "titulares de 8–14vw con remates finos",
+        "contraste de grosor alto en la display",
+        "grotesk pequeña y espaciada en etiquetas",
+        "mucho aire alrededor del titular"
+      ],
+      "fortalezas": [
+        "Da carácter editorial inmediato sin necesidad de imágenes",
+        "La grotesk mantiene la interfaz clara y funcional",
+        "Crea una jerarquía obvia de un vistazo",
+        "Funciona igual de bien en claro y en oscuro"
+      ],
+      "brilla_en": [
+        "portfolios de estudio",
+        "marcas de moda y belleza",
+        "revistas digitales",
+        "landing de producto premium",
+        "restaurantes de autor"
+      ],
+      "como_potenciarlo": [
+        "Usa la versión óptica Display de la serif (opsz alto) para que los remates finos luzcan a gran tamaño",
+        "Ajusta el tracking negativo (-0.02 a -0.04em) en la display y positivo en la grotesk pequeña",
+        "Escala con clamp() para que el titular respire igual en móvil y en pantallas anchas",
+        "Mantén el cuerpo a 16–18px con interlineado 1.5 para lectura cómoda"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-optical-sizing",
+          "clamp() fluido",
+          "text-wrap: balance en titulares"
+        ],
+        "librerias": [
+          "Google Fonts",
+          "Fontshare",
+          "Fontsource"
+        ],
+        "snippet": "h1{font-family:'Instrument Serif',serif;font-size:clamp(3.5rem,11vw,11rem);line-height:.9;letter-spacing:-.03em;text-wrap:balance}\nbody{font-family:'Inter Tight','Satoshi',sans-serif;font-size:1.0625rem;line-height:1.55}"
+      },
+      "parametros": {
+        "display": [
+          "Instrument Serif",
+          "Fraunces (opsz 144)",
+          "DM Serif Display",
+          "Gloock",
+          "Playfair Display"
+        ],
+        "texto": [
+          "Satoshi",
+          "General Sans",
+          "Inter Tight",
+          "Archivo"
+        ],
+        "tamano_titular": "clamp(3.5rem, 11vw, 11rem)",
+        "interlineado_titular": 0.9,
+        "tracking_titular": "-0.03em",
+        "ratio_escala": 1.5
+      },
+      "combina_con": [
+        "tip-italica-editorial",
+        "tip-escala-modular",
+        "col-papel-y-tinta",
+        "col-lujo-negro-oro-marfil",
+        "lay-editorial-revista",
+        "lay-tipografico-gigante"
+      ],
+      "referentes": [
+        "Pentagram",
+        "Bloomberg Businessweek (era Richard Turley)",
+        "Instrument (estudio)",
+        "Commercial Type"
+      ],
+      "etiquetas": [
+        "serif display",
+        "grotesk",
+        "font pairing",
+        "pareja tipográfica",
+        "editorial",
+        "titular gigante",
+        "high contrast serif",
+        "tipografía de lujo",
+        "serif y sans"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "tip-mono-tecnica",
+      "nombre": "Monoespaciada técnica",
+      "nombre_en": "Technical monospace typography",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Toda la interfaz —o sus capas clave— en una fuente monoespaciada que evoca terminales, documentación y código. Transmite rigor, transparencia y cultura de ingeniería.",
+      "esencia_visual": [
+        "anchos de carácter idénticos que alinean columnas",
+        "etiquetas en mayúsculas con corchetes",
+        "números alineados de forma natural",
+        "ritmo de máquina de escribir"
+      ],
+      "fortalezas": [
+        "Comunica precisión técnica y honestidad",
+        "Alinea datos y tablas sin esfuerzo",
+        "Aporta personalidad a productos dev sin decoración",
+        "Envejece con dignidad porque bebe de la tradición del código"
+      ],
+      "brilla_en": [
+        "herramientas para desarrolladores",
+        "changelogs y documentación",
+        "startups de IA e infraestructura",
+        "portfolios de creative coders",
+        "dashboards de métricas"
+      ],
+      "como_potenciarlo": [
+        "Reserva la mono para titulares, datos y etiquetas y combina una sans proporcional en párrafos largos",
+        "Sube el interlineado a 1.6 porque la mono es más densa",
+        "Activa ligaduras de código sólo en bloques de código para mantener la legibilidad",
+        "Limita la medida a 60–70ch para lectura fluida"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-variant-numeric",
+          "ch como unidad de medida",
+          "font-feature-settings para ligaduras"
+        ],
+        "librerias": [
+          "Google Fonts",
+          "Fontsource"
+        ],
+        "snippet": ":root{--mono:'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace}\nh1,.label,code,td{font-family:var(--mono)}\n.label{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}\np{max-width:65ch;line-height:1.6}"
+      },
+      "parametros": {
+        "fuentes": [
+          "JetBrains Mono",
+          "IBM Plex Mono",
+          "Space Mono",
+          "Geist Mono",
+          "Martian Mono",
+          "DM Mono"
+        ],
+        "texto_complementario": [
+          "IBM Plex Sans",
+          "Geist"
+        ],
+        "tamano_etiqueta": "0.75rem",
+        "tracking_etiqueta": "0.08em",
+        "interlineado": 1.6,
+        "medida": "65ch"
+      },
+      "combina_con": [
+        "tip-brutalista-sistema",
+        "tip-numeros-tabulares",
+        "col-monocromo-acento-electrico",
+        "col-neon-sobre-negro",
+        "lay-dashboard-denso",
+        "lay-reticula-modular"
+      ],
+      "referentes": [
+        "Vercel Geist",
+        "JetBrains",
+        "IBM Plex (Mike Abbink)",
+        "Linear changelog",
+        "teenage engineering"
+      ],
+      "etiquetas": [
+        "monospace",
+        "monoespaciada",
+        "mono",
+        "código",
+        "code font",
+        "terminal",
+        "técnico",
+        "developer",
+        "tech aesthetic",
+        "jetbrains mono"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "poeta-de-datos",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "tip-condensada-poster",
+      "nombre": "Condensada de cartel",
+      "nombre_en": "Condensed poster type",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Sans condensadas y ultracondensadas en mayúsculas que llenan el ancho como un cartel de concierto o un titular deportivo. Energía vertical, urgencia y presencia.",
+      "esencia_visual": [
+        "letras altas y estrechas en mayúsculas",
+        "titulares que ocupan todo el ancho",
+        "interlineado muy cerrado",
+        "bloques de texto apilados"
+      ],
+      "fortalezas": [
+        "Mete mucho mensaje en poco ancho, ideal en móvil",
+        "Genera impacto inmediato y tono de evento",
+        "Permite titulares enormes sin desbordar",
+        "Evoca carteles, deporte y cultura urbana"
+      ],
+      "brilla_en": [
+        "festivales y eventos",
+        "marcas deportivas",
+        "música y entretenimiento",
+        "campañas de lanzamiento",
+        "medios de noticias"
+      ],
+      "como_potenciarlo": [
+        "Usa fitText o unidades cqi para que el titular llene exactamente su contenedor",
+        "Mantén el cuerpo en una sans de ancho normal para equilibrar la densidad",
+        "Interlineado de 0.85–0.95 en mayúsculas, ya que no hay descendentes que choquen",
+        "Comprueba que los textos traducidos más largos sigan encajando gracias al tamaño fluido"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "container query units (cqi)",
+          "text-transform: uppercase",
+          "font-stretch en variables"
+        ],
+        "librerias": [
+          "Google Fonts",
+          "Fontshare",
+          "fitty.js"
+        ],
+        "snippet": ".poster{container-type:inline-size}\n.poster h1{font-family:'Anton','Bebas Neue',sans-serif;font-size:19cqi;line-height:.88;text-transform:uppercase;letter-spacing:-.01em}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Anton",
+          "Bebas Neue",
+          "Big Shoulders Display",
+          "Oswald",
+          "League Gothic",
+          "Barlow Condensed",
+          "Antonio"
+        ],
+        "tamano": "clamp(4rem, 18vw, 16rem) o 19cqi",
+        "interlineado": 0.88,
+        "tracking": "-0.01em a 0",
+        "texto_complementario": [
+          "Archivo",
+          "Inter Tight"
+        ]
+      },
+      "combina_con": [
+        "tip-wide-extendida",
+        "tip-kinetica",
+        "col-primarios-bauhaus",
+        "col-brutalista-senaletica",
+        "lay-tipografico-gigante",
+        "lay-diagonal-dinamico"
+      ],
+      "referentes": [
+        "carteles de lucha libre mexicana",
+        "Paula Scher",
+        "Nike campañas tipográficas",
+        "Wim Crouwel carteles Stedelijk"
+      ],
+      "etiquetas": [
+        "condensed",
+        "condensada",
+        "poster",
+        "cartel",
+        "display",
+        "mayúsculas",
+        "bold headline",
+        "impacto",
+        "deportivo",
+        "anton",
+        "bebas"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "tip-variable-expresiva",
+      "nombre": "Fuentes variables expresivas",
+      "nombre_en": "Expressive variable fonts",
+      "categoria": "tipografia",
+      "subcategoria": "tecnica",
+      "resumen": "Fuentes variables cuyos ejes (peso, ancho, inclinación, óptico, ejes personalizados) se animan o responden al usuario. La tipografía se vuelve material vivo e interactivo.",
+      "esencia_visual": [
+        "peso que crece al pasar el cursor",
+        "ancho que se estira con el scroll",
+        "transiciones suaves entre estilos",
+        "un solo archivo con infinitas variantes"
+      ],
+      "fortalezas": [
+        "Un único archivo cubre toda la familia, más ligero que muchas variantes estáticas",
+        "Permite microinteracciones tipográficas únicas",
+        "Ajusta el peso con precisión a cada contexto y tema",
+        "Hace memorable la identidad sin recurrir a imágenes"
+      ],
+      "brilla_en": [
+        "landings de marca",
+        "portfolios de diseñadores",
+        "campañas interactivas",
+        "fundiciones tipográficas",
+        "experiencias de producto lúdicas"
+      ],
+      "como_potenciarlo": [
+        "Anima font-variation-settings con transiciones cortas (200–400ms) para sensación orgánica",
+        "Respeta prefers-reduced-motion manteniendo el estado final sin animación",
+        "Ajusta el peso en modo oscuro (un punto más ligero) para compensar el halo de luz",
+        "Precarga sólo los rangos de ejes que vas a usar con subsetting"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-variation-settings",
+          "@property para animar ejes",
+          "GSAP con variables CSS"
+        ],
+        "librerias": [
+          "GSAP",
+          "Splitting.js",
+          "Google Fonts (ejes)"
+        ],
+        "snippet": "h1{font-family:'Bricolage Grotesque',sans-serif;font-variation-settings:'wght' 300,'wdth' 75;transition:font-variation-settings .35s cubic-bezier(.2,.8,.2,1)}\nh1:hover{font-variation-settings:'wght' 800,'wdth' 100}\n@media (prefers-reduced-motion:reduce){h1{transition:none}}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Bricolage Grotesque (wght, wdth, opsz)",
+          "Fraunces (wght, opsz, SOFT, WONK)",
+          "Recursive (MONO, CASL)",
+          "Roboto Flex",
+          "Anybody (wdth 50–150)",
+          "Unbounded"
+        ],
+        "duracion": "200–400ms",
+        "easing": "cubic-bezier(.2,.8,.2,1)",
+        "rango_peso": "200–900"
+      },
+      "combina_con": [
+        "tip-kinetica",
+        "tip-wide-extendida",
+        "col-sistema-oklch",
+        "lay-tipografico-gigante"
+      ],
+      "referentes": [
+        "Google Fonts Knowledge",
+        "Underware",
+        "DJR (David Jonathan Ross)",
+        "Arrow Type (Recursive)",
+        "Mandy Michael demos"
+      ],
+      "etiquetas": [
+        "variable font",
+        "fuente variable",
+        "ejes",
+        "font axes",
+        "wght",
+        "tipografía interactiva",
+        "responsive type",
+        "kinetic",
+        "animated type"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "tip-script-acento",
+      "nombre": "Script o caligrafía como acento",
+      "nombre_en": "Script accent type",
+      "categoria": "tipografia",
+      "subcategoria": "pareja",
+      "resumen": "Una palabra o firma en caligrafía, brush o script manuscrita que irrumpe sobre una composición sobria. Aporta calidez humana y gesto de autor.",
+      "esencia_visual": [
+        "una palabra manuscrita superpuesta al titular",
+        "trazos de pincel o pluma",
+        "rotación ligera de -4° a -8°",
+        "contraste con sans geométrica"
+      ],
+      "fortalezas": [
+        "Humaniza marcas digitales con un gesto personal",
+        "Señala la palabra emocional del mensaje",
+        "Aporta sensación artesanal y cercana",
+        "Rompe la rigidez de la retícula con encanto"
+      ],
+      "brilla_en": [
+        "gastronomía y cafeterías",
+        "bodas y eventos",
+        "marcas de bienestar",
+        "artesanía y moda independiente",
+        "fotógrafos"
+      ],
+      "como_potenciarlo": [
+        "Usa la script sólo en 1–3 palabras y a tamaño grande para que se lea con facilidad",
+        "Duplica el texto en un aria-label o mantenlo como texto real para lectores de pantalla",
+        "Elige scripts con buen espaciado y alterna glifos contextuales para que parezca escrito a mano",
+        "Combínala con una sans muy limpia para que el gesto destaque"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "posición absoluta superpuesta",
+          "transform: rotate",
+          "font-feature-settings 'calt','swsh'"
+        ],
+        "librerias": [
+          "Google Fonts"
+        ],
+        "snippet": ".firma{font-family:'Caveat Brush','Homemade Apple',cursive;font-size:clamp(2.5rem,6vw,5rem);transform:rotate(-6deg);color:var(--acento);position:absolute;inset:auto auto 10% 55%}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Caveat Brush",
+          "Homemade Apple",
+          "Mrs Saint Delafield",
+          "Pinyon Script",
+          "Kalam",
+          "Nanum Brush Script",
+          "Birthstone"
+        ],
+        "rotacion": "-4° a -8°",
+        "uso_maximo": "1–3 palabras por vista",
+        "pareja_sans": [
+          "Outfit",
+          "General Sans",
+          "Manrope"
+        ]
+      },
+      "combina_con": [
+        "tip-serif-display-grotesk",
+        "col-tierra-calida",
+        "col-terracota-mediterranea",
+        "lay-capas-superpuestas"
+      ],
+      "referentes": [
+        "Jessica Hische",
+        "Seb Lester",
+        "Alejandro Paul (Sudtipos)",
+        "señalética de cafeterías de especialidad"
+      ],
+      "etiquetas": [
+        "script",
+        "caligrafía",
+        "calligraphy",
+        "handwritten",
+        "manuscrita",
+        "brush",
+        "pincel",
+        "firma",
+        "signature",
+        "acento tipográfico"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "tip-outline",
+      "nombre": "Tipografía outline",
+      "nombre_en": "Outline type",
+      "categoria": "tipografia",
+      "subcategoria": "tecnica",
+      "resumen": "Letras sólo con contorno, sin relleno, que permiten ver el fondo a través y crean capas tipográficas. Ligereza gráfica y aire de cartel contemporáneo.",
+      "esencia_visual": [
+        "contorno fino o grueso sin relleno",
+        "alternancia de palabras rellenas y huecas",
+        "superposición sobre imágenes",
+        "relleno que aparece al hover o scroll"
+      ],
+      "fortalezas": [
+        "Permite titulares enormes que no pesan visualmente",
+        "Crea profundidad con capas de texto",
+        "Ofrece una transición elegante de hueco a sólido",
+        "Funciona como textura gráfica de marca"
+      ],
+      "brilla_en": [
+        "landings creativas",
+        "streetwear",
+        "portfolios",
+        "eventos y música",
+        "hero sections con fotografía"
+      ],
+      "como_potenciarlo": [
+        "Usa pesos Bold o Black para que el contorno tenga cuerpo y se lea bien",
+        "Mantén el mensaje principal en una palabra rellena y deja el outline como eco",
+        "Usa paint-order: stroke fill para contornos limpios en fuentes variables",
+        "Asegura que el contorno contraste con el fondo (≥3:1 en texto grande)"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "-webkit-text-stroke",
+          "paint-order",
+          "background-clip:text para rellenos animados"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "GSAP ScrollTrigger"
+        ],
+        "snippet": ".hueca{font:900 clamp(4rem,14vw,12rem)/.9 'Unbounded',sans-serif;color:transparent;-webkit-text-stroke:2px currentColor;paint-order:stroke fill}\n.hueca:hover{color:currentColor;transition:color .4s}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Unbounded",
+          "Syne ExtraBold",
+          "Archivo Black",
+          "Clash Display",
+          "Anton"
+        ],
+        "grosor_trazo": "1.5–3px (o 0.02em)",
+        "peso": "800–900",
+        "contraste_minimo": "3:1 para texto ≥24px"
+      },
+      "combina_con": [
+        "tip-condensada-poster",
+        "tip-texto-gradiente",
+        "col-neon-sobre-negro",
+        "lay-capas-superpuestas",
+        "lay-scroll-horizontal"
+      ],
+      "referentes": [
+        "carteles de Experimental Jetset",
+        "estética streetwear 2010s",
+        "Awwwards hero sections"
+      ],
+      "etiquetas": [
+        "outline",
+        "stroke text",
+        "contorno",
+        "texto hueco",
+        "hollow type",
+        "trazo",
+        "text-stroke",
+        "capas"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "tip-tipo-como-imagen",
+      "nombre": "Tipografía como imagen hero",
+      "nombre_en": "Type as hero image",
+      "categoria": "tipografia",
+      "subcategoria": "composicion",
+      "resumen": "El titular ocupa el lugar de la fotografía: la letra es la imagen principal, con recortes, máscaras de vídeo o fotos dentro de las letras. La palabra se convierte en identidad visual.",
+      "esencia_visual": [
+        "texto a sangre que se sale del viewport",
+        "imagen o vídeo dentro de las letras",
+        "palabra única como hero",
+        "recortes por el borde de la pantalla"
+      ],
+      "fortalezas": [
+        "Hace la marca reconocible sin fotografía",
+        "Carga rápido porque el héroe es texto",
+        "Es nítido a cualquier resolución",
+        "Convierte el nombre en un logotipo vivo"
+      ],
+      "brilla_en": [
+        "marcas con nombre corto y potente",
+        "agencias creativas",
+        "lanzamientos",
+        "museos y exposiciones",
+        "páginas 404 memorables"
+      ],
+      "como_potenciarlo": [
+        "Mantén el texto real en el DOM (no una imagen) para SEO y lectores de pantalla",
+        "Usa background-clip:text con un color de respaldo legible",
+        "Ajusta el tamaño con vw o cqi para dominar cualquier pantalla",
+        "Añade una línea de apoyo pequeña y clara bajo el héroe tipográfico"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "background-clip: text",
+          "mix-blend-mode: screen con vídeo",
+          "mask-image",
+          "SVG <text> con clipPath"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "GSAP",
+          "Three.js para texto 3D"
+        ],
+        "snippet": ".hero-word{font:900 24vw/.8 'Syne',sans-serif;background:url(textura.webp) center/cover;-webkit-background-clip:text;background-clip:text;color:#111;-webkit-text-fill-color:transparent;margin-inline:-2vw}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Syne ExtraBold",
+          "Anton",
+          "Clash Display",
+          "Big Shoulders Display Black",
+          "Gloock"
+        ],
+        "tamano": "18–28vw",
+        "interlineado": 0.8,
+        "desborde": "margin-inline negativo 1–3vw"
+      },
+      "combina_con": [
+        "tip-condensada-poster",
+        "tip-texto-gradiente",
+        "col-duotono",
+        "lay-tipografico-gigante",
+        "lay-full-bleed-cinematico"
+      ],
+      "referentes": [
+        "Studio Dumbar",
+        "Collins (rebrands)",
+        "Locomotive (sitios)",
+        "Saul Bass"
+      ],
+      "etiquetas": [
+        "type as image",
+        "tipografía hero",
+        "texto gigante",
+        "palabra hero",
+        "background-clip",
+        "texto con imagen",
+        "supergraphic",
+        "wordmark"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "director-cinematico",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "tip-italica-editorial",
+      "nombre": "Mezcla de itálicas editoriales",
+      "nombre_en": "Editorial italic mixing",
+      "categoria": "tipografia",
+      "subcategoria": "pareja",
+      "resumen": "Titulares en redonda con una o dos palabras en itálica de la misma familia o de una serif cursiva expresiva. Es el gesto de voz de las revistas: énfasis, ironía y elegancia.",
+      "esencia_visual": [
+        "palabras clave en itálica dentro del titular",
+        "cambio de familia entre redonda e itálica",
+        "itálicas con swashes caligráficos",
+        "ritmo de lectura con acentos"
+      ],
+      "fortalezas": [
+        "Da voz y tono al titular sin cambiar de color",
+        "Crea sofisticación editorial instantánea",
+        "Guía la lectura hacia la palabra emocional",
+        "Funciona con una sola familia tipográfica"
+      ],
+      "brilla_en": [
+        "revistas y blogs culturales",
+        "marcas de moda",
+        "hospitalidad boutique",
+        "consultoras creativas",
+        "newsletters"
+      ],
+      "como_potenciarlo": [
+        "Usa una itálica verdadera (no oblicua sintética) con font-synthesis: none",
+        "Ajusta el kerning entre redonda e itálica con un leve margin-inline",
+        "Usa <em> semántico para que el énfasis llegue también a lectores de pantalla",
+        "Limita el recurso a 1–2 palabras por titular para que conserve su fuerza"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "<em> semántico",
+          "font-synthesis: none",
+          "font-style con eje ital/slnt"
+        ],
+        "librerias": [
+          "Google Fonts"
+        ],
+        "snippet": "h2{font:400 clamp(2.5rem,6vw,5.5rem)/1 'Fraunces',serif;letter-spacing:-.02em}\nh2 em{font-family:'Instrument Serif',serif;font-style:italic;font-synthesis:none}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Instrument Serif Italic",
+          "Fraunces Italic (SOFT 100)",
+          "Playfair Display Italic",
+          "Cormorant Garamond Italic",
+          "Newsreader Italic",
+          "Young Serif + Gloock"
+        ],
+        "proporcion_italica": "1–2 palabras por titular",
+        "tracking": "-0.02em"
+      },
+      "combina_con": [
+        "tip-serif-display-grotesk",
+        "tip-small-caps-clasica",
+        "col-papel-y-tinta",
+        "col-terracota-mediterranea",
+        "lay-editorial-revista"
+      ],
+      "referentes": [
+        "The New York Times Magazine",
+        "Kinfolk",
+        "Apartamento",
+        "Grilli Type",
+        "Matthew Carter"
+      ],
+      "etiquetas": [
+        "italic",
+        "itálica",
+        "cursiva",
+        "editorial",
+        "énfasis",
+        "magazine",
+        "serif italic",
+        "mixed styles",
+        "revista"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "tip-escala-modular",
+      "nombre": "Escala tipográfica modular",
+      "nombre_en": "Modular type scale",
+      "categoria": "tipografia",
+      "subcategoria": "sistema",
+      "resumen": "Sistema de tamaños derivado de un ratio musical (1.125, 1.25, 1.333, 1.5, 1.618) y fluido entre breakpoints. Da coherencia matemática a toda la jerarquía.",
+      "esencia_visual": [
+        "saltos de tamaño proporcionales",
+        "pasos nombrados (-1 a 6)",
+        "tamaños fluidos con clamp()",
+        "ritmo vertical coherente"
+      ],
+      "fortalezas": [
+        "Hace que toda la jerarquía se sienta armónica",
+        "Facilita decisiones y tokens en el design system",
+        "Escala con elegancia entre móvil y escritorio",
+        "Reduce el número de tamaños a un conjunto memorable"
+      ],
+      "brilla_en": [
+        "design systems",
+        "productos SaaS",
+        "blogs y documentación",
+        "sitios editoriales",
+        "apps multiplataforma"
+      ],
+      "como_potenciarlo": [
+        "Usa ratios más bajos (1.2) en móvil y más altos (1.333–1.5) en escritorio con interpolación fluida",
+        "Expresa los tamaños en rem para respetar el zoom del usuario",
+        "Ajusta el interlineado inversamente al tamaño (1.6 en cuerpo, 1.0–1.1 en display)",
+        "Documenta los pasos como tokens con nombre semántico"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "clamp() con interpolación",
+          "custom properties",
+          "Utopia fluid type"
+        ],
+        "librerias": [
+          "Utopia.fyi",
+          "Tailwind fontSize",
+          "Style Dictionary"
+        ],
+        "snippet": ":root{--step-0:clamp(1rem,.95rem + .25vw,1.125rem);--step-1:clamp(1.25rem,1.15rem + .5vw,1.5rem);--step-2:clamp(1.56rem,1.35rem + 1vw,2rem);--step-3:clamp(1.95rem,1.6rem + 1.7vw,2.67rem);--step-4:clamp(2.44rem,1.9rem + 2.7vw,3.55rem);--step-5:clamp(3.05rem,2.2rem + 4.2vw,4.74rem)}"
+      },
+      "parametros": {
+        "ratios": {
+          "segunda_mayor": 1.125,
+          "tercera_mayor": 1.25,
+          "cuarta_justa": 1.333,
+          "quinta_justa": 1.5,
+          "aurea": 1.618
+        },
+        "base": "16–18px",
+        "ratio_movil": 1.2,
+        "ratio_escritorio": "1.333–1.5",
+        "interlineado_cuerpo": 1.6,
+        "interlineado_display": 1.05
+      },
+      "combina_con": [
+        "tip-grotesk-suiza",
+        "tip-serif-lectura",
+        "lay-reticula-suiza-12",
+        "lay-proporcion-aurea",
+        "col-sistema-oklch"
+      ],
+      "referentes": [
+        "Robert Bringhurst, The Elements of Typographic Style",
+        "Tim Brown (Modular Scale)",
+        "Utopia (Clearleft)",
+        "Material Design type scale"
+      ],
+      "etiquetas": [
+        "type scale",
+        "escala tipográfica",
+        "modular scale",
+        "ratio",
+        "fluid type",
+        "tipografía fluida",
+        "jerarquía",
+        "clamp",
+        "tokens"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "tip-vertical",
+      "nombre": "Tipografía vertical",
+      "nombre_en": "Vertical typography",
+      "categoria": "tipografia",
+      "subcategoria": "composicion",
+      "resumen": "Texto rotado 90° o en writing-mode vertical que recorre los bordes o columnas. Evoca carteles japoneses, lomos de libros y señalética, y libera espacio horizontal.",
+      "esencia_visual": [
+        "etiquetas que corren por el margen",
+        "titulares verticales junto a imágenes",
+        "lectura de arriba abajo al estilo CJK",
+        "números de sección rotados"
+      ],
+      "fortalezas": [
+        "Aprovecha márgenes que normalmente quedan vacíos",
+        "Aporta un ritmo gráfico inesperado",
+        "Guiña a la tipografía asiática y editorial",
+        "Ordena secciones como lomos de una biblioteca"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "moda y lifestyle",
+        "gastronomía japonesa y fusión",
+        "revistas digitales",
+        "galerías"
+      ],
+      "como_potenciarlo": [
+        "Usa writing-mode: vertical-rl en vez de rotar para conservar la selección y el flujo natural",
+        "Reserva lo vertical para textos cortos (etiquetas, títulos de sección)",
+        "Combina text-orientation: upright para caracteres CJK y sideways para latinos",
+        "En móvil, devuelve el texto a horizontal si el ancho lo pide"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "writing-mode: vertical-rl",
+          "text-orientation",
+          "position: sticky en margen"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".lomo{writing-mode:vertical-rl;transform:rotate(180deg);font:600 .75rem/1 'Space Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;position:sticky;top:2rem}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Space Grotesk",
+          "Noto Serif JP",
+          "Zen Kaku Gothic New",
+          "Syne",
+          "Archivo Narrow"
+        ],
+        "tracking": "0.15–0.25em",
+        "tamano": "0.7–0.875rem para etiquetas; 4–10vh para titulares"
+      },
+      "combina_con": [
+        "tip-mayusculas-espaciadas",
+        "col-nordica-escandinava",
+        "lay-sidebar-sticky",
+        "lay-broken-grid"
+      ],
+      "referentes": [
+        "Ikko Tanaka",
+        "carteles japoneses de los 60",
+        "señalética de Muji",
+        "revista Brutus"
+      ],
+      "etiquetas": [
+        "vertical text",
+        "texto vertical",
+        "writing-mode",
+        "rotado",
+        "japonés",
+        "lomo",
+        "spine",
+        "tategaki"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "tip-texto-circular",
+      "nombre": "Texto en ruta circular",
+      "nombre_en": "Circular text on path",
+      "categoria": "tipografia",
+      "subcategoria": "tecnica",
+      "resumen": "Texto que recorre un círculo o una curva, a menudo girando lentamente como un sello o insignia. Aporta un sello artesanal y movimiento sutil.",
+      "esencia_visual": [
+        "badges circulares giratorios",
+        "texto sobre curvas SVG",
+        "repetición de lema con separadores",
+        "centro con icono o flecha"
+      ],
+      "fortalezas": [
+        "Crea un sello de autenticidad y marca",
+        "Añade movimiento ambiental sin distraer",
+        "Funciona como botón de CTA memorable",
+        "Encaja en composiciones orgánicas"
+      ],
+      "brilla_en": [
+        "marcas artesanales",
+        "agencias creativas",
+        "cafeterías y cervecerías",
+        "CTAs de scroll",
+        "eventos"
+      ],
+      "como_potenciarlo": [
+        "Ajusta la longitud del texto a la circunferencia con textLength para un cierre perfecto",
+        "Haz la rotación lenta (12–20s por vuelta) y detenla con prefers-reduced-motion",
+        "Usa mayúsculas espaciadas para que la curva se lea con facilidad",
+        "Proporciona un aria-label con el texto completo"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG textPath",
+          "textLength",
+          "animation: rotate"
+        ],
+        "librerias": [
+          "CSS nativo",
+          "CircleType.js"
+        ],
+        "snippet": "<svg viewBox=\"0 0 200 200\" aria-label=\"Hecho a mano en Oaxaca\"><path id=\"c\" d=\"M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0\" fill=\"none\"/><text font-family=\"Syne\" font-size=\"15\" letter-spacing=\"3\"><textPath href=\"#c\" textLength=\"495\">HECHO A MANO · EN OAXACA · DESDE 2012 ·</textPath></text></svg>\n<style>svg{animation:gira 16s linear infinite}@keyframes gira{to{rotate:360deg}}@media(prefers-reduced-motion:reduce){svg{animation:none}}</style>"
+      },
+      "parametros": {
+        "fuentes": [
+          "Syne",
+          "Space Grotesk",
+          "Unbounded",
+          "Righteous"
+        ],
+        "velocidad": "12–20s por vuelta",
+        "tracking": "0.15–0.3em",
+        "diametro": "96–180px"
+      },
+      "combina_con": [
+        "tip-redondeada-amigable",
+        "col-tierra-calida",
+        "col-arte-popular-mexicano",
+        "lay-radial-circular"
+      ],
+      "referentes": [
+        "sellos de correo y etiquetas vintage",
+        "Studio Feixen",
+        "insignias de cervecerías artesanales"
+      ],
+      "etiquetas": [
+        "circular text",
+        "texto circular",
+        "textpath",
+        "badge",
+        "sello",
+        "stamp",
+        "rotating text",
+        "insignia"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "tip-brutalista-sistema",
+      "nombre": "Tipografía brutalista de sistema",
+      "nombre_en": "Brutalist system type",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Uso deliberado de fuentes del sistema (Times, Arial, Helvetica, Courier, system-ui) en tamaños crudos, subrayados azules y mínima decoración. Honestidad radical del medio web.",
+      "esencia_visual": [
+        "Times New Roman o system-ui sin adornos",
+        "enlaces azules subrayados",
+        "tamaños grandes sin refinar",
+        "texto plano como interfaz"
+      ],
+      "fortalezas": [
+        "Carga instantánea, cero peticiones de fuentes",
+        "Postura conceptual clara y memorable",
+        "Celebra la materia prima de la web",
+        "Se lee perfecto en cualquier dispositivo"
+      ],
+      "brilla_en": [
+        "portfolios de arte",
+        "manifiestos",
+        "proyectos experimentales",
+        "sitios de estudios contraculturales",
+        "publicaciones independientes"
+      ],
+      "como_potenciarlo": [
+        "Ordena el caos aparente con una escala clara de 2–3 tamaños",
+        "Conserva enlaces subrayados y foco visible: son parte de la estética",
+        "Usa la pila de fuentes del sistema completa para un resultado consistente",
+        "Juega con un único color de acento para añadir intención"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "system font stack",
+          "estilos por defecto del navegador",
+          "text-decoration-thickness"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": "body{font-family:'Times New Roman',Times,serif;font-size:clamp(1.25rem,2.5vw,2rem);line-height:1.25;margin:1rem;max-width:none}\na{color:#00e;text-decoration-thickness:2px}\nh1{font:400 1em system-ui;text-transform:uppercase}"
+      },
+      "parametros": {
+        "pilas": {
+          "serif": "'Times New Roman', Times, serif",
+          "sans": "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
+          "mono": "ui-monospace, 'Courier New', monospace"
+        },
+        "tamano": "clamp(1.25rem, 2.5vw, 2rem)",
+        "color_enlace": "#0000EE"
+      },
+      "combina_con": [
+        "tip-mono-tecnica",
+        "tip-mixta-collage",
+        "col-alto-contraste-accesible",
+        "col-brutalista-senaletica",
+        "lay-columna-narrativa"
+      ],
+      "referentes": [
+        "brutalistwebsites.com (Pascal Deville)",
+        "Bloomberg Businessweek web 2015",
+        "Jodi.org",
+        "Yale School of Art site"
+      ],
+      "etiquetas": [
+        "brutalist",
+        "brutalismo",
+        "system fonts",
+        "fuente del sistema",
+        "times new roman",
+        "raw html",
+        "anti-design",
+        "crudo",
+        "web brutalism"
+      ],
+      "agentes_afines": [
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "tip-slab-retro",
+      "nombre": "Slab serif retro",
+      "nombre_en": "Retro slab serif",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Serifs de remate grueso y rectangular, herederas de carteles del siglo XIX y máquinas de escribir. Transmiten solidez, oficio y un punto nostálgico.",
+      "esencia_visual": [
+        "remates cuadrados gruesos",
+        "titulares robustos y amigables",
+        "tono western, imprenta o americana",
+        "pareja con sans geométrica"
+      ],
+      "fortalezas": [
+        "Transmite confianza y tradición",
+        "Se lee muy bien en tamaños medios y en pantalla",
+        "Aporta calidez sin perder firmeza",
+        "Evoca oficio, taller y producto honesto"
+      ],
+      "brilla_en": [
+        "marcas de alimentos y bebidas",
+        "herramientas y outdoor",
+        "barberías y talleres",
+        "editoriales regionales",
+        "apps de recetas"
+      ],
+      "como_potenciarlo": [
+        "Usa pesos Semibold a Black para titulares y Regular para textos de apoyo",
+        "Abre ligeramente el tracking en mayúsculas (0.02–0.05em)",
+        "Combínala con texturas de papel y colores tierra para completar el relato",
+        "Mantén el cuerpo en una sans humanista para equilibrio"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-weight variable",
+          "texturas con background-image"
+        ],
+        "librerias": [
+          "Google Fonts"
+        ],
+        "snippet": "h1{font:800 clamp(2.5rem,7vw,6rem)/.95 'Zilla Slab','Roboto Slab',serif;letter-spacing:.01em}\np{font-family:'Work Sans',sans-serif}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Zilla Slab",
+          "Roboto Slab",
+          "Arvo",
+          "Bitter",
+          "Rokkitt",
+          "Alfa Slab One",
+          "Josefin Slab"
+        ],
+        "texto_complementario": [
+          "Work Sans",
+          "Source Sans 3"
+        ],
+        "peso_titular": "700–900"
+      },
+      "combina_con": [
+        "tip-redondeada-amigable",
+        "col-tierra-calida",
+        "col-papel-y-tinta",
+        "lay-editorial-revista"
+      ],
+      "referentes": [
+        "carteles de tipos de madera (Hatch Show Print)",
+        "Mozilla Zilla Slab",
+        "Typewood",
+        "Wanted posters del oeste americano"
+      ],
+      "etiquetas": [
+        "slab serif",
+        "egipcia",
+        "egyptian",
+        "retro",
+        "vintage",
+        "remate cuadrado",
+        "western",
+        "typewriter",
+        "zilla slab"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "tip-blackletter-moderno",
+      "nombre": "Blackletter moderno",
+      "nombre_en": "Modern blackletter",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Góticas y fraktur reinterpretadas con proporciones contemporáneas, usadas como titulares sobre layouts limpios. Mezcla de historia, rebeldía y lujo urbano.",
+      "esencia_visual": [
+        "trazos quebrados góticos",
+        "titulares en una sola palabra",
+        "contraste con sans minimal",
+        "negros profundos y blanco puro"
+      ],
+      "fortalezas": [
+        "Identidad inmediata y potente",
+        "Conecta lujo, música y cultura urbana",
+        "Da peso histórico y ceremonial",
+        "Destaca en cualquier feed por su rareza"
+      ],
+      "brilla_en": [
+        "moda y streetwear",
+        "música (metal, hip hop, techno)",
+        "tatuajes y barberías",
+        "cervecerías",
+        "marcas de lujo con actitud"
+      ],
+      "como_potenciarlo": [
+        "Úsala sólo en titulares cortos y grandes, donde sus formas se aprecian mejor",
+        "Pareja con una grotesk limpia como Inter Tight o Satoshi para el cuerpo",
+        "Escoge versiones modernizadas con contraformas abiertas para mejor reconocimiento",
+        "Mantén alto contraste cromático (negro/blanco o negro/rojo)"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "fuente display aislada",
+          "text-wrap: balance"
+        ],
+        "librerias": [
+          "Google Fonts"
+        ],
+        "snippet": ".gotica{font:400 clamp(3rem,10vw,9rem)/1 'UnifrakturMaguntia','Pirata One',serif}\nbody{font-family:'Satoshi',sans-serif}"
+      },
+      "parametros": {
+        "fuentes": [
+          "UnifrakturMaguntia",
+          "Pirata One",
+          "Grenze Gotisch (variable)",
+          "Jacquard 24",
+          "New Rocker"
+        ],
+        "texto_complementario": [
+          "Satoshi",
+          "Inter Tight",
+          "Space Grotesk"
+        ],
+        "uso": "titulares de 1–3 palabras"
+      },
+      "combina_con": [
+        "tip-mayusculas-espaciadas",
+        "col-lujo-negro-oro-marfil",
+        "col-oscura-cinematica",
+        "lay-full-bleed-cinematico"
+      ],
+      "referentes": [
+        "Balenciaga y Off-White (identidades)",
+        "The New York Times (masthead)",
+        "Typejockeys",
+        "portadas de rap y metal"
+      ],
+      "etiquetas": [
+        "blackletter",
+        "gótica",
+        "fraktur",
+        "gothic",
+        "medieval",
+        "streetwear",
+        "tattoo",
+        "old english"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "tip-redondeada-amigable",
+      "nombre": "Tipografía redondeada amigable",
+      "nombre_en": "Friendly rounded type",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Sans de terminales redondeados y formas suaves que hacen la interfaz cálida, accesible y cercana. Es la voz de productos que quieren sonreír.",
+      "esencia_visual": [
+        "terminales redondeados",
+        "formas abiertas y generosas",
+        "pesos medios y gruesos",
+        "esquinas suaves en la UI a juego"
+      ],
+      "fortalezas": [
+        "Transmite cercanía y optimismo",
+        "Reduce la sensación de complejidad en productos técnicos",
+        "Encaja con ilustración y personajes",
+        "Es muy legible para públicos amplios"
+      ],
+      "brilla_en": [
+        "apps de consumo",
+        "educación infantil",
+        "fintech para jóvenes",
+        "salud y bienestar",
+        "productos de comida a domicilio"
+      ],
+      "como_potenciarlo": [
+        "Sincroniza el radio de botones y tarjetas con la suavidad de la letra",
+        "Usa pesos 500–700 en interfaz para buena presencia",
+        "Respeta su tracking natural (0 o ligeramente positivo): ahí es donde estas formas respiran mejor",
+        "Combina con colores saturados pero no estridentes"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "border-radius coherente",
+          "tokens de forma"
+        ],
+        "librerias": [
+          "Google Fonts",
+          "Fontshare"
+        ],
+        "snippet": ":root{--radio:1rem}\nbody{font-family:'Nunito','Quicksand',system-ui,sans-serif;font-weight:500}\nh1{font:800 clamp(2rem,5vw,4rem)/1.05 'Fredoka','Nunito',sans-serif}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Nunito",
+          "Fredoka",
+          "Quicksand",
+          "M PLUS Rounded 1c",
+          "Varela Round",
+          "Baloo 2",
+          "Rubik"
+        ],
+        "radio_ui": "12–24px",
+        "peso_ui": "500–700"
+      },
+      "combina_con": [
+        "tip-geometrica-bauhaus",
+        "col-infantil-ludica",
+        "col-pastel-lavado",
+        "lay-card-stack",
+        "lay-tab-bar-app"
+      ],
+      "referentes": [
+        "Duolingo (Feather Bold)",
+        "Headspace",
+        "Airbnb Cereal",
+        "Mailchimp Cooper era"
+      ],
+      "etiquetas": [
+        "rounded",
+        "redondeada",
+        "friendly",
+        "amigable",
+        "soft type",
+        "playful",
+        "cercana",
+        "nunito",
+        "fredoka"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "tip-humanista-sans",
+      "nombre": "Sans humanista",
+      "nombre_en": "Humanist sans",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Sans con modulación caligráfica sutil y aperturas amplias, heredera de Gill, Frutiger y Myriad. Es cálida, muy legible y perfecta para leer mucho en pantalla.",
+      "esencia_visual": [
+        "aperturas grandes en a, c, e",
+        "ligera modulación de trazo",
+        "proporciones de letra escrita",
+        "lectura fluida en párrafos"
+      ],
+      "fortalezas": [
+        "Máxima legibilidad en tamaños pequeños",
+        "Tono humano sin perder profesionalidad",
+        "Excelente para interfaces densas y señalética",
+        "Distingue bien caracteres similares (Il1)"
+      ],
+      "brilla_en": [
+        "salud y gobierno",
+        "productos educativos",
+        "documentación larga",
+        "transporte y señalética",
+        "ONGs"
+      ],
+      "como_potenciarlo": [
+        "Usa tamaños de 16–18px y medidas de 60–75ch para lectura larga",
+        "Aprovecha su legibilidad para textos de interfaz a 14px con interlineado 1.45",
+        "Combínala con una serif humanista para un sistema editorial completo",
+        "Activa numerales proporcionales en texto y tabulares en tablas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-variant-numeric",
+          "max-width en ch"
+        ],
+        "librerias": [
+          "Google Fonts"
+        ],
+        "snippet": "body{font-family:'Source Sans 3','Fira Sans','Open Sans',sans-serif;font-size:1.0625rem;line-height:1.6}\ntable{font-variant-numeric:tabular-nums}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Source Sans 3",
+          "Fira Sans",
+          "Alegreya Sans",
+          "Mukta",
+          "Hind",
+          "Atkinson Hyperlegible",
+          "Merriweather Sans"
+        ],
+        "medida": "60–75ch",
+        "interlineado": 1.6
+      },
+      "combina_con": [
+        "tip-serif-lectura",
+        "tip-numeros-tabulares",
+        "col-clinica-confianza",
+        "col-alto-contraste-accesible",
+        "lay-columna-narrativa"
+      ],
+      "referentes": [
+        "Adrian Frutiger",
+        "Erik Spiekermann (FF Meta)",
+        "Braille Institute (Atkinson Hyperlegible)",
+        "GOV.UK"
+      ],
+      "etiquetas": [
+        "humanist",
+        "humanista",
+        "legible",
+        "readable",
+        "sans serif",
+        "frutiger",
+        "señalética",
+        "accesible",
+        "body text"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "tip-latinoamericana",
+      "nombre": "Tipografía latinoamericana de autor",
+      "nombre_en": "Latin American type foundries",
+      "categoria": "tipografia",
+      "subcategoria": "cultura",
+      "resumen": "Familias diseñadas en Latinoamérica por fundiciones como Huerta Tipográfica, Latinotype, Omnibus-Type, TipoType o Sudtipos. Aportan calor, oficio y un acento cultural propio.",
+      "esencia_visual": [
+        "serifs expresivas de raíz caligráfica",
+        "sans con personalidad rioplatense o andina",
+        "scripts de tradición de rotulación",
+        "soporte completo para español y lenguas originarias"
+      ],
+      "fortalezas": [
+        "Da identidad regional auténtica",
+        "Soporta acentos, ñ y signos ¿¡ con cuidado tipográfico",
+        "Muchas familias son libres en Google Fonts",
+        "Cuenta historias de oficio y territorio"
+      ],
+      "brilla_en": [
+        "marcas latinoamericanas",
+        "cultura y gobierno regional",
+        "gastronomía",
+        "editoriales y periódicos",
+        "turismo"
+      ],
+      "como_potenciarlo": [
+        "Elige familias con soporte extendido (Latin Extended) para lenguas como quechua o náhuatl",
+        "Combina una serif de Huerta Tipográfica con una sans de Omnibus-Type para un sistema completo",
+        "Cuenta el origen de la fuente en la página de marca: suma valor narrativo",
+        "Activa alternativos estilísticos (ss01, salt) para matices locales"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-feature-settings ss01",
+          "subsetting latin-ext"
+        ],
+        "librerias": [
+          "Google Fonts",
+          "Fontsource"
+        ],
+        "snippet": "h1{font-family:'Alegreya','Bitter',serif;font-weight:800}\nbody{font-family:'Asap','Encode Sans',sans-serif;font-feature-settings:'ss01'}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Alegreya y Alegreya Sans (Huerta Tipográfica)",
+          "Bitter, Rokkitt (Huerta Tipográfica)",
+          "Asap, Archivo, Chivo (Omnibus-Type)",
+          "Encode Sans (Impallari)",
+          "Montserrat (Julieta Ulanovsky)",
+          "Raleway",
+          "Libre Franklin",
+          "Bree Serif (TypeTogether, coautoría de Veronika Burian y José Scaglione)"
+        ],
+        "subset": "latin, latin-ext"
+      },
+      "combina_con": [
+        "tip-serif-lectura",
+        "tip-slab-retro",
+        "col-arte-popular-mexicano",
+        "col-andina-textil",
+        "lay-editorial-revista"
+      ],
+      "referentes": [
+        "Huerta Tipográfica (Argentina)",
+        "Latinotype (Chile)",
+        "Omnibus-Type (Argentina)",
+        "TipoType (Argentina)",
+        "Sudtipos (Alejandro Paul)",
+        "Julieta Ulanovsky (Montserrat)",
+        "Tipos Latinos (bienal)"
+      ],
+      "etiquetas": [
+        "latinoamérica",
+        "latin american type",
+        "fundición",
+        "foundry",
+        "huerta tipográfica",
+        "latinotype",
+        "omnibus type",
+        "montserrat",
+        "regional",
+        "español"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "alta-costura-editorial",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "tip-grotesk-suiza",
+      "nombre": "Grotesk neutral de estilo suizo",
+      "nombre_en": "Swiss neo-grotesk",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Neo-grotescas limpias, alineadas a la izquierda y en bandera, con jerarquía por tamaño y peso, no por decoración. La elegancia de lo objetivo.",
+      "esencia_visual": [
+        "alineación izquierda en bandera",
+        "uno o dos pesos",
+        "jerarquía por tamaño y posición",
+        "mucho blanco estructurado"
+      ],
+      "fortalezas": [
+        "Claridad máxima y atemporalidad",
+        "Deja que el contenido sea protagonista",
+        "Se adapta a cualquier marca seria",
+        "Funciona perfectamente con retículas estrictas"
+      ],
+      "brilla_en": [
+        "arquitectura y diseño",
+        "instituciones culturales",
+        "productos B2B",
+        "portfolios",
+        "documentación"
+      ],
+      "como_potenciarlo": [
+        "Prueba alternativas con más carácter que la grotesk por defecto (Inter Tight, Neue Montreal, Switzer, Hanken Grotesk)",
+        "Juega con contrastes de tamaño extremos (12px vs 120px) para tensión",
+        "Usa tracking negativo en display y positivo en microtexto",
+        "Alinea los baselines a la retícula para ritmo vertical"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "text-align: start",
+          "hanging-punctuation",
+          "baseline grid"
+        ],
+        "librerias": [
+          "Google Fonts",
+          "Fontshare"
+        ],
+        "snippet": "body{font-family:'Switzer','Hanken Grotesk','Inter Tight',sans-serif}\nh1{font-weight:500;font-size:clamp(3rem,8vw,8rem);letter-spacing:-.045em;line-height:.95}\nsmall{font-size:.75rem;letter-spacing:.02em}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Switzer",
+          "Hanken Grotesk",
+          "Inter Tight",
+          "Neue Montreal (Pangram, uso personal)",
+          "Schibsted Grotesk",
+          "Instrument Sans",
+          "Geist"
+        ],
+        "tracking_display": "-0.04em",
+        "pesos": "400 y 500/600"
+      },
+      "combina_con": [
+        "tip-escala-modular",
+        "col-primarios-bauhaus",
+        "col-monocromo-acento-electrico",
+        "lay-reticula-suiza-12",
+        "lay-museo-aire"
+      ],
+      "referentes": [
+        "Josef Müller-Brockmann",
+        "Massimo Vignelli",
+        "Armin Hofmann",
+        "Experimental Jetset",
+        "Dinamo"
+      ],
+      "etiquetas": [
+        "swiss style",
+        "estilo suizo",
+        "grotesk",
+        "neo grotesk",
+        "helvetica",
+        "international typographic style",
+        "neutral",
+        "minimal type"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "tip-serif-lectura",
+      "nombre": "Serif de lectura larga",
+      "nombre_en": "Long-form reading serif",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Serifs de texto diseñadas para pantalla con buena altura x y ritmo pausado, pensadas para ensayos, newsletters y libros digitales. Invitan a leer sin prisa.",
+      "esencia_visual": [
+        "párrafos de 18–21px",
+        "medida 60–70ch",
+        "interlineado generoso",
+        "capitulares y versalitas"
+      ],
+      "fortalezas": [
+        "Convierte la lectura en placer",
+        "Aporta autoridad y profundidad al contenido",
+        "Mantiene la atención en textos extensos",
+        "Dialoga con la tradición del libro"
+      ],
+      "brilla_en": [
+        "blogs y ensayos",
+        "newsletters",
+        "periodismo",
+        "documentación narrativa",
+        "plataformas de escritura"
+      ],
+      "como_potenciarlo": [
+        "Usa variantes con eje óptico (opsz) para que el cuerpo se ajuste al tamaño",
+        "Activa text-wrap: pretty y hyphens: auto con lang='es' para un gris tipográfico uniforme",
+        "Sube el tamaño base a 18–20px en escritorio",
+        "Ofrece modo oscuro con peso ligeramente reducido"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "text-wrap: pretty",
+          "hyphens: auto",
+          "font-optical-sizing"
+        ],
+        "librerias": [
+          "Google Fonts"
+        ],
+        "snippet": "article{font:400 clamp(1.125rem,1rem + .4vw,1.3125rem)/1.65 'Newsreader','Source Serif 4',Georgia,serif;max-width:66ch;text-wrap:pretty;hyphens:auto}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Newsreader",
+          "Source Serif 4",
+          "Literata",
+          "Lora",
+          "Crimson Pro",
+          "Spectral",
+          "EB Garamond"
+        ],
+        "tamano": "18–21px",
+        "interlineado": 1.65,
+        "medida": "60–70ch"
+      },
+      "combina_con": [
+        "tip-capitular",
+        "tip-italica-editorial",
+        "col-papel-y-tinta",
+        "lay-columna-narrativa"
+      ],
+      "referentes": [
+        "Medium (era Charter)",
+        "Literata (Google Play Books)",
+        "Robin Sloan",
+        "Craig Mod"
+      ],
+      "etiquetas": [
+        "reading serif",
+        "serif de texto",
+        "long form",
+        "lectura",
+        "ensayo",
+        "newsletter",
+        "body serif",
+        "libro",
+        "readability"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "tip-wide-extendida",
+      "nombre": "Extendida ancha",
+      "nombre_en": "Extended wide type",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Sans extendidas que se estiran horizontalmente con gran presencia y aire futurista o de lujo técnico. Pocas palabras, mucha actitud.",
+      "esencia_visual": [
+        "letras muy anchas y bajas",
+        "titulares cortos en mayúsculas",
+        "tracking amplio",
+        "sensación aerodinámica"
+      ],
+      "fortalezas": [
+        "Proyecta modernidad, velocidad y sofisticación",
+        "Hace que una palabra corta ocupe toda la escena",
+        "Encaja con tecnología, motor y moda",
+        "Muy distintiva frente a la sans estándar"
+      ],
+      "brilla_en": [
+        "automoción y movilidad",
+        "tecnología y hardware",
+        "moda y perfumería",
+        "música electrónica",
+        "deportes de alto rendimiento"
+      ],
+      "como_potenciarlo": [
+        "Úsala en titulares breves y combina con una sans normal en el cuerpo",
+        "Aprovecha fuentes con eje wdth para ajustar el ancho por breakpoint",
+        "En móvil reduce el ancho o el tamaño con clamp para mantener las palabras enteras",
+        "Acompaña con mucho espacio negativo para que respire"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-stretch / wdth",
+          "container queries"
+        ],
+        "librerias": [
+          "Google Fonts",
+          "Fontshare"
+        ],
+        "snippet": "h1{font-family:'Unbounded','Syne',sans-serif;font-weight:700;font-size:clamp(2rem,7vw,6.5rem);letter-spacing:.02em;text-transform:uppercase}\n@supports (font-variation-settings:normal){.anybody{font-family:'Anybody';font-variation-settings:'wdth' 150}}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Unbounded",
+          "Syne (ExtraBold)",
+          "Anybody (wdth 150)",
+          "Krona One",
+          "Michroma",
+          "Clash Display Wide",
+          "Lexend Zetta"
+        ],
+        "tracking": "0.02–0.1em"
+      },
+      "combina_con": [
+        "tip-condensada-poster",
+        "tip-variable-expresiva",
+        "col-fintech-oscura",
+        "col-cyberpunk",
+        "lay-full-bleed-cinematico"
+      ],
+      "referentes": [
+        "Porsche Design",
+        "Eurostile (Aldo Novarese)",
+        "estética de Formula 1",
+        "Balenciaga 2017"
+      ],
+      "etiquetas": [
+        "extended",
+        "wide",
+        "extendida",
+        "ancha",
+        "futurista",
+        "lujo",
+        "racing",
+        "unbounded",
+        "syne"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "tip-kinetica",
+      "nombre": "Tipografía cinética",
+      "nombre_en": "Kinetic typography",
+      "categoria": "tipografia",
+      "subcategoria": "tecnica",
+      "resumen": "Texto que se mueve, se divide en letras, se desliza en marquesinas o reacciona al scroll. La palabra se convierte en coreografía.",
+      "esencia_visual": [
+        "marquesinas infinitas",
+        "letras que entran escalonadas",
+        "texto que se deforma con el scroll",
+        "palabras que rotan en un titular"
+      ],
+      "fortalezas": [
+        "Capta atención en los primeros segundos",
+        "Da ritmo y energía a la narrativa",
+        "Convierte mensajes simples en momentos memorables",
+        "Refuerza la personalidad de marca en movimiento"
+      ],
+      "brilla_en": [
+        "lanzamientos y campañas",
+        "portfolios de motion",
+        "eventos y festivales",
+        "música",
+        "landing pages de marca"
+      ],
+      "como_potenciarlo": [
+        "Divide el texto con SplitText manteniendo aria-label con la frase completa",
+        "Ofrece una versión estática con prefers-reduced-motion",
+        "Escalona con 20–40ms por letra para fluidez sin lentitud",
+        "Pausa marquesinas al hover y al perder visibilidad"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SplitText",
+          "ScrollTrigger",
+          "CSS @keyframes marquee",
+          "animation-timeline: view()"
+        ],
+        "librerias": [
+          "GSAP + SplitText",
+          "Motion (Framer Motion)",
+          "Splitting.js"
+        ],
+        "snippet": "gsap.from(SplitText.create('h1',{type:'chars'}).chars,{yPercent:110,opacity:0,stagger:.03,duration:.8,ease:'expo.out'});\n/* CSS */ .marquee{display:flex;animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Clash Display",
+          "Cabinet Grotesk",
+          "Bricolage Grotesque",
+          "Anton"
+        ],
+        "stagger": "20–40ms",
+        "duracion": "600–900ms",
+        "easing": "expo.out / cubic-bezier(.16,1,.3,1)",
+        "marquesina": "20–40s por ciclo"
+      },
+      "combina_con": [
+        "tip-variable-expresiva",
+        "tip-condensada-poster",
+        "col-neon-sobre-negro",
+        "lay-scroll-horizontal",
+        "lay-scrollytelling-sticky"
+      ],
+      "referentes": [
+        "Saul Bass (títulos de crédito)",
+        "Kyle Cooper (Se7en)",
+        "Active Theory",
+        "Locomotive",
+        "Studio Dumbar"
+      ],
+      "etiquetas": [
+        "kinetic type",
+        "tipografía cinética",
+        "motion type",
+        "texto animado",
+        "marquee",
+        "marquesina",
+        "split text",
+        "scroll text"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "tip-mixta-collage",
+      "nombre": "Tipografía mixta tipo collage",
+      "nombre_en": "Mixed type collage",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Varias familias, pesos y estilos conviviendo en un mismo titular, como recortes de revista o carteles punk. Caos curado con mucha personalidad.",
+      "esencia_visual": [
+        "cada palabra en una fuente distinta",
+        "fondos y recuadros tras palabras",
+        "rotaciones y desalineados",
+        "mezcla serif, mono, script y condensada"
+      ],
+      "fortalezas": [
+        "Personalidad desbordante y memorable",
+        "Comunica pluralidad y creatividad",
+        "Excelente para redes y piezas virales",
+        "Permite jugar con jerarquías inesperadas"
+      ],
+      "brilla_en": [
+        "cultura juvenil",
+        "festivales",
+        "fanzines digitales",
+        "campañas de redes",
+        "marcas de moda independiente"
+      ],
+      "como_potenciarlo": [
+        "Limita la mezcla a 3–4 familias y repítelas para crear sistema",
+        "Mantén la navegación y los textos de lectura en una sola familia clara",
+        "Unifica con un color o un tamaño de cuerpo común",
+        "Asegura el orden de lectura real en el DOM aunque la composición juegue"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "spans con clases tipográficas",
+          "transform: rotate",
+          "display: inline-block con fondos"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": "h1 .a{font-family:'Gloock',serif}h1 .b{font-family:'Space Mono',monospace;background:#ff4d00;color:#fff;padding:0 .2em}h1 .c{font-family:'Caveat',cursive;rotate:-5deg;display:inline-block}h1 .d{font-family:'Anton',sans-serif;text-transform:uppercase}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Gloock",
+          "Space Mono",
+          "Anton",
+          "Caveat",
+          "Syne",
+          "Young Serif"
+        ],
+        "max_familias": "3–4",
+        "rotacion": "-6° a 6°"
+      },
+      "combina_con": [
+        "tip-brutalista-sistema",
+        "tip-outline",
+        "col-risografia",
+        "col-ochentas-memphis",
+        "lay-broken-grid",
+        "lay-capas-superpuestas"
+      ],
+      "referentes": [
+        "Jamie Reid (Sex Pistols)",
+        "David Carson (Ray Gun)",
+        "fanzines punk",
+        "Hey Studio"
+      ],
+      "etiquetas": [
+        "collage",
+        "mixed type",
+        "tipografía mixta",
+        "ransom note",
+        "punk",
+        "zine",
+        "fanzine",
+        "eclectic",
+        "mezcla de fuentes"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "tip-numeros-tabulares",
+      "nombre": "Números tabulares y tipografía de datos",
+      "nombre_en": "Tabular figures for data",
+      "categoria": "tipografia",
+      "subcategoria": "sistema",
+      "resumen": "Tipografía elegida y configurada para números: cifras tabulares, ceros con barra, fracciones y monoespaciados para tablas y KPIs. Los datos se leen como un instrumento de precisión.",
+      "esencia_visual": [
+        "columnas de cifras alineadas",
+        "KPIs grandes con unidades pequeñas",
+        "cero con barra o punto",
+        "signos +/− alineados"
+      ],
+      "fortalezas": [
+        "Los números se comparan de un vistazo",
+        "Las cifras en vivo se actualizan con total estabilidad visual",
+        "Aporta rigor y confianza",
+        "Convierte los datos en protagonistas estéticos"
+      ],
+      "brilla_en": [
+        "dashboards",
+        "fintech y trading",
+        "analítica",
+        "deportes y marcadores",
+        "reportes anuales"
+      ],
+      "como_potenciarlo": [
+        "Activa font-variant-numeric: tabular-nums en tablas y contadores animados",
+        "Alinea a la derecha las columnas numéricas",
+        "Reduce las unidades al 50–60% del tamaño del número",
+        "Elige fuentes con slashed-zero para distinguir 0 y O"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-variant-numeric: tabular-nums slashed-zero",
+          "Intl.NumberFormat",
+          "text-align: end"
+        ],
+        "librerias": [
+          "Google Fonts",
+          "Intl API"
+        ],
+        "snippet": ".kpi{font:600 clamp(2.5rem,6vw,5rem)/1 'IBM Plex Sans','Geist',sans-serif;font-variant-numeric:tabular-nums slashed-zero}\n.kpi small{font-size:.5em;opacity:.7}\ntd.num{text-align:end;font-variant-numeric:tabular-nums}"
+      },
+      "parametros": {
+        "fuentes": [
+          "IBM Plex Sans / Mono",
+          "Geist / Geist Mono",
+          "Roboto Mono",
+          "Manrope",
+          "Space Grotesk",
+          "Red Hat Mono"
+        ],
+        "ajustes": "tabular-nums, slashed-zero, lining-nums",
+        "unidad_relativa": "0.5–0.6em"
+      },
+      "combina_con": [
+        "tip-mono-tecnica",
+        "col-semantico-datos",
+        "col-fintech-oscura",
+        "lay-dashboard-denso",
+        "lay-bento-grid"
+      ],
+      "referentes": [
+        "Edward Tufte",
+        "Bloomberg Terminal",
+        "Stripe dashboard",
+        "The Pudding"
+      ],
+      "etiquetas": [
+        "tabular figures",
+        "números tabulares",
+        "datos",
+        "data typography",
+        "kpi",
+        "dashboard",
+        "cifras",
+        "tabular nums",
+        "monospaced numbers"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "tip-small-caps-clasica",
+      "nombre": "Versalitas y detalles clásicos",
+      "nombre_en": "Small caps and classic details",
+      "categoria": "tipografia",
+      "subcategoria": "detalle",
+      "resumen": "Uso refinado de versalitas, numerales de estilo antiguo, ligaduras y comillas tipográficas correctas. Es la microtipografía que distingue a un sitio de gran oficio.",
+      "esencia_visual": [
+        "versalitas en siglas y etiquetas",
+        "números elzevirianos en texto",
+        "comillas « » y rayas correctas",
+        "ligaduras discretas"
+      ],
+      "fortalezas": [
+        "Eleva la calidad percibida de todo el sitio",
+        "Integra siglas y números en el gris del texto",
+        "Transmite cultura tipográfica",
+        "Pequeños detalles con gran impacto"
+      ],
+      "brilla_en": [
+        "editoriales y librerías",
+        "bufetes y consultoras",
+        "museos",
+        "vinos y hospitality premium",
+        "publicaciones académicas"
+      ],
+      "como_potenciarlo": [
+        "Usa font-variant-caps: all-small-caps con fuentes que tengan versalitas reales",
+        "Activa onum en párrafos y lnum en titulares y tablas",
+        "Configura las comillas con quotes: '«' '»' '“' '”' para español",
+        "Añade un leve tracking (0.05em) a las versalitas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-variant-caps",
+          "font-variant-numeric: oldstyle-nums",
+          "quotes",
+          "font-variant-ligatures"
+        ],
+        "librerias": [
+          "Google Fonts"
+        ],
+        "snippet": "abbr,.etiqueta{font-variant-caps:all-small-caps;letter-spacing:.05em}\np{font-variant-numeric:oldstyle-nums proportional-nums}\nq{quotes:'«' '»' '“' '”'}"
+      },
+      "parametros": {
+        "fuentes": [
+          "EB Garamond",
+          "Cormorant",
+          "Alegreya",
+          "Libre Caslon Text",
+          "Spectral",
+          "Crimson Pro"
+        ],
+        "tracking_versalitas": "0.05em"
+      },
+      "combina_con": [
+        "tip-serif-lectura",
+        "tip-capitular",
+        "tip-italica-editorial",
+        "col-lujo-negro-oro-marfil",
+        "lay-editorial-revista"
+      ],
+      "referentes": [
+        "Jan Tschichold",
+        "Robert Bringhurst",
+        "Penguin Classics",
+        "Matthew Butterick (Practical Typography)"
+      ],
+      "etiquetas": [
+        "small caps",
+        "versalitas",
+        "microtipografía",
+        "oldstyle figures",
+        "ligaduras",
+        "comillas",
+        "detalles tipográficos",
+        "fine typography"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "tip-geometrica-bauhaus",
+      "nombre": "Geométrica Bauhaus",
+      "nombre_en": "Geometric Bauhaus sans",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Sans construidas con círculo, cuadrado y triángulo, herederas de Futura y la Bauhaus. Racionales, optimistas y de gran claridad formal.",
+      "esencia_visual": [
+        "o perfectamente circulares",
+        "a de un solo piso",
+        "formas puras y modulares",
+        "mayúsculas amplias"
+      ],
+      "fortalezas": [
+        "Transmite modernidad y claridad",
+        "Encaja con identidades de formas básicas",
+        "Funciona tanto en titulares como en interfaz",
+        "Estética atemporal de vanguardia histórica"
+      ],
+      "brilla_en": [
+        "arquitectura",
+        "productos tecnológicos amigables",
+        "museos y educación",
+        "marcas de diseño",
+        "branding de startups"
+      ],
+      "como_potenciarlo": [
+        "Elige geométricas con correcciones ópticas (Outfit, Lexend, Jost) para mejor lectura en texto",
+        "Combínala con formas básicas y colores primarios para completar el lenguaje",
+        "Usa mayúsculas espaciadas en etiquetas para eco constructivista",
+        "Reserva los pesos Black para titulares cortos"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG con formas primitivas",
+          "tokens de forma"
+        ],
+        "librerias": [
+          "Google Fonts"
+        ],
+        "snippet": "body{font-family:'Jost','Outfit',sans-serif}\nh1{font:700 clamp(2.5rem,7vw,6rem)/1 'Jost',sans-serif;letter-spacing:-.01em}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Jost (inspirada en Futura)",
+          "Outfit",
+          "Lexend",
+          "Urbanist",
+          "Poppins",
+          "League Spartan",
+          "Didact Gothic"
+        ],
+        "peso": "400–800"
+      },
+      "combina_con": [
+        "tip-redondeada-amigable",
+        "col-primarios-bauhaus",
+        "lay-reticula-modular",
+        "lay-radial-circular"
+      ],
+      "referentes": [
+        "Paul Renner (Futura)",
+        "Herbert Bayer (Universal)",
+        "Bauhaus Dessau",
+        "Josef Albers"
+      ],
+      "etiquetas": [
+        "geometric sans",
+        "geométrica",
+        "bauhaus",
+        "futura",
+        "moderna",
+        "constructivista",
+        "jost",
+        "outfit"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "tip-art-deco",
+      "nombre": "Display Art Déco",
+      "nombre_en": "Art Deco display",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Titulares con proporciones Art Déco: contrastes geométricos, líneas finas y gruesas, mayúsculas altas y elegancia de los años 20 y 30.",
+      "esencia_visual": [
+        "mayúsculas altas y estilizadas",
+        "contraste de trazo geométrico",
+        "simetría y ornamento lineal",
+        "dorados sobre fondos oscuros"
+      ],
+      "fortalezas": [
+        "Glamour y sofisticación instantáneos",
+        "Evoca hoteles, cine clásico y joyería",
+        "Muy fotogénico en piezas de marca",
+        "Distingue eventos y productos premium"
+      ],
+      "brilla_en": [
+        "hoteles y bares de cócteles",
+        "joyería",
+        "eventos de gala",
+        "perfumería",
+        "teatros y cines"
+      ],
+      "como_potenciarlo": [
+        "Combínala con líneas finas y marcos geométricos para completar el ambiente",
+        "Mantén el texto de lectura en una sans o serif sobria",
+        "Usa tracking amplio (0.1–0.2em) en mayúsculas",
+        "Contrasta con fondos profundos para que los trazos finos luzcan"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "border con gradientes",
+          "SVG ornamentos",
+          "letter-spacing amplio"
+        ],
+        "librerias": [
+          "Google Fonts"
+        ],
+        "snippet": "h1{font:400 clamp(2.5rem,7vw,6rem)/1 'Poiret One','Limelight',sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#d4af37}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Poiret One",
+          "Limelight",
+          "Federo",
+          "Josefin Sans",
+          "Marcellus SC",
+          "Italiana",
+          "Bodoni Moda"
+        ],
+        "tracking": "0.1–0.2em"
+      },
+      "combina_con": [
+        "tip-mayusculas-espaciadas",
+        "col-lujo-negro-oro-marfil",
+        "col-oscura-cinematica",
+        "lay-museo-aire"
+      ],
+      "referentes": [
+        "A.M. Cassandre",
+        "Chrysler Building",
+        "El Gran Gatsby (Catherine Martin)",
+        "Erté"
+      ],
+      "etiquetas": [
+        "art deco",
+        "déco",
+        "años 20",
+        "1920s",
+        "gatsby",
+        "glamour",
+        "lujo",
+        "vintage elegante"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "tip-pixel-bitmap",
+      "nombre": "Pixel y bitmap",
+      "nombre_en": "Pixel bitmap type",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Fuentes de píxel y bitmap que evocan consolas, ordenadores de los 80 y la estética de videojuego. Nostalgia lúdica y cultura digital.",
+      "esencia_visual": [
+        "letras construidas con píxeles",
+        "tamaños múltiplos de la rejilla",
+        "contornos sin suavizado",
+        "colores de paleta limitada"
+      ],
+      "fortalezas": [
+        "Despierta nostalgia y complicidad gamer",
+        "Identidad muy reconocible",
+        "Encaja con productos web3, gaming y creativos",
+        "Divertida en microcopy y estados"
+      ],
+      "brilla_en": [
+        "videojuegos indie",
+        "eventos gaming",
+        "productos creativos y lúdicos",
+        "páginas 404",
+        "portfolios de creative coders"
+      ],
+      "como_potenciarlo": [
+        "Escala en múltiplos exactos del tamaño nativo para mantener píxeles nítidos",
+        "Usa image-rendering: pixelated en ilustraciones a juego",
+        "Reserva la pixel para titulares y usa una sans legible en párrafos",
+        "Combina con animaciones por pasos (steps()) para coherencia"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-smooth none",
+          "animation-timing-function: steps()",
+          "image-rendering: pixelated"
+        ],
+        "librerias": [
+          "Google Fonts"
+        ],
+        "snippet": "h1{font-family:'Press Start 2P','Silkscreen',monospace;font-size:32px;line-height:1.4;-webkit-font-smoothing:none}\n.parpadeo{animation:blink 1s steps(2) infinite}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Press Start 2P",
+          "Silkscreen",
+          "VT323",
+          "Pixelify Sans",
+          "Jersey 10",
+          "Tiny5",
+          "DotGothic16"
+        ],
+        "tamanos": "múltiplos de 8px"
+      },
+      "combina_con": [
+        "tip-mono-tecnica",
+        "col-neon-sobre-negro",
+        "col-vaporwave",
+        "lay-bento-grid"
+      ],
+      "referentes": [
+        "Susan Kare (Macintosh)",
+        "Nintendo NES",
+        "Pico-8",
+        "Panic (Playdate)"
+      ],
+      "etiquetas": [
+        "pixel font",
+        "bitmap",
+        "8-bit",
+        "retro gaming",
+        "pixel art",
+        "arcade",
+        "videojuego",
+        "lo-fi"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "tip-mayusculas-espaciadas",
+      "nombre": "Mayúsculas espaciadas de lujo",
+      "nombre_en": "Wide-tracked luxury caps",
+      "categoria": "tipografia",
+      "subcategoria": "detalle",
+      "resumen": "Etiquetas, navegación y titulares breves en mayúsculas con tracking muy abierto. El gesto clásico de la moda, la perfumería y la arquitectura de alto nivel.",
+      "esencia_visual": [
+        "tracking de 0.2–0.4em",
+        "tamaños pequeños y precisos",
+        "mucho espacio negativo",
+        "una sola línea por elemento"
+      ],
+      "fortalezas": [
+        "Comunica exclusividad y calma",
+        "Ordena la navegación con elegancia",
+        "Combina con cualquier serif o sans",
+        "Crea un ritmo visual sereno"
+      ],
+      "brilla_en": [
+        "moda",
+        "perfumería y cosmética",
+        "hoteles boutique",
+        "arquitectura e interiorismo",
+        "galerías de arte"
+      ],
+      "como_potenciarlo": [
+        "Compensa el espacio extra final con margin-right negativo igual al tracking para centrar bien",
+        "Usa tamaños de 11–14px con peso 500 para nitidez",
+        "Combina con titulares en caja baja para contraste",
+        "Mantén las etiquetas cortas (1–3 palabras) para su mejor lectura"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "letter-spacing",
+          "text-transform: uppercase"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".nav a{font:500 .75rem/1 'Manrope',sans-serif;letter-spacing:.3em;text-transform:uppercase;margin-right:-.3em}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Manrope",
+          "Josefin Sans",
+          "Cormorant SC",
+          "Marcellus",
+          "Montserrat",
+          "Tenor Sans"
+        ],
+        "tracking": "0.2–0.4em",
+        "tamano": "11–14px"
+      },
+      "combina_con": [
+        "tip-serif-display-grotesk",
+        "tip-art-deco",
+        "col-lujo-negro-oro-marfil",
+        "col-monocromo-calido",
+        "lay-museo-aire"
+      ],
+      "referentes": [
+        "Celine (Hedi Slimane)",
+        "Aesop",
+        "Chanel",
+        "Saint Laurent"
+      ],
+      "etiquetas": [
+        "letter spacing",
+        "tracking",
+        "mayúsculas espaciadas",
+        "luxury caps",
+        "lujo",
+        "fashion",
+        "elegante",
+        "minimal luxury"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "tip-capitular",
+      "nombre": "Capitulares y letras iniciales",
+      "nombre_en": "Drop caps and initials",
+      "categoria": "tipografia",
+      "subcategoria": "detalle",
+      "resumen": "Letra inicial grande al comienzo de un texto, hundida o elevada, a veces ornamentada o en otra familia. Un gesto de manuscrito y libro que invita a empezar a leer.",
+      "esencia_visual": [
+        "primera letra de 3–5 líneas de alto",
+        "capitular en serif display o color de acento",
+        "primeras palabras en versalitas",
+        "alineación con baseline"
+      ],
+      "fortalezas": [
+        "Marca el inicio de la lectura con ceremonia",
+        "Aporta calidad editorial inmediata",
+        "Permite introducir color y otra familia con sutileza",
+        "Conecta con la tradición del libro iluminado"
+      ],
+      "brilla_en": [
+        "ensayos largos",
+        "revistas digitales",
+        "storytelling de marca",
+        "libros web",
+        "blogs de cultura"
+      ],
+      "como_potenciarlo": [
+        "Usa initial-letter (con fallback a float) para alinear la capitular con las líneas",
+        "Combina con ::first-line en versalitas para una entrada elegante",
+        "Mantén la letra dentro del texto real para lectores de pantalla",
+        "Elige una display con formas ricas para que luzca a gran tamaño"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "initial-letter",
+          "::first-letter",
+          "::first-line"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": "article>p:first-of-type::first-letter{initial-letter:4;-webkit-initial-letter:4;font-family:'Gloock',serif;color:var(--acento);margin-right:.1em}\narticle>p:first-of-type::first-line{font-variant-caps:all-small-caps;letter-spacing:.04em}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Gloock",
+          "Playfair Display",
+          "Abril Fatface",
+          "Cormorant Unicase",
+          "Young Serif"
+        ],
+        "lineas": "3–5"
+      },
+      "combina_con": [
+        "tip-serif-lectura",
+        "tip-small-caps-clasica",
+        "col-papel-y-tinta",
+        "lay-columna-narrativa",
+        "lay-editorial-revista"
+      ],
+      "referentes": [
+        "Libro de Kells",
+        "William Morris (Kelmscott Press)",
+        "The New Yorker",
+        "Medium long reads"
+      ],
+      "etiquetas": [
+        "drop cap",
+        "capitular",
+        "letra inicial",
+        "initial letter",
+        "first letter",
+        "editorial",
+        "manuscrito",
+        "libro"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "tip-texto-gradiente",
+      "nombre": "Texto con degradado y relleno de imagen",
+      "nombre_en": "Gradient-filled text",
+      "categoria": "tipografia",
+      "subcategoria": "tecnica",
+      "resumen": "Titulares rellenos de degradados, mesh gradients o texturas mediante background-clip. Aportan luz, profundidad y un aire contemporáneo de producto tecnológico.",
+      "esencia_visual": [
+        "degradados en el relleno de la letra",
+        "brillo que recorre el texto",
+        "colores aurora o metálicos",
+        "pesos gruesos para mostrar el relleno"
+      ],
+      "fortalezas": [
+        "Da vida a titulares sin imágenes extra",
+        "Encaja con identidades de producto y IA",
+        "Permite animaciones de brillo sutiles",
+        "Es ligero y nítido a cualquier escala"
+      ],
+      "brilla_en": [
+        "SaaS y productos de IA",
+        "lanzamientos tecnológicos",
+        "eventos",
+        "apps creativas",
+        "hero sections"
+      ],
+      "como_potenciarlo": [
+        "Elige degradados que mantengan contraste en todo su recorrido (≥3:1 en display)",
+        "Define un color sólido de respaldo con color antes del clip",
+        "Usa pesos 600–800 para que el relleno se perciba",
+        "Anima background-position lentamente (6–10s) y respeta prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "background-clip: text",
+          "linear/conic-gradient",
+          "@property para animar colores",
+          "oklch() en degradados"
+        ],
+        "librerias": [
+          "CSS nativo"
+        ],
+        "snippet": ".grad{color:#5b2bff;background:linear-gradient(90deg in oklch,#5b2bff,#ff3d7f,#ffb800);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font:800 clamp(3rem,9vw,8rem)/.95 'Cabinet Grotesk',sans-serif}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Cabinet Grotesk",
+          "Clash Display",
+          "Satoshi Black",
+          "Plus Jakarta Sans",
+          "Sora"
+        ],
+        "interpolacion": "in oklch para degradados sin zonas grises",
+        "animacion": "6–10s"
+      },
+      "combina_con": [
+        "tip-outline",
+        "tip-tipo-como-imagen",
+        "col-sunset-gradiente",
+        "col-sistema-oklch",
+        "lay-full-bleed-cinematico"
+      ],
+      "referentes": [
+        "Stripe (hero gradients)",
+        "Apple keynotes",
+        "Linear",
+        "Raycast"
+      ],
+      "etiquetas": [
+        "gradient text",
+        "texto degradado",
+        "background-clip",
+        "aurora",
+        "mesh gradient",
+        "shiny text",
+        "glow",
+        "tech"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "tip-sistema-nativa",
+      "nombre": "Tipografía nativa de plataforma",
+      "nombre_en": "Native platform type",
+      "categoria": "tipografia",
+      "subcategoria": "sistema",
+      "resumen": "Uso intencional de SF Pro, Roboto o Segoe a través de system-ui y Dynamic Type, para que la app se sienta parte del sistema operativo. Familiaridad, rendimiento y accesibilidad de serie.",
+      "esencia_visual": [
+        "SF Pro en iOS, Roboto en Android",
+        "tamaños que respetan Dynamic Type",
+        "pesos semibold en títulos",
+        "jerarquía alineada a guías de plataforma"
+      ],
+      "fortalezas": [
+        "Carga instantánea y sensación nativa",
+        "Respeta las preferencias de tamaño del usuario",
+        "Integración perfecta con controles del sistema",
+        "Optimizada por el fabricante para cada pantalla"
+      ],
+      "brilla_en": [
+        "apps iOS y Android",
+        "PWAs",
+        "herramientas internas",
+        "productos utilitarios",
+        "apps de salud y finanzas"
+      ],
+      "como_potenciarlo": [
+        "Usa los estilos de texto semánticos (Title, Headline, Body) en vez de tamaños fijos",
+        "Prueba la app con el tamaño de texto más grande del sistema",
+        "Añade personalidad con una display propia sólo en títulos grandes",
+        "En web, usa font: -apple-system-body para heredar Dynamic Type en Safari"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "system-ui",
+          "Dynamic Type",
+          "SwiftUI .font(.title)",
+          "Flutter TextTheme"
+        ],
+        "librerias": [
+          "SwiftUI",
+          "Jetpack Compose",
+          "Flutter"
+        ],
+        "snippet": "body{font:-apple-system-body;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}\n// SwiftUI\nText(\"Hoy\").font(.largeTitle.weight(.bold))"
+      },
+      "parametros": {
+        "fuentes": [
+          "SF Pro / SF Rounded (Apple)",
+          "Roboto / Roboto Flex (Android)",
+          "Segoe UI Variable (Windows)"
+        ],
+        "estilos": "largeTitle 34, title 28, headline 17 semibold, body 17, caption 12 (iOS)"
+      },
+      "combina_con": [
+        "tip-escala-modular",
+        "col-dinamica-material-you",
+        "lay-tab-bar-app",
+        "lay-thumb-zone-movil"
+      ],
+      "referentes": [
+        "Apple Human Interface Guidelines",
+        "Material Design 3",
+        "Microsoft Fluent"
+      ],
+      "etiquetas": [
+        "system font",
+        "fuente nativa",
+        "sf pro",
+        "roboto",
+        "dynamic type",
+        "native",
+        "ios",
+        "android",
+        "system-ui"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "tip-serif-suave-retro",
+      "nombre": "Serif suave setentera",
+      "nombre_en": "Soft 70s serif",
+      "categoria": "tipografia",
+      "subcategoria": "estilo",
+      "resumen": "Serifs de formas redondeadas, gruesas y casi blandas, como Cooper o Windsor, revividas con fuentes como Young Serif o Fraunces SOFT. Calidez nostálgica y optimismo.",
+      "esencia_visual": [
+        "remates suaves y redondeados",
+        "pesos gruesos y negros",
+        "itálicas golosas",
+        "tono hogareño y cálido"
+      ],
+      "fortalezas": [
+        "Cercanía cálida con carácter",
+        "Nostalgia amable que conecta generaciones",
+        "Funciona muy bien en marcas de consumo",
+        "Se diferencia de la estética tech habitual"
+      ],
+      "brilla_en": [
+        "alimentos y bebidas",
+        "cosmética natural",
+        "tiendas de discos y librerías",
+        "marcas DTC",
+        "hostelería"
+      ],
+      "como_potenciarlo": [
+        "Usa el eje SOFT de Fraunces (50–100) para controlar la redondez",
+        "Combina con colores tierra y crema para un ambiente setentero",
+        "Pareja con una sans geométrica limpia para el cuerpo",
+        "Aplica tracking ligeramente negativo en titulares grandes"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-variation-settings 'SOFT','WONK'"
+        ],
+        "librerias": [
+          "Google Fonts"
+        ],
+        "snippet": "h1{font-family:'Fraunces',serif;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144;font-weight:800;letter-spacing:-.02em}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Fraunces (SOFT 100, WONK 1)",
+          "Young Serif",
+          "Recoleta (uso libre limitado)",
+          "Gloock",
+          "Corben",
+          "Caprasimo"
+        ],
+        "pareja": [
+          "DM Sans",
+          "Outfit"
+        ]
+      },
+      "combina_con": [
+        "tip-slab-retro",
+        "col-tierra-calida",
+        "col-terracota-mediterranea",
+        "lay-card-stack"
+      ],
+      "referentes": [
+        "Oswald Cooper (Cooper Black)",
+        "Undercase Type (Fraunces)",
+        "packaging de los 70",
+        "Mailchimp (Cooper Light)"
+      ],
+      "etiquetas": [
+        "soft serif",
+        "70s",
+        "setentas",
+        "cooper",
+        "retro",
+        "fraunces",
+        "warm",
+        "cálida",
+        "nostalgia"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "tip-cjk-latin-mixta",
+      "nombre": "Mezcla tipográfica latina y CJK",
+      "nombre_en": "Latin and CJK type mixing",
+      "categoria": "tipografia",
+      "subcategoria": "cultura",
+      "resumen": "Composiciones que combinan alfabeto latino con japonés, chino o coreano, usando el contraste de sistemas de escritura como recurso gráfico. Riqueza cultural y textura visual.",
+      "esencia_visual": [
+        "kanji o hangul como elemento gráfico grande",
+        "latinas pequeñas y precisas al lado",
+        "lecturas vertical y horizontal juntas",
+        "rejilla cuadrada de caracteres"
+      ],
+      "fortalezas": [
+        "Textura visual exótica y elegante",
+        "Comunica sensibilidad multicultural",
+        "Crea composiciones muy equilibradas",
+        "Encaja con estética minimalista japonesa"
+      ],
+      "brilla_en": [
+        "restaurantes asiáticos y fusión",
+        "marcas de diseño y moda",
+        "eventos culturales",
+        "productos de té y cerámica",
+        "estudios internacionales"
+      ],
+      "como_potenciarlo": [
+        "Elige familias diseñadas para convivir (Noto Sans + Noto Sans JP)",
+        "Declara lang='ja' en los fragmentos para que el navegador elija los glifos correctos",
+        "Ajusta el tamaño de las latinas al ~90% para igualar color tipográfico",
+        "Usa subsetting por unicode-range para cargar sólo los caracteres usados"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "unicode-range",
+          "lang attributes",
+          "writing-mode"
+        ],
+        "librerias": [
+          "Google Fonts (Noto)"
+        ],
+        "snippet": "<h1><span lang=\"ja\" class=\"kanji\">間</span> Ma — el espacio entre</h1>\n.kanji{font:700 20vw/1 'Noto Serif JP',serif}\nh1{font-family:'Zen Kaku Gothic New','Inter Tight',sans-serif}"
+      },
+      "parametros": {
+        "fuentes": [
+          "Noto Serif JP",
+          "Noto Sans KR",
+          "Zen Kaku Gothic New",
+          "Shippori Mincho",
+          "Zen Old Mincho",
+          "M PLUS 1"
+        ],
+        "ajuste_latino": "0.9em"
+      },
+      "combina_con": [
+        "tip-vertical",
+        "col-nordica-escandinava",
+        "col-monocromo-calido",
+        "lay-museo-aire"
+      ],
+      "referentes": [
+        "Kenya Hara",
+        "Ikko Tanaka",
+        "Muji",
+        "Morisawa"
+      ],
+      "etiquetas": [
+        "cjk",
+        "japonés",
+        "kanji",
+        "multilingual",
+        "multilingüe",
+        "japanese typography",
+        "mixed scripts",
+        "noto"
+      ],
+      "agentes_afines": [
+        "minimalista-ma"
+      ]
+    }
+  ]
+}

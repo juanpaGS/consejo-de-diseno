@@ -1,0 +1,6007 @@
+{
+  "categoria": "estilo",
+  "titulo": "Estilos y movimientos visuales",
+  "descripcion": "Estilos visuales y movimientos de dirección de arte para web y apps —históricos, digitales nativos, culturales, materiales y tendencias— con su esencia, fortalezas, contextos donde brillan, consejos de oficio, implementación y parámetros concretos.",
+  "entradas": [
+    {
+      "id": "est-suizo-internacional",
+      "nombre": "Estilo Tipográfico Internacional (Suizo)",
+      "nombre_en": "Swiss / International Typographic Style",
+      "categoria": "estilo",
+      "subcategoria": "histórico",
+      "resumen": "Orden racional, retícula modular y tipografía sans grotesca al servicio de la claridad. Transmite objetividad, precisión y una elegancia que no necesita adornos.",
+      "esencia_visual": [
+        "Retícula modular estricta de 6, 8 o 12 columnas visible en el ritmo",
+        "Tipografía grotesca en alineación izquierda y bandera derecha",
+        "Jerarquía por tamaño y peso, no por decoración",
+        "Fotografía objetiva y recortes rectangulares",
+        "Asimetría equilibrada con mucho blanco activo",
+        "Acentos de rojo puro sobre blanco y negro"
+      ],
+      "fortalezas": [
+        "Comunica información compleja con una claridad casi científica",
+        "Envejece con enorme dignidad: es atemporal",
+        "Escala de forma natural a sistemas de diseño y design tokens",
+        "Transmite autoridad, rigor y confianza inmediata"
+      ],
+      "brilla_en": [
+        "Sitios institucionales y culturales",
+        "Documentación técnica y dashboards",
+        "Portfolios de arquitectura y diseño",
+        "Señalética digital y wayfinding",
+        "Marcas B2B que buscan seriedad"
+      ],
+      "como_potenciarlo": [
+        "Define la retícula con CSS Grid y subgrid para que cada elemento caiga en su columna",
+        "Usa una escala tipográfica modular (1.25 o 1.333) con clamp() para fluidez",
+        "El rojo de acento cumple contraste AA sobre blanco: resérvalo para la acción principal",
+        "Deja que el blanco trabaje: márgenes amplios refuerzan la jerarquía"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "CSS Grid con subgrid",
+          "Escala tipográfica modular con clamp()",
+          "Líneas base compartidas (baseline grid)",
+          "Alineación óptica de títulos"
+        ],
+        "librerias": [
+          "Utopia (fluid type)",
+          "Tailwind CSS",
+          "Every Layout"
+        ],
+        "snippet": ".grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem}\nh1{font:700 clamp(2.5rem,6vw,6rem)/0.95 'Inter',sans-serif;letter-spacing:-0.03em}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FFFFFF",
+          "#111111",
+          "#E30613",
+          "#F2F2F2",
+          "#7A7A7A"
+        ],
+        "fuentes": [
+          "Neue Haas Grotesk / Inter",
+          "Helvetica Now / Archivo",
+          "Akzidenz-Grotesk / Work Sans"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px; márgenes de página 5–8vw"
+      },
+      "combina_con": [
+        "est-bauhaus",
+        "est-editorial-asimetrico",
+        "mov-texto-cinetico",
+        "tra-view-transitions"
+      ],
+      "referentes": [
+        "Josef Müller-Brockmann",
+        "Armin Hofmann",
+        "Emil Ruder",
+        "Wim Crouwel",
+        "Experimental Jetset",
+        "Massimo Vignelli"
+      ],
+      "etiquetas": [
+        "suizo",
+        "swiss",
+        "retícula",
+        "grid",
+        "helvetica",
+        "internacional",
+        "tipografía",
+        "modernismo",
+        "racional",
+        "minimal",
+        "grotesk",
+        "typographic"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "est-bauhaus",
+      "nombre": "Bauhaus",
+      "nombre_en": "Bauhaus",
+      "categoria": "estilo",
+      "subcategoria": "histórico",
+      "resumen": "Geometría primaria, colores puros y la forma al servicio de la función. Una estética constructiva, optimista y lúdica que une arte e industria.",
+      "esencia_visual": [
+        "Círculo, cuadrado y triángulo como vocabulario base",
+        "Rojo, amarillo y azul primarios con negro",
+        "Tipografía geométrica sans en minúsculas",
+        "Composiciones diagonales y bloques de color planos",
+        "Ensamblaje modular de piezas como un juguete constructivo"
+      ],
+      "fortalezas": [
+        "Comunica creatividad y pensamiento de diseño de forma inmediata",
+        "Sus formas geométricas son ideales para iconografía y animación",
+        "Equilibra seriedad intelectual y alegría visual",
+        "Funciona como sistema generativo de patrones de marca"
+      ],
+      "brilla_en": [
+        "Escuelas de diseño y arquitectura",
+        "Museos y festivales culturales",
+        "Productos educativos y creativos",
+        "Marcas de mobiliario y objetos",
+        "Landing pages de herramientas creativas"
+      ],
+      "como_potenciarlo": [
+        "Construye las formas con SVG y CSS clip-path para animarlas con precisión",
+        "Usa los primarios en bloques grandes y texto en negro para contraste óptimo",
+        "Anima las piezas geométricas al hacer scroll y ofrece una versión estática con prefers-reduced-motion",
+        "Limita la paleta a los tres primarios más negro y crema para máxima pureza"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG geométrico",
+          "clip-path y shape-outside",
+          "CSS Grid con bloques de color",
+          "Patrones generativos"
+        ],
+        "librerias": [
+          "GSAP",
+          "SVG.js",
+          "p5.js"
+        ],
+        "snippet": ".shape{width:12rem;aspect-ratio:1;background:#E63946;border-radius:50%}\n.tri{clip-path:polygon(50% 0,100% 100%,0 100%);background:#1D3557}"
+      },
+      "parametros": {
+        "paleta": [
+          "#E63946",
+          "#F4C430",
+          "#1D4E89",
+          "#111111",
+          "#F1EDE4"
+        ],
+        "fuentes": [
+          "Futura / Jost",
+          "Bauhaus 93 / Poiret One (display)",
+          "DIN / Outfit"
+        ],
+        "radios": "0 o 50% (formas puras)",
+        "espaciado": "Base 8px; módulos cuadrados"
+      },
+      "combina_con": [
+        "est-suizo-internacional",
+        "est-constructivismo-ruso",
+        "est-memphis",
+        "mov-scroll-parallax"
+      ],
+      "referentes": [
+        "Walter Gropius",
+        "Herbert Bayer",
+        "László Moholy-Nagy",
+        "Josef Albers",
+        "Wassily Kandinsky",
+        "Paul Klee"
+      ],
+      "etiquetas": [
+        "bauhaus",
+        "geométrico",
+        "geometric",
+        "primarios",
+        "primary colors",
+        "modernismo",
+        "constructivo",
+        "futura",
+        "formas",
+        "shapes",
+        "escuela alemana"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "maximalista-pop",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "est-constructivismo-ruso",
+      "nombre": "Constructivismo ruso",
+      "nombre_en": "Russian Constructivism",
+      "categoria": "estilo",
+      "subcategoria": "histórico",
+      "resumen": "Diagonales dinámicas, rojo y negro, fotomontaje y tipografía como arquitectura. Una estética de energía, manifiesto y movimiento hacia adelante.",
+      "esencia_visual": [
+        "Composiciones en diagonal a 15–45 grados",
+        "Rojo intenso, negro y papel envejecido",
+        "Tipografía condensada pesada como estructura",
+        "Fotomontaje en alto contraste",
+        "Flechas, barras y círculos como vectores de fuerza"
+      ],
+      "fortalezas": [
+        "Proyecta urgencia, convicción y energía colectiva",
+        "Dirige la mirada con una fuerza direccional enorme",
+        "Ideal para mensajes de causa y llamadas a la acción",
+        "Visualmente inconfundible y memorable"
+      ],
+      "brilla_en": [
+        "Campañas de activismo y ONG",
+        "Festivales de música y teatro",
+        "Lanzamientos con tono de manifiesto",
+        "Medios independientes",
+        "Marcas deportivas con actitud"
+      ],
+      "como_potenciarlo": [
+        "Rota contenedores con transform y mantén el texto legible en su eje base dentro",
+        "Usa el rojo sobre crema o negro garantizando contraste AA en textos largos",
+        "El fotomontaje en duotono rojo/negro unifica imágenes heterogéneas",
+        "Anima las diagonales con entrada lateral breve y respeta prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "transform: rotate y skew",
+          "mix-blend-mode multiply para fotomontaje",
+          "Filtros duotono SVG",
+          "Tipografía condensada fluida"
+        ],
+        "librerias": [
+          "GSAP ScrollTrigger",
+          "SVG filters"
+        ],
+        "snippet": ".banner{transform:rotate(-12deg);background:#C1121F;color:#F3E9D2;font:900 clamp(3rem,8vw,9rem)/0.85 'Oswald',sans-serif;text-transform:uppercase}"
+      },
+      "parametros": {
+        "paleta": [
+          "#C1121F",
+          "#111111",
+          "#F3E9D2",
+          "#6B6B6B",
+          "#E8B04B"
+        ],
+        "fuentes": [
+          "Oswald",
+          "Bebas Neue",
+          "Russo One",
+          "Archivo Black"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px; composición en diagonales"
+      },
+      "combina_con": [
+        "est-bauhaus",
+        "est-duotono",
+        "est-collage-scrapbook",
+        "mov-texto-cinetico"
+      ],
+      "referentes": [
+        "El Lissitzky",
+        "Alexander Ródchenko",
+        "Varvara Stepánova",
+        "Hermanos Stenberg",
+        "Gustav Klutsis"
+      ],
+      "etiquetas": [
+        "constructivismo",
+        "constructivism",
+        "soviético",
+        "diagonal",
+        "rojo y negro",
+        "fotomontaje",
+        "propaganda",
+        "manifiesto",
+        "rodchenko",
+        "lissitzky"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "est-art-deco",
+      "nombre": "Art Déco",
+      "nombre_en": "Art Deco",
+      "categoria": "estilo",
+      "subcategoria": "histórico",
+      "resumen": "Geometría lujosa, simetría monumental, dorados y negro laca. Evoca el glamour de los años veinte, la era del jazz y la promesa del progreso.",
+      "esencia_visual": [
+        "Simetría axial y abanicos radiales",
+        "Líneas finas doradas y marcos escalonados",
+        "Tipografía display geométrica de alto contraste",
+        "Patrones de rayos, chevrones y zigzag",
+        "Negro profundo, oro, marfil y verde esmeralda"
+      ],
+      "fortalezas": [
+        "Transmite lujo, celebración y sofisticación",
+        "Sus ornamentos geométricos son nítidos y escalables en SVG",
+        "Crea marcos memorables para productos premium",
+        "Aporta un aire teatral y festivo"
+      ],
+      "brilla_en": [
+        "Hoteles, bares de cóctel y restaurantes",
+        "Eventos, galas y bodas",
+        "Perfumes, joyería y licores",
+        "Cines y teatros",
+        "Productos premium con herencia"
+      ],
+      "como_potenciarlo": [
+        "Dibuja ornamentos en SVG con stroke fino para que escalen nítidos",
+        "Simula el dorado con gradientes lineales sutiles y no dependas del dorado para texto pequeño: usa marfil sobre negro",
+        "Usa simetría central en hero y libera el cuerpo en columnas limpias",
+        "Los brillos animados se presentan como destellos lentos, con alternativa estática"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG ornamental",
+          "Gradientes metálicos",
+          "Bordes dobles con outline-offset",
+          "Patrones con background repeating-conic-gradient"
+        ],
+        "librerias": [
+          "SVG",
+          "GSAP"
+        ],
+        "snippet": ".frame{border:1px solid #C9A227;outline:1px solid #C9A227;outline-offset:6px;background:#0E0E0E;color:#F4EBD0}"
+      },
+      "parametros": {
+        "paleta": [
+          "#0E0E0E",
+          "#C9A227",
+          "#F4EBD0",
+          "#0B5D4B",
+          "#1C2A44"
+        ],
+        "fuentes": [
+          "Poiret One",
+          "Limelight",
+          "Josefin Sans",
+          "Cormorant Garamond"
+        ],
+        "radios": "0px con chaflanes",
+        "espaciado": "Base 8px; ritmos simétricos"
+      },
+      "combina_con": [
+        "est-lujo-haute-couture",
+        "est-art-nouveau",
+        "est-dark-cinematic",
+        "efe-grano-ruido"
+      ],
+      "referentes": [
+        "A. M. Cassandre",
+        "Erté",
+        "Edificio Chrysler",
+        "Tamara de Lempicka",
+        "El gran Gatsby (Baz Luhrmann)"
+      ],
+      "etiquetas": [
+        "art deco",
+        "déco",
+        "años 20",
+        "1920s",
+        "gatsby",
+        "dorado",
+        "gold",
+        "lujo",
+        "geométrico",
+        "glamour",
+        "jazz age"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "est-art-nouveau",
+      "nombre": "Art Nouveau / Modernismo",
+      "nombre_en": "Art Nouveau",
+      "categoria": "estilo",
+      "subcategoria": "histórico",
+      "resumen": "Líneas orgánicas en latigazo, ornamento botánico y figuras etéreas. Una estética sensual y artesanal que integra naturaleza y tipografía.",
+      "esencia_visual": [
+        "Curvas en coup de fouet inspiradas en tallos y cabellos",
+        "Marcos ornamentales florales",
+        "Tipografía display caligráfica y fluida",
+        "Paletas terrosas: oliva, mostaza, cobre y crema",
+        "Ilustración lineal con contorno definido"
+      ],
+      "fortalezas": [
+        "Aporta calidez artesanal y romanticismo",
+        "Diferencia marcas naturales con un aire de herencia",
+        "El ornamento crea una sensación de cuidado y detalle",
+        "Conecta naturaleza y diseño de forma poética"
+      ],
+      "brilla_en": [
+        "Cosmética natural y herbolarios",
+        "Cervecerías y vinotecas artesanales",
+        "Librerías y editoriales",
+        "Floristerías y jardines",
+        "Festivales de artes"
+      ],
+      "como_potenciarlo": [
+        "Vectoriza ornamentos en SVG y anima su trazo con stroke-dashoffset, ofreciendo trazo completo con reduced-motion",
+        "Reserva la tipografía decorativa para titulares y usa una serif legible en el cuerpo",
+        "Mantén el texto sobre fondos crema lisos para contraste cómodo",
+        "Usa los marcos ornamentales como acentos, no en cada bloque"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG path animation",
+          "border-image con ornamentos",
+          "Mascarillas orgánicas con clip-path"
+        ],
+        "librerias": [
+          "Vivus.js",
+          "GSAP DrawSVG"
+        ],
+        "snippet": ".orn path{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 3s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}"
+      },
+      "parametros": {
+        "paleta": [
+          "#F3E8D0",
+          "#6B7F3A",
+          "#B87333",
+          "#D4A72C",
+          "#3E2C23"
+        ],
+        "fuentes": [
+          "Cinzel Decorative",
+          "Italiana",
+          "Cormorant",
+          "EB Garamond"
+        ],
+        "radios": "Formas orgánicas, 0px en contenedores",
+        "espaciado": "Base 8px; márgenes generosos"
+      },
+      "combina_con": [
+        "est-botanico",
+        "est-art-deco",
+        "est-ilustrado-a-mano"
+      ],
+      "referentes": [
+        "Alfons Mucha",
+        "Antoni Gaudí",
+        "Hector Guimard",
+        "Aubrey Beardsley",
+        "Gustav Klimt"
+      ],
+      "etiquetas": [
+        "art nouveau",
+        "modernismo",
+        "jugendstil",
+        "orgánico",
+        "floral",
+        "ornamento",
+        "mucha",
+        "latigazo",
+        "vintage",
+        "botánico"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "est-memphis",
+      "nombre": "Memphis",
+      "nombre_en": "Memphis Design",
+      "categoria": "estilo",
+      "subcategoria": "histórico",
+      "resumen": "Formas geométricas desenfadadas, patrones de squiggles y colores pastel chocantes. Una celebración ochentera del juego y la irreverencia.",
+      "esencia_visual": [
+        "Garabatos, zigzags, confeti y lunares",
+        "Pastel saturado con negro como contorno",
+        "Formas flotantes rotadas",
+        "Patrones de terrazo y rayas",
+        "Sombras sólidas desplazadas"
+      ],
+      "fortalezas": [
+        "Irradia alegría, energía y personalidad inmediata",
+        "Rompe la seriedad y vuelve una marca accesible",
+        "Los patrones generan identidad reconocible",
+        "Ideal para animaciones lúdicas de formas"
+      ],
+      "brilla_en": [
+        "Apps creativas y de ocio",
+        "Eventos y festivales",
+        "Marcas de snacks y bebidas",
+        "Plataformas para jóvenes",
+        "Campañas estacionales"
+      ],
+      "como_potenciarlo": [
+        "Usa formas como decoración de fondo y deja zonas limpias para el texto",
+        "Anima las formas con flotación suave, pausable y desactivada con reduced-motion",
+        "Contornos negros garantizan legibilidad sobre pasteles",
+        "Genera patrones en SVG para que pesen poco"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Patrones SVG",
+          "Formas absolutas rotadas",
+          "box-shadow sólida desplazada",
+          "CSS background patterns"
+        ],
+        "librerias": [
+          "GSAP",
+          "Lottie",
+          "Rive"
+        ],
+        "snippet": ".card{border:3px solid #111;box-shadow:8px 8px 0 #111;background:#FFD6E0}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FF6FB5",
+          "#3EC1D3",
+          "#FFD23F",
+          "#9B5DE5",
+          "#111111",
+          "#FFF8F0"
+        ],
+        "fuentes": [
+          "Righteous",
+          "Bungee",
+          "Poppins",
+          "Rubik"
+        ],
+        "radios": "0 o completamente redondo",
+        "espaciado": "Base 8px; formas libres"
+      },
+      "combina_con": [
+        "est-neo-brutalismo",
+        "est-pop-art",
+        "est-maximalismo",
+        "int-cursor-personalizado"
+      ],
+      "referentes": [
+        "Ettore Sottsass",
+        "Nathalie Du Pasquier",
+        "Peter Shire",
+        "Grupo Memphis Milano",
+        "Camille Walala"
+      ],
+      "etiquetas": [
+        "memphis",
+        "80s",
+        "ochentas",
+        "squiggle",
+        "pastel",
+        "geométrico",
+        "lúdico",
+        "playful",
+        "patrones",
+        "sottsass",
+        "postmoderno"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "est-pop-art",
+      "nombre": "Pop Art",
+      "nombre_en": "Pop Art",
+      "categoria": "estilo",
+      "subcategoria": "histórico",
+      "resumen": "Cultura de masas convertida en arte: colores planos saturados, puntos Ben-Day, viñetas de cómic y repetición. Directo, irónico y vibrante.",
+      "esencia_visual": [
+        "Tramado de puntos Ben-Day",
+        "Contornos negros gruesos estilo cómic",
+        "Colores primarios a plena saturación",
+        "Repetición serial en mosaico",
+        "Bocadillos y onomatopeyas"
+      ],
+      "fortalezas": [
+        "Captura la atención al instante",
+        "Comunica con humor y cercanía",
+        "Convierte productos cotidianos en iconos",
+        "Funciona espléndidamente en redes sociales"
+      ],
+      "brilla_en": [
+        "Marcas de consumo y alimentación",
+        "Campañas de lanzamiento",
+        "Entretenimiento y cómics",
+        "Merchandising y e-commerce juvenil"
+      ],
+      "como_potenciarlo": [
+        "Genera el tramado con radial-gradient para que sea ligero y nítido",
+        "Combina el punto Ben-Day con mix-blend-mode multiply sobre fotos",
+        "Los textos en bocadillos blancos con contorno negro garantizan contraste",
+        "Repite en grid con variaciones de color para el efecto serial"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "radial-gradient halftone",
+          "Filtros SVG posterize",
+          "mix-blend-mode",
+          "CSS Grid en mosaico"
+        ],
+        "librerias": [
+          "CSS puro",
+          "p5.js"
+        ],
+        "snippet": ".halftone{background:radial-gradient(circle,#111 1.5px,transparent 1.6px) 0 0/8px 8px,#FFDE00}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FFDE00",
+          "#E4002B",
+          "#0057B8",
+          "#111111",
+          "#FFFFFF",
+          "#FF8FB1"
+        ],
+        "fuentes": [
+          "Bangers",
+          "Luckiest Guy",
+          "Anton",
+          "Inter"
+        ],
+        "radios": "0px o bocadillos redondeados",
+        "espaciado": "Base 8px; viñetas en grid"
+      },
+      "combina_con": [
+        "est-memphis",
+        "est-maximalismo",
+        "est-duotono"
+      ],
+      "referentes": [
+        "Roy Lichtenstein",
+        "Andy Warhol",
+        "Keith Haring",
+        "Richard Hamilton"
+      ],
+      "etiquetas": [
+        "pop art",
+        "cómic",
+        "comic",
+        "halftone",
+        "ben-day",
+        "warhol",
+        "lichtenstein",
+        "saturado",
+        "vibrante",
+        "irónico"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "est-psicodelia",
+      "nombre": "Psicodelia 60s/70s",
+      "nombre_en": "Psychedelic 60s/70s",
+      "categoria": "estilo",
+      "subcategoria": "histórico",
+      "resumen": "Letras que se derriten, colores vibrantes en vibración óptica y ondas hipnóticas. Una invitación sensorial a la expansión y la libertad.",
+      "esencia_visual": [
+        "Tipografía fluida y deformada que llena formas",
+        "Colores complementarios vibrando entre sí",
+        "Ondas, espirales y patrones concéntricos",
+        "Ilustración orgánica y ornamental",
+        "Gradientes cálidos de sol setentero"
+      ],
+      "fortalezas": [
+        "Despierta emoción y nostalgia festiva",
+        "Crea piezas de alto impacto visual",
+        "Perfecta para expresar creatividad sin límites",
+        "Diferencia de forma rotunda en mercados sobrios"
+      ],
+      "brilla_en": [
+        "Festivales de música",
+        "Sellos y artistas",
+        "Bebidas y cervezas artesanales",
+        "Moda vintage",
+        "Eventos culturales"
+      ],
+      "como_potenciarlo": [
+        "Usa los patrones vibrantes en fondos y coloca el texto en paneles de color plano",
+        "Anima las ondas con shaders a velocidad lenta y ofrece versión estática con reduced-motion",
+        "Las fuentes display fluidas para titulares; sans legible para el resto",
+        "Distorsión SVG feTurbulence para deformaciones orgánicas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "feTurbulence + feDisplacementMap",
+          "conic-gradient en espiral",
+          "Shaders de distorsión",
+          "Variable fonts"
+        ],
+        "librerias": [
+          "GLSL",
+          "Three.js",
+          "p5.js"
+        ],
+        "snippet": ".swirl{background:repeating-conic-gradient(from 0deg,#FF6B35 0 10deg,#F7C548 10deg 20deg,#7B2D8E 20deg 30deg)}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FF6B35",
+          "#F7C548",
+          "#7B2D8E",
+          "#2EC4B6",
+          "#E71D36",
+          "#FDF0D5"
+        ],
+        "fuentes": [
+          "Monoton",
+          "Shrikhand",
+          "Righteous",
+          "Cooper Black / Chango"
+        ],
+        "radios": "Formas orgánicas",
+        "espaciado": "Base 8px; composición radial"
+      },
+      "combina_con": [
+        "est-maximalismo",
+        "efe-webgl-shaders",
+        "mov-texto-cinetico",
+        "est-tropicalismo"
+      ],
+      "referentes": [
+        "Wes Wilson",
+        "Victor Moscoso",
+        "Peter Max",
+        "Milton Glaser",
+        "Heinz Edelmann (Yellow Submarine)"
+      ],
+      "etiquetas": [
+        "psicodelia",
+        "psychedelic",
+        "60s",
+        "70s",
+        "hippie",
+        "groovy",
+        "retro",
+        "vibrante",
+        "festival",
+        "op art"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "est-dadaismo-digital",
+      "nombre": "Dadaísmo digital",
+      "nombre_en": "Digital Dada",
+      "categoria": "estilo",
+      "subcategoria": "histórico",
+      "resumen": "Azar, absurdo y collage tipográfico trasladados a la pantalla. Una estética que celebra la sorpresa y desafía las convenciones con inteligencia.",
+      "esencia_visual": [
+        "Tipografías mezcladas en tamaños y estilos dispares",
+        "Composición aleatoria y generativa",
+        "Recortes de imagen y texto superpuestos",
+        "Elementos que reaccionan de forma inesperada",
+        "Humor conceptual y poesía visual"
+      ],
+      "fortalezas": [
+        "Genera curiosidad y conversación",
+        "Cada visita puede ser única gracias al azar",
+        "Posiciona marcas como audaces e intelectuales",
+        "Perfecta para expresar arte conceptual"
+      ],
+      "brilla_en": [
+        "Portfolios de artistas",
+        "Galerías y bienales",
+        "Revistas culturales experimentales",
+        "Proyectos de net-art",
+        "Sellos musicales independientes"
+      ],
+      "como_potenciarlo": [
+        "Introduce el azar con semilla controlada para mantener la navegación coherente",
+        "Asegura que la navegación principal sea estable y clara entre tanta sorpresa",
+        "Mantén orden de lectura semántico en el DOM aunque la composición visual sea libre",
+        "Las animaciones aleatorias respetan prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Posicionamiento aleatorio con JS",
+          "CSS Grid con solapamientos",
+          "Mezcla de variable fonts",
+          "Interacciones sorpresa"
+        ],
+        "librerias": [
+          "p5.js",
+          "Matter.js",
+          "GSAP"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#F5F1E8",
+          "#111111",
+          "#E63946",
+          "#2A9D8F",
+          "#F4A261"
+        ],
+        "fuentes": [
+          "Mezcla: Playfair Display + Space Mono + Rubik Mono One"
+        ],
+        "radios": "Variado intencionalmente",
+        "espaciado": "Libre, con base 8px en navegación"
+      },
+      "combina_con": [
+        "est-collage-scrapbook",
+        "est-anti-diseno",
+        "est-zine-punk",
+        "int-cursor-personalizado"
+      ],
+      "referentes": [
+        "Hannah Höch",
+        "Kurt Schwitters",
+        "Tristan Tzara",
+        "Raoul Hausmann",
+        "Rafaël Rozendaal"
+      ],
+      "etiquetas": [
+        "dadá",
+        "dada",
+        "dadaísmo",
+        "absurdo",
+        "collage",
+        "azar",
+        "random",
+        "experimental",
+        "net art",
+        "conceptual"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "est-minimalismo-ma",
+      "nombre": "Minimalismo japonés (Ma)",
+      "nombre_en": "Japanese Minimalism (Ma)",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "El vacío como protagonista: el concepto japonés de ma convierte el espacio entre elementos en significado. Calma, respiración y precisión silenciosa.",
+      "esencia_visual": [
+        "Espacio negativo dominante y deliberado",
+        "Pocos elementos colocados con intención exacta",
+        "Tipografía fina y pequeña con tracking amplio",
+        "Paleta de papel, tinta y un acento natural",
+        "Ritmos lentos y transiciones pausadas"
+      ],
+      "fortalezas": [
+        "Transmite serenidad, foco y calidad",
+        "Hace que cada producto o palabra cobre peso",
+        "Reduce la carga cognitiva del usuario",
+        "Comunica lujo silencioso y respeto"
+      ],
+      "brilla_en": [
+        "Marcas de té, cerámica y artesanía",
+        "Spas, hoteles boutique y bienestar",
+        "Arquitectura e interiorismo",
+        "Apps de meditación y escritura",
+        "Moda minimalista"
+      ],
+      "como_potenciarlo": [
+        "Mide el espacio en múltiplos amplios (64, 96, 128px) para que el vacío sea intencional",
+        "El texto pequeño mantiene 4.5:1 de contraste: usa tinta #1C1C1C sobre papel",
+        "Transiciones de 600–900ms con ease-out suave y fundido simple con reduced-motion",
+        "Un único acento de color guía la acción principal"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Layouts con mucho padding",
+          "Escritura vertical con writing-mode",
+          "Fundidos lentos",
+          "Tipografía con letter-spacing amplio"
+        ],
+        "librerias": [
+          "CSS puro",
+          "Framer Motion"
+        ],
+        "snippet": ".vertical{writing-mode:vertical-rl;letter-spacing:0.3em;font:300 0.9rem 'Noto Serif JP',serif}"
+      },
+      "parametros": {
+        "paleta": [
+          "#F7F4EE",
+          "#1C1C1C",
+          "#B33A2E",
+          "#8A8578",
+          "#DCD6CA"
+        ],
+        "fuentes": [
+          "Noto Serif JP",
+          "Shippori Mincho",
+          "Zen Kaku Gothic New",
+          "Inter (300)"
+        ],
+        "radios": "0–2px",
+        "espaciado": "Base 8px; secciones de 96–160px"
+      },
+      "combina_con": [
+        "est-wabi-sabi",
+        "est-white-cube",
+        "tra-view-transitions",
+        "est-escandinavo"
+      ],
+      "referentes": [
+        "Kenya Hara (MUJI)",
+        "Ikko Tanaka",
+        "Naoto Fukasawa",
+        "Tadao Ando",
+        "Nendo"
+      ],
+      "etiquetas": [
+        "minimalismo",
+        "minimal",
+        "japonés",
+        "japanese",
+        "ma",
+        "vacío",
+        "whitespace",
+        "zen",
+        "calma",
+        "muji",
+        "espacio negativo"
+      ],
+      "agentes_afines": [
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "est-wabi-sabi",
+      "nombre": "Wabi-sabi",
+      "nombre_en": "Wabi-Sabi",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "La belleza de lo imperfecto, lo impermanente y lo incompleto. Texturas naturales, asimetría suave y una calidez honesta y serena.",
+      "esencia_visual": [
+        "Texturas de papel washi, arcilla y lino",
+        "Bordes irregulares y formas hechas a mano",
+        "Paleta terrosa y apagada",
+        "Asimetría tranquila",
+        "Fotografía con luz natural y sombras suaves"
+      ],
+      "fortalezas": [
+        "Aporta autenticidad y calidez humana",
+        "Crea una conexión emocional profunda",
+        "Diferencia marcas artesanales frente a lo industrial",
+        "Invita a la contemplación pausada"
+      ],
+      "brilla_en": [
+        "Cerámica y artesanía",
+        "Cafeterías de especialidad",
+        "Cosmética natural",
+        "Retiros y bienestar",
+        "Interiorismo y slow living"
+      ],
+      "como_potenciarlo": [
+        "Usa texturas como imágenes optimizadas (AVIF/WebP) o ruido SVG ligero",
+        "Bordes orgánicos con border-radius asimétrico o máscaras SVG",
+        "Texto oscuro sobre tonos arena para contraste cómodo",
+        "Movimientos lentos y orgánicos, estáticos con reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "border-radius asimétrico",
+          "Máscaras SVG irregulares",
+          "Texturas de papel",
+          "Ruido SVG"
+        ],
+        "librerias": [
+          "CSS puro",
+          "SVG filters"
+        ],
+        "snippet": ".stone{border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;background:#C9B79C}"
+      },
+      "parametros": {
+        "paleta": [
+          "#EAE3D6",
+          "#C9B79C",
+          "#7D6B57",
+          "#3B342C",
+          "#9AA38F"
+        ],
+        "fuentes": [
+          "Cormorant Garamond",
+          "Lora",
+          "Shippori Mincho",
+          "Karla"
+        ],
+        "radios": "Orgánicos asimétricos",
+        "espaciado": "Base 8px; ritmos amplios irregulares"
+      },
+      "combina_con": [
+        "est-minimalismo-ma",
+        "est-organico-biomorfico",
+        "efe-grano-ruido",
+        "est-botanico"
+      ],
+      "referentes": [
+        "Leonard Koren",
+        "Axel Vervoordt",
+        "Kinfolk",
+        "Cerámica kintsugi"
+      ],
+      "etiquetas": [
+        "wabi-sabi",
+        "imperfección",
+        "imperfect",
+        "japonés",
+        "artesanal",
+        "orgánico",
+        "texturas",
+        "terroso",
+        "calma",
+        "slow"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "est-escandinavo",
+      "nombre": "Escandinavo",
+      "nombre_en": "Scandinavian / Nordic",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Funcionalidad cálida, luz natural y materiales honestos. Un minimalismo amable y humano que privilegia el confort (hygge) y la claridad.",
+      "esencia_visual": [
+        "Blancos cálidos, maderas claras y verdes apagados",
+        "Sans humanista amable",
+        "Esquinas suavemente redondeadas",
+        "Fotografía luminosa y aireada",
+        "Iconografía lineal sencilla"
+      ],
+      "fortalezas": [
+        "Inspira confianza, sencillez y bienestar",
+        "Muy usable y legible por naturaleza",
+        "Escala bien a productos digitales complejos",
+        "Gusta a públicos muy amplios con elegancia"
+      ],
+      "brilla_en": [
+        "Mobiliario y hogar",
+        "Fintech y banca amigable",
+        "Apps de salud y productividad",
+        "Sostenibilidad",
+        "Servicios públicos digitales"
+      ],
+      "como_potenciarlo": [
+        "Usa radios de 8–16px coherentes en todo el sistema",
+        "Combina blancos cálidos con texto carbón para contraste AA holgado",
+        "Fotografía con luz natural y tonos fríos suaves",
+        "Microinteracciones discretas de 150–250ms"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Design tokens",
+          "Sistemas de componentes",
+          "Fotografía editorial luminosa"
+        ],
+        "librerias": [
+          "Tailwind CSS",
+          "Radix UI",
+          "shadcn/ui"
+        ],
+        "snippet": ":root{--bg:#F6F3EE;--ink:#2B2B2B;--accent:#5B7553;--radius:12px}"
+      },
+      "parametros": {
+        "paleta": [
+          "#F6F3EE",
+          "#2B2B2B",
+          "#5B7553",
+          "#D9CBB5",
+          "#A7B8C4"
+        ],
+        "fuentes": [
+          "DM Sans",
+          "Manrope",
+          "Nunito Sans",
+          "Libre Caslon (acentos)"
+        ],
+        "radios": "8–16px",
+        "espaciado": "Base 8px; secciones de 80–120px"
+      },
+      "combina_con": [
+        "est-minimalismo-ma",
+        "est-flat-2",
+        "est-bento-grid"
+      ],
+      "referentes": [
+        "HAY",
+        "Muuto",
+        "IKEA",
+        "Arne Jacobsen",
+        "Alvar Aalto",
+        "Kinfolk"
+      ],
+      "etiquetas": [
+        "escandinavo",
+        "nordic",
+        "nórdico",
+        "scandi",
+        "hygge",
+        "minimal",
+        "cálido",
+        "madera",
+        "limpio",
+        "funcional"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "est-editorial-revista",
+      "nombre": "Editorial de revista",
+      "nombre_en": "Magazine Editorial",
+      "categoria": "estilo",
+      "subcategoria": "histórico",
+      "resumen": "La tradición de las grandes revistas llevada a la web: titulares serif monumentales, columnas, capitulares y fotografía a sangre. Lectura como experiencia.",
+      "esencia_visual": [
+        "Titulares serif de alto contraste a gran escala",
+        "Columnas de texto con capitulares y pull quotes",
+        "Fotografía a sangre y pies de foto cuidados",
+        "Folios, cintillos y metadatos tipográficos",
+        "Jerarquía rica con varias familias"
+      ],
+      "fortalezas": [
+        "Eleva el contenido a la categoría de pieza editorial",
+        "Invita a leer largo con placer",
+        "Transmite autoridad cultural y criterio",
+        "Da a las marcas voz de publicación"
+      ],
+      "brilla_en": [
+        "Medios y revistas digitales",
+        "Blogs de marca y storytelling",
+        "Moda y cultura",
+        "Informes anuales",
+        "Long-form y reportajes"
+      ],
+      "como_potenciarlo": [
+        "Limita la medida de línea a 60–75 caracteres con max-width en ch",
+        "Usa font-feature-settings para ligaduras, versalitas y números old-style",
+        "Capitulares con initial-letter o ::first-letter",
+        "Imágenes responsivas con srcset y lazy loading para que la fotografía brille rápido"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "initial-letter",
+          "CSS columns",
+          "Scroll-driven animations",
+          "font-feature-settings"
+        ],
+        "librerias": [
+          "GSAP",
+          "Splitting.js"
+        ],
+        "snippet": "p:first-of-type::first-letter{initial-letter:3;font-family:'Playfair Display';margin-right:.5rem}\narticle{max-width:68ch}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FAF8F4",
+          "#141414",
+          "#B5362F",
+          "#6E6A63",
+          "#E6E0D6"
+        ],
+        "fuentes": [
+          "Playfair Display",
+          "Fraunces",
+          "Libre Caslon Text",
+          "Source Serif 4",
+          "Inter"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 4/8px; baseline 24px"
+      },
+      "combina_con": [
+        "est-editorial-asimetrico",
+        "est-lujo-haute-couture",
+        "mov-scroll-parallax",
+        "tra-view-transitions"
+      ],
+      "referentes": [
+        "Alexey Brodovitch (Harper's Bazaar)",
+        "Fabien Baron",
+        "The New York Times Magazine",
+        "Bloomberg Businessweek",
+        "Pentagram"
+      ],
+      "etiquetas": [
+        "editorial",
+        "revista",
+        "magazine",
+        "serif",
+        "long-form",
+        "tipografía",
+        "layout",
+        "periodismo",
+        "lectura",
+        "columnas"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "est-editorial-asimetrico",
+      "nombre": "Editorial asimétrico",
+      "nombre_en": "Asymmetric Editorial",
+      "categoria": "estilo",
+      "subcategoria": "tendencia",
+      "resumen": "Composiciones rotas y deliberadamente desequilibradas: texto e imagen que se solapan, escalas extremas y blancos tensos. Sofisticación con riesgo.",
+      "esencia_visual": [
+        "Retícula rota con elementos que cruzan columnas",
+        "Imagen y texto en solapamiento",
+        "Escalas tipográficas extremas en contraste",
+        "Blanco tenso y asimétrico",
+        "Navegación mínima y discreta"
+      ],
+      "fortalezas": [
+        "Genera dinamismo y sorpresa sin perder elegancia",
+        "Hace sentir cada página como una portada",
+        "Posiciona como creativo y vanguardista",
+        "Guía la mirada a través de tensiones visuales"
+      ],
+      "brilla_en": [
+        "Estudios de diseño y agencias",
+        "Moda y fotografía",
+        "Portfolios de autor",
+        "Revistas culturales",
+        "Marcas de lujo contemporáneo"
+      ],
+      "como_potenciarlo": [
+        "Construye la asimetría sobre una retícula de 12 o 24 columnas para que el caos esté medido",
+        "En móvil reordena a una columna fluida conservando un gesto asimétrico",
+        "Mantén el orden de lectura del DOM lógico",
+        "Combina el solapamiento con z-index claros y contraste suficiente"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "CSS Grid con grid-area solapadas",
+          "Posicionamiento por líneas",
+          "Container queries"
+        ],
+        "librerias": [
+          "GSAP",
+          "Lenis"
+        ],
+        "snippet": ".hero{display:grid;grid-template-columns:repeat(24,1fr)}.img{grid-column:9/24;grid-row:1}.title{grid-column:2/16;grid-row:1;z-index:2;align-self:end}"
+      },
+      "parametros": {
+        "paleta": [
+          "#F2EFEA",
+          "#0F0F0F",
+          "#C8BFB2",
+          "#8C1C13",
+          "#FFFFFF"
+        ],
+        "fuentes": [
+          "PP Editorial New / Instrument Serif",
+          "Neue Montreal / Inter Tight",
+          "Fraunces"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px; blancos asimétricos"
+      },
+      "combina_con": [
+        "est-editorial-revista",
+        "est-suizo-internacional",
+        "mov-scroll-parallax",
+        "tra-morph-compartido"
+      ],
+      "referentes": [
+        "David Carson",
+        "Studio Dumbar",
+        "Locomotive",
+        "Bloomberg Businessweek (Richard Turley)"
+      ],
+      "etiquetas": [
+        "asimétrico",
+        "asymmetric",
+        "editorial",
+        "grid roto",
+        "broken grid",
+        "solapamiento",
+        "overlap",
+        "moda",
+        "vanguardia",
+        "layout"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "est-lujo-haute-couture",
+      "nombre": "Lujo / Haute couture",
+      "nombre_en": "Luxury / Haute Couture",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "La sobriedad del lujo: serif refinada, fotografía majestuosa, ritmo lento y espacio generoso. Cada detalle susurra exclusividad.",
+      "esencia_visual": [
+        "Serif didona de alto contraste o sans ultrafina en versalitas",
+        "Fotografía de producto a gran formato",
+        "Ritmo pausado y transiciones lentas",
+        "Monocromo con un acento metálico o profundo",
+        "Microtipografía con tracking amplio"
+      ],
+      "fortalezas": [
+        "Transmite exclusividad y deseo",
+        "Hace que el producto se sienta como obra",
+        "Construye una percepción de alto valor",
+        "Crea experiencias memorables y sensoriales"
+      ],
+      "brilla_en": [
+        "Moda y alta costura",
+        "Joyería y relojería",
+        "Perfumería",
+        "Hoteles y real estate de lujo",
+        "Automoción premium"
+      ],
+      "como_potenciarlo": [
+        "Usa imágenes de altísima calidad con formatos modernos y carga progresiva",
+        "Transiciones de 700–1200ms con easing suave; fundido simple con reduced-motion",
+        "Mantén el texto pequeño con contraste AA aunque la paleta sea sobria",
+        "Prioriza la tipografía: pocas palabras, perfectamente espaciadas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "View Transitions entre producto y detalle",
+          "Scroll suave",
+          "Vídeo de fondo optimizado",
+          "Microtipografía"
+        ],
+        "librerias": [
+          "GSAP",
+          "Lenis",
+          "Barba.js"
+        ],
+        "snippet": ".lux{font:400 clamp(2rem,5vw,5rem)/1 'Bodoni Moda',serif;letter-spacing:0.02em}.caps{font:500 .75rem 'Inter';letter-spacing:.3em;text-transform:uppercase}"
+      },
+      "parametros": {
+        "paleta": [
+          "#0B0B0B",
+          "#F5F2EC",
+          "#B8A47E",
+          "#4A3B2F",
+          "#8C8C8C"
+        ],
+        "fuentes": [
+          "Bodoni Moda",
+          "Playfair Display",
+          "Cormorant",
+          "Didact Gothic / Inter (300)"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px; espaciado muy generoso"
+      },
+      "combina_con": [
+        "est-editorial-revista",
+        "est-dark-cinematic",
+        "tra-view-transitions",
+        "tra-morph-compartido"
+      ],
+      "referentes": [
+        "Fabien Baron",
+        "Peter Saville",
+        "Saint Laurent",
+        "Bottega Veneta",
+        "Celine (Hedi Slimane)"
+      ],
+      "etiquetas": [
+        "lujo",
+        "luxury",
+        "haute couture",
+        "moda",
+        "fashion",
+        "premium",
+        "exclusivo",
+        "didona",
+        "elegante",
+        "serif"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "est-white-cube",
+      "nombre": "Museo / galería white cube",
+      "nombre_en": "Gallery White Cube",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "El sitio como sala de exposición: fondo blanco neutro, obras aisladas y cartelas tipográficas discretas. Todo el protagonismo para la pieza.",
+      "esencia_visual": [
+        "Fondo blanco o gris muy claro neutro",
+        "Obras centradas con amplio aire alrededor",
+        "Cartelas con tipografía pequeña y precisa",
+        "Navegación casi invisible",
+        "Ritmo de recorrido secuencial"
+      ],
+      "fortalezas": [
+        "Dignifica cualquier pieza presentada",
+        "Hace que el contenido se perciba como arte",
+        "Facilita la concentración en la obra",
+        "Comunica criterio curatorial"
+      ],
+      "brilla_en": [
+        "Galerías y museos",
+        "Portfolios de artistas y fotógrafos",
+        "Tiendas de piezas únicas",
+        "Archivos y colecciones"
+      ],
+      "como_potenciarlo": [
+        "Usa object-fit contain y proporciones reales de las obras",
+        "Navega con teclado entre piezas y ofrece alt descriptivo de cada obra",
+        "Transiciones de fundido sereno entre obras",
+        "Cartelas con contraste AA aunque sean pequeñas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Scroll snap horizontal",
+          "View Transitions entre obra y detalle",
+          "Zoom de alta resolución"
+        ],
+        "librerias": [
+          "OpenSeadragon",
+          "PhotoSwipe"
+        ],
+        "snippet": ".sala{scroll-snap-type:x mandatory;display:flex;gap:20vw}.obra{scroll-snap-align:center}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FFFFFF",
+          "#F4F4F2",
+          "#1A1A1A",
+          "#9A9A9A"
+        ],
+        "fuentes": [
+          "Inter",
+          "Suisse Int'l / Hanken Grotesk",
+          "Source Serif 4"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px; márgenes de 10–20vw"
+      },
+      "combina_con": [
+        "est-minimalismo-ma",
+        "est-suizo-internacional",
+        "tra-view-transitions",
+        "tra-morph-compartido"
+      ],
+      "referentes": [
+        "Brian O'Doherty (Inside the White Cube)",
+        "MoMA",
+        "Tate Modern",
+        "David Zwirner",
+        "Hauser & Wirth"
+      ],
+      "etiquetas": [
+        "galería",
+        "gallery",
+        "museo",
+        "museum",
+        "white cube",
+        "arte",
+        "portfolio",
+        "exposición",
+        "minimal",
+        "curatorial"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "est-monocromo-alto-contraste",
+      "nombre": "Monocromo de alto contraste",
+      "nombre_en": "High-Contrast Monochrome",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Blanco y negro absolutos, tipografía enorme y cero distracciones cromáticas. Una estética rotunda, gráfica y extremadamente legible.",
+      "esencia_visual": [
+        "Blanco puro y negro puro",
+        "Tipografía como imagen principal",
+        "Inversión de color en hover",
+        "Fotografía en blanco y negro con grano",
+        "Líneas finas como estructura"
+      ],
+      "fortalezas": [
+        "Máxima legibilidad y accesibilidad",
+        "Impacto gráfico contundente",
+        "Atemporal y fácil de mantener",
+        "Hace destacar cualquier acento puntual"
+      ],
+      "brilla_en": [
+        "Portfolios de diseño y fotografía",
+        "Agencias creativas",
+        "Moda",
+        "Arquitectura",
+        "Manifiestos de marca"
+      ],
+      "como_potenciarlo": [
+        "Usa mix-blend-mode difference para cursores e inversiones elegantes",
+        "Suaviza el negro a #0A0A0A y el blanco a #FAFAFA para confort de lectura prolongada",
+        "Los estados de foco se marcan con inversión completa, muy visibles",
+        "Un solo acento de color, si existe, gana un protagonismo enorme"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "mix-blend-mode difference",
+          "filter grayscale",
+          "Inversión en hover"
+        ],
+        "librerias": [
+          "GSAP",
+          "Splitting.js"
+        ],
+        "snippet": "a:hover{background:#0A0A0A;color:#FAFAFA}.cursor{mix-blend-mode:difference;background:#fff}"
+      },
+      "parametros": {
+        "paleta": [
+          "#0A0A0A",
+          "#FAFAFA",
+          "#7F7F7F",
+          "#FF3B00"
+        ],
+        "fuentes": [
+          "Inter Tight",
+          "Archivo",
+          "Space Grotesk",
+          "Instrument Serif"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-suizo-internacional",
+        "est-brutalismo-web",
+        "int-cursor-personalizado",
+        "efe-grano-ruido"
+      ],
+      "referentes": [
+        "Experimental Jetset",
+        "Wim Crouwel",
+        "Sagmeister & Walsh",
+        "Fotografía de Daido Moriyama"
+      ],
+      "etiquetas": [
+        "monocromo",
+        "monochrome",
+        "blanco y negro",
+        "black and white",
+        "alto contraste",
+        "high contrast",
+        "b&w",
+        "tipográfico",
+        "minimal",
+        "gráfico"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "est-duotono",
+      "nombre": "Duotono",
+      "nombre_en": "Duotone",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Fotografías traducidas a dos tintas vibrantes. Unifica imágenes heterogéneas y les da una personalidad gráfica intensa y coherente.",
+      "esencia_visual": [
+        "Imágenes mapeadas a dos colores",
+        "Contraste cromático entre sombras y luces",
+        "Superposición de tintas tipo serigrafía",
+        "Tipografía bold sobre fondos de color",
+        "Coherencia total entre fotos diversas"
+      ],
+      "fortalezas": [
+        "Unifica bancos de imágenes dispares en una identidad",
+        "Aporta energía de marca a cualquier fotografía",
+        "Muy flexible para sistemas de campaña",
+        "Moderno y reconocible"
+      ],
+      "brilla_en": [
+        "Campañas de marca",
+        "Festivales y eventos",
+        "Plataformas de música y streaming",
+        "Medios digitales",
+        "ONG y activismo"
+      ],
+      "como_potenciarlo": [
+        "Usa filtros SVG feColorMatrix o mix-blend-mode para aplicar el duotono en vivo",
+        "Elige dos tonos con suficiente diferencia de luminancia para que la imagen se lea",
+        "Coloca texto sobre la tinta más oscura o clara para garantizar contraste",
+        "Genera variantes por sección cambiando sólo el par de colores"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG feColorMatrix / feComponentTransfer",
+          "mix-blend-mode multiply + screen",
+          "Variables CSS para pares de tintas"
+        ],
+        "librerias": [
+          "CSS puro",
+          "Sharp (generación en servidor)"
+        ],
+        "snippet": ".duo{position:relative;background:#1B1464}.duo img{mix-blend-mode:screen;filter:grayscale(1) contrast(1.2)}.duo::after{content:'';position:absolute;inset:0;background:#FF5C8A;mix-blend-mode:multiply}"
+      },
+      "parametros": {
+        "paleta": [
+          "#1B1464",
+          "#FF5C8A",
+          "#00C2A8",
+          "#FFD23F",
+          "#0D0D0D"
+        ],
+        "fuentes": [
+          "Archivo Black",
+          "Space Grotesk",
+          "Syne"
+        ],
+        "radios": "0–8px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-pop-art",
+        "est-constructivismo-ruso",
+        "est-risograph",
+        "efe-grano-ruido"
+      ],
+      "referentes": [
+        "Spotify (campaña 2015, Collins)",
+        "Saul Bass",
+        "Serigrafía de concierto"
+      ],
+      "etiquetas": [
+        "duotono",
+        "duotone",
+        "dos tintas",
+        "two tone",
+        "serigrafía",
+        "spotify",
+        "fotografía",
+        "color",
+        "gradient map",
+        "campaña"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "est-brutalismo-web",
+      "nombre": "Brutalismo web",
+      "nombre_en": "Web Brutalism",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "HTML crudo y honesto: estructura expuesta, tipografía de sistema, bordes visibles y cero maquillaje. Una estética directa, rápida y con carácter.",
+      "esencia_visual": [
+        "Tipografía de sistema o monoespaciada",
+        "Bordes y líneas de estructura visibles",
+        "Enlaces subrayados en azul clásico",
+        "Layouts de bloques apilados sin ornamento",
+        "Colores planos por defecto del navegador"
+      ],
+      "fortalezas": [
+        "Ultraligero y rapidísimo de cargar",
+        "Honesto y memorable frente a plantillas pulidas",
+        "Comunica independencia y actitud",
+        "Fácil de mantener y muy accesible por su HTML semántico"
+      ],
+      "brilla_en": [
+        "Portfolios de desarrolladores y diseñadores",
+        "Proyectos artísticos y net-art",
+        "Directorios y archivos",
+        "Publicaciones independientes",
+        "Herramientas indie"
+      ],
+      "como_potenciarlo": [
+        "Apóyate en HTML semántico: la estructura es la estética",
+        "Usa enlaces subrayados y estados de foco nativos muy visibles",
+        "Una tipografía de sistema con buen tamaño base (18px) da legibilidad inmediata",
+        "Rompe con un único gesto audaz (un color, una escala) para dar personalidad"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "HTML semántico",
+          "System font stack",
+          "Bordes 1–3px",
+          "Tablas y listas expuestas"
+        ],
+        "librerias": [
+          "CSS puro",
+          "Sin frameworks"
+        ],
+        "snippet": "body{font:18px/1.5 ui-monospace,Menlo,monospace;max-width:80ch;margin:2rem}a{color:#0000EE}table,td{border:1px solid}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FFFFFF",
+          "#000000",
+          "#0000EE",
+          "#551A8B",
+          "#FFFF00"
+        ],
+        "fuentes": [
+          "System UI",
+          "Times New Roman / Tinos",
+          "IBM Plex Mono",
+          "Courier Prime"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px; márgenes mínimos"
+      },
+      "combina_con": [
+        "est-neo-brutalismo",
+        "est-terminal-ascii",
+        "est-anti-diseno",
+        "est-monocromo-alto-contraste"
+      ],
+      "referentes": [
+        "brutalistwebsites.com (Pascal Deville)",
+        "Bloomberg Businessweek web",
+        "Craigslist",
+        "Yale School of Art"
+      ],
+      "etiquetas": [
+        "brutalismo",
+        "brutalism",
+        "brutalist",
+        "raw",
+        "crudo",
+        "html",
+        "web 1.0",
+        "anti-plantilla",
+        "monospace",
+        "honesto"
+      ],
+      "agentes_afines": [
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "est-neo-brutalismo",
+      "nombre": "Neo-brutalismo",
+      "nombre_en": "Neo-Brutalism",
+      "categoria": "estilo",
+      "subcategoria": "tendencia",
+      "resumen": "La versión pop y amable del brutalismo: contornos negros gruesos, sombras sólidas desplazadas y colores planos saturados. Directo, divertido y muy usable.",
+      "esencia_visual": [
+        "Bordes negros de 2–4px",
+        "Sombras duras desplazadas sin desenfoque",
+        "Colores planos vivos (amarillo, rosa, lima)",
+        "Tipografía grotesca bold",
+        "Botones con efecto de pulsación física"
+      ],
+      "fortalezas": [
+        "Interfaces claras con affordances evidentes",
+        "Personalidad fuerte sin perder usabilidad",
+        "Rápido de construir y muy consistente",
+        "Conecta muy bien con audiencias jóvenes y creadoras"
+      ],
+      "brilla_en": [
+        "SaaS y startups con personalidad",
+        "Herramientas para creadores",
+        "Apps de productividad",
+        "Landing pages de producto",
+        "Comunidades y newsletters"
+      ],
+      "como_potenciarlo": [
+        "Define el borde y la sombra como tokens para un sistema coherente",
+        "Anima el botón con translate al pulsar, desplazando la sombra a cero",
+        "Los colores saturados con texto negro ofrecen contraste excelente",
+        "Mantén el foco visible con un outline de color alterno"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "box-shadow sólida",
+          "Design tokens",
+          "Transform en :active"
+        ],
+        "librerias": [
+          "Tailwind CSS",
+          "neobrutalism components",
+          "shadcn/ui"
+        ],
+        "snippet": ".btn{border:3px solid #000;box-shadow:4px 4px 0 #000;background:#FFE14D;transition:transform .1s}.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #000}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FFE14D",
+          "#FF6B9D",
+          "#B8F35D",
+          "#7DD3FC",
+          "#000000",
+          "#FFFDF5"
+        ],
+        "fuentes": [
+          "Space Grotesk",
+          "Archivo",
+          "Lexend Mega",
+          "DM Sans"
+        ],
+        "radios": "0–12px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-brutalismo-web",
+        "est-memphis",
+        "est-flat-2",
+        "int-cursor-personalizado"
+      ],
+      "referentes": [
+        "Gumroad (2021)",
+        "Figma Config",
+        "Pitch",
+        "Hype4 Academy"
+      ],
+      "etiquetas": [
+        "neo-brutalismo",
+        "neobrutalism",
+        "neubrutalism",
+        "sombra dura",
+        "hard shadow",
+        "bold",
+        "flat",
+        "pop",
+        "contornos",
+        "saas"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "est-anti-diseno",
+      "nombre": "Anti-diseño",
+      "nombre_en": "Anti-Design",
+      "categoria": "estilo",
+      "subcategoria": "tendencia",
+      "resumen": "Rompe deliberadamente las reglas del buen gusto establecido: tipografías chocantes, composiciones caóticas y colores disonantes con intención crítica.",
+      "esencia_visual": [
+        "Combinaciones tipográficas improbables",
+        "Colores disonantes y saturados",
+        "Elementos superpuestos y desalineados",
+        "Estética de software por defecto",
+        "Gestos manuales y sin pulir"
+      ],
+      "fortalezas": [
+        "Destaca de inmediato en un mar de uniformidad",
+        "Expresa autenticidad y postura crítica",
+        "Genera conversación y memorabilidad",
+        "Libera la creatividad del equipo"
+      ],
+      "brilla_en": [
+        "Sellos y artistas musicales",
+        "Moda streetwear",
+        "Galerías experimentales",
+        "Campañas culturales",
+        "Portfolios de autor"
+      ],
+      "como_potenciarlo": [
+        "El caos visual se apoya en una navegación clara y una estructura semántica sólida",
+        "Asegura contraste suficiente en los textos clave aunque el resto sea disonante",
+        "Prueba en móvil para que la ruptura siga siendo legible",
+        "La intención se comunica mejor con una regla interna propia, coherente en todo el sitio"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Superposiciones con z-index",
+          "Mezcla de fuentes",
+          "Rotaciones aleatorias",
+          "Elementos arrastrables"
+        ],
+        "librerias": [
+          "Matter.js",
+          "Draggable (GSAP)"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#00FF00",
+          "#FF00FF",
+          "#FFFF00",
+          "#0000FF",
+          "#FFFFFF",
+          "#000000"
+        ],
+        "fuentes": [
+          "Comic Neue (irónica)",
+          "Times New Roman / Tinos",
+          "Rubik Glitch",
+          "Arial / Arimo"
+        ],
+        "radios": "Variado",
+        "espaciado": "Libre"
+      },
+      "combina_con": [
+        "est-brutalismo-web",
+        "est-dadaismo-digital",
+        "est-acid-new-ugly",
+        "est-zine-punk"
+      ],
+      "referentes": [
+        "David Rudnick",
+        "Balenciaga web (2017)",
+        "Ed Fella",
+        "Jacob Ciocci (Paper Rad)"
+      ],
+      "etiquetas": [
+        "anti-diseño",
+        "anti-design",
+        "ugly",
+        "feo",
+        "caótico",
+        "disonante",
+        "rompe reglas",
+        "experimental",
+        "rebelde",
+        "crudo"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "est-acid-new-ugly",
+      "nombre": "Acid graphics / New ugly",
+      "nombre_en": "Acid Graphics / New Ugly",
+      "categoria": "estilo",
+      "subcategoria": "tendencia",
+      "resumen": "Cromados líquidos, tipografías deformadas, estrellas de neón y estética rave Y2K reinterpretada. Gráficos ácidos de club y cultura underground.",
+      "esencia_visual": [
+        "Tipografías estiradas y deformadas",
+        "Cromo líquido y metales 3D",
+        "Estrellas, espirales y símbolos tribales",
+        "Verdes ácidos y negros profundos",
+        "Texturas de ruido y escaneado"
+      ],
+      "fortalezas": [
+        "Energía de club magnética",
+        "Identidades muy reconocibles para cultura joven",
+        "Combina perfectamente con motion y 3D",
+        "Lenguaje fresco para música y moda"
+      ],
+      "brilla_en": [
+        "Música electrónica y clubes",
+        "Moda streetwear",
+        "Lanzamientos de discos y merch",
+        "Festivales",
+        "Marcas de bebidas energéticas"
+      ],
+      "como_potenciarlo": [
+        "Usa variable fonts con eje de anchura para deformaciones nítidas",
+        "Optimiza el cromo como vídeo o shader ligero",
+        "Texto informativo en una sans neutra con alto contraste junto a lo ácido",
+        "Animaciones intensas con alternativa tranquila bajo reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Variable fonts",
+          "Shaders cromados",
+          "transform: scale anisotrópico",
+          "Ruido SVG"
+        ],
+        "librerias": [
+          "Three.js",
+          "Spline",
+          "GSAP"
+        ],
+        "snippet": ".acid{font-variation-settings:'wdth' 150;transform:scaleY(1.6);color:#C6FF00;background:#050505}"
+      },
+      "parametros": {
+        "paleta": [
+          "#C6FF00",
+          "#050505",
+          "#B0B0B0",
+          "#FF2EC4",
+          "#5C00FF"
+        ],
+        "fuentes": [
+          "Syne",
+          "Unbounded",
+          "Rubik Glitch",
+          "Monument Extended / Dela Gothic One"
+        ],
+        "radios": "Variado",
+        "espaciado": "Libre"
+      },
+      "combina_con": [
+        "est-y2k",
+        "est-anti-diseno",
+        "efe-webgl-shaders",
+        "efe-grano-ruido"
+      ],
+      "referentes": [
+        "The Designers Republic",
+        "Acid Graphics (comunidad)",
+        "Warp Records",
+        "Trevor Jackson"
+      ],
+      "etiquetas": [
+        "acid",
+        "ácido",
+        "new ugly",
+        "rave",
+        "cromo",
+        "chrome",
+        "y2k",
+        "club",
+        "underground",
+        "techno",
+        "streetwear"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "est-maximalismo",
+      "nombre": "Maximalismo",
+      "nombre_en": "Maximalism",
+      "categoria": "estilo",
+      "subcategoria": "tendencia",
+      "resumen": "Más es más: capas, patrones, colores intensos y tipografía expresiva conviviendo en armonía exuberante. Una celebración de la abundancia.",
+      "esencia_visual": [
+        "Capas de patrones, texturas e imagen",
+        "Paletas ricas y saturadas",
+        "Mezcla tipográfica expresiva",
+        "Ornamento y decoración intencionales",
+        "Composiciones densas pero orquestadas"
+      ],
+      "fortalezas": [
+        "Crea experiencias inolvidables e inmersivas",
+        "Expresa una personalidad desbordante",
+        "Recompensa la exploración con detalles",
+        "Destaca en mercados saturados de minimalismo"
+      ],
+      "brilla_en": [
+        "Moda y belleza",
+        "Entretenimiento y festivales",
+        "Gastronomía y coctelería",
+        "Marcas de estilo de vida",
+        "Experiencias de campaña"
+      ],
+      "como_potenciarlo": [
+        "Define una paleta y 2–3 familias tipográficas y repítelas: la abundancia necesita un hilo",
+        "Crea zonas de respiro para el contenido crucial",
+        "Carga diferida de capas decorativas para rendimiento",
+        "Movimiento rico con opción reduced-motion estática"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Capas con z-index y blend modes",
+          "Patrones SVG",
+          "Scroll-driven animations"
+        ],
+        "librerias": [
+          "GSAP",
+          "Lottie",
+          "Three.js"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#D7263D",
+          "#F46036",
+          "#2E294E",
+          "#1B998B",
+          "#C5D86D",
+          "#FCE4D8"
+        ],
+        "fuentes": [
+          "Fraunces",
+          "Shrikhand",
+          "Space Grotesk",
+          "Bricolage Grotesque"
+        ],
+        "radios": "Variado",
+        "espaciado": "Base 8px con densidad alta"
+      },
+      "combina_con": [
+        "est-memphis",
+        "est-pop-art",
+        "est-collage-scrapbook",
+        "est-psicodelia",
+        "mov-scroll-parallax"
+      ],
+      "referentes": [
+        "Gucci (Alessandro Michele)",
+        "Camille Walala",
+        "Jonathan Adler",
+        "Wes Anderson"
+      ],
+      "etiquetas": [
+        "maximalismo",
+        "maximalism",
+        "más es más",
+        "colorido",
+        "patrones",
+        "capas",
+        "exuberante",
+        "decorativo",
+        "bold",
+        "vibrante"
+      ],
+      "agentes_afines": [
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "est-collage-scrapbook",
+      "nombre": "Collage / scrapbook",
+      "nombre_en": "Collage / Scrapbook",
+      "categoria": "estilo",
+      "subcategoria": "tendencia",
+      "resumen": "Recortes, cintas adhesivas, notas manuscritas y fotos polaroid. Una estética táctil y personal que convierte la web en un cuaderno de memorias.",
+      "esencia_visual": [
+        "Recortes con bordes rasgados",
+        "Cinta adhesiva, grapas y clips",
+        "Fotos instantáneas giradas",
+        "Notas manuscritas y garabatos",
+        "Texturas de papel y cartón"
+      ],
+      "fortalezas": [
+        "Cercanía humana y autenticidad inmediata",
+        "Invita a explorar como un objeto físico",
+        "Perfecto para contar historias personales",
+        "Diferenciador cálido frente a lo digital frío"
+      ],
+      "brilla_en": [
+        "Marcas personales y creadores",
+        "Viajes y diarios",
+        "Proyectos educativos",
+        "Moda y lifestyle juvenil",
+        "Eventos y bodas"
+      ],
+      "como_potenciarlo": [
+        "Exporta recortes como PNG/WebP con transparencia optimizada",
+        "Rotaciones leves (-4° a 4°) mantienen la lectura cómoda",
+        "Los elementos arrastrables también se manejan con teclado",
+        "Texto principal en tarjetas de papel claro para buen contraste"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Rotaciones con transform",
+          "Máscaras de borde rasgado",
+          "Elementos arrastrables",
+          "Sombras suaves de papel"
+        ],
+        "librerias": [
+          "GSAP Draggable",
+          "interact.js"
+        ],
+        "snippet": ".polaroid{background:#fff;padding:.75rem .75rem 2.5rem;transform:rotate(-3deg);box-shadow:0 6px 18px rgba(0,0,0,.15)}"
+      },
+      "parametros": {
+        "paleta": [
+          "#F3EBDD",
+          "#2D2A26",
+          "#E76F51",
+          "#F4D35E",
+          "#83C5BE"
+        ],
+        "fuentes": [
+          "Caveat",
+          "Permanent Marker",
+          "Special Elite",
+          "DM Serif Display"
+        ],
+        "radios": "0–4px",
+        "espaciado": "Libre con base 8px"
+      },
+      "combina_con": [
+        "est-zine-punk",
+        "est-dadaismo-digital",
+        "est-ilustrado-a-mano",
+        "efe-grano-ruido"
+      ],
+      "referentes": [
+        "Hannah Höch",
+        "Kurt Schwitters",
+        "Peter Beard (diarios)",
+        "Tumblr scrapbook culture"
+      ],
+      "etiquetas": [
+        "collage",
+        "scrapbook",
+        "recortes",
+        "cut-out",
+        "papel",
+        "polaroid",
+        "cinta",
+        "tape",
+        "diario",
+        "táctil",
+        "handmade"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "est-zine-punk",
+      "nombre": "Zine / Punk DIY",
+      "nombre_en": "Zine / Punk DIY",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Fotocopia, tijera y rotulador: la estética del hazlo-tú-mismo. Cruda, urgente y profundamente auténtica.",
+      "esencia_visual": [
+        "Texturas de fotocopia con alto contraste",
+        "Letras recortadas tipo nota de rescate",
+        "Rotulación a mano y sellos",
+        "Grapas, cinta y márgenes torcidos",
+        "Blanco, negro y un color de impacto"
+      ],
+      "fortalezas": [
+        "Autenticidad y voz propia",
+        "Conecta con comunidades y subculturas",
+        "Barato de producir y muy expresivo",
+        "Genera sensación de pertenencia"
+      ],
+      "brilla_en": [
+        "Sellos y bandas",
+        "Colectivos y comunidades",
+        "Fanzines digitales y newsletters",
+        "Activismo",
+        "Tiendas independientes"
+      ],
+      "como_potenciarlo": [
+        "Usa filtro de umbral SVG para simular fotocopia sobre fotos",
+        "El texto largo en tipografía de máquina de escribir legible",
+        "Textura como capa de fondo ligera",
+        "Contraste blanco/negro asegura lectura cómoda"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Filtros SVG de umbral",
+          "Letras recortadas",
+          "Texturas de fotocopia"
+        ],
+        "librerias": [
+          "CSS puro",
+          "p5.js"
+        ],
+        "snippet": ".xerox{filter:grayscale(1) contrast(2.5) brightness(1.1)}"
+      },
+      "parametros": {
+        "paleta": [
+          "#F2F0EB",
+          "#0D0D0D",
+          "#FF2A2A",
+          "#FFE600"
+        ],
+        "fuentes": [
+          "Special Elite",
+          "Rubik Mono One",
+          "Courier Prime",
+          "Permanent Marker"
+        ],
+        "radios": "0px",
+        "espaciado": "Libre"
+      },
+      "combina_con": [
+        "est-collage-scrapbook",
+        "est-risograph",
+        "est-anti-diseno",
+        "efe-grano-ruido"
+      ],
+      "referentes": [
+        "Jamie Reid (Sex Pistols)",
+        "Raymond Pettibon",
+        "Sniffin' Glue",
+        "Riot Grrrl zines"
+      ],
+      "etiquetas": [
+        "zine",
+        "fanzine",
+        "punk",
+        "diy",
+        "fotocopia",
+        "xerox",
+        "underground",
+        "recortes",
+        "rebelde",
+        "contracultura"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "est-y2k",
+      "nombre": "Y2K",
+      "nombre_en": "Y2K Aesthetic",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "El optimismo tecnológico del cambio de milenio: cromo, plástico translúcido, burbujas, holografía y azules eléctricos. Futuro brillante y juguetón.",
+      "esencia_visual": [
+        "Cromo y metales líquidos",
+        "Plástico translúcido de colores (iMac G3)",
+        "Iridiscencia y holografía",
+        "Tipografía tech redondeada",
+        "Iconos con brillo gel"
+      ],
+      "fortalezas": [
+        "Nostalgia energizante para varias generaciones",
+        "Muy expresivo para moda y música",
+        "Combina con 3D y motion de forma natural",
+        "Optimista y lúdico"
+      ],
+      "brilla_en": [
+        "Moda y belleza Gen Z",
+        "Música pop",
+        "Tecnología de consumo",
+        "Merch y e-commerce juvenil",
+        "Eventos"
+      ],
+      "como_potenciarlo": [
+        "Simula iridiscencia con conic-gradient y hue-rotate animado lento",
+        "Usa 3D ligero (Spline) con imagen estática de respaldo",
+        "Texto sobre paneles sólidos para contraste",
+        "Brillos y destellos con reduced-motion estático"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "conic-gradient iridiscente",
+          "Gradientes gel",
+          "3D en tiempo real",
+          "backdrop-filter"
+        ],
+        "librerias": [
+          "Spline",
+          "Three.js",
+          "GSAP"
+        ],
+        "snippet": ".holo{background:conic-gradient(from 90deg,#FFB3F7,#B3E5FF,#C9FFBF,#FFF3B3,#FFB3F7);filter:saturate(1.2)}"
+      },
+      "parametros": {
+        "paleta": [
+          "#C0C0C0",
+          "#00A3FF",
+          "#FF8AD8",
+          "#B9FF66",
+          "#E9E4FF",
+          "#0A0A2A"
+        ],
+        "fuentes": [
+          "Syncopate",
+          "Orbitron",
+          "Michroma",
+          "Exo 2"
+        ],
+        "radios": "16–999px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-acid-new-ugly",
+        "est-vaporwave",
+        "est-glassmorphism",
+        "efe-webgl-shaders"
+      ],
+      "referentes": [
+        "iMac G3 (Jonathan Ive)",
+        "Hype Williams",
+        "Designers Republic",
+        "Britney/Aqua era"
+      ],
+      "etiquetas": [
+        "y2k",
+        "2000s",
+        "cromo",
+        "chrome",
+        "holográfico",
+        "iridiscente",
+        "translúcido",
+        "millennium",
+        "futurismo",
+        "gen z"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "est-vaporwave",
+      "nombre": "Vaporwave",
+      "nombre_en": "Vaporwave",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Nostalgia irónica de los 80/90: bustos clásicos, palmeras, rejillas infinitas y gradientes rosa-turquesa. Un sueño digital melancólico.",
+      "esencia_visual": [
+        "Gradientes rosa, violeta y turquesa",
+        "Esculturas grecorromanas y palmeras",
+        "Rejillas en perspectiva",
+        "Ventanas de Windows 95",
+        "Texto japonés y full-width"
+      ],
+      "fortalezas": [
+        "Atmósfera onírica y muy distintiva",
+        "Fuerte carga cultural e ironía",
+        "Ideal para comunidades nicho",
+        "Visualmente memorable"
+      ],
+      "brilla_en": [
+        "Música lo-fi y electrónica",
+        "Arte digital y NFT",
+        "Merch y streetwear",
+        "Eventos y fiestas temáticas"
+      ],
+      "como_potenciarlo": [
+        "Construye la rejilla en perspectiva con CSS 3D transforms ligeros",
+        "Usa texto blanco o negro sobre paneles sólidos encima de gradientes",
+        "Animaciones lentas y ambientales, estáticas con reduced-motion",
+        "Optimiza imágenes de bustos y texturas"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Gradientes lineales",
+          "Perspective grid en CSS",
+          "Ventanas retro",
+          "Scanlines"
+        ],
+        "librerias": [
+          "Three.js",
+          "CSS 3D"
+        ],
+        "snippet": ".grid-floor{background:linear-gradient(#FF71CE 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#FF71CE 1px,transparent 1px) 0 0/40px 40px;transform:perspective(400px) rotateX(60deg)}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FF71CE",
+          "#01CDFE",
+          "#05FFA1",
+          "#B967FF",
+          "#FFFB96",
+          "#1A1033"
+        ],
+        "fuentes": [
+          "VT323",
+          "Press Start 2P (detalles)",
+          "Montserrat",
+          "Noto Sans JP"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-synthwave",
+        "est-os-retro",
+        "est-y2k",
+        "efe-grano-ruido"
+      ],
+      "referentes": [
+        "Macintosh Plus (Floral Shoppe)",
+        "Saint Pepsi",
+        "Comunidad Tumblr aesthetic"
+      ],
+      "etiquetas": [
+        "vaporwave",
+        "aesthetic",
+        "90s",
+        "80s",
+        "nostalgia",
+        "lo-fi",
+        "rosa",
+        "pink",
+        "palmeras",
+        "bustos",
+        "retro"
+      ],
+      "agentes_afines": [
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "est-synthwave",
+      "nombre": "Synthwave / Outrun",
+      "nombre_en": "Synthwave / Outrun",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Atardeceres de neón, carreteras infinitas y rejillas magenta: el futuro según los 80. Épico, cinematográfico y lleno de energía nocturna.",
+      "esencia_visual": [
+        "Sol a franjas con gradiente naranja-magenta",
+        "Rejilla de neón en perspectiva",
+        "Montañas wireframe",
+        "Tipografía cromada con brillo",
+        "Cielos violeta profundo con estrellas"
+      ],
+      "fortalezas": [
+        "Atmósfera cinematográfica inmediata",
+        "Despierta nostalgia y emoción",
+        "Muy potente para entretenimiento y gaming",
+        "Excelente lienzo para motion y 3D"
+      ],
+      "brilla_en": [
+        "Videojuegos y gaming",
+        "Música electrónica",
+        "Eventos nocturnos",
+        "Productos tech con actitud",
+        "Campañas de lanzamiento"
+      ],
+      "como_potenciarlo": [
+        "Usa text-shadow en capas para un neón nítido y conserva el texto de cuerpo sin brillo",
+        "Anima la rejilla con transform para fluidez a 60fps",
+        "Paleta oscura con texto claro asegura contraste",
+        "Movimiento infinito pausado con reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "text-shadow multicapa",
+          "Rejilla 3D animada",
+          "Shaders retro",
+          "Gradientes de atardecer"
+        ],
+        "librerias": [
+          "Three.js",
+          "GSAP"
+        ],
+        "snippet": ".neon{color:#FFF;text-shadow:0 0 4px #FF2E97,0 0 12px #FF2E97,0 0 32px #FF2E97}"
+      },
+      "parametros": {
+        "paleta": [
+          "#2B0F54",
+          "#FF2E97",
+          "#FF8C42",
+          "#00F0FF",
+          "#FFD319",
+          "#0D0221"
+        ],
+        "fuentes": [
+          "Monoton",
+          "Orbitron",
+          "Audiowide",
+          "Righteous"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-vaporwave",
+        "est-cyberpunk",
+        "efe-webgl-shaders",
+        "mov-scroll-parallax"
+      ],
+      "referentes": [
+        "Kavinsky",
+        "Drive (2011)",
+        "Far Cry 3: Blood Dragon",
+        "The Midnight",
+        "Tron"
+      ],
+      "etiquetas": [
+        "synthwave",
+        "outrun",
+        "retrowave",
+        "80s",
+        "neón",
+        "neon",
+        "atardecer",
+        "sunset",
+        "retro",
+        "grid",
+        "miami"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "est-cyberpunk",
+      "nombre": "Cyberpunk",
+      "nombre_en": "Cyberpunk",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Alta tecnología y bajos fondos: neón en la lluvia, interfaces fragmentadas, kanji luminosos y amarillo de advertencia. Tensión urbana y futurista.",
+      "esencia_visual": [
+        "Negro azulado con neones cian y magenta",
+        "Amarillo de advertencia y franjas de peligro",
+        "Interfaces con esquinas cortadas",
+        "Tipografía técnica y glitch",
+        "Datos superpuestos y ruido"
+      ],
+      "fortalezas": [
+        "Inmersión inmediata en un universo",
+        "Energía y tensión narrativa",
+        "Perfecto para gaming y tecnología",
+        "Lenguaje muy rico para microinteracciones"
+      ],
+      "brilla_en": [
+        "Videojuegos",
+        "Ciberseguridad",
+        "Web3 y tecnología",
+        "Eventos de esports",
+        "Música electrónica"
+      ],
+      "como_potenciarlo": [
+        "Usa clip-path para esquinas cortadas nítidas en botones y paneles",
+        "Neón sobre fondo oscuro con texto de cuerpo claro y sin brillo para lectura",
+        "Efectos glitch breves y desactivados con reduced-motion",
+        "Sonido opcional y silenciado por defecto"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "clip-path chaflanes",
+          "Glitch con pseudo-elementos",
+          "Scanlines",
+          "Shaders"
+        ],
+        "librerias": [
+          "Three.js",
+          "GSAP",
+          "Howler.js"
+        ],
+        "snippet": ".panel{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));background:#0B0F1A;border:1px solid #00F0FF}"
+      },
+      "parametros": {
+        "paleta": [
+          "#0B0F1A",
+          "#00F0FF",
+          "#FF003C",
+          "#FCEE0A",
+          "#7A00FF"
+        ],
+        "fuentes": [
+          "Rajdhani",
+          "Orbitron",
+          "Share Tech Mono",
+          "Chakra Petch"
+        ],
+        "radios": "Chaflanes de 8–16px",
+        "espaciado": "Base 4/8px"
+      },
+      "combina_con": [
+        "est-hud-sci-fi",
+        "est-glitch",
+        "est-synthwave",
+        "efe-webgl-shaders"
+      ],
+      "referentes": [
+        "Blade Runner",
+        "Ghost in the Shell",
+        "Akira",
+        "Cyberpunk 2077 (CD Projekt Red)",
+        "William Gibson"
+      ],
+      "etiquetas": [
+        "cyberpunk",
+        "neón",
+        "neon",
+        "futurista",
+        "distopía",
+        "sci-fi",
+        "glitch",
+        "hacker",
+        "tech",
+        "noir"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "est-terminal-ascii",
+      "nombre": "Terminal / hacker / ASCII",
+      "nombre_en": "Terminal / ASCII",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "La interfaz como consola: fuentes monoespaciadas, cursores parpadeantes, arte ASCII y fósforo verde o ámbar. Técnico, honesto y con mística.",
+      "esencia_visual": [
+        "Tipografía monoespaciada en toda la interfaz",
+        "Arte ASCII y box-drawing characters",
+        "Cursor parpadeante y escritura secuencial",
+        "Fósforo verde o ámbar sobre negro",
+        "Comandos como navegación"
+      ],
+      "fortalezas": [
+        "Conecta al instante con audiencias técnicas",
+        "Muy ligero y rápido",
+        "Comunica competencia y autenticidad",
+        "Lúdico y explorable"
+      ],
+      "brilla_en": [
+        "Herramientas para desarrolladores",
+        "Portfolios técnicos",
+        "Ciberseguridad",
+        "Documentación",
+        "Juegos de texto"
+      ],
+      "como_potenciarlo": [
+        "Ofrece navegación clásica además de comandos para que todos encuentren su camino",
+        "Mantén el contenido como texto real, legible por lectores de pantalla",
+        "Efectos de escritura breves y saltables, instantáneos con reduced-motion",
+        "Verde #33FF66 sobre negro supera holgadamente el contraste AA"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Monospace",
+          "ASCII art",
+          "Efecto typewriter",
+          "Scanlines CRT"
+        ],
+        "librerias": [
+          "xterm.js",
+          "Typed.js",
+          "figlet.js"
+        ],
+        "snippet": "body{background:#0A0F0A;color:#33FF66;font:16px/1.5 'JetBrains Mono',monospace}.cursor::after{content:'█';animation:blink 1s steps(1) infinite}"
+      },
+      "parametros": {
+        "paleta": [
+          "#0A0F0A",
+          "#33FF66",
+          "#FFB000",
+          "#E0E0E0",
+          "#1F3B1F"
+        ],
+        "fuentes": [
+          "JetBrains Mono",
+          "IBM Plex Mono",
+          "VT323",
+          "Space Mono"
+        ],
+        "radios": "0px",
+        "espaciado": "Unidades de carácter (ch)"
+      },
+      "combina_con": [
+        "est-brutalismo-web",
+        "est-glitch",
+        "est-pixel-8bit",
+        "mov-texto-cinetico"
+      ],
+      "referentes": [
+        "The Matrix",
+        "WarGames",
+        "Unix",
+        "ASCII art scene",
+        "Teenage Engineering"
+      ],
+      "etiquetas": [
+        "terminal",
+        "consola",
+        "console",
+        "hacker",
+        "ascii",
+        "monospace",
+        "cli",
+        "fósforo",
+        "crt",
+        "código",
+        "dev"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "est-glitch",
+      "nombre": "Glitch",
+      "nombre_en": "Glitch Art",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "El error convertido en estética: desplazamientos RGB, píxeles corruptos y señales interrumpidas. Energía digital, tensión y modernidad.",
+      "esencia_visual": [
+        "Separación de canales RGB",
+        "Bandas horizontales desplazadas",
+        "Píxeles corruptos y datamoshing",
+        "Ruido y estática",
+        "Texto que tiembla y se reconstruye"
+      ],
+      "fortalezas": [
+        "Impacto visual instantáneo",
+        "Expresa tecnología y disrupción",
+        "Excelente para transiciones memorables",
+        "Muy versátil en microinteracciones"
+      ],
+      "brilla_en": [
+        "Música electrónica",
+        "Gaming",
+        "Tecnología y ciberseguridad",
+        "Moda streetwear",
+        "Lanzamientos"
+      ],
+      "como_potenciarlo": [
+        "Usa el glitch en momentos puntuales (hover, transición) para que conserve su fuerza",
+        "Animaciones cortas y sin destellos rápidos; versión estática con reduced-motion",
+        "El contenido principal se mantiene estable y legible",
+        "Shaders para glitch en imágenes con alto rendimiento"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Pseudo-elementos con clip-path animado",
+          "Shaders RGB shift",
+          "Canvas pixel sorting"
+        ],
+        "librerias": [
+          "Three.js",
+          "PixiJS",
+          "GSAP"
+        ],
+        "snippet": ".glitch{position:relative}.glitch::before{content:attr(data-text);position:absolute;left:2px;color:#FF004D;clip-path:inset(20% 0 60% 0);mix-blend-mode:screen}"
+      },
+      "parametros": {
+        "paleta": [
+          "#0D0D0D",
+          "#FF004D",
+          "#00E5FF",
+          "#F2F2F2",
+          "#39FF14"
+        ],
+        "fuentes": [
+          "Rubik Glitch",
+          "Space Mono",
+          "VT323",
+          "Syne Mono"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-cyberpunk",
+        "est-terminal-ascii",
+        "efe-webgl-shaders",
+        "mov-texto-cinetico"
+      ],
+      "referentes": [
+        "Rosa Menkman",
+        "Takeshi Murata",
+        "Nick Briz",
+        "Glitch Art community"
+      ],
+      "etiquetas": [
+        "glitch",
+        "error",
+        "rgb split",
+        "datamosh",
+        "digital",
+        "distorsión",
+        "corrupto",
+        "estática",
+        "noise",
+        "tech"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "est-pixel-8bit",
+      "nombre": "Retro pixel / 8-bit",
+      "nombre_en": "Pixel Art / 8-bit",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Píxeles visibles, paletas limitadas y sprites: la estética de las consolas clásicas. Nostálgica, lúdica y con un encanto artesanal digital.",
+      "esencia_visual": [
+        "Píxeles nítidos sin suavizado",
+        "Paletas de 4–16 colores",
+        "Tipografía bitmap",
+        "Sprites e iconos a 16x16 o 32x32",
+        "Cajas de diálogo con borde doble"
+      ],
+      "fortalezas": [
+        "Nostalgia inmediata y cálida",
+        "Muy ligero en peso",
+        "Ideal para gamificación",
+        "Identidad visual con carácter"
+      ],
+      "brilla_en": [
+        "Videojuegos indie",
+        "Gamificación y logros",
+        "Educación infantil",
+        "Eventos de gaming",
+        "Portfolios lúdicos"
+      ],
+      "como_potenciarlo": [
+        "Usa image-rendering: pixelated y escala en múltiplos enteros",
+        "Combina la fuente pixel en títulos con una legible en textos largos",
+        "Animación de sprites con steps() y pausa con reduced-motion",
+        "Botones grandes con contraste alto y foco claro"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "image-rendering pixelated",
+          "Animación steps()",
+          "box-shadow pixel art",
+          "Canvas"
+        ],
+        "librerias": [
+          "Phaser",
+          "PixiJS",
+          "Aseprite (producción)"
+        ],
+        "snippet": "img.sprite{image-rendering:pixelated;width:128px}.walk{animation:walk .8s steps(8) infinite}"
+      },
+      "parametros": {
+        "paleta": [
+          "#0F380F",
+          "#306230",
+          "#8BAC0F",
+          "#9BBC0F",
+          "#F8F8F8",
+          "#E43B44"
+        ],
+        "fuentes": [
+          "Press Start 2P",
+          "Silkscreen",
+          "Pixelify Sans",
+          "VT323"
+        ],
+        "radios": "0px",
+        "espaciado": "Múltiplos de 4px"
+      },
+      "combina_con": [
+        "est-os-retro",
+        "est-terminal-ascii",
+        "est-kawaii",
+        "int-cursor-personalizado"
+      ],
+      "referentes": [
+        "Nintendo Game Boy",
+        "eBoy",
+        "Fez",
+        "Celeste",
+        "Octavi Navarro"
+      ],
+      "etiquetas": [
+        "pixel art",
+        "8-bit",
+        "16-bit",
+        "retro",
+        "videojuego",
+        "gaming",
+        "sprite",
+        "nostalgia",
+        "arcade",
+        "chiptune"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "est-os-retro",
+      "nombre": "OS retro / Windows 95",
+      "nombre_en": "Retro OS / Windows 95",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "La web como escritorio de los 90: ventanas biseladas, barras de título, iconos de 32px y cursores de reloj de arena. Nostalgia funcional y divertida.",
+      "esencia_visual": [
+        "Bordes biselados en relieve",
+        "Gris #C0C0C0 y azul de barra de título",
+        "Iconografía pixel de 32px",
+        "Ventanas arrastrables y apilables",
+        "Cuadros de diálogo y botones clásicos"
+      ],
+      "fortalezas": [
+        "Affordances clarísimas y familiares",
+        "Divertido y explorable",
+        "Nostalgia que genera afecto",
+        "Perfecto para portfolios interactivos"
+      ],
+      "brilla_en": [
+        "Portfolios interactivos",
+        "Proyectos artísticos",
+        "Campañas nostálgicas",
+        "Juegos y easter eggs",
+        "Herramientas indie"
+      ],
+      "como_potenciarlo": [
+        "Ventanas arrastrables también controlables por teclado",
+        "Mantén la semántica de diálogos con role=dialog y foco gestionado",
+        "Escala la tipografía para pantallas actuales",
+        "Sonidos de sistema opcionales y silenciados por defecto"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Bordes biselados con box-shadow inset",
+          "Ventanas arrastrables",
+          "Escritorio con iconos"
+        ],
+        "librerias": [
+          "98.css",
+          "XP.css",
+          "7.css",
+          "React95"
+        ],
+        "snippet": ".win{background:#C0C0C0;box-shadow:inset -1px -1px #0A0A0A,inset 1px 1px #FFF,inset -2px -2px #808080,inset 2px 2px #DFDFDF}.title{background:linear-gradient(90deg,#000080,#1084D0);color:#fff}"
+      },
+      "parametros": {
+        "paleta": [
+          "#C0C0C0",
+          "#000080",
+          "#008080",
+          "#FFFFFF",
+          "#808080",
+          "#000000"
+        ],
+        "fuentes": [
+          "W95FA / Pixelated MS Sans Serif",
+          "Silkscreen",
+          "Tahoma / Verdana"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 4px"
+      },
+      "combina_con": [
+        "est-vaporwave",
+        "est-pixel-8bit",
+        "est-skeuomorfismo-moderno",
+        "int-cursor-personalizado"
+      ],
+      "referentes": [
+        "Windows 95 (Microsoft)",
+        "Susan Kare (iconos de Windows 3.0 y Mac)",
+        "Mac OS clásico",
+        "Poolsuite FM",
+        "Jordan Scales (98.css)"
+      ],
+      "etiquetas": [
+        "windows 95",
+        "win95",
+        "retro os",
+        "escritorio",
+        "desktop",
+        "90s",
+        "nostalgia",
+        "ventanas",
+        "bevel",
+        "98.css"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "est-skeuomorfismo-moderno",
+      "nombre": "Skeuomorfismo moderno",
+      "nombre_en": "Modern Skeuomorphism",
+      "categoria": "estilo",
+      "subcategoria": "material",
+      "resumen": "La materialidad vuelve con precisión contemporánea: texturas reales, luz física y objetos que invitan a tocarse, sin la pesadez de antaño.",
+      "esencia_visual": [
+        "Materiales reconocibles: metal, cuero, papel, vidrio",
+        "Iluminación coherente con sombras realistas",
+        "Controles físicos: diales, interruptores, faders",
+        "Microdetalles de alta resolución",
+        "Respuesta táctil y sonora"
+      ],
+      "fortalezas": [
+        "Interfaces intuitivas por analogía física",
+        "Genera placer táctil y deseo",
+        "Diferencia productos en un mundo plano",
+        "Excelente para herramientas creativas"
+      ],
+      "brilla_en": [
+        "Apps de audio y música",
+        "Cámaras y fotografía",
+        "Productos premium de hardware",
+        "Herramientas creativas",
+        "Juegos y experiencias lúdicas"
+      ],
+      "como_potenciarlo": [
+        "Define una única fuente de luz para que todas las sombras cuenten la misma historia",
+        "Usa capas de box-shadow y gradientes en lugar de imágenes pesadas",
+        "Controles con etiquetas y valores accesibles (role=slider, aria-valuenow)",
+        "Haptics y sonidos sutiles opcionales"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Sombras multicapa",
+          "Gradientes de material",
+          "Rive para controles interactivos",
+          "SwiftUI materials"
+        ],
+        "librerias": [
+          "Rive",
+          "Three.js",
+          "SwiftUI"
+        ],
+        "snippet": ".knob{width:96px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F5F5F5,#9A9A9A 70%);box-shadow:0 8px 16px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.25)}"
+      },
+      "parametros": {
+        "paleta": [
+          "#E8E6E1",
+          "#2B2B2B",
+          "#FF5A1F",
+          "#9A9A9A",
+          "#C9B28F"
+        ],
+        "fuentes": [
+          "Inter",
+          "SF Pro / Inter",
+          "IBM Plex Sans",
+          "DM Mono"
+        ],
+        "radios": "8–24px según objeto",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-neumorfismo",
+        "est-os-retro",
+        "est-3d-inmersivo",
+        "int-cursor-personalizado"
+      ],
+      "referentes": [
+        "Teenage Engineering",
+        "Dieter Rams (Braun)",
+        "iOS 6 (Scott Forstall)",
+        "Panic (Playdate)"
+      ],
+      "etiquetas": [
+        "skeuomorfismo",
+        "skeuomorphism",
+        "realista",
+        "material",
+        "táctil",
+        "tactile",
+        "texturas",
+        "hardware",
+        "diales",
+        "físico"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "est-neumorfismo",
+      "nombre": "Neumorfismo",
+      "nombre_en": "Neumorphism / Soft UI",
+      "categoria": "estilo",
+      "subcategoria": "material",
+      "resumen": "Elementos que emergen suavemente del mismo material del fondo mediante luz y sombra dobles. Interfaces blandas, monocromas y serenas.",
+      "esencia_visual": [
+        "Elementos del mismo color que el fondo",
+        "Sombra clara arriba-izquierda y oscura abajo-derecha",
+        "Estados hundidos con sombras inset",
+        "Esquinas muy redondeadas",
+        "Paleta monocroma pastel"
+      ],
+      "fortalezas": [
+        "Sensación táctil, suave y calmada",
+        "Estética cohesiva y elegante",
+        "Ideal para controles físicos simulados",
+        "Muy reconocible y agradable"
+      ],
+      "brilla_en": [
+        "Dashboards de domótica",
+        "Apps de música y calculadoras",
+        "Wearables y smart home",
+        "Conceptos y prototipos",
+        "Controles puntuales en apps"
+      ],
+      "como_potenciarlo": [
+        "Refuerza los bordes de los controles con un contorno sutil o acento de color para máxima claridad",
+        "Usa el color de acento en estados activos y texto con contraste AA",
+        "Combina neumorfismo en controles con superficies planas para el contenido",
+        "Estados de foco con anillo de color visible"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Doble box-shadow",
+          "Sombras inset",
+          "Design tokens de luz"
+        ],
+        "librerias": [
+          "CSS puro",
+          "neumorphism.io"
+        ],
+        "snippet": ".soft{background:#E6E9EF;border-radius:20px;box-shadow:8px 8px 16px #C3C6CC,-8px -8px 16px #FFFFFF}.soft:active{box-shadow:inset 6px 6px 12px #C3C6CC,inset -6px -6px 12px #FFFFFF}"
+      },
+      "parametros": {
+        "paleta": [
+          "#E6E9EF",
+          "#C3C6CC",
+          "#FFFFFF",
+          "#3A3F4B",
+          "#6C63FF"
+        ],
+        "fuentes": [
+          "Nunito",
+          "Poppins",
+          "Manrope"
+        ],
+        "radios": "16–32px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-skeuomorfismo-moderno",
+        "est-claymorphism",
+        "est-glassmorphism"
+      ],
+      "referentes": [
+        "Alexander Plyuto (Dribbble, 2019)",
+        "neumorphism.io (Adam Giebl)"
+      ],
+      "etiquetas": [
+        "neumorfismo",
+        "neumorphism",
+        "soft ui",
+        "sombras suaves",
+        "monocromo",
+        "táctil",
+        "relieve",
+        "embossed",
+        "pastel",
+        "suave"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "est-glassmorphism",
+      "nombre": "Glassmorphism",
+      "nombre_en": "Glassmorphism",
+      "categoria": "estilo",
+      "subcategoria": "material",
+      "resumen": "Paneles de vidrio esmerilado flotando sobre fondos de color: desenfoque, transparencia y bordes de luz. Profundidad ligera y moderna.",
+      "esencia_visual": [
+        "Fondos desenfocados con backdrop-filter",
+        "Transparencia blanca 10–25%",
+        "Borde fino luminoso",
+        "Fondos con manchas de color vivo",
+        "Capas flotantes con profundidad"
+      ],
+      "fortalezas": [
+        "Aporta profundidad y jerarquía de capas",
+        "Sensación moderna y premium",
+        "Mantiene el contexto visible detrás",
+        "Muy versátil en tarjetas y modales"
+      ],
+      "brilla_en": [
+        "Fintech y tarjetas",
+        "Dashboards",
+        "Apps de clima y música",
+        "Landing pages de tecnología",
+        "Overlays y modales"
+      ],
+      "como_potenciarlo": [
+        "Aumenta la opacidad del panel hasta asegurar contraste AA del texto encima",
+        "Usa @supports para ofrecer un fondo sólido elegante donde no haya backdrop-filter",
+        "Limita el número de capas con desenfoque para un rendimiento fluido",
+        "Respeta prefers-reduced-transparency con paneles sólidos"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "backdrop-filter blur",
+          "Bordes semitransparentes",
+          "Fondos con blobs",
+          "@supports"
+        ],
+        "librerias": [
+          "CSS puro",
+          "Tailwind (backdrop-blur)"
+        ],
+        "snippet": ".glass{background:rgba(255,255,255,.18);backdrop-filter:blur(16px) saturate(160%);border:1px solid rgba(255,255,255,.35);border-radius:20px}"
+      },
+      "parametros": {
+        "paleta": [
+          "#6A5AE0",
+          "#FF6FB5",
+          "#3EC1D3",
+          "#FFFFFF",
+          "#0F1226"
+        ],
+        "fuentes": [
+          "Inter",
+          "Outfit",
+          "Plus Jakarta Sans",
+          "Sora"
+        ],
+        "radios": "16–28px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-aurora-mesh",
+        "est-liquid-glass",
+        "est-spatial-ui",
+        "tra-morph-compartido"
+      ],
+      "referentes": [
+        "Windows Aero / Fluent Design (Microsoft)",
+        "macOS Big Sur",
+        "Michal Malewicz"
+      ],
+      "etiquetas": [
+        "glassmorphism",
+        "vidrio",
+        "glass",
+        "esmerilado",
+        "frosted",
+        "blur",
+        "translúcido",
+        "transparencia",
+        "moderno",
+        "capas"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "est-liquid-glass",
+      "nombre": "Liquid Glass / Liquid UI",
+      "nombre_en": "Liquid Glass",
+      "categoria": "estilo",
+      "subcategoria": "tendencia",
+      "resumen": "Material de vidrio dinámico que refracta, se deforma y reacciona al contenido y al movimiento. Interfaces que parecen líquidas, vivas y físicas.",
+      "esencia_visual": [
+        "Refracción y lente en los bordes",
+        "Reflejos especulares que responden al movimiento",
+        "Formas que se funden y separan como gotas",
+        "Controles flotantes sobre el contenido",
+        "Tintes adaptativos según el fondo"
+      ],
+      "fortalezas": [
+        "Sensación física y viva de primer nivel",
+        "Pone el contenido en primer plano",
+        "Transiciones orgánicas entre estados",
+        "Lenguaje coherente entre plataformas"
+      ],
+      "brilla_en": [
+        "Apps iOS/macOS contemporáneas",
+        "Barras de navegación flotantes",
+        "Reproductores multimedia",
+        "Productos premium de hardware",
+        "Landing pages tecnológicas"
+      ],
+      "como_potenciarlo": [
+        "En web, aproxímalo con SVG feDisplacementMap sobre backdrop-filter o con shaders",
+        "Ajusta el tinte para que el texto mantenga contraste AA sobre cualquier fondo",
+        "Respeta reducir transparencia y reduced-motion con superficies sólidas estables",
+        "En SwiftUI usa los materiales nativos del sistema para máxima fidelidad"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG feDisplacementMap",
+          "Shaders de refracción",
+          "SwiftUI glassEffect",
+          "Metaballs para fusión"
+        ],
+        "librerias": [
+          "SwiftUI",
+          "Three.js",
+          "OGL"
+        ],
+        "snippet": ".lg{backdrop-filter:blur(8px) url(#refract);background:rgba(255,255,255,.08);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FFFFFF",
+          "#0A84FF",
+          "#1C1C1E",
+          "#F2F2F7",
+          "#FF375F"
+        ],
+        "fuentes": [
+          "SF Pro / Inter",
+          "Inter Display",
+          "Geist"
+        ],
+        "radios": "24–999px (cápsulas)",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-glassmorphism",
+        "est-spatial-ui",
+        "efe-webgl-shaders",
+        "tra-morph-compartido"
+      ],
+      "referentes": [
+        "Apple Liquid Glass (WWDC 2025)",
+        "visionOS",
+        "Apple Human Interface Guidelines"
+      ],
+      "etiquetas": [
+        "liquid glass",
+        "vidrio líquido",
+        "refracción",
+        "apple",
+        "ios 26",
+        "fluid",
+        "glass",
+        "translúcido",
+        "dinámico",
+        "material"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "est-claymorphism",
+      "nombre": "Claymorphism",
+      "nombre_en": "Claymorphism",
+      "categoria": "estilo",
+      "subcategoria": "material",
+      "resumen": "Objetos de arcilla blanda y esponjosa: volúmenes redondeados, sombras interiores suaves y colores pastel. Amable, juguetón y táctil.",
+      "esencia_visual": [
+        "Volúmenes inflados con sombra interior",
+        "Esquinas muy redondeadas",
+        "Pastel saturado",
+        "Ilustraciones 3D de plastilina",
+        "Sombra exterior suave y difusa"
+      ],
+      "fortalezas": [
+        "Cercano y amable con cualquier público",
+        "Hace accesibles temas complejos",
+        "Muy atractivo para ilustración y onboarding",
+        "Divertido sin perder claridad"
+      ],
+      "brilla_en": [
+        "Apps educativas e infantiles",
+        "Fintech amigable",
+        "Onboarding y estados vacíos",
+        "Productos de bienestar",
+        "Gamificación"
+      ],
+      "como_potenciarlo": [
+        "Combina sombras inset claras y oscuras con una exterior difusa para el volumen",
+        "Texto oscuro sobre pasteles asegura contraste",
+        "Ilustraciones 3D optimizadas en WebP/AVIF",
+        "Animaciones de rebote breves con reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Sombras inset dobles",
+          "Ilustración 3D",
+          "Animación squash & stretch"
+        ],
+        "librerias": [
+          "Spline",
+          "Blender (producción)",
+          "Rive"
+        ],
+        "snippet": ".clay{background:#FFB5C8;border-radius:32px;box-shadow:12px 12px 24px rgba(0,0,0,.12),inset -8px -8px 16px rgba(0,0,0,.08),inset 8px 8px 16px rgba(255,255,255,.6)}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FFB5C8",
+          "#A0E7E5",
+          "#B4F8C8",
+          "#FBE7C6",
+          "#7B6CF6",
+          "#2E2A47"
+        ],
+        "fuentes": [
+          "Nunito",
+          "Fredoka",
+          "Baloo 2",
+          "Quicksand"
+        ],
+        "radios": "24–48px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-neumorfismo",
+        "est-kawaii",
+        "est-3d-inmersivo"
+      ],
+      "referentes": [
+        "Michal Malewicz",
+        "Spline community",
+        "Headspace (ilustración)"
+      ],
+      "etiquetas": [
+        "claymorphism",
+        "clay",
+        "arcilla",
+        "plastilina",
+        "3d",
+        "pastel",
+        "inflado",
+        "soft",
+        "amigable",
+        "playful"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "est-aurora-mesh",
+      "nombre": "Aurora / gradientes mesh",
+      "nombre_en": "Aurora / Mesh Gradients",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Gradientes líquidos y difusos que fluyen como auroras boreales. Color atmosférico que aporta emoción y modernidad sin imágenes.",
+      "esencia_visual": [
+        "Manchas de color difusas que se mezclan",
+        "Movimiento lento y orgánico",
+        "Grano sutil sobre el gradiente",
+        "Fondos oscuros o claros luminosos",
+        "Tipografía limpia encima"
+      ],
+      "fortalezas": [
+        "Atmósfera emocional sin peso de imagen",
+        "Moderno y premium",
+        "Fácil de adaptar a cualquier paleta de marca",
+        "Muy fotogénico"
+      ],
+      "brilla_en": [
+        "SaaS e IA",
+        "Fintech",
+        "Lanzamientos de producto",
+        "Música y audio",
+        "Portfolios"
+      ],
+      "como_potenciarlo": [
+        "Combina radial-gradients con blur o usa un shader ligero",
+        "Añade grano para suavizar las transiciones de color y dar textura",
+        "Coloca el texto en zonas de baja variación o con un velo para contraste",
+        "Animación lenta y pausada con reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Radial gradients con filter blur",
+          "Mesh gradients en shaders",
+          "Grano SVG",
+          "@property para animar colores"
+        ],
+        "librerias": [
+          "Stripe Gradient (minigl)",
+          "Three.js",
+          "Shadergradient"
+        ],
+        "snippet": ".aurora{background:radial-gradient(at 20% 30%,#7F5AF0 0,transparent 50%),radial-gradient(at 80% 20%,#2CB67D 0,transparent 50%),radial-gradient(at 50% 80%,#FF8906 0,transparent 50%),#0B0B1A}"
+      },
+      "parametros": {
+        "paleta": [
+          "#7F5AF0",
+          "#2CB67D",
+          "#FF8906",
+          "#E53170",
+          "#0B0B1A"
+        ],
+        "fuentes": [
+          "Inter",
+          "Geist",
+          "Satoshi / General Sans",
+          "Sora"
+        ],
+        "radios": "12–24px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-glassmorphism",
+        "efe-grano-ruido",
+        "efe-webgl-shaders",
+        "est-dark-cinematic"
+      ],
+      "referentes": [
+        "Stripe (2020)",
+        "Linear",
+        "Apple (fondos macOS)",
+        "Vercel"
+      ],
+      "etiquetas": [
+        "aurora",
+        "mesh gradient",
+        "gradiente",
+        "gradient",
+        "difuso",
+        "blur",
+        "atmosférico",
+        "fondo",
+        "moderno",
+        "saas"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "est-bento-grid",
+      "nombre": "Bento grid",
+      "nombre_en": "Bento Grid",
+      "categoria": "estilo",
+      "subcategoria": "tendencia",
+      "resumen": "Información organizada en celdas de distintos tamaños como una caja bento japonesa. Modular, escaneable y muy satisfactorio visualmente.",
+      "esencia_visual": [
+        "Celdas rectangulares de tamaños variados",
+        "Esquinas redondeadas uniformes",
+        "Cada celda con una idea o función",
+        "Gaps consistentes",
+        "Mezcla de texto, imagen, dato y micro-animación"
+      ],
+      "fortalezas": [
+        "Comunica muchas funciones de un vistazo",
+        "Muy escaneable y ordenado",
+        "Responde perfectamente a distintos tamaños",
+        "Cada celda puede brillar por sí misma"
+      ],
+      "brilla_en": [
+        "Landing de producto y features",
+        "Portfolios personales",
+        "Dashboards",
+        "Páginas de perfil",
+        "Presentaciones de hardware"
+      ],
+      "como_potenciarlo": [
+        "Usa CSS Grid con grid-template-areas y span para tamaños",
+        "Reordena celdas en móvil a una o dos columnas",
+        "Las micro-animaciones por celda se activan al entrar en vista y respetan reduced-motion",
+        "Una celda protagonista más grande crea jerarquía"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "CSS Grid con span",
+          "Container queries",
+          "Animaciones on-view"
+        ],
+        "librerias": [
+          "Tailwind CSS",
+          "Framer Motion",
+          "GSAP"
+        ],
+        "snippet": ".bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:16px}.bento .hero{grid-column:span 2;grid-row:span 2}.bento>*{border-radius:24px}"
+      },
+      "parametros": {
+        "paleta": [
+          "#0F0F10",
+          "#1C1C1F",
+          "#F5F5F7",
+          "#0A84FF",
+          "#30D158"
+        ],
+        "fuentes": [
+          "Inter",
+          "SF Pro / Inter",
+          "Geist",
+          "Manrope"
+        ],
+        "radios": "16–28px",
+        "espaciado": "Gap 12–20px"
+      },
+      "combina_con": [
+        "est-escandinavo",
+        "est-flat-2",
+        "tra-view-transitions",
+        "tra-morph-compartido"
+      ],
+      "referentes": [
+        "Apple keynotes",
+        "Linear",
+        "Vercel",
+        "bentogrids.com"
+      ],
+      "etiquetas": [
+        "bento",
+        "bento grid",
+        "grid",
+        "tarjetas",
+        "cards",
+        "modular",
+        "celdas",
+        "features",
+        "apple",
+        "dashboard"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "est-dark-cinematic",
+      "nombre": "Dark mode cinematográfico",
+      "nombre_en": "Cinematic Dark Mode",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Negros profundos, luz dramática y ritmo de película: la web como sala de cine. Elegante, inmersivo y emocional.",
+      "esencia_visual": [
+        "Fondos negros con matices de color",
+        "Iluminación tipo rim light en producto",
+        "Vídeo y fotografía de cine",
+        "Tipografía grande con mucho aire",
+        "Transiciones lentas tipo fundido"
+      ],
+      "fortalezas": [
+        "Inmersión emocional profunda",
+        "Hace brillar producto y fotografía",
+        "Sensación premium inmediata",
+        "Cómodo en entornos de poca luz"
+      ],
+      "brilla_en": [
+        "Automoción y tecnología premium",
+        "Cine, series y entretenimiento",
+        "Productos de audio",
+        "Portfolios de dirección y fotografía",
+        "Lanzamientos"
+      ],
+      "como_potenciarlo": [
+        "Usa negros ligeramente cálidos o fríos (#0A0A0B) y texto #EDEDED para lectura cómoda",
+        "Vídeo optimizado con poster y carga perezosa",
+        "Transiciones de 600–1000ms con easing cinematográfico y alternativa estática",
+        "Eleva superficies con grises sutiles en lugar de sombras"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Vídeo de fondo",
+          "Scroll-driven storytelling",
+          "Letterboxing",
+          "Grano fílmico"
+        ],
+        "librerias": [
+          "GSAP ScrollTrigger",
+          "Lenis",
+          "Three.js"
+        ],
+        "snippet": "body{background:#0A0A0B;color:#EDEDED}.letterbox{aspect-ratio:2.39/1;object-fit:cover}"
+      },
+      "parametros": {
+        "paleta": [
+          "#0A0A0B",
+          "#EDEDED",
+          "#1A1A1D",
+          "#C8A46E",
+          "#3A6FF7"
+        ],
+        "fuentes": [
+          "Inter Tight",
+          "Neue Montreal / Manrope",
+          "Instrument Serif",
+          "Bebas Neue"
+        ],
+        "radios": "0–12px",
+        "espaciado": "Base 8px; secciones de pantalla completa"
+      },
+      "combina_con": [
+        "est-lujo-haute-couture",
+        "mov-scroll-parallax",
+        "efe-grano-ruido",
+        "tra-view-transitions"
+      ],
+      "referentes": [
+        "Apple product pages",
+        "Roger Deakins (fotografía)",
+        "A24",
+        "Active Theory"
+      ],
+      "etiquetas": [
+        "dark mode",
+        "modo oscuro",
+        "cinematográfico",
+        "cinematic",
+        "cine",
+        "negro",
+        "inmersivo",
+        "premium",
+        "dramático",
+        "película"
+      ],
+      "agentes_afines": [
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "est-flat-2",
+      "nombre": "Flat 2.0",
+      "nombre_en": "Flat Design 2.0",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "El diseño plano evolucionado: colores planos, sombras mínimas y sutiles para indicar jerarquía e interacción. Claro, rápido y universal.",
+      "esencia_visual": [
+        "Colores planos con matices sutiles",
+        "Sombras ligeras sólo donde hay interacción",
+        "Iconografía lineal o sólida coherente",
+        "Tipografía sans clara",
+        "Ilustración vectorial plana"
+      ],
+      "fortalezas": [
+        "Máxima claridad y escalabilidad",
+        "Muy rápido y ligero",
+        "Fácil de convertir en sistema de diseño",
+        "Universal y comprensible"
+      ],
+      "brilla_en": [
+        "SaaS y herramientas",
+        "Apps móviles",
+        "Servicios públicos",
+        "Plataformas educativas",
+        "E-commerce"
+      ],
+      "como_potenciarlo": [
+        "Usa elevación sutil (1–2 niveles) para indicar interacción",
+        "Define tokens de color con contraste AA garantizado",
+        "Iconos con etiqueta textual cuando la acción es importante",
+        "Microinteracciones breves de 150–200ms"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Design tokens",
+          "Iconografía SVG",
+          "Elevación mínima"
+        ],
+        "librerias": [
+          "Tailwind CSS",
+          "Radix UI",
+          "Phosphor Icons",
+          "Lucide"
+        ],
+        "snippet": ".card{background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.1)}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FFFFFF",
+          "#1F2937",
+          "#2563EB",
+          "#10B981",
+          "#F59E0B",
+          "#F3F4F6"
+        ],
+        "fuentes": [
+          "Inter",
+          "Roboto",
+          "Source Sans 3",
+          "Nunito Sans"
+        ],
+        "radios": "8–12px",
+        "espaciado": "Base 4/8px"
+      },
+      "combina_con": [
+        "est-material-you",
+        "est-bento-grid",
+        "est-ilustrado-a-mano",
+        "est-escandinavo"
+      ],
+      "referentes": [
+        "Microsoft Metro",
+        "iOS 7",
+        "Google Material Design",
+        "Dropbox (ilustración)"
+      ],
+      "etiquetas": [
+        "flat",
+        "flat 2.0",
+        "plano",
+        "semi-flat",
+        "minimal",
+        "limpio",
+        "ui",
+        "sistema",
+        "iconos",
+        "vector"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "est-material-you",
+      "nombre": "Material You expresivo",
+      "nombre_en": "Material You / Material 3 Expressive",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Color dinámico personal, formas expresivas y movimiento con resortes. Un sistema que se adapta a cada persona y celebra la emoción.",
+      "esencia_visual": [
+        "Paletas tonales derivadas de un color semilla",
+        "Formas expresivas: cápsulas, estrellas, círculos festoneados",
+        "Contenedores con tonos de superficie",
+        "Tipografía variable con énfasis",
+        "Movimiento con física de resorte"
+      ],
+      "fortalezas": [
+        "Personalización profunda y afectiva",
+        "Accesible por diseño gracias a roles tonales",
+        "Sistema coherente multiplataforma",
+        "Expresivo sin perder usabilidad"
+      ],
+      "brilla_en": [
+        "Apps Android y multiplataforma",
+        "Productos de consumo",
+        "Apps de productividad personal",
+        "Wearables",
+        "Herramientas Google-ecosistema"
+      ],
+      "como_potenciarlo": [
+        "Genera la paleta con Material Color Utilities para contrastes garantizados",
+        "Usa roles (primary, on-primary, surface-container) en lugar de hex sueltos",
+        "Movimiento de resorte con duraciones adaptadas y reduced-motion respetado",
+        "Formas expresivas en momentos clave (FAB, avatar, carga)"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Dynamic color",
+          "Design tokens M3",
+          "Shape morphing",
+          "Spring motion"
+        ],
+        "librerias": [
+          "Material Web",
+          "Flutter Material 3",
+          "Jetpack Compose",
+          "Material Color Utilities"
+        ],
+        "snippet": ":root{--md-sys-color-primary:#6750A4;--md-sys-color-on-primary:#FFFFFF;--md-sys-color-surface-container:#F3EDF7}"
+      },
+      "parametros": {
+        "paleta": [
+          "#6750A4",
+          "#FFFFFF",
+          "#F3EDF7",
+          "#7D5260",
+          "#1D1B20",
+          "#E8DEF8"
+        ],
+        "fuentes": [
+          "Roboto Flex",
+          "Google Sans / Product Sans alt: Outfit",
+          "Roboto Serif"
+        ],
+        "radios": "Escala: 4, 8, 12, 16, 28px y full",
+        "espaciado": "Base 4/8px"
+      },
+      "combina_con": [
+        "est-flat-2",
+        "est-claymorphism",
+        "tra-morph-compartido",
+        "tra-view-transitions"
+      ],
+      "referentes": [
+        "Google Material Design team",
+        "Android 12+",
+        "Material 3 Expressive (2025)"
+      ],
+      "etiquetas": [
+        "material you",
+        "material 3",
+        "m3",
+        "expressive",
+        "android",
+        "dynamic color",
+        "color dinámico",
+        "google",
+        "tonal",
+        "sistema"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "est-spatial-ui",
+      "nombre": "Spatial UI (visionOS)",
+      "nombre_en": "Spatial UI / visionOS",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Interfaces que habitan el espacio: ventanas de vidrio flotantes, profundidad real, luz ambiental y respuesta a la mirada. El futuro de la interfaz como lugar.",
+      "esencia_visual": [
+        "Ventanas de vidrio con profundidad",
+        "Elementos en capas en el eje Z",
+        "Hover por mirada con brillo sutil",
+        "Ornamentos flotantes fuera de la ventana",
+        "Tipografía con peso aumentado para legibilidad espacial"
+      ],
+      "fortalezas": [
+        "Experiencias de presencia e inmersión",
+        "Jerarquía clara por profundidad",
+        "Transmite innovación de vanguardia",
+        "Ideal para contenido 3D y multimedia"
+      ],
+      "brilla_en": [
+        "Apps para visionOS y XR",
+        "Configuradores de producto 3D",
+        "Educación y museos inmersivos",
+        "Entretenimiento",
+        "Landing pages de tecnología"
+      ],
+      "como_potenciarlo": [
+        "En web evoca la espacialidad con capas, perspective y parallax de puntero",
+        "Usa targets amplios (mínimo 60pt en visionOS) para mirada y gesto",
+        "Texto con peso medio-semibold sobre vidrio para legibilidad",
+        "Movimiento suave que respeta reduced-motion y confort visual"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Perspective y translateZ",
+          "Parallax al puntero",
+          "RealityKit / SwiftUI",
+          "WebXR"
+        ],
+        "librerias": [
+          "SwiftUI",
+          "RealityKit",
+          "Three.js",
+          "React Three Fiber"
+        ],
+        "snippet": ".scene{perspective:1200px}.window{transform:translateZ(40px);backdrop-filter:blur(30px);background:rgba(128,128,128,.25);border-radius:32px}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FFFFFF",
+          "#8E8E93",
+          "#1C1C1E",
+          "#0A84FF",
+          "#F2F2F7"
+        ],
+        "fuentes": [
+          "SF Pro / Inter",
+          "Inter Display",
+          "Geist"
+        ],
+        "radios": "24–46px",
+        "espaciado": "Base 8px; separación en Z"
+      },
+      "combina_con": [
+        "est-glassmorphism",
+        "est-liquid-glass",
+        "est-3d-inmersivo",
+        "int-cursor-personalizado"
+      ],
+      "referentes": [
+        "Apple visionOS HIG",
+        "Meta Horizon OS",
+        "Microsoft Fluent (Mixed Reality)"
+      ],
+      "etiquetas": [
+        "spatial",
+        "espacial",
+        "visionos",
+        "vision pro",
+        "xr",
+        "ar",
+        "vr",
+        "3d",
+        "profundidad",
+        "inmersivo"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "est-3d-inmersivo",
+      "nombre": "3D inmersivo",
+      "nombre_en": "Immersive 3D / WebGL",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Escenas tridimensionales en tiempo real en el navegador: cámaras que viajan, objetos manipulables y mundos explorables. La web como experiencia.",
+      "esencia_visual": [
+        "Escenas WebGL a pantalla completa",
+        "Cámara guiada por scroll",
+        "Iluminación y materiales PBR",
+        "Objetos interactivos al puntero",
+        "Post-procesado (bloom, profundidad de campo)"
+      ],
+      "fortalezas": [
+        "Experiencias memorables y premiadas",
+        "Muestra productos desde cualquier ángulo",
+        "Narrativa espacial envolvente",
+        "Diferencia de forma absoluta"
+      ],
+      "brilla_en": [
+        "Lanzamientos de producto",
+        "Automoción y hardware",
+        "Portfolios de estudios creativos",
+        "Experiencias de marca",
+        "Configuradores"
+      ],
+      "como_potenciarlo": [
+        "Optimiza modelos con Draco/Meshopt y texturas KTX2",
+        "Ofrece una versión con imagen y contenido HTML completo para todos los dispositivos",
+        "Limita el pixel ratio a 2 y mide FPS en gama media",
+        "Cámara que respeta reduced-motion con transiciones por cortes"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Three.js/R3F",
+          "Scroll-driven camera",
+          "GLTF optimizado",
+          "Post-processing"
+        ],
+        "librerias": [
+          "Three.js",
+          "React Three Fiber",
+          "Drei",
+          "Spline",
+          "Babylon.js"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#0B0C10",
+          "#F5F5F5",
+          "#66FCF1",
+          "#C5C6C7",
+          "#FF6B35"
+        ],
+        "fuentes": [
+          "Inter",
+          "Space Grotesk",
+          "Neue Montreal / Manrope"
+        ],
+        "radios": "0–16px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-spatial-ui",
+        "est-low-poly",
+        "efe-webgl-shaders",
+        "mov-scroll-parallax"
+      ],
+      "referentes": [
+        "Active Theory",
+        "Lusion",
+        "Bruno Simon",
+        "Resn",
+        "Awwwards SOTD"
+      ],
+      "etiquetas": [
+        "3d",
+        "webgl",
+        "three.js",
+        "inmersivo",
+        "immersive",
+        "interactivo",
+        "escena",
+        "r3f",
+        "experiencia",
+        "gpu"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "est-isometrico",
+      "nombre": "Isométrico",
+      "nombre_en": "Isometric",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Mundos en miniatura a 30 grados: ilustración isométrica que explica sistemas, procesos y lugares con claridad y encanto.",
+      "esencia_visual": [
+        "Proyección a 30° sin punto de fuga",
+        "Volúmenes con tres caras de color",
+        "Escenas en miniatura tipo maqueta",
+        "Colores planos con sombras suaves",
+        "Personajes y objetos pequeños"
+      ],
+      "fortalezas": [
+        "Explica sistemas complejos visualmente",
+        "Encanto de maqueta y juguete",
+        "Coherencia en ilustraciones de producto",
+        "Escalable a animación"
+      ],
+      "brilla_en": [
+        "SaaS y servicios cloud",
+        "Infografías y procesos",
+        "Videojuegos de estrategia",
+        "Ciudades y logística",
+        "Onboarding"
+      ],
+      "como_potenciarlo": [
+        "Construye isometría con transforms CSS o SVG para escalar nítido",
+        "Mantén una paleta de tres tonos por material (luz, medio, sombra)",
+        "Anima elementos por capas al entrar en vista con reduced-motion respetado",
+        "Etiqueta las partes con texto real accesible"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "transform rotateX(60deg) rotateZ(45deg)",
+          "SVG isométrico",
+          "Lottie para animación"
+        ],
+        "librerias": [
+          "Lottie",
+          "Rive",
+          "Three.js (cámara ortográfica)"
+        ],
+        "snippet": ".iso{transform:rotateX(55deg) rotateZ(-45deg);transform-style:preserve-3d}"
+      },
+      "parametros": {
+        "paleta": [
+          "#5B5BD6",
+          "#8B8BF0",
+          "#3A3AA8",
+          "#FFC857",
+          "#F7F7FB",
+          "#2E2E48"
+        ],
+        "fuentes": [
+          "Inter",
+          "Poppins",
+          "Space Grotesk"
+        ],
+        "radios": "4–8px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-low-poly",
+        "est-pixel-8bit",
+        "est-blueprint"
+      ],
+      "referentes": [
+        "Monument Valley (ustwo)",
+        "eBoy",
+        "SimCity 2000",
+        "Isometric illustrations de Kurzgesagt"
+      ],
+      "etiquetas": [
+        "isométrico",
+        "isometric",
+        "2.5d",
+        "maqueta",
+        "miniatura",
+        "ilustración",
+        "infografía",
+        "3d plano",
+        "sistemas",
+        "diorama"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "est-low-poly",
+      "nombre": "Low-poly",
+      "nombre_en": "Low Poly",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Facetas triangulares y sombreado plano: geometría reducida que convierte paisajes y objetos en cristales poligonales llenos de carácter.",
+      "esencia_visual": [
+        "Mallas triangulares visibles",
+        "Flat shading por cara",
+        "Paletas de gradiente natural",
+        "Paisajes y animales facetados",
+        "Iluminación direccional clara"
+      ],
+      "fortalezas": [
+        "Ligero de renderizar en tiempo real",
+        "Estética limpia y artística",
+        "Excelente para juegos y mundos explorables",
+        "Muy reconocible"
+      ],
+      "brilla_en": [
+        "Juegos indie y web",
+        "Experiencias 3D ligeras",
+        "Educación y ciencia",
+        "Turismo y naturaleza",
+        "Fondos de marca"
+      ],
+      "como_potenciarlo": [
+        "Usa flatShading en Three.js y materiales simples para alto rendimiento",
+        "Genera fondos con triangulación Delaunay en SVG para que pesen poco",
+        "Paletas con gradiente de luz coherente",
+        "Movimiento de cámara suave y opcional"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Delaunay triangulation",
+          "flatShading",
+          "SVG poligonal"
+        ],
+        "librerias": [
+          "Three.js",
+          "Trianglify",
+          "Blender (producción)"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#264653",
+          "#2A9D8F",
+          "#E9C46A",
+          "#F4A261",
+          "#E76F51"
+        ],
+        "fuentes": [
+          "Montserrat",
+          "Exo 2",
+          "Rubik"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-3d-inmersivo",
+        "est-isometrico",
+        "est-data-art-generativo"
+      ],
+      "referentes": [
+        "Timothy J. Reynolds",
+        "Alto's Adventure",
+        "Trianglify (Quinn Rohlf)"
+      ],
+      "etiquetas": [
+        "low poly",
+        "low-poly",
+        "poligonal",
+        "polygonal",
+        "triángulos",
+        "facetado",
+        "3d",
+        "flat shading",
+        "geometría",
+        "cristal"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "est-tipografia-cinetica",
+      "nombre": "Tipografía cinética como estilo",
+      "nombre_en": "Kinetic Typography Style",
+      "categoria": "estilo",
+      "subcategoria": "tendencia",
+      "resumen": "Las letras son la imagen y el movimiento: titulares que se estiran, giran, se revelan y responden al scroll. La palabra como coreografía.",
+      "esencia_visual": [
+        "Tipografía a escala de pantalla completa",
+        "Letras que se mueven por separado",
+        "Variable fonts animando peso y anchura",
+        "Marquesinas infinitas",
+        "Revelados por máscara al scroll"
+      ],
+      "fortalezas": [
+        "Impacto inmediato sin depender de imágenes",
+        "Da voz y ritmo a la marca",
+        "Muy ligero comparado con vídeo",
+        "Memorable y compartible"
+      ],
+      "brilla_en": [
+        "Agencias y estudios creativos",
+        "Lanzamientos y campañas",
+        "Eventos y conferencias",
+        "Portfolios",
+        "Música"
+      ],
+      "como_potenciarlo": [
+        "Divide el texto con Splitting o SplitText conservando el texto completo para lectores de pantalla (aria-label)",
+        "Anima transform y opacity, y font-variation-settings con moderación",
+        "Con reduced-motion muestra el texto final estático",
+        "Mantén legibilidad: el mensaje se lee completo en algún momento"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Variable fonts",
+          "SplitText",
+          "Scroll-driven animations",
+          "Marquee CSS"
+        ],
+        "librerias": [
+          "GSAP SplitText",
+          "Splitting.js",
+          "Motion"
+        ],
+        "snippet": "@keyframes wght{to{font-variation-settings:'wght' 900}}.k{font-family:'Roboto Flex';animation:wght 2s ease-in-out infinite alternate}"
+      },
+      "parametros": {
+        "paleta": [
+          "#111111",
+          "#F5F5F0",
+          "#FF4D00",
+          "#3D5AFE"
+        ],
+        "fuentes": [
+          "Roboto Flex",
+          "Anybody",
+          "Bricolage Grotesque",
+          "Big Shoulders Display"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "mov-texto-cinetico",
+        "est-suizo-internacional",
+        "est-monocromo-alto-contraste",
+        "mov-scroll-parallax"
+      ],
+      "referentes": [
+        "Saul Bass (títulos de crédito)",
+        "Kyle Cooper (Se7en)",
+        "DIA Studio",
+        "Pentagram"
+      ],
+      "etiquetas": [
+        "tipografía cinética",
+        "kinetic typography",
+        "motion type",
+        "texto animado",
+        "variable fonts",
+        "marquee",
+        "letras",
+        "titulares",
+        "animación",
+        "tipográfico"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "est-data-art-generativo",
+      "nombre": "Data-art / generativo",
+      "nombre_en": "Data Art / Generative",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Algoritmos y datos como pinceles: formas que nacen de código, sistemas que nunca se repiten y visualizaciones que son poesía.",
+      "esencia_visual": [
+        "Patrones creados por algoritmo",
+        "Campos de flujo y partículas",
+        "Datos traducidos a forma y color",
+        "Variaciones infinitas con semilla",
+        "Paletas cuidadosamente limitadas"
+      ],
+      "fortalezas": [
+        "Cada pieza es única",
+        "Hace tangibles datos abstractos",
+        "Identidades vivas y adaptativas",
+        "Fascina e invita a explorar"
+      ],
+      "brilla_en": [
+        "Identidades de marca dinámicas",
+        "Tecnología e IA",
+        "Ciencia y datos",
+        "Museos y arte digital",
+        "Informes interactivos"
+      ],
+      "como_potenciarlo": [
+        "Controla el azar con semillas para reproducibilidad",
+        "Ejecuta en canvas o WebGL y limita partículas en móvil",
+        "Acompaña la visualización con texto y tabla accesible",
+        "Animación pausable y estática con reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Canvas 2D",
+          "Noise de Perlin/Simplex",
+          "Flow fields",
+          "Shaders"
+        ],
+        "librerias": [
+          "p5.js",
+          "D3.js",
+          "Three.js",
+          "canvas-sketch",
+          "regl"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#0E0E10",
+          "#F2F2F2",
+          "#FF5F5D",
+          "#3F7CAC",
+          "#FFD166",
+          "#06D6A0"
+        ],
+        "fuentes": [
+          "IBM Plex Mono",
+          "Space Grotesk",
+          "Inter"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "efe-webgl-shaders",
+        "est-low-poly",
+        "est-cartografia",
+        "est-blueprint"
+      ],
+      "referentes": [
+        "Refik Anadol",
+        "Tyler Hobbs (Fidenza)",
+        "Casey Reas",
+        "Zach Lieberman",
+        "Giorgia Lupi",
+        "Nadieh Bremer"
+      ],
+      "etiquetas": [
+        "generativo",
+        "generative",
+        "data art",
+        "arte de datos",
+        "algoritmo",
+        "código creativo",
+        "creative coding",
+        "p5js",
+        "partículas",
+        "visualización"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "est-organico-biomorfico",
+      "nombre": "Orgánico / biomórfico",
+      "nombre_en": "Organic / Biomorphic",
+      "categoria": "estilo",
+      "subcategoria": "material",
+      "resumen": "Formas blandas inspiradas en células, piedras y gotas: blobs que respiran, curvas fluidas y colores naturales. Una web que se siente viva.",
+      "esencia_visual": [
+        "Blobs y formas amorfas",
+        "Curvas fluidas sin ángulos",
+        "Movimiento de respiración lento",
+        "Colores tierra y vegetales",
+        "Texturas suaves y naturales"
+      ],
+      "fortalezas": [
+        "Calidez, humanidad y calma",
+        "Rompe la rigidez de las retículas",
+        "Expresa sostenibilidad y salud",
+        "Muy agradable en animación"
+      ],
+      "brilla_en": [
+        "Salud y bienestar",
+        "Sostenibilidad",
+        "Alimentación natural",
+        "Biotecnología",
+        "Educación"
+      ],
+      "como_potenciarlo": [
+        "Genera blobs con SVG paths o border-radius animado de forma ligera",
+        "Morphing lento (6–12s) y desactivado con reduced-motion",
+        "Texto sobre zonas lisas para contraste",
+        "Usa clip-path orgánico para fotos"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG morphing",
+          "border-radius animado",
+          "clip-path path()"
+        ],
+        "librerias": [
+          "GSAP MorphSVG",
+          "Flubber",
+          "Blobmaker"
+        ],
+        "snippet": "@keyframes breathe{50%{border-radius:60% 40% 30% 70%/60% 30% 70% 40%}}.blob{border-radius:40% 60% 70% 30%/40% 50% 60% 50%;animation:breathe 10s ease-in-out infinite}"
+      },
+      "parametros": {
+        "paleta": [
+          "#E9EDC9",
+          "#CCD5AE",
+          "#FAEDCD",
+          "#D4A373",
+          "#344E41"
+        ],
+        "fuentes": [
+          "Fraunces",
+          "Recoleta / Young Serif",
+          "DM Sans",
+          "Outfit"
+        ],
+        "radios": "Orgánicos",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-wabi-sabi",
+        "est-botanico",
+        "est-solarpunk",
+        "tra-morph-compartido"
+      ],
+      "referentes": [
+        "Ernesto Neto",
+        "Isamu Noguchi",
+        "Zaha Hadid",
+        "Oura",
+        "Headspace"
+      ],
+      "etiquetas": [
+        "orgánico",
+        "organic",
+        "biomórfico",
+        "biomorphic",
+        "blob",
+        "fluido",
+        "natural",
+        "curvas",
+        "suave",
+        "vivo"
+      ],
+      "agentes_afines": [
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "est-ilustrado-a-mano",
+      "nombre": "Ilustrado a mano",
+      "nombre_en": "Hand-Drawn / Illustrated",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Trazos imperfectos, rotulación manual e ilustraciones con alma: la mano humana visible en cada rincón de la interfaz.",
+      "esencia_visual": [
+        "Líneas con variación de grosor",
+        "Rotulación y tipografía manuscrita",
+        "Iconos y bordes dibujados",
+        "Ilustraciones narrativas",
+        "Texturas de lápiz, tinta o acuarela"
+      ],
+      "fortalezas": [
+        "Personalidad única e irrepetible",
+        "Cercanía y calidez",
+        "Cuenta historias con facilidad",
+        "Difícil de imitar: identidad propia"
+      ],
+      "brilla_en": [
+        "Marcas personales y creadores",
+        "Educación",
+        "Alimentación artesanal",
+        "Libros y editoriales",
+        "Apps de bienestar"
+      ],
+      "como_potenciarlo": [
+        "Vectoriza en SVG para nitidez y animar trazos",
+        "Usa la letra manuscrita en acentos y una fuente legible en el cuerpo",
+        "Alt descriptivo en ilustraciones con contenido",
+        "Animaciones de trazo opcionales con reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG a mano alzada",
+          "Rough.js para bordes dibujados",
+          "Animación de trazos"
+        ],
+        "librerias": [
+          "Rough.js",
+          "Vivus",
+          "Lottie",
+          "Rive"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#FFFBF2",
+          "#2D2A32",
+          "#F25C54",
+          "#F7B267",
+          "#4F9D69"
+        ],
+        "fuentes": [
+          "Caveat",
+          "Gochi Hand",
+          "Patrick Hand",
+          "Kalam",
+          "Nunito"
+        ],
+        "radios": "Irregulares",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-collage-scrapbook",
+        "est-risograph",
+        "est-botanico",
+        "int-cursor-personalizado"
+      ],
+      "referentes": [
+        "Mailchimp (ilustración 2018)",
+        "Oliver Jeffers",
+        "Christoph Niemann",
+        "Jean Jullien"
+      ],
+      "etiquetas": [
+        "ilustrado",
+        "hand-drawn",
+        "dibujado a mano",
+        "ilustración",
+        "illustration",
+        "doodle",
+        "manuscrito",
+        "handmade",
+        "artesanal",
+        "trazos"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "est-ilustracion-de-autor",
+      "nombre": "Ilustración de autor (alternativa al Corporate Memphis)",
+      "nombre_en": "Authored Illustration (beyond Corporate Memphis)",
+      "categoria": "estilo",
+      "subcategoria": "tendencia",
+      "resumen": "Sistemas de ilustración con voz propia —texturas, proporciones singulares, paletas inesperadas— que dan a las marcas tech una identidad visual única y humana.",
+      "esencia_visual": [
+        "Personajes con proporciones y rasgos de autor",
+        "Texturas de grano, gouache o riso",
+        "Paletas inesperadas y con matices",
+        "Composiciones narrativas y simbólicas",
+        "Coherencia de estilo en todo el sistema"
+      ],
+      "fortalezas": [
+        "Identidad visual memorable y diferenciadora",
+        "Humaniza productos digitales",
+        "Narra conceptos abstractos con emoción",
+        "Construye un universo de marca propio"
+      ],
+      "brilla_en": [
+        "SaaS y fintech con personalidad",
+        "Productos de IA",
+        "Editoriales y medios",
+        "Onboarding y estados vacíos",
+        "Campañas de marca"
+      ],
+      "como_potenciarlo": [
+        "Encarga un sistema (paleta, trazo, reglas) para que el estilo escale entre ilustradores",
+        "Exporta en SVG o WebP optimizado con grano como capa ligera",
+        "Representa diversidad con riqueza y respeto",
+        "Anima con Rive o Lottie en momentos clave"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Sistemas de ilustración",
+          "Texturas superpuestas",
+          "Animación vectorial"
+        ],
+        "librerias": [
+          "Rive",
+          "Lottie",
+          "SVG"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#F6F1E7",
+          "#1F1D36",
+          "#E07A5F",
+          "#3D405B",
+          "#81B29A",
+          "#F2CC8F"
+        ],
+        "fuentes": [
+          "Bricolage Grotesque",
+          "Instrument Sans",
+          "Fraunces"
+        ],
+        "radios": "8–16px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-ilustrado-a-mano",
+        "est-risograph",
+        "efe-grano-ruido",
+        "est-flat-2"
+      ],
+      "referentes": [
+        "Malika Favre",
+        "Tom Haugomat",
+        "Ori Toor",
+        "Notion (ilustraciones de Roman Muradov)",
+        "Headspace"
+      ],
+      "etiquetas": [
+        "ilustración",
+        "illustration",
+        "corporate memphis",
+        "alternativa",
+        "autor",
+        "personajes",
+        "grano",
+        "textura",
+        "brand illustration",
+        "tech"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "est-risograph",
+      "nombre": "Risograph / impresión riso",
+      "nombre_en": "Risograph Print",
+      "categoria": "estilo",
+      "subcategoria": "material",
+      "resumen": "Tintas planas superpuestas, grano de impresión y desregistro: la estética de la imprenta riso traducida a pantalla. Vibrante, artesanal y táctil.",
+      "esencia_visual": [
+        "Tintas fluorescentes y planas (rosa, azul, amarillo)",
+        "Superposición por multiply",
+        "Grano y textura de tinta",
+        "Ligero desregistro entre capas",
+        "Tramas de medio tono"
+      ],
+      "fortalezas": [
+        "Calidez artesanal en lo digital",
+        "Colores muy vibrantes y únicos",
+        "Unifica ilustración y fotografía",
+        "Muy apreciado por comunidades creativas"
+      ],
+      "brilla_en": [
+        "Editoriales y fanzines",
+        "Estudios de diseño",
+        "Festivales culturales",
+        "Cafés y tiendas independientes",
+        "Portfolios de ilustración"
+      ],
+      "como_potenciarlo": [
+        "Usa mix-blend-mode multiply para la superposición de tintas",
+        "Aplica grano con un SVG feTurbulence ligero",
+        "Desplaza 1–3px las capas para el desregistro",
+        "Texto principal en tinta oscura sobre papel claro para contraste"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "mix-blend-mode multiply",
+          "Grano SVG",
+          "Halftone con gradientes",
+          "Separación de capas"
+        ],
+        "librerias": [
+          "CSS puro",
+          "p5.js",
+          "Spectrolite (preparación)"
+        ],
+        "snippet": ".riso{mix-blend-mode:multiply}.pink{color:#FF48B0}.blue{color:#0078BF;transform:translate(2px,1px)}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FF48B0",
+          "#0078BF",
+          "#FFE800",
+          "#00A95C",
+          "#F7F3EA",
+          "#2B2B2B"
+        ],
+        "fuentes": [
+          "Space Grotesk",
+          "Cooper / Young Serif",
+          "Work Sans",
+          "Rubik"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-zine-punk",
+        "est-duotono",
+        "efe-grano-ruido",
+        "est-ilustrado-a-mano"
+      ],
+      "referentes": [
+        "Hato Press",
+        "Colorama",
+        "Risotto Studio",
+        "Nieves Books",
+        "Pierre Paulin (estampas)"
+      ],
+      "etiquetas": [
+        "risograph",
+        "riso",
+        "impresión",
+        "print",
+        "grano",
+        "grain",
+        "tintas",
+        "fluorescente",
+        "serigrafía",
+        "artesanal",
+        "halftone"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "est-botanico",
+      "nombre": "Botánico",
+      "nombre_en": "Botanical",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Láminas científicas, hojas, flores y verdes profundos: la naturaleza catalogada con precisión y belleza. Fresco, culto y sereno.",
+      "esencia_visual": [
+        "Ilustración botánica de lámina científica",
+        "Verdes profundos y crema",
+        "Serif clásica con etiquetas en latín",
+        "Fotografía de plantas con luz natural",
+        "Marcos y numeraciones de catálogo"
+      ],
+      "fortalezas": [
+        "Evoca frescura, salud y cuidado",
+        "Transmite conocimiento y tradición",
+        "Ideal para productos naturales",
+        "Belleza atemporal"
+      ],
+      "brilla_en": [
+        "Cosmética natural y herbolarios",
+        "Floristerías y viveros",
+        "Gastronomía de temporada",
+        "Jardines botánicos y museos",
+        "Té e infusiones"
+      ],
+      "como_potenciarlo": [
+        "Ilustraciones en SVG o imágenes optimizadas con fondo transparente",
+        "Verde profundo con texto crema o tinta sobre crema para contraste",
+        "Animaciones de crecimiento lentas con reduced-motion",
+        "Etiquetas tipográficas como sistema de navegación"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Ilustración científica",
+          "SVG",
+          "Composición en láminas"
+        ],
+        "librerias": [
+          "GSAP",
+          "Lottie"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#1F3A2E",
+          "#F4EFE3",
+          "#7A9E7E",
+          "#C08552",
+          "#E8C9A1"
+        ],
+        "fuentes": [
+          "Cormorant Garamond",
+          "EB Garamond",
+          "Libre Baskerville",
+          "Karla"
+        ],
+        "radios": "0–8px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-art-nouveau",
+        "est-organico-biomorfico",
+        "est-cottagecore",
+        "est-wabi-sabi"
+      ],
+      "referentes": [
+        "Ernst Haeckel",
+        "Maria Sibylla Merian",
+        "Pierre-Joseph Redouté",
+        "Aesop"
+      ],
+      "etiquetas": [
+        "botánico",
+        "botanical",
+        "plantas",
+        "plants",
+        "hojas",
+        "flores",
+        "naturaleza",
+        "verde",
+        "herbario",
+        "lámina"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "est-blueprint",
+      "nombre": "Arquitectónico / blueprint",
+      "nombre_en": "Architectural Blueprint",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Planos técnicos, cotas y retículas de ingeniería: el lenguaje del proyecto arquitectónico como interfaz. Preciso, técnico y estructural.",
+      "esencia_visual": [
+        "Azul cianotipo con líneas blancas",
+        "Retícula milimetrada",
+        "Cotas, anotaciones y ejes",
+        "Tipografía técnica monoespaciada",
+        "Dibujos lineales de sección y planta"
+      ],
+      "fortalezas": [
+        "Comunica precisión y competencia técnica",
+        "Explica estructuras y procesos",
+        "Estética racional y bella",
+        "Muy coherente con productos técnicos"
+      ],
+      "brilla_en": [
+        "Arquitectura e ingeniería",
+        "Herramientas de desarrollo",
+        "Hardware y fabricación",
+        "Documentación técnica",
+        "Startups deep-tech"
+      ],
+      "como_potenciarlo": [
+        "Dibuja planos en SVG con stroke fino y anima su trazado al entrar en vista",
+        "Retícula con background-image para ligereza",
+        "Blanco sobre azul profundo asegura contraste",
+        "Anotaciones como texto real accesible"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Retícula CSS",
+          "SVG lineal",
+          "Animación de trazos",
+          "Anotaciones"
+        ],
+        "librerias": [
+          "GSAP DrawSVG",
+          "Rough.js (bocetos)",
+          "Three.js (wireframe)"
+        ],
+        "snippet": ".blueprint{background:#0F3D7A;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:24px 24px;color:#EAF2FF}"
+      },
+      "parametros": {
+        "paleta": [
+          "#0F3D7A",
+          "#EAF2FF",
+          "#5FA8FF",
+          "#FFD166",
+          "#082650"
+        ],
+        "fuentes": [
+          "IBM Plex Mono",
+          "JetBrains Mono",
+          "Archivo Narrow",
+          "Inter"
+        ],
+        "radios": "0px",
+        "espaciado": "Retícula de 8/24px"
+      },
+      "combina_con": [
+        "est-suizo-internacional",
+        "est-isometrico",
+        "est-cartografia",
+        "est-data-art-generativo"
+      ],
+      "referentes": [
+        "Le Corbusier (planos)",
+        "Cianotipos de Anna Atkins",
+        "Teenage Engineering (manuales)",
+        "Stripe Press"
+      ],
+      "etiquetas": [
+        "blueprint",
+        "plano",
+        "arquitectónico",
+        "architectural",
+        "técnico",
+        "cianotipo",
+        "ingeniería",
+        "retícula",
+        "grid",
+        "wireframe"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "est-cartografia",
+      "nombre": "Cartografía / mapas",
+      "nombre_en": "Cartographic",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Curvas de nivel, coordenadas, leyendas y rutas: la interfaz como mapa para explorar. Aventura, orientación y belleza informativa.",
+      "esencia_visual": [
+        "Curvas de nivel y relieves",
+        "Coordenadas y escalas",
+        "Leyendas y simbología",
+        "Paleta de papel antiguo o mapa moderno",
+        "Rutas punteadas y marcadores"
+      ],
+      "fortalezas": [
+        "Invita a explorar y descubrir",
+        "Organiza la información espacialmente",
+        "Estética culta y aventurera",
+        "Ideal para narrativas de viaje"
+      ],
+      "brilla_en": [
+        "Turismo y viajes",
+        "Outdoor y deporte",
+        "Inmobiliaria y urbanismo",
+        "Periodismo de datos",
+        "Logística"
+      ],
+      "como_potenciarlo": [
+        "Genera curvas de nivel con D3 contours o SVG ligero",
+        "Usa mapas vectoriales (MapLibre) con estilos de marca",
+        "Ofrece listas accesibles equivalentes a los marcadores del mapa",
+        "Animaciones de ruta con reduced-motion respetado"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Topografía SVG",
+          "Mapas vectoriales",
+          "Rutas animadas"
+        ],
+        "librerias": [
+          "MapLibre GL",
+          "Mapbox",
+          "D3-geo",
+          "Leaflet"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#F1E9D2",
+          "#3B4A3F",
+          "#C1666B",
+          "#4A7C8C",
+          "#D4B483"
+        ],
+        "fuentes": [
+          "IBM Plex Sans Condensed",
+          "Libre Franklin",
+          "Cormorant SC",
+          "Space Mono"
+        ],
+        "radios": "0–6px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-blueprint",
+        "est-data-art-generativo",
+        "mov-scroll-parallax"
+      ],
+      "referentes": [
+        "Eduard Imhof",
+        "Stamen Design",
+        "National Geographic",
+        "The Pudding"
+      ],
+      "etiquetas": [
+        "cartografía",
+        "cartography",
+        "mapas",
+        "maps",
+        "topografía",
+        "curvas de nivel",
+        "contour",
+        "coordenadas",
+        "exploración",
+        "viaje"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "est-hud-sci-fi",
+      "nombre": "Ciencia ficción HUD",
+      "nombre_en": "Sci-Fi HUD / FUI",
+      "categoria": "estilo",
+      "subcategoria": "digital nativo",
+      "resumen": "Interfaces futuristas de película: telemetría, retículas, arcos y datos en vivo sobre fondo oscuro. Precisión, control y épica tecnológica.",
+      "esencia_visual": [
+        "Líneas finas cian o ámbar sobre negro",
+        "Círculos, arcos y retículas de mira",
+        "Datos numéricos en tiempo real",
+        "Esquinas en corchete",
+        "Tipografía técnica condensada"
+      ],
+      "fortalezas": [
+        "Sensación de control y alta tecnología",
+        "Inmersión cinematográfica",
+        "Perfecto para visualizar datos en vivo",
+        "Estética muy fotogénica"
+      ],
+      "brilla_en": [
+        "Dashboards técnicos y monitorización",
+        "Espacio, aeronáutica y defensa civil",
+        "Gaming y esports",
+        "Automoción",
+        "Lanzamientos tech"
+      ],
+      "como_potenciarlo": [
+        "Dibuja en SVG con strokes finos y anima con stroke-dashoffset",
+        "Datos importantes con tamaño y contraste suficientes",
+        "Animaciones de escaneo suaves con reduced-motion",
+        "Agrupa la información para que la densidad se lea con calma"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG lineal",
+          "Canvas para datos en vivo",
+          "Corchetes con pseudo-elementos"
+        ],
+        "librerias": [
+          "D3.js",
+          "GSAP",
+          "Three.js"
+        ],
+        "snippet": ".hud{border:1px solid rgba(0,229,255,.5);color:#00E5FF;font:500 12px/1.4 'Share Tech Mono',monospace;letter-spacing:.1em}"
+      },
+      "parametros": {
+        "paleta": [
+          "#05080D",
+          "#00E5FF",
+          "#FFB000",
+          "#E6F1FF",
+          "#FF3B5C"
+        ],
+        "fuentes": [
+          "Share Tech Mono",
+          "Rajdhani",
+          "Orbitron",
+          "Barlow Condensed"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 4px"
+      },
+      "combina_con": [
+        "est-cyberpunk",
+        "est-terminal-ascii",
+        "efe-webgl-shaders",
+        "est-data-art-generativo"
+      ],
+      "referentes": [
+        "Territory Studio",
+        "Jayse Hansen",
+        "Perception (Iron Man)",
+        "Oblivion (GMUNK)",
+        "The Expanse"
+      ],
+      "etiquetas": [
+        "hud",
+        "fui",
+        "sci-fi",
+        "ciencia ficción",
+        "futurista",
+        "telemetría",
+        "interfaz futurista",
+        "dashboard",
+        "pantalla",
+        "película"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "director-cinematico",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "est-dark-academia",
+      "nombre": "Gótico / dark academia",
+      "nombre_en": "Gothic / Dark Academia",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Bibliotecas antiguas, tinta, terciopelo y luz de vela: una estética intelectual, melancólica y romántica.",
+      "esencia_visual": [
+        "Marrones, burdeos, verde botella y negro",
+        "Serif clásica y blackletter en acentos",
+        "Texturas de papel envejecido y cuero",
+        "Fotografía con claroscuro",
+        "Ornamentos y filetes clásicos"
+      ],
+      "fortalezas": [
+        "Atmósfera narrativa envolvente",
+        "Transmite saber, tradición y misterio",
+        "Conecta con comunidades lectoras",
+        "Muy elegante en modo oscuro"
+      ],
+      "brilla_en": [
+        "Editoriales y librerías",
+        "Universidades y archivos",
+        "Juegos narrativos",
+        "Moda y perfumería",
+        "Podcasts culturales"
+      ],
+      "como_potenciarlo": [
+        "Usa blackletter sólo en titulares y una serif legible en el cuerpo",
+        "Crema sobre marrón oscuro con contraste AA",
+        "Texturas ligeras en WebP",
+        "Transiciones de fundido lento con reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Texturas de papel",
+          "Ornamentos SVG",
+          "Capitulares"
+        ],
+        "librerias": [
+          "CSS puro",
+          "GSAP"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#1E1A17",
+          "#4A2C2A",
+          "#6B0F1A",
+          "#2F3E2C",
+          "#D8C8A8"
+        ],
+        "fuentes": [
+          "UnifrakturMaguntia",
+          "Cormorant Garamond",
+          "EB Garamond",
+          "IM Fell English"
+        ],
+        "radios": "0px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-editorial-revista",
+        "est-art-nouveau",
+        "efe-grano-ruido",
+        "est-dark-cinematic"
+      ],
+      "referentes": [
+        "Donna Tartt (The Secret History)",
+        "Hogwarts / Oxford",
+        "Prerrafaelitas",
+        "Gustave Doré"
+      ],
+      "etiquetas": [
+        "dark academia",
+        "gótico",
+        "gothic",
+        "académico",
+        "biblioteca",
+        "vintage",
+        "melancólico",
+        "clásico",
+        "literario",
+        "romántico"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "est-cottagecore",
+      "nombre": "Cottagecore",
+      "nombre_en": "Cottagecore",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Vida rural idealizada: flores silvestres, lino, horneado casero y luz dorada. Una estética tierna, nostálgica y reconfortante.",
+      "esencia_visual": [
+        "Florales pequeños y gingham",
+        "Pasteles cálidos y crema",
+        "Serif suave y manuscrita",
+        "Fotografía con luz dorada",
+        "Ilustraciones de jardín y cocina"
+      ],
+      "fortalezas": [
+        "Reconfortante y acogedor",
+        "Conecta con valores de calma y hogar",
+        "Ideal para storytelling de producto artesanal",
+        "Muy apreciado en comunidades online"
+      ],
+      "brilla_en": [
+        "Repostería y alimentación casera",
+        "Artesanía y hogar",
+        "Moda slow",
+        "Bodas rústicas",
+        "Blogs de estilo de vida"
+      ],
+      "como_potenciarlo": [
+        "Patrones florales como fondos ligeros en SVG",
+        "Texto oscuro sobre crema para lectura cómoda",
+        "Fotografía cálida optimizada",
+        "Animaciones delicadas y opcionales"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Patrones SVG",
+          "Bordes ondulados",
+          "Fotografía cálida"
+        ],
+        "librerias": [
+          "CSS puro",
+          "Lottie"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#FBF4E9",
+          "#E8B4B8",
+          "#A3B18A",
+          "#D4A373",
+          "#5C4033"
+        ],
+        "fuentes": [
+          "Lora",
+          "Playfair Display",
+          "Homemade Apple",
+          "Quicksand"
+        ],
+        "radios": "8–16px u ondulados",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-botanico",
+        "est-ilustrado-a-mano",
+        "est-wabi-sabi"
+      ],
+      "referentes": [
+        "Beatrix Potter",
+        "Tasha Tudor",
+        "Studio Ghibli (paisajes)"
+      ],
+      "etiquetas": [
+        "cottagecore",
+        "rural",
+        "campestre",
+        "floral",
+        "vintage",
+        "acogedor",
+        "cozy",
+        "nostalgia",
+        "hogar",
+        "pastel"
+      ],
+      "agentes_afines": [
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "est-kawaii",
+      "nombre": "Kawaii",
+      "nombre_en": "Kawaii",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Lo adorable como lenguaje: personajes redondeados con caritas, pasteles dulces y animaciones con rebote. Alegría pura y afecto inmediato.",
+      "esencia_visual": [
+        "Personajes con rostros simples",
+        "Formas redondeadas y pequeñas",
+        "Pasteles dulces",
+        "Stickers y emojis",
+        "Animaciones con rebote"
+      ],
+      "fortalezas": [
+        "Genera afecto y conexión emocional",
+        "Hace amables los procesos complejos",
+        "Muy compartible",
+        "Encantador para todas las edades"
+      ],
+      "brilla_en": [
+        "Apps infantiles y educativas",
+        "Juegos casuales",
+        "Marcas de snacks y papelería",
+        "Comunidades de fans",
+        "Mascotas de marca"
+      ],
+      "como_potenciarlo": [
+        "Usa mascotas para guiar y celebrar, sin interrumpir la tarea",
+        "Texto oscuro sobre pastel para contraste AA",
+        "Rebotes con spring suave y desactivados con reduced-motion",
+        "Personajes animados en Rive para estados interactivos"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Rive state machines",
+          "Animaciones spring",
+          "Stickers SVG"
+        ],
+        "librerias": [
+          "Rive",
+          "Lottie",
+          "Framer Motion"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#FFD1DC",
+          "#B5EAD7",
+          "#C7CEEA",
+          "#FFF5BA",
+          "#FF9AA2",
+          "#4A4063"
+        ],
+        "fuentes": [
+          "M PLUS Rounded 1c",
+          "Fredoka",
+          "Baloo 2",
+          "Mochiy Pop One"
+        ],
+        "radios": "16–999px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-claymorphism",
+        "est-pixel-8bit",
+        "est-memphis",
+        "int-cursor-personalizado"
+      ],
+      "referentes": [
+        "Sanrio (Hello Kitty)",
+        "San-X (Rilakkuma)",
+        "Duolingo (Duo)",
+        "Tokidoki"
+      ],
+      "etiquetas": [
+        "kawaii",
+        "cute",
+        "adorable",
+        "tierno",
+        "japonés",
+        "pastel",
+        "mascota",
+        "personajes",
+        "sticker",
+        "lúdico"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "est-tropicalismo",
+      "nombre": "Tropicalismo",
+      "nombre_en": "Tropicalism",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Hojas exuberantes, colores de fruta y calor del trópico: una estética vibrante, sensual y llena de vida, con raíces en la Tropicália brasileña.",
+      "esencia_visual": [
+        "Hojas de monstera y palmeras",
+        "Verdes intensos con rosa, naranja y amarillo",
+        "Patrones botánicos densos",
+        "Tipografía display con curvas",
+        "Luz saturada y sombras duras de sol"
+      ],
+      "fortalezas": [
+        "Energía, alegría y calor inmediatos",
+        "Evoca vacaciones y libertad",
+        "Muy distintivo en gastronomía y turismo",
+        "Celebra la identidad latinoamericana"
+      ],
+      "brilla_en": [
+        "Turismo y hoteles",
+        "Bebidas y coctelería",
+        "Moda de verano",
+        "Festivales de música",
+        "Gastronomía latina"
+      ],
+      "como_potenciarlo": [
+        "Patrones de hojas en SVG o WebP optimizado como fondo",
+        "Coloca texto sobre bloques de color plano para contraste",
+        "Paralaje suave de hojas con reduced-motion respetado",
+        "Combina con una sans limpia para equilibrar la exuberancia"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Patrones botánicos",
+          "Paralaje por capas",
+          "Gradientes de sol"
+        ],
+        "librerias": [
+          "GSAP",
+          "Lottie"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#0B6E4F",
+          "#FF6F59",
+          "#FFD23F",
+          "#F7A1C4",
+          "#08A045",
+          "#FFF4E0"
+        ],
+        "fuentes": [
+          "Shrikhand",
+          "DM Serif Display",
+          "Poppins",
+          "Syne"
+        ],
+        "radios": "8–24px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-psicodelia",
+        "est-botanico",
+        "est-arte-popular-latino",
+        "mov-scroll-parallax"
+      ],
+      "referentes": [
+        "Roberto Burle Marx",
+        "Hélio Oiticica",
+        "Tropicália (Caetano Veloso, Os Mutantes)",
+        "Paula Scher (posters de verano)"
+      ],
+      "etiquetas": [
+        "tropical",
+        "tropicalismo",
+        "tropicália",
+        "brasil",
+        "palmeras",
+        "monstera",
+        "verano",
+        "exuberante",
+        "colorido",
+        "latino"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "est-mediterraneo",
+      "nombre": "Mediterráneo",
+      "nombre_en": "Mediterranean",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Cal blanca, azul cobalto, terracota y luz de mediodía: la serenidad soleada del Mediterráneo hecha interfaz.",
+      "esencia_visual": [
+        "Blanco cal y azul cobalto",
+        "Terracota, ocre y oliva",
+        "Arcos y formas redondeadas de arquitectura",
+        "Azulejos y patrones cerámicos",
+        "Fotografía de luz intensa y sombras nítidas"
+      ],
+      "fortalezas": [
+        "Luminoso, cálido y relajado",
+        "Evoca vacaciones y buena vida",
+        "Elegancia sencilla y atemporal",
+        "Muy versátil en hospitalidad"
+      ],
+      "brilla_en": [
+        "Hoteles y turismo",
+        "Gastronomía y vino",
+        "Cerámica y decoración",
+        "Moda de verano",
+        "Aceites y productos gourmet"
+      ],
+      "como_potenciarlo": [
+        "Usa clip-path de arco para imágenes y contenedores",
+        "Azul cobalto con blanco ofrece contraste excelente",
+        "Patrones de azulejo en SVG repetible y ligero",
+        "Fotografía optimizada con carga progresiva"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Arcos con border-radius superior",
+          "Patrones de azulejo",
+          "Fotografía luminosa"
+        ],
+        "librerias": [
+          "CSS puro",
+          "GSAP"
+        ],
+        "snippet": ".arch{border-radius:999px 999px 0 0;overflow:hidden}"
+      },
+      "parametros": {
+        "paleta": [
+          "#FFFFFF",
+          "#1F4E9C",
+          "#C8553D",
+          "#E9C46A",
+          "#6B8F71",
+          "#F4EDE4"
+        ],
+        "fuentes": [
+          "Cormorant Garamond",
+          "Italiana",
+          "Jost",
+          "Marcellus"
+        ],
+        "radios": "Arcos y 999px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-arte-popular-latino",
+        "est-escandinavo",
+        "est-editorial-revista"
+      ],
+      "referentes": [
+        "Casas de Santorini",
+        "Jacquemus",
+        "Luis Barragán (luz y muros)",
+        "Cerámica de Talavera y azulejo andaluz"
+      ],
+      "etiquetas": [
+        "mediterráneo",
+        "mediterranean",
+        "azul",
+        "cal",
+        "terracota",
+        "verano",
+        "grecia",
+        "sur de europa",
+        "azulejo",
+        "luminoso"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "est-solarpunk",
+      "nombre": "Solarpunk",
+      "nombre_en": "Solarpunk",
+      "categoria": "estilo",
+      "subcategoria": "tendencia",
+      "resumen": "Un futuro optimista donde tecnología y naturaleza conviven: ciudades verdes, energía limpia, art nouveau tecnológico y comunidad.",
+      "esencia_visual": [
+        "Verdes vegetales con dorados solares",
+        "Arquitectura orgánica cubierta de plantas",
+        "Ilustración luminosa y esperanzadora",
+        "Ornamento art nouveau con tecnología",
+        "Cielos claros y luz cálida"
+      ],
+      "fortalezas": [
+        "Comunica esperanza y propósito",
+        "Une innovación y sostenibilidad",
+        "Narrativa inspiradora para el futuro",
+        "Estética fresca y diferente"
+      ],
+      "brilla_en": [
+        "Clima y energía renovable",
+        "Urbanismo y arquitectura sostenible",
+        "ONG y cooperativas",
+        "Agritech",
+        "Educación ambiental"
+      ],
+      "como_potenciarlo": [
+        "Usa ilustración luminosa optimizada en SVG/WebP",
+        "Verdes profundos para texto sobre fondos crema",
+        "Movimientos suaves de crecimiento con reduced-motion",
+        "Mide y comunica el bajo peso de la web como parte del mensaje"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Ilustración",
+          "Diseño web sostenible (bajo peso)",
+          "Animaciones de crecimiento"
+        ],
+        "librerias": [
+          "Lottie",
+          "GSAP",
+          "Website Carbon (medición)"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#2D6A4F",
+          "#95D5B2",
+          "#F9C74F",
+          "#FFF8E7",
+          "#40916C",
+          "#F4A261"
+        ],
+        "fuentes": [
+          "Fraunces",
+          "Outfit",
+          "Recoleta / Young Serif",
+          "Nunito"
+        ],
+        "radios": "12–24px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-organico-biomorfico",
+        "est-art-nouveau",
+        "est-afrofuturismo",
+        "est-botanico"
+      ],
+      "referentes": [
+        "Comunidad Solarpunk",
+        "Studio Ghibli (Nausicaä)",
+        "Vincent Callebaut",
+        "Low-tech Magazine"
+      ],
+      "etiquetas": [
+        "solarpunk",
+        "sostenible",
+        "sustainable",
+        "futuro verde",
+        "ecología",
+        "optimista",
+        "renovable",
+        "naturaleza",
+        "utopía",
+        "green"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "est-afrofuturismo",
+      "nombre": "Afrofuturismo",
+      "nombre_en": "Afrofuturism",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Futuro imaginado desde la diáspora africana: patrones tradicionales, tecnología, cosmos y colores intensos en una estética poderosa y orgullosa.",
+      "esencia_visual": [
+        "Patrones geométricos africanos (kente, adinkra, mudcloth)",
+        "Metales dorados y morados cósmicos",
+        "Fusión de tradición y tecnología",
+        "Retratos con estilismo futurista",
+        "Tipografía display rotunda"
+      ],
+      "fortalezas": [
+        "Identidad visual poderosa y orgullosa",
+        "Narrativa cultural rica",
+        "Fusión única de pasado y futuro",
+        "Muy expresivo en moda, música y cultura"
+      ],
+      "brilla_en": [
+        "Cultura y museos",
+        "Música y entretenimiento",
+        "Moda",
+        "Tecnología con propósito",
+        "Festivales y eventos"
+      ],
+      "como_potenciarlo": [
+        "Colabora con artistas y fuentes culturales auténticas para los patrones",
+        "Patrones en SVG ligeros y escalables",
+        "Texto claro sobre fondos profundos con contraste AA",
+        "Animaciones cósmicas lentas y opcionales"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Patrones geométricos SVG",
+          "Gradientes cósmicos",
+          "Metales"
+        ],
+        "librerias": [
+          "GSAP",
+          "Three.js"
+        ]
+      },
+      "parametros": {
+        "paleta": [
+          "#1B0A3C",
+          "#F2B705",
+          "#D94F04",
+          "#00A6A6",
+          "#8E2DE2",
+          "#F5E6CA"
+        ],
+        "fuentes": [
+          "Syne",
+          "Unbounded",
+          "Space Grotesk",
+          "Bricolage Grotesque"
+        ],
+        "radios": "0–16px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-maximalismo",
+        "est-solarpunk",
+        "efe-webgl-shaders",
+        "est-arte-popular-latino"
+      ],
+      "referentes": [
+        "Sun Ra",
+        "Octavia Butler",
+        "Black Panther (Ruth E. Carter, Hannah Beachler)",
+        "Janelle Monáe",
+        "Osborne Macharia"
+      ],
+      "etiquetas": [
+        "afrofuturismo",
+        "afrofuturism",
+        "africano",
+        "diáspora",
+        "futurista",
+        "cosmos",
+        "patrones",
+        "kente",
+        "cultura",
+        "identidad"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "est-arte-popular-latino",
+      "nombre": "Folk / arte popular latinoamericano",
+      "nombre_en": "Latin American Folk Art",
+      "categoria": "estilo",
+      "subcategoria": "cultural",
+      "resumen": "Papel picado, alebrijes, textiles otomíes, retablos y colores de mercado: la riqueza artesanal latinoamericana como sistema visual festivo y lleno de alma.",
+      "esencia_visual": [
+        "Papel picado con patrones calados",
+        "Colores de mercado: rosa mexicano, turquesa, amarillo",
+        "Bordados y textiles geométricos",
+        "Ilustración tipo alebrije y retablo",
+        "Rotulación popular pintada a mano"
+      ],
+      "fortalezas": [
+        "Calidez, fiesta y orgullo cultural",
+        "Identidad inconfundible",
+        "Rica en patrones y narrativas",
+        "Conecta emocionalmente con comunidades latinas"
+      ],
+      "brilla_en": [
+        "Gastronomía latinoamericana",
+        "Festivales y celebraciones",
+        "Artesanía y comercio justo",
+        "Turismo cultural",
+        "Marcas con raíces latinas"
+      ],
+      "como_potenciarlo": [
+        "Trabaja con artesanos y referencias auténticas, reconociendo su autoría",
+        "Recrea el papel picado con SVG y mask para guirnaldas ligeras",
+        "Texto sobre bloques de color plano con contraste AA",
+        "Animación de guirnaldas suave y opcional"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Mask-image para papel picado",
+          "Patrones SVG de bordado",
+          "Rotulación"
+        ],
+        "librerias": [
+          "GSAP",
+          "Lottie",
+          "SVG"
+        ],
+        "snippet": ".picado{background:#E4007C;-webkit-mask:url(picado.svg) repeat-x;mask:url(picado.svg) repeat-x}"
+      },
+      "parametros": {
+        "paleta": [
+          "#E4007C",
+          "#00A19A",
+          "#FFC20E",
+          "#F15A24",
+          "#6A1B9A",
+          "#FFF6E9"
+        ],
+        "fuentes": [
+          "Rubik",
+          "Fraunces",
+          "Rye (rotulación)",
+          "Sancreek",
+          "Bricolage Grotesque"
+        ],
+        "radios": "0–12px",
+        "espaciado": "Base 8px"
+      },
+      "combina_con": [
+        "est-tropicalismo",
+        "est-mediterraneo",
+        "est-ilustrado-a-mano",
+        "est-maximalismo"
+      ],
+      "referentes": [
+        "Papel picado de San Salvador Huixcolotla",
+        "Alebrijes (Pedro Linares)",
+        "Bordado Tenango",
+        "Frida Kahlo",
+        "Gráfica popular de Lima (chicha, Elliot Túpac)"
+      ],
+      "etiquetas": [
+        "arte popular",
+        "folk",
+        "latino",
+        "latinoamericano",
+        "papel picado",
+        "alebrije",
+        "mexicano",
+        "artesanal",
+        "chicha",
+        "fiesta",
+        "textil"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "artesano-organico"
+      ]
+    }
+  ]
+}

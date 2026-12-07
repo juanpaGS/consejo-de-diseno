@@ -1,0 +1,3016 @@
+{
+  "categoria": "interaccion",
+  "titulo": "Interacciones y microinteracciones",
+  "descripcion": "Microinteracciones, paradigmas de navegación y patrones interactivos que dan carácter, cuerpo y deleite a interfaces web y de app, con su oficio técnico para llevarlos a su mejor versión.",
+  "entradas": [
+    {
+      "id": "int-cursor-personalizado",
+      "nombre": "Cursor personalizado",
+      "nombre_en": "Custom cursor",
+      "categoria": "interaccion",
+      "subcategoria": "puntero",
+      "resumen": "Sustituye o acompaña el puntero del sistema con una forma propia que sigue al ratón con inercia y cambia de estado según lo que sobrevuela. Convierte el gesto más básico de la web en una firma de marca.",
+      "esencia_visual": [
+        "Círculo o punto que persigue al puntero con retardo elástico",
+        "Cambio de escala y etiqueta al sobrevolar enlaces (\"ver\", \"arrastrar\")",
+        "Uso frecuente de mix-blend-mode: difference para invertir el fondo",
+        "Dúo punto + anillo con velocidades distintas"
+      ],
+      "fortalezas": [
+        "Da presencia física y táctil a una pantalla de escritorio",
+        "Anticipa la acción disponible antes del clic",
+        "Se convierte en un elemento de identidad reconocible",
+        "Aporta una capa de juego continua sin añadir ruido al layout"
+      ],
+      "brilla_en": [
+        "Portfolios de estudios y creativos",
+        "Sitios de moda y lujo",
+        "Campañas inmersivas y microsites",
+        "Galerías de proyectos con hover rico",
+        "Webs de agencias premiadas en Awwwards"
+      ],
+      "como_potenciarlo": [
+        "Mantén el cursor nativo visible o usa cursor: none solo en (pointer: fine), así táctil y teclado conservan su experiencia natural",
+        "Anima con transform y requestAnimationFrame con lerp (0.15–0.2) para que el GPU lo componga a 60/120 fps",
+        "Con prefers-reduced-motion, elimina la inercia y deja un seguimiento directo",
+        "Asegura que los estados de foco de teclado tengan su propio tratamiento visible, independiente del cursor"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Interpolación lineal (lerp) por frame",
+          "mix-blend-mode: difference",
+          "Delegación de eventos con data-cursor",
+          "Media query (hover: hover) and (pointer: fine)"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP quickTo",
+          "Framer Motion useSpring",
+          "Lenis",
+          "Cuberto mouse-follower"
+        ],
+        "snippet": "const c=document.querySelector('.cursor');let x=0,y=0,tx=0,ty=0;\naddEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});\n(function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;c.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;requestAnimationFrame(loop)})();"
+      },
+      "parametros": {
+        "tamano_reposo": "12–20px",
+        "tamano_hover": "64–96px",
+        "lerp": 0.18,
+        "transicion_escala": "300ms cubic-bezier(0.22,1,0.36,1)",
+        "blend": "difference"
+      },
+      "combina_con": [
+        "int-boton-magnetico",
+        "int-hover-imagen-sigue",
+        "int-trazo-raton",
+        "int-texto-scramble"
+      ],
+      "referentes": [
+        "Cuberto",
+        "Locomotive",
+        "Active Theory",
+        "Studio Freight",
+        "Aristide Benoist"
+      ],
+      "etiquetas": [
+        "cursor",
+        "cursor personalizado",
+        "custom cursor",
+        "puntero",
+        "pointer",
+        "mouse follower",
+        "seguidor de raton",
+        "blend mode",
+        "hover",
+        "microinteraccion",
+        "awwwards"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "int-boton-magnetico",
+      "nombre": "Botón magnético",
+      "nombre_en": "Magnetic button",
+      "categoria": "interaccion",
+      "subcategoria": "puntero",
+      "resumen": "El botón se desplaza suavemente hacia el puntero cuando éste entra en su radio de atracción y vuelve con un rebote elástico al salir. Una invitación física a hacer clic.",
+      "esencia_visual": [
+        "Desplazamiento del botón y, con más amplitud, de su etiqueta interior",
+        "Retorno elástico con overshoot",
+        "Zona de atracción mayor que el propio botón",
+        "A menudo combinado con relleno circular que crece desde el punto de entrada"
+      ],
+      "fortalezas": [
+        "Hace que las llamadas a la acción se sientan vivas y deseables",
+        "Aumenta el área efectiva de interacción",
+        "Comunica jerarquía: lo magnético es lo importante",
+        "Aporta artesanía perceptible en un detalle pequeño"
+      ],
+      "brilla_en": [
+        "CTAs de portfolios y agencias",
+        "Navegación de iconos sociales",
+        "Landing pages de producto premium",
+        "Botones de reproducción en sitios de música"
+      ],
+      "como_potenciarlo": [
+        "Limita la atracción a 0.3–0.4 del offset para que el destino permanezca predecible",
+        "Aplica solo en (pointer: fine) y deja el botón estático en táctil",
+        "Respeta prefers-reduced-motion manteniendo únicamente el cambio de color",
+        "Usa transform para que el layout permanezca intacto y la animación corra en el compositor"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Cálculo de offset desde el centro del bounding box",
+          "Spring/elastic ease de retorno",
+          "Capas separadas para botón y texto"
+        ],
+        "librerias": [
+          "GSAP (elastic.out)",
+          "Framer Motion",
+          "React Spring",
+          "CSS custom properties"
+        ],
+        "snippet": "btn.addEventListener('pointermove',e=>{const r=btn.getBoundingClientRect();const x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;gsap.to(btn,{x:x*.35,y:y*.35,duration:.4});gsap.to(label,{x:x*.15,y:y*.15,duration:.4})});\nbtn.addEventListener('pointerleave',()=>gsap.to([btn,label],{x:0,y:0,duration:.9,ease:'elastic.out(1,0.3)'}));"
+      },
+      "parametros": {
+        "fuerza": "0.3–0.4",
+        "fuerza_etiqueta": "0.15",
+        "radio_atraccion": "1.5x tamaño del botón",
+        "ease_retorno": "elastic.out(1, 0.3)",
+        "duracion_retorno": "0.8–1s"
+      },
+      "combina_con": [
+        "int-cursor-personalizado",
+        "int-explosion-like",
+        "int-diseno-sonoro-ui"
+      ],
+      "referentes": [
+        "Cuberto",
+        "Dennis Snellenberg",
+        "Codrops",
+        "Obys Agency"
+      ],
+      "etiquetas": [
+        "boton magnetico",
+        "magnetic button",
+        "atraccion",
+        "cta",
+        "hover",
+        "elastic",
+        "microinteraccion",
+        "gsap",
+        "spring",
+        "boton"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "int-hover-imagen-sigue",
+      "nombre": "Revelado de imagen al hover que sigue al cursor",
+      "nombre_en": "Hover image reveal follow",
+      "categoria": "interaccion",
+      "subcategoria": "puntero",
+      "resumen": "Al pasar sobre un listado tipográfico aparece una imagen flotante que acompaña al puntero, a menudo con distorsión o rotación según la velocidad. Une la sobriedad de una lista con la riqueza de la imagen.",
+      "esencia_visual": [
+        "Listas de proyectos en tipografía grande",
+        "Imagen flotante con inercia y leve rotación por velocidad",
+        "Recorte con clip-path o máscara al aparecer",
+        "Transiciones entre imágenes al cambiar de fila"
+      ],
+      "fortalezas": [
+        "Mantiene el índice limpio y escaneable mientras ofrece riqueza visual bajo demanda",
+        "Genera una sensación editorial y cinematográfica",
+        "Convierte la exploración en descubrimiento",
+        "Escala con elegancia a decenas de proyectos"
+      ],
+      "brilla_en": [
+        "Índices de portfolio",
+        "Listados de artistas, menús de restaurantes de autor",
+        "Archivos editoriales",
+        "Catálogos de moda"
+      ],
+      "como_potenciarlo": [
+        "Precarga y decodifica las imágenes (img.decode()) para que el revelado sea instantáneo",
+        "Ofrece en táctil una miniatura en línea o un tap para expandir",
+        "Mantén la imagen con pointer-events: none para no interferir con la lista",
+        "Con prefers-reduced-motion, sustituye el seguimiento por una aparición fija con fundido"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Lerp de posición",
+          "Rotación proporcional a la velocidad horizontal",
+          "clip-path inset para revelar",
+          "WebGL plane con displacement opcional"
+        ],
+        "librerias": [
+          "GSAP",
+          "Three.js / OGL para versión con distorsión",
+          "Framer Motion",
+          "CSS"
+        ],
+        "snippet": "row.addEventListener('pointerenter',()=>{img.src=row.dataset.img;gsap.to(img,{autoAlpha:1,scale:1,duration:.4})});\naddEventListener('pointermove',e=>{const vx=e.movementX;gsap.to(img,{x:e.clientX,y:e.clientY,rotate:gsap.utils.clamp(-12,12,vx*.6),duration:.6,ease:'power3'})});"
+      },
+      "parametros": {
+        "tamano_imagen": "20–28vw",
+        "rotacion_max": "±12deg",
+        "duracion_seguimiento": "0.6s power3.out",
+        "clip_reveal": "inset(100% 0 0 0) → inset(0)"
+      },
+      "combina_con": [
+        "int-cursor-personalizado",
+        "int-texto-scramble",
+        "int-galeria-horizontal"
+      ],
+      "referentes": [
+        "Codrops (Mary Lou)",
+        "Studio Dumbar",
+        "Locomotive",
+        "Resn"
+      ],
+      "etiquetas": [
+        "hover reveal",
+        "imagen al hover",
+        "image follow",
+        "lista de proyectos",
+        "portfolio",
+        "index",
+        "distorsion",
+        "cursor",
+        "editorial",
+        "revelar",
+        "follow cursor"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "director-cinematico",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "int-lienzo-infinito",
+      "nombre": "Lienzo infinito y arrastrar para explorar",
+      "nombre_en": "Drag-to-explore infinite canvas",
+      "categoria": "interaccion",
+      "subcategoria": "navegacion",
+      "resumen": "La interfaz se presenta como un plano sin bordes que el usuario arrastra en cualquier dirección, con inercia y a veces bucle infinito. Transforma la navegación en exploración espacial.",
+      "esencia_visual": [
+        "Rejilla de imágenes que se extiende en todas direcciones",
+        "Arrastre con inercia y desaceleración suave",
+        "Paralaje o escala ligada a la velocidad",
+        "Zoom semántico para pasar de vista general a detalle"
+      ],
+      "fortalezas": [
+        "Invita a la curiosidad y al descubrimiento libre",
+        "Muestra volumen de contenido con sensación de abundancia",
+        "Crea un recuerdo espacial del sitio",
+        "Encaja de forma natural con gestos táctiles y trackpads"
+      ],
+      "brilla_en": [
+        "Archivos de estudios y fotógrafos",
+        "Moodboards y colecciones",
+        "Museos y exposiciones digitales",
+        "Herramientas de pensamiento visual",
+        "Lanzamientos de colecciones de moda"
+      ],
+      "como_potenciarlo": [
+        "Virtualiza: renderiza solo las celdas visibles y recicla nodos o instancias",
+        "Ofrece una vista alternativa en lista y navegación por teclado (flechas) para recorrer el contenido",
+        "Usa una instancia WebGL con texturas en atlas para cientos de imágenes fluidas",
+        "Muestra un pequeño minimapa o indicación de gesto en el primer uso"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Pointer events con captura",
+          "Inercia por velocidad con fricción",
+          "Módulo de coordenadas para bucle infinito",
+          "Instanced meshes en WebGL"
+        ],
+        "librerias": [
+          "GSAP Draggable + InertiaPlugin",
+          "Three.js",
+          "OGL",
+          "React Three Fiber",
+          "tldraw",
+          "react-zoom-pan-pinch"
+        ],
+        "snippet": "let vx=0,vy=0,ox=0,oy=0;el.onpointermove=e=>{if(e.buttons){vx=e.movementX;vy=e.movementY}};\n(function tick(){ox+=vx;oy+=vy;vx*=.92;vy*=.92;cells.forEach(c=>{const x=((c.bx+ox)%W+W)%W-cw,y=((c.by+oy)%H+H)%H-ch;c.el.style.transform=`translate3d(${x}px,${y}px,0)`});requestAnimationFrame(tick)})();"
+      },
+      "parametros": {
+        "friccion": "0.90–0.95 por frame",
+        "escala_por_velocidad": "1 → 0.92",
+        "tamano_celda": "18–24vw",
+        "zoom": "0.25x–4x"
+      },
+      "combina_con": [
+        "int-mapa-interactivo",
+        "int-cursor-personalizado",
+        "int-patio-fisicas"
+      ],
+      "referentes": [
+        "Figma / FigJam",
+        "Cosmos.so",
+        "Are.na",
+        "Studio Lusion",
+        "Bruno Simon"
+      ],
+      "etiquetas": [
+        "lienzo infinito",
+        "infinite canvas",
+        "drag to explore",
+        "arrastrar",
+        "grid infinito",
+        "pan",
+        "zoom",
+        "exploracion",
+        "inercia",
+        "draggable",
+        "archivo visual"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "jugueton-ludico",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "int-tarjeta-tilt-3d",
+      "nombre": "Tarjeta con inclinación 3D",
+      "nombre_en": "3D card tilt",
+      "categoria": "interaccion",
+      "subcategoria": "puntero",
+      "resumen": "La tarjeta rota en perspectiva siguiendo la posición del puntero, con un brillo especular que se desplaza por su superficie. Da peso de objeto físico a un rectángulo plano.",
+      "esencia_visual": [
+        "Rotación X/Y limitada a pocos grados",
+        "Reflejo radial que sigue al puntero",
+        "Capas internas a distintas profundidades (translateZ)",
+        "Sombra que se desplaza en sentido opuesto"
+      ],
+      "fortalezas": [
+        "Convierte contenidos en objetos coleccionables",
+        "Aporta profundidad sin necesidad de 3D real",
+        "Se siente premium y táctil",
+        "Funciona con pocas líneas de CSS y JS"
+      ],
+      "brilla_en": [
+        "Tarjetas de producto y membresías",
+        "Cartas coleccionables y NFTs de arte",
+        "Entradas y tickets de eventos",
+        "Showcases de features"
+      ],
+      "como_potenciarlo": [
+        "Limita la rotación a 8–15° para conservar legibilidad del contenido",
+        "Usa transform-style: preserve-3d y will-change solo durante la interacción",
+        "En móvil, conéctalo al giroscopio con permiso o déjalo estático con el reflejo fijo",
+        "Desactiva la rotación con prefers-reduced-motion y conserva el brillo sutil"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "perspective + rotateX/rotateY",
+          "Gradiente radial posicionado con custom properties",
+          "translateZ por capa"
+        ],
+        "librerias": [
+          "CSS",
+          "vanilla-tilt.js",
+          "Framer Motion",
+          "React Spring",
+          "SwiftUI rotation3DEffect"
+        ],
+        "snippet": "card.onpointermove=e=>{const r=card.getBoundingClientRect();const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;\ncard.style.setProperty('--rx',`${(.5-py)*14}deg`);card.style.setProperty('--ry',`${(px-.5)*14}deg`);card.style.setProperty('--gx',`${px*100}%`)};\n/* .card{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));background:radial-gradient(circle at var(--gx) 30%,#fff4,transparent 50%),var(--bg)} */"
+      },
+      "parametros": {
+        "perspectiva": "800–1200px",
+        "rotacion_max": "12deg",
+        "transicion_retorno": "600ms cubic-bezier(0.23,1,0.32,1)",
+        "opacidad_brillo": "0.15–0.35"
+      },
+      "combina_con": [
+        "efe-holografico",
+        "int-feedback-haptico",
+        "int-camara-giroscopio"
+      ],
+      "referentes": [
+        "Apple TV parallax icons",
+        "Pokémon Cards CSS (Simon Goellner)",
+        "Linear",
+        "Stripe Sessions"
+      ],
+      "etiquetas": [
+        "tilt",
+        "3d tilt",
+        "tarjeta 3d",
+        "card tilt",
+        "perspectiva",
+        "parallax",
+        "hover 3d",
+        "inclinacion",
+        "brillo especular",
+        "glare"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "maximalista-pop",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "int-feedback-haptico",
+      "nombre": "Feedback de estilo háptico",
+      "nombre_en": "Haptic-style feedback",
+      "categoria": "interaccion",
+      "subcategoria": "feedback",
+      "resumen": "Respuestas físicas a cada acción: vibraciones cortas en dispositivos compatibles y, en pantalla, compresión, rebote y micro-sacudidas que imitan la resistencia de un objeto real.",
+      "esencia_visual": [
+        "Escala a 0.96 al presionar y rebote al soltar",
+        "Vibraciones de 10–20 ms en confirmaciones",
+        "Sacudida lateral para entradas no válidas",
+        "Ticks al cruzar valores en sliders"
+      ],
+      "fortalezas": [
+        "Hace que cada acción se sienta confirmada",
+        "Aporta materialidad y cuerpo a la interfaz",
+        "Refuerza la memoria muscular",
+        "Suma una capa sensorial extra a la vista"
+      ],
+      "brilla_en": [
+        "Apps móviles nativas y PWAs",
+        "Controles de cantidad y selectores",
+        "Juegos casuales",
+        "Apps de bienestar y hábitos"
+      ],
+      "como_potenciarlo": [
+        "Reserva las vibraciones para momentos significativos (confirmación, límite alcanzado)",
+        "Respeta la configuración del sistema y ofrece un ajuste para desactivarlo",
+        "En iOS usa UIImpactFeedbackGenerator / sensoryFeedback de SwiftUI con el estilo adecuado",
+        "Acompaña siempre el háptico con una señal visual equivalente"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "navigator.vibrate()",
+          "Escala en :active",
+          "Spring animations",
+          "Haptic patterns nativos"
+        ],
+        "librerias": [
+          "SwiftUI .sensoryFeedback",
+          "Flutter HapticFeedback",
+          "Expo Haptics",
+          "Framer Motion whileTap",
+          "CSS"
+        ],
+        "snippet": "button:active{transform:scale(.96);transition:transform 80ms}\nbtn.onclick=()=>{navigator.vibrate?.(12)}\n// SwiftUI: .sensoryFeedback(.impact(weight:.light), trigger: count)"
+      },
+      "parametros": {
+        "escala_presion": 0.96,
+        "duracion_presion": "80–100ms",
+        "vibracion": "10–20ms",
+        "spring": "stiffness 400, damping 17"
+      },
+      "combina_con": [
+        "int-boton-magnetico",
+        "int-toggle-con-personalidad",
+        "int-diseno-sonoro-ui",
+        "int-long-press-peek"
+      ],
+      "referentes": [
+        "Apple Human Interface Guidelines — Haptics",
+        "Teenage Engineering",
+        "Family (wallet)",
+        "Rauno Freiberg"
+      ],
+      "etiquetas": [
+        "haptico",
+        "haptic",
+        "vibracion",
+        "feedback tactil",
+        "tactile",
+        "press",
+        "spring",
+        "rebote",
+        "microinteraccion",
+        "mobile"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "int-pull-to-refresh-marca",
+      "nombre": "Pull-to-refresh como momento de marca",
+      "nombre_en": "Branded pull-to-refresh",
+      "categoria": "interaccion",
+      "subcategoria": "feedback",
+      "resumen": "El gesto de estirar hacia abajo para actualizar se convierte en una pequeña escena animada de la marca que reacciona a la distancia del tirón. Una espera convertida en deleite.",
+      "esencia_visual": [
+        "Ilustración que se tensa o se transforma según el desplazamiento",
+        "Umbral claro con cambio de estado al soltar",
+        "Animación de carga en bucle con personaje o logo",
+        "Resolución con rebote al completar"
+      ],
+      "fortalezas": [
+        "Transforma un tiempo de espera en un momento memorable",
+        "Da a la marca un espacio de expresión dentro de la app",
+        "Comunica progreso del gesto de forma intuitiva",
+        "Genera afecto y repetición"
+      ],
+      "brilla_en": [
+        "Apps de redes sociales y feeds",
+        "Apps de clima y noticias",
+        "Apps de marca con mascota",
+        "Fintech con tono amable"
+      ],
+      "como_potenciarlo": [
+        "Mapea la distancia del tirón directamente a la línea de tiempo de la animación (scrub)",
+        "Mantén la animación de carga ligera con Rive o Lottie y en bucle corto",
+        "Ofrece también un botón o atajo de actualización para teclado y lectores de pantalla",
+        "Anuncia el resultado con aria-live (\"Actualizado\")"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Overscroll con resistencia logarítmica",
+          "State machine de Rive (pull, ready, loading, done)",
+          "Scrub de timeline por progreso"
+        ],
+        "librerias": [
+          "Rive",
+          "Lottie",
+          "Flutter RefreshIndicator custom",
+          "SwiftUI refreshable",
+          "React Native Reanimated"
+        ],
+        "snippet": "// Rive: input numérico ligado al tirón\nconst pull=sm.inputs.find(i=>i.name==='pull');\nonDrag(d=>{pull.value=Math.min(100,d/1.2)});\nonRelease(d=>{if(d>120){sm.inputs.find(i=>i.name==='load').fire();refresh()}});"
+      },
+      "parametros": {
+        "umbral": "80–120px",
+        "resistencia": "d * 0.5 con curva logarítmica",
+        "duracion_loop": "1–1.5s",
+        "rebote_final": "spring damping 15"
+      },
+      "combina_con": [
+        "int-feedback-haptico",
+        "int-estado-vacio-ilustrado",
+        "int-diseno-sonoro-ui"
+      ],
+      "referentes": [
+        "Tweetie (Loren Brichter)",
+        "Airbnb Lottie",
+        "Rive community",
+        "Duolingo"
+      ],
+      "etiquetas": [
+        "pull to refresh",
+        "tirar para actualizar",
+        "refresh",
+        "loader",
+        "mascota",
+        "rive",
+        "lottie",
+        "mobile",
+        "gesto",
+        "carga animada"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "int-pila-swipe",
+      "nombre": "Pila de tarjetas con gesto swipe",
+      "nombre_en": "Swipe card stack",
+      "categoria": "interaccion",
+      "subcategoria": "gesto",
+      "resumen": "Tarjetas apiladas que se descartan o eligen deslizándolas lateralmente, con rotación proporcional al arrastre y lanzamiento con física. Una decisión por gesto.",
+      "esencia_visual": [
+        "Tarjeta superior con rotación según desplazamiento",
+        "Tarjetas inferiores escalonadas en escala y profundidad",
+        "Indicadores de decisión que aparecen al arrastrar",
+        "Salida con velocidad heredada del gesto"
+      ],
+      "fortalezas": [
+        "Hace que decidir sea rápido, físico y divertido",
+        "Enfoca la atención en un elemento a la vez",
+        "Gesto inmediatamente reconocible",
+        "Ideal para contenido breve y visual"
+      ],
+      "brilla_en": [
+        "Apps de descubrimiento y citas",
+        "Flashcards y aprendizaje",
+        "Encuestas y quizzes",
+        "Selección de productos o recetas"
+      ],
+      "como_potenciarlo": [
+        "Proporciona botones equivalentes (aceptar/descartar) y atajos de teclado ← →",
+        "Usa umbral de distancia y de velocidad para que lanzamientos rápidos también cuenten",
+        "Ofrece deshacer la última tarjeta",
+        "Anima solo transform y opacity para mantener 60 fps"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Drag con física",
+          "Rotación = dx * 0.08",
+          "Umbral por velocidad",
+          "Pila con escala decreciente"
+        ],
+        "librerias": [
+          "Framer Motion (drag)",
+          "React Spring + use-gesture",
+          "SwiftUI DragGesture",
+          "Flutter Dismissible / custom",
+          "Reanimated"
+        ],
+        "snippet": "<motion.div drag='x' style={{x,rotate:useTransform(x,[-200,200],[-18,18])}}\n onDragEnd={(e,i)=>{if(Math.abs(i.offset.x)>120||Math.abs(i.velocity.x)>600)decide(i.offset.x>0)}}/>"
+      },
+      "parametros": {
+        "umbral_distancia": "100–140px",
+        "umbral_velocidad": "500–800px/s",
+        "rotacion_max": "15–20deg",
+        "escala_pila": "1, 0.95, 0.9",
+        "offset_pila": "8–12px"
+      },
+      "combina_con": [
+        "int-feedback-haptico",
+        "int-explosion-like",
+        "int-gamificacion-progreso"
+      ],
+      "referentes": [
+        "Tinder",
+        "Hinge",
+        "Duolingo",
+        "Framer Motion examples"
+      ],
+      "etiquetas": [
+        "swipe",
+        "pila de tarjetas",
+        "card stack",
+        "deslizar",
+        "tinder swipe",
+        "gesto",
+        "gesture",
+        "drag",
+        "decidir",
+        "mobile"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "int-paleta-comandos",
+      "nombre": "Paleta de comandos (⌘K)",
+      "nombre_en": "Command palette (Cmd+K)",
+      "categoria": "interaccion",
+      "subcategoria": "navegacion",
+      "resumen": "Un buscador universal invocado con ⌘K que permite saltar a cualquier lugar o ejecutar cualquier acción escribiendo. La velocidad de la línea de comandos con la elegancia de la interfaz gráfica.",
+      "esencia_visual": [
+        "Modal centrado con campo de búsqueda grande",
+        "Resultados agrupados con iconos y atajos",
+        "Navegación completa por teclado",
+        "Búsqueda difusa con resaltado de coincidencias"
+      ],
+      "fortalezas": [
+        "Da superpoderes a los usuarios avanzados",
+        "Unifica navegación y acciones en un solo gesto",
+        "Escala a cientos de comandos sin saturar la UI",
+        "Transmite modernidad y oficio de producto"
+      ],
+      "brilla_en": [
+        "Herramientas SaaS y productividad",
+        "Documentación técnica",
+        "Editores y dashboards",
+        "Portfolios de desarrolladores"
+      ],
+      "como_potenciarlo": [
+        "Usa role=\"combobox\" con aria-activedescendant y listbox para lectores de pantalla",
+        "Muestra el atajo visible en la UI para que se descubra",
+        "Abre en menos de 100ms con animación de escala 0.98→1 corta",
+        "Recuerda comandos recientes y ordena por frecuencia"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Fuzzy matching",
+          "Focus trap",
+          "Atajos globales",
+          "Comandos anidados (páginas)"
+        ],
+        "librerias": [
+          "cmdk (Paco Coursey)",
+          "kbar",
+          "Raycast API",
+          "Radix Dialog",
+          "Fuse.js"
+        ],
+        "snippet": "import {Command} from 'cmdk';\n<Command.Dialog open={open} onOpenChange={setOpen} label='Comandos'>\n  <Command.Input placeholder='Buscar o ejecutar…'/>\n  <Command.List><Command.Group heading='Ir a'><Command.Item onSelect={()=>go('/settings')}>Ajustes</Command.Item></Command.Group></Command.List>\n</Command.Dialog>"
+      },
+      "parametros": {
+        "atajo": "⌘K / Ctrl+K",
+        "ancho": "560–640px",
+        "apertura": "150ms ease-out, scale 0.98→1",
+        "max_resultados_visibles": "8–10"
+      },
+      "combina_con": [
+        "int-foco-accesible-expresivo",
+        "int-chat-ia",
+        "int-transicion-tema"
+      ],
+      "referentes": [
+        "Linear",
+        "Raycast",
+        "Vercel",
+        "Superhuman",
+        "Paco Coursey"
+      ],
+      "etiquetas": [
+        "command palette",
+        "paleta de comandos",
+        "cmd k",
+        "ctrl k",
+        "buscador",
+        "spotlight",
+        "atajos de teclado",
+        "keyboard",
+        "launcher",
+        "productividad"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "tipografo-suizo",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "int-menu-pantalla-completa",
+      "nombre": "Menú a pantalla completa",
+      "nombre_en": "Fullscreen menu overlay",
+      "categoria": "interaccion",
+      "subcategoria": "navegacion",
+      "resumen": "El menú se despliega cubriendo toda la pantalla con tipografía monumental, transiciones de máscara y a veces imágenes de previsualización. La navegación como escenario.",
+      "esencia_visual": [
+        "Enlaces en tipografía display de gran tamaño",
+        "Revelado escalonado línea a línea",
+        "Cortina o clip-path circular desde el botón",
+        "Información secundaria (contacto, redes) en los márgenes"
+      ],
+      "fortalezas": [
+        "Convierte la navegación en un momento de marca",
+        "Da protagonismo absoluto a la tipografía",
+        "Simplifica la cabecera en estado cerrado",
+        "Permite contar la estructura del sitio de forma teatral"
+      ],
+      "brilla_en": [
+        "Agencias y estudios creativos",
+        "Marcas de moda y hospitality",
+        "Sitios de arquitectura",
+        "Eventos y festivales"
+      ],
+      "como_potenciarlo": [
+        "Gestiona foco: atrapa el foco dentro, cierra con Esc y devuélvelo al botón",
+        "Usa aria-expanded en el disparador y bloquea el scroll del body",
+        "Mantén la apertura en 600–900ms con stagger corto para que se sienta ágil",
+        "Con prefers-reduced-motion, aplica un fundido simple"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "clip-path circle() desde el botón",
+          "Stagger de líneas con overflow hidden",
+          "Split de texto"
+        ],
+        "librerias": [
+          "GSAP + SplitText",
+          "Framer Motion AnimatePresence",
+          "CSS clip-path",
+          "View Transitions API"
+        ],
+        "snippet": "gsap.timeline().to('.menu',{clipPath:'circle(150% at 95% 5%)',duration:.8,ease:'power4.inOut'})\n.from('.menu a span',{yPercent:110,stagger:.06,duration:.7,ease:'power3.out'},'-=.35');"
+      },
+      "parametros": {
+        "tamano_enlaces": "clamp(3rem,10vw,9rem)",
+        "duracion": "0.8s power4.inOut",
+        "stagger": "0.05–0.08s",
+        "fondo": "color de acento sólido o #0b0b0b"
+      },
+      "combina_con": [
+        "int-cursor-personalizado",
+        "int-hover-imagen-sigue",
+        "int-navbar-morfica"
+      ],
+      "referentes": [
+        "Locomotive",
+        "Obys Agency",
+        "Hello Monday",
+        "Build in Amsterdam"
+      ],
+      "etiquetas": [
+        "menu fullscreen",
+        "menu pantalla completa",
+        "overlay menu",
+        "hamburguesa",
+        "navegacion",
+        "tipografia grande",
+        "clip path",
+        "reveal",
+        "menu animado",
+        "navigation"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "director-cinematico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "int-menu-radial",
+      "nombre": "Menú radial",
+      "nombre_en": "Radial menu",
+      "categoria": "interaccion",
+      "subcategoria": "navegacion",
+      "resumen": "Las opciones se despliegan en círculo alrededor del punto de activación, de modo que todas quedan a la misma distancia del dedo o del cursor. Rápido, espacial y lúdico.",
+      "esencia_visual": [
+        "Opciones distribuidas en arco o círculo",
+        "Expansión desde un botón central",
+        "Selección por dirección del gesto",
+        "Iconografía clara con etiquetas emergentes"
+      ],
+      "fortalezas": [
+        "Todas las opciones equidistantes: selección veloz por dirección",
+        "Fomenta memoria muscular (gestos direccionales)",
+        "Ocupa poco espacio en reposo",
+        "Tiene una estética de videojuego y herramienta creativa"
+      ],
+      "brilla_en": [
+        "Herramientas creativas y de dibujo",
+        "Juegos y experiencias lúdicas",
+        "Acciones contextuales en lienzos",
+        "Apps móviles con FAB"
+      ],
+      "como_potenciarlo": [
+        "Limita a 4–8 opciones para que la dirección sea inequívoca",
+        "Ofrece navegación por teclado (flechas y Enter) y role=\"menu\"",
+        "Despliega con stagger de 30–40ms para que se lea la secuencia",
+        "Adapta el arco cerca de los bordes de pantalla"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Trigonometría (cos/sin) para posiciones",
+          "Selección por ángulo con atan2",
+          "Stagger de aparición"
+        ],
+        "librerias": [
+          "CSS (trig functions sin()/cos())",
+          "Framer Motion",
+          "GSAP",
+          "Flutter Flow widget"
+        ],
+        "snippet": ".item{--a:calc(360deg / var(--n) * var(--i));transform:translate(calc(cos(var(--a)) * 96px),calc(sin(var(--a)) * 96px));transition:transform .35s cubic-bezier(.34,1.56,.64,1) calc(var(--i) * 35ms)}"
+      },
+      "parametros": {
+        "radio": "80–120px",
+        "num_opciones": "4–8",
+        "stagger": "30–40ms",
+        "ease": "cubic-bezier(0.34,1.56,0.64,1)"
+      },
+      "combina_con": [
+        "int-long-press-peek",
+        "int-feedback-haptico",
+        "int-lienzo-infinito"
+      ],
+      "referentes": [
+        "Autodesk marking menus",
+        "Path app",
+        "GTA weapon wheel",
+        "Blender pie menus"
+      ],
+      "etiquetas": [
+        "menu radial",
+        "radial menu",
+        "pie menu",
+        "menu circular",
+        "fab",
+        "gesto",
+        "videojuego",
+        "acciones contextuales",
+        "marking menu"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "retrofuturista",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "int-navbar-morfica",
+      "nombre": "Navbar fija que se transforma",
+      "nombre_en": "Sticky morphing navbar",
+      "categoria": "interaccion",
+      "subcategoria": "navegacion",
+      "resumen": "La barra de navegación permanece accesible y cambia de forma al hacer scroll: se compacta en una píldora flotante, se oculta al bajar y reaparece al subir. Presencia constante, discreción elegante.",
+      "esencia_visual": [
+        "Cabecera completa que se convierte en píldora centrada",
+        "Fondo translúcido con desenfoque al despegarse",
+        "Ocultación al bajar, aparición al subir",
+        "Indicador activo que se desliza entre enlaces"
+      ],
+      "fortalezas": [
+        "Mantiene la navegación a mano sin robar espacio",
+        "Comunica estado de scroll de forma sutil",
+        "Aporta sensación de producto pulido",
+        "Encaja con layouts de una sola página"
+      ],
+      "brilla_en": [
+        "Landing pages de producto",
+        "Sitios de documentación",
+        "Ecommerce",
+        "Portfolios de una página"
+      ],
+      "como_potenciarlo": [
+        "Usa scroll-driven animations o IntersectionObserver en lugar de listeners de scroll pesados",
+        "Mantén el contraste del texto sobre el fondo translúcido con un tinte suficiente",
+        "El indicador activo con layoutId (Framer) o View Transitions da continuidad",
+        "Anuncia la sección activa con aria-current"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "position: sticky",
+          "animation-timeline: scroll()",
+          "Detección de dirección de scroll",
+          "Shared layout animation"
+        ],
+        "librerias": [
+          "CSS scroll-driven animations",
+          "Framer Motion layoutId",
+          "GSAP ScrollTrigger",
+          "Headroom.js"
+        ],
+        "snippet": "@supports (animation-timeline:scroll()){.nav{animation:shrink linear both;animation-timeline:scroll();animation-range:0 200px}}\n@keyframes shrink{to{max-width:560px;margin-top:12px;border-radius:999px;backdrop-filter:blur(12px);background:rgb(255 255 255/.7)}}"
+      },
+      "parametros": {
+        "rango_transformacion": "0–200px de scroll",
+        "ancho_compacto": "480–640px",
+        "blur": "12–20px",
+        "duracion_ocultar": "250ms ease-out"
+      },
+      "combina_con": [
+        "efe-vidrio-esmerilado",
+        "int-progreso-scroll",
+        "int-menu-pantalla-completa"
+      ],
+      "referentes": [
+        "Apple.com",
+        "Vercel",
+        "Linear",
+        "Dynamic Island (Apple)"
+      ],
+      "etiquetas": [
+        "navbar",
+        "sticky header",
+        "cabecera fija",
+        "morphing nav",
+        "pildora",
+        "pill nav",
+        "hide on scroll",
+        "navegacion",
+        "scroll",
+        "header"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "ingeniero-de-movimiento",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "int-progreso-scroll",
+      "nombre": "Indicador de progreso de scroll",
+      "nombre_en": "Scroll progress indicator",
+      "categoria": "interaccion",
+      "subcategoria": "scroll",
+      "resumen": "Una barra, anillo o figura que se completa conforme avanza la lectura. Da al lector una brújula y convierte la profundidad de la página en algo visible.",
+      "esencia_visual": [
+        "Barra fina en el borde superior",
+        "Anillo circular alrededor de un botón de volver arriba",
+        "Índice lateral que resalta la sección actual",
+        "Figuras ilustradas que se dibujan con el scroll"
+      ],
+      "fortalezas": [
+        "Orienta y motiva a seguir leyendo",
+        "Aporta sensación de control en contenidos largos",
+        "Puede ser un detalle de marca con color de acento",
+        "Se implementa con CSS puro"
+      ],
+      "brilla_en": [
+        "Artículos largos y ensayos",
+        "Documentación",
+        "Storytelling de scroll",
+        "Casos de estudio"
+      ],
+      "como_potenciarlo": [
+        "Usa animation-timeline: scroll() para que corra fuera del hilo principal",
+        "Marca el elemento como decorativo (aria-hidden) y ofrece el índice como navegación real",
+        "Escala con transform: scaleX en vez de width para que la animación viva en el compositor",
+        "Combínalo con un índice de secciones clicable"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Scroll-driven animations",
+          "scaleX con transform-origin",
+          "stroke-dashoffset en SVG"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP ScrollTrigger",
+          "Framer Motion useScroll"
+        ],
+        "snippet": ".progress{position:fixed;inset:0 0 auto;height:3px;background:var(--accent);transform-origin:0 50%;animation:grow linear;animation-timeline:scroll(root)}\n@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
+      },
+      "parametros": {
+        "grosor": "2–4px",
+        "color": "acento de marca",
+        "anillo_radio": "20–24px",
+        "stroke": "2px"
+      },
+      "combina_con": [
+        "int-navbar-morfica",
+        "int-scroll-snap",
+        "int-narrativa-elecciones"
+      ],
+      "referentes": [
+        "Medium",
+        "The Pudding",
+        "NYT Snow Fall",
+        "Bramus (scroll-driven animations)"
+      ],
+      "etiquetas": [
+        "scroll progress",
+        "progreso de lectura",
+        "reading progress",
+        "barra de progreso",
+        "scroll driven",
+        "indicador",
+        "scroll timeline",
+        "lectura",
+        "articulo"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "tipografo-suizo",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "int-scroll-snap",
+      "nombre": "Scroll con imantado (snap)",
+      "nombre_en": "Scroll snapping",
+      "categoria": "interaccion",
+      "subcategoria": "scroll",
+      "resumen": "El desplazamiento se detiene con precisión en secciones o diapositivas definidas, como pasar páginas de un libro. Ritmo pausado y composición siempre encuadrada.",
+      "esencia_visual": [
+        "Secciones a pantalla completa",
+        "Paradas exactas en cada bloque",
+        "Indicador de diapositiva",
+        "Composiciones pensadas como fotogramas"
+      ],
+      "fortalezas": [
+        "Garantiza que cada composición se vea completa y encuadrada",
+        "Crea un ritmo narrativo de capítulo a capítulo",
+        "Nativo en CSS y fluido en táctil",
+        "Ideal para presentaciones y carruseles"
+      ],
+      "brilla_en": [
+        "Presentaciones de producto",
+        "Carruseles móviles",
+        "Portfolios tipo diapositiva",
+        "Historias tipo stories"
+      ],
+      "como_potenciarlo": [
+        "Prefiere scroll-snap-type: y proximity en contenidos de altura variable para que todo el contenido sea alcanzable",
+        "Asegura que ninguna sección supere el viewport con contenido esencial",
+        "Añade scroll-padding para cabeceras fijas",
+        "Combina con scroll-snap-stop: always solo donde cada paso importa"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "scroll-snap-type",
+          "scroll-snap-align",
+          "scroll-snap-stop",
+          "scrollend event"
+        ],
+        "librerias": [
+          "CSS",
+          "Embla Carousel",
+          "Swiper",
+          "SwiftUI scrollTargetBehavior(.paging)"
+        ],
+        "snippet": ".deck{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-padding-top:64px}\n.deck>section{min-height:100svh;scroll-snap-align:start}"
+      },
+      "parametros": {
+        "tipo": "mandatory (slides) / proximity (contenido)",
+        "altura_seccion": "100svh",
+        "scroll_padding": "altura de cabecera"
+      },
+      "combina_con": [
+        "int-galeria-horizontal",
+        "int-progreso-scroll",
+        "int-narrativa-elecciones"
+      ],
+      "referentes": [
+        "Apple product pages",
+        "Instagram Stories",
+        "Pitch.com"
+      ],
+      "etiquetas": [
+        "scroll snap",
+        "snap",
+        "imantado",
+        "paginado",
+        "slides",
+        "diapositivas",
+        "carrusel",
+        "fullpage",
+        "paging",
+        "secciones"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "int-galeria-horizontal",
+      "nombre": "Galería de scroll horizontal",
+      "nombre_en": "Horizontal scroll gallery",
+      "categoria": "interaccion",
+      "subcategoria": "scroll",
+      "resumen": "Al hacer scroll vertical, una sección se fija y su contenido avanza lateralmente como una película o un pasillo de exposición. Cambio de eje que sorprende y guía.",
+      "esencia_visual": [
+        "Sección fijada (pin) mientras el contenido se desplaza en X",
+        "Imágenes grandes con parallax interno",
+        "Contador o barra de avance",
+        "Tipografía que cruza la pantalla"
+      ],
+      "fortalezas": [
+        "Rompe la monotonía vertical con un giro de cámara",
+        "Presenta secuencias como una línea de tiempo",
+        "Da un ritmo cinematográfico de travelling",
+        "Aprovecha pantallas anchas"
+      ],
+      "brilla_en": [
+        "Portfolios y casos de estudio",
+        "Líneas de tiempo e historia de marca",
+        "Colecciones de producto",
+        "Exposiciones virtuales"
+      ],
+      "como_potenciarlo": [
+        "Usa position: sticky + translateX con scroll-driven animations o ScrollTrigger con pin",
+        "Asegura navegación por teclado y foco: los elementos enfocados deben entrar en vista",
+        "En móvil, ofrece scroll horizontal nativo con snap",
+        "Ajusta la altura del contenedor al ancho real del recorrido"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Pin + translateX",
+          "containerAnimation para animaciones internas",
+          "Sticky + scroll timeline"
+        ],
+        "librerias": [
+          "GSAP ScrollTrigger",
+          "Lenis",
+          "Framer Motion useScroll",
+          "CSS scroll-driven animations"
+        ],
+        "snippet": "gsap.to('.track',{x:()=>-(track.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'.h-section',pin:true,scrub:1,end:()=>'+='+track.scrollWidth,invalidateOnRefresh:true}});"
+      },
+      "parametros": {
+        "scrub": "0.5–1",
+        "ancho_item": "60–80vw",
+        "gap": "4–8vw",
+        "parallax_interno": "±10%"
+      },
+      "combina_con": [
+        "int-scroll-snap",
+        "int-hover-imagen-sigue",
+        "int-progreso-scroll"
+      ],
+      "referentes": [
+        "Locomotive",
+        "Studio Freight",
+        "Apple AirPods pages",
+        "Awwwards SOTD"
+      ],
+      "etiquetas": [
+        "horizontal scroll",
+        "scroll horizontal",
+        "galeria",
+        "gallery",
+        "pin",
+        "scrolltrigger",
+        "timeline",
+        "travelling",
+        "carrusel",
+        "linea de tiempo"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "arquitecto-espacial",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "int-slider-antes-despues",
+      "nombre": "Slider antes/después",
+      "nombre_en": "Before/after comparison slider",
+      "categoria": "interaccion",
+      "subcategoria": "comparacion",
+      "resumen": "Dos imágenes superpuestas separadas por un divisor arrastrable que revela una u otra. La transformación se entiende con el gesto propio.",
+      "esencia_visual": [
+        "Divisor vertical con asa central",
+        "Etiquetas \"Antes\" / \"Después\"",
+        "Recorte con clip-path",
+        "Opción de hover para seguir al cursor"
+      ],
+      "fortalezas": [
+        "Hace tangible el cambio y el valor de un producto",
+        "El usuario controla el ritmo de la revelación",
+        "Convincente y fácil de entender",
+        "Ligero y reutilizable"
+      ],
+      "brilla_en": [
+        "Retoque fotográfico y herramientas de IA",
+        "Arquitectura y reformas",
+        "Estética y salud",
+        "Restauración y patrimonio",
+        "Mapas históricos"
+      ],
+      "como_potenciarlo": [
+        "Implementa el control como input range con aria-label para teclado y lectores",
+        "Usa clip-path: inset() para un recorte sin reflujo",
+        "Alinea perfectamente ambas imágenes con mismas proporciones",
+        "Arranca en 50% con una pequeña animación de pista"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "input type=range superpuesto",
+          "clip-path inset",
+          "Custom property --pos"
+        ],
+        "librerias": [
+          "CSS",
+          "img-comparison-slider (web component)",
+          "react-compare-slider"
+        ],
+        "snippet": "<div class='ba' style='--pos:50%'><img src='after.jpg'><img class='before' src='before.jpg'>\n<input type='range' aria-label='Comparar antes y después' oninput=\"this.parentNode.style.setProperty('--pos',this.value+'%')\"></div>\n/* .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)} */"
+      },
+      "parametros": {
+        "posicion_inicial": "50%",
+        "ancho_divisor": "2px",
+        "asa": "40–48px círculo",
+        "pista_inicial": "50→60→50% en 1.2s"
+      },
+      "combina_con": [
+        "int-cursor-personalizado",
+        "efe-duotono",
+        "int-filtro-flip"
+      ],
+      "referentes": [
+        "Knight Lab JuxtaposeJS",
+        "Topaz Labs",
+        "NYT graphics"
+      ],
+      "etiquetas": [
+        "antes despues",
+        "before after",
+        "comparador",
+        "comparison slider",
+        "image compare",
+        "divisor",
+        "transformacion",
+        "reveal",
+        "slider"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "int-narrativa-elecciones",
+      "nombre": "Narrativa interactiva con elecciones",
+      "nombre_en": "Interactive storytelling with choices",
+      "categoria": "interaccion",
+      "subcategoria": "narrativa",
+      "resumen": "El relato avanza según las decisiones del lector, que elige caminos, responde preguntas o predice datos antes de verlos. El usuario pasa de espectador a protagonista.",
+      "esencia_visual": [
+        "Bifurcaciones con botones de elección",
+        "Predicciones del lector contrastadas con datos reales",
+        "Capítulos con transiciones de escena",
+        "Estado persistente del recorrido"
+      ],
+      "fortalezas": [
+        "Implica emocionalmente al lector",
+        "Hace memorables los datos y mensajes",
+        "Fomenta la rejugabilidad y el compartir",
+        "Personaliza la experiencia sin complejidad aparente"
+      ],
+      "brilla_en": [
+        "Periodismo de datos",
+        "Campañas sociales y ONGs",
+        "Educación y formación",
+        "Lanzamientos narrativos de marca"
+      ],
+      "como_potenciarlo": [
+        "Modela la historia como máquina de estados (XState) para mantener coherencia",
+        "Permite volver atrás y ver otros caminos",
+        "Usa View Transitions para que cada escena fluya con continuidad",
+        "Guarda progreso en localStorage o URL para retomar"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "State machines",
+          "View Transitions API",
+          "Scrollytelling con elecciones",
+          "Dibujar tu predicción (you-draw-it)"
+        ],
+        "librerias": [
+          "Ink (inkle)",
+          "Twine",
+          "XState",
+          "Scrollama",
+          "Rive state machines"
+        ],
+        "snippet": "const story={start:{text:'¿Cruzas el puente?',choices:[['Sí','bridge'],['No','forest']]}};\nfunction go(id){document.startViewTransition(()=>render(story[id]))}"
+      },
+      "parametros": {
+        "opciones_por_paso": "2–3",
+        "duracion_transicion": "400–600ms",
+        "capitulos": "5–9"
+      },
+      "combina_con": [
+        "int-progreso-scroll",
+        "int-gamificacion-progreso",
+        "int-scroll-snap",
+        "int-diseno-sonoro-ui"
+      ],
+      "referentes": [
+        "NYT \"You Draw It\"",
+        "The Pudding",
+        "Bandersnatch (Netflix)",
+        "inkle (80 Days)"
+      ],
+      "etiquetas": [
+        "storytelling",
+        "narrativa interactiva",
+        "interactive story",
+        "elecciones",
+        "choose your own adventure",
+        "scrollytelling",
+        "decisiones",
+        "periodismo de datos",
+        "branching"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "director-cinematico",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "int-toggle-con-personalidad",
+      "nombre": "Toggles con personalidad",
+      "nombre_en": "Playful toggles",
+      "categoria": "interaccion",
+      "subcategoria": "control",
+      "resumen": "Interruptores que se expresan: un sol que se convierte en luna, un interruptor que se estira como gelatina o una llama que se enciende. El estado binario convertido en pequeña historia.",
+      "esencia_visual": [
+        "Thumb que se deforma al desplazarse (squash & stretch)",
+        "Iconos que se transforman entre estados",
+        "Cambios de color con transición rica",
+        "Sonido o háptico opcional al cambiar"
+      ],
+      "fortalezas": [
+        "Hace evidente el estado activo/inactivo",
+        "Añade carácter en un componente omnipresente",
+        "Genera sonrisas en ajustes y preferencias",
+        "Excelente vehículo para la voz de marca"
+      ],
+      "brilla_en": [
+        "Ajustes de apps de consumo",
+        "Interruptores de tema claro/oscuro",
+        "Planes mensual/anual en pricing",
+        "Productos lúdicos"
+      ],
+      "como_potenciarlo": [
+        "Usa role=\"switch\" y aria-checked, o un checkbox nativo estilizado",
+        "Indica el estado con forma o icono además del color",
+        "Mantén la animación en 200–400ms para que se sienta responsiva",
+        "Con prefers-reduced-motion, conserva solo el cambio de estado instantáneo"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Checkbox nativo + :checked",
+          "Squash & stretch con scaleX",
+          "SVG morphing",
+          "Rive state machine con input booleano"
+        ],
+        "librerias": [
+          "CSS",
+          "Rive",
+          "Lottie",
+          "Framer Motion",
+          "SwiftUI ToggleStyle"
+        ],
+        "snippet": "input[role=switch]{appearance:none;width:52px;height:30px;border-radius:99px;background:#d4d4d8;transition:background .3s}\ninput[role=switch]::before{content:'';display:block;width:24px;height:24px;margin:3px;border-radius:50%;background:#fff;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}\ninput[role=switch]:checked{background:#22c55e}input[role=switch]:checked::before{transform:translateX(22px)}"
+      },
+      "parametros": {
+        "tamano": "52x30px",
+        "duracion": "300–400ms",
+        "ease": "cubic-bezier(0.34,1.56,0.64,1)",
+        "stretch": "scaleX 1.3 en el punto medio"
+      },
+      "combina_con": [
+        "int-transicion-tema",
+        "int-feedback-haptico",
+        "int-diseno-sonoro-ui"
+      ],
+      "referentes": [
+        "Rive community toggles",
+        "Jhey Tompkins",
+        "Dribbble day/night toggle",
+        "Stripe pricing"
+      ],
+      "etiquetas": [
+        "toggle",
+        "switch",
+        "interruptor",
+        "dark mode toggle",
+        "squash stretch",
+        "microinteraccion",
+        "rive",
+        "ajustes",
+        "settings",
+        "playful"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "int-explosion-like",
+      "nombre": "Explosión de like / corazón",
+      "nombre_en": "Like heart burst",
+      "categoria": "interaccion",
+      "subcategoria": "feedback",
+      "resumen": "Al dar me gusta, el icono late, se rellena y libera un estallido de partículas o confeti. Una recompensa visual instantánea que celebra el gesto.",
+      "esencia_visual": [
+        "Escala con overshoot del icono",
+        "Anillo expansivo y partículas radiales",
+        "Cambio de contorno a relleno",
+        "Contador que rueda al nuevo número"
+      ],
+      "fortalezas": [
+        "Recompensa emocional inmediata",
+        "Refuerza la interacción social",
+        "Comunicable en un instante y muy compartible",
+        "Da personalidad a una acción repetida a diario"
+      ],
+      "brilla_en": [
+        "Redes sociales y comunidades",
+        "Ecommerce (wishlist)",
+        "Apps de contenido y música",
+        "Blogs y newsletters"
+      ],
+      "como_potenciarlo": [
+        "Combina aria-pressed con un texto accesible \"Me gusta\" y anuncia el cambio",
+        "Anima solo transform y opacity; con Lottie o Rive el archivo pesa unos pocos KB",
+        "Reserva la explosión para la activación y usa una transición sobria al desactivar",
+        "Con prefers-reduced-motion, aplica solo el relleno de color"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Keyframes de escala con overshoot",
+          "Partículas con CSS custom properties",
+          "Sprite animation",
+          "Lottie/Rive"
+        ],
+        "librerias": [
+          "Lottie",
+          "Rive",
+          "canvas-confetti",
+          "mo.js",
+          "Framer Motion"
+        ],
+        "snippet": "@keyframes pop{0%{transform:scale(1)}30%{transform:scale(.8)}60%{transform:scale(1.25)}100%{transform:scale(1)}}\n.heart[aria-pressed=true]{fill:#ff2d55;animation:pop .45s cubic-bezier(.17,.89,.32,1.49)}"
+      },
+      "parametros": {
+        "duracion": "400–600ms",
+        "particulas": "6–12",
+        "color": "#FF2D55",
+        "escala_pico": 1.25
+      },
+      "combina_con": [
+        "int-feedback-haptico",
+        "int-gamificacion-progreso",
+        "int-diseno-sonoro-ui",
+        "efe-particulas"
+      ],
+      "referentes": [
+        "Twitter heart (2015)",
+        "Instagram double-tap",
+        "mo.js (Oleg Solomka)",
+        "Medium claps"
+      ],
+      "etiquetas": [
+        "like",
+        "me gusta",
+        "corazon",
+        "heart",
+        "burst",
+        "explosion",
+        "confetti",
+        "particulas",
+        "microinteraccion",
+        "favorito",
+        "celebracion"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "int-formulario-feedback-vivo",
+      "nombre": "Formularios con feedback en vivo",
+      "nombre_en": "Live-feedback form fields",
+      "categoria": "interaccion",
+      "subcategoria": "formularios",
+      "resumen": "Campos que acompañan al usuario mientras escribe: validación amable en tiempo real, medidores de fuerza, etiquetas flotantes y confirmaciones visuales. Rellenar se convierte en conversación.",
+      "esencia_visual": [
+        "Etiquetas flotantes que suben al enfocar",
+        "Check animado al validar",
+        "Medidor de fortaleza progresivo",
+        "Mensajes de ayuda que cambian de tono según el estado"
+      ],
+      "fortalezas": [
+        "Reduce la incertidumbre y aumenta la conversión",
+        "Da sensación de diálogo y acompañamiento",
+        "Celebra el progreso campo a campo",
+        "Transforma una tarea árida en una experiencia cuidada"
+      ],
+      "brilla_en": [
+        "Registros y onboarding",
+        "Checkout de ecommerce",
+        "Formularios de contacto de marca",
+        "Fintech y seguros"
+      ],
+      "como_potenciarlo": [
+        "Valida al perder el foco (blur) y confirma en vivo cuando el valor se vuelve válido",
+        "Asocia mensajes con aria-describedby y usa aria-invalid",
+        "Usa :user-invalid para mostrar estados solo tras la interacción",
+        "Acompaña color con icono y texto para que el estado sea claro para todos"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          ":user-valid / :user-invalid",
+          ":placeholder-shown para etiquetas flotantes",
+          "Constraint Validation API",
+          "Animación de stroke en check SVG"
+        ],
+        "librerias": [
+          "CSS",
+          "React Hook Form",
+          "Zod",
+          "Formik",
+          "Flutter Form",
+          "Lottie"
+        ],
+        "snippet": ".field input:not(:placeholder-shown)+label,.field input:focus+label{transform:translateY(-130%) scale(.85)}\ninput:user-invalid{border-color:#e11d48}input:user-valid{border-color:#16a34a}"
+      },
+      "parametros": {
+        "transicion_etiqueta": "200ms ease-out",
+        "escala_etiqueta": 0.85,
+        "check_stroke": "dashoffset 24→0 en 300ms"
+      },
+      "combina_con": [
+        "int-toast-con-personalidad",
+        "int-foco-accesible-expresivo",
+        "int-chat-ia"
+      ],
+      "referentes": [
+        "Stripe Checkout",
+        "Typeform",
+        "Luke Wroblewski (Web Form Design)",
+        "Mailchimp"
+      ],
+      "etiquetas": [
+        "formulario",
+        "form",
+        "validacion en vivo",
+        "inline validation",
+        "floating label",
+        "etiqueta flotante",
+        "password strength",
+        "feedback",
+        "ux",
+        "input"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "int-estado-vacio-ilustrado",
+      "nombre": "Estados vacíos como momento ilustrado",
+      "nombre_en": "Illustrated empty states",
+      "categoria": "interaccion",
+      "subcategoria": "estados",
+      "resumen": "Pantallas sin contenido que se convierten en invitación: una ilustración con carácter, un texto cálido y una acción clara para empezar. El vacío como bienvenida.",
+      "esencia_visual": [
+        "Ilustración o animación ligera centrada",
+        "Titular amable y explicación breve",
+        "Botón de acción principal",
+        "Tono coherente con la voz de marca"
+      ],
+      "fortalezas": [
+        "Convierte el primer contacto en una sonrisa",
+        "Guía hacia la primera acción de valor",
+        "Expresa la personalidad de la marca",
+        "Educa sobre la función de la pantalla"
+      ],
+      "brilla_en": [
+        "Apps de productividad y SaaS",
+        "Bandejas de entrada y carritos",
+        "Resultados de búsqueda",
+        "Páginas 404"
+      ],
+      "como_potenciarlo": [
+        "Marca la ilustración como decorativa (alt=\"\") y deja el mensaje en texto",
+        "Usa Lottie o Rive ligeros, o SVG estático, para cargar al instante",
+        "Escribe el texto en positivo y orientado a la acción",
+        "Crea una pequeña familia de ilustraciones coherente para todos los estados"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG inline",
+          "Lottie con autoplay en loop suave",
+          "Rive con interacción al hover"
+        ],
+        "librerias": [
+          "Lottie",
+          "Rive",
+          "SVG",
+          "unDraw",
+          "Blush"
+        ],
+        "snippet": "<section class='empty'><img src='inbox-zero.svg' alt=''><h2>Todo al día</h2><p>Cuando llegue algo nuevo aparecerá aquí.</p><button>Crear tarea</button></section>"
+      },
+      "parametros": {
+        "ancho_ilustracion": "160–240px",
+        "espaciado": "24–32px",
+        "loop": "4–8s sutil"
+      },
+      "combina_con": [
+        "int-onboarding-animado",
+        "int-toast-con-personalidad",
+        "int-easter-egg-konami"
+      ],
+      "referentes": [
+        "Mailchimp (Freddie)",
+        "Dropbox illustration system",
+        "Slack",
+        "Duolingo"
+      ],
+      "etiquetas": [
+        "estado vacio",
+        "empty state",
+        "ilustracion",
+        "404",
+        "zero state",
+        "onboarding",
+        "mascota",
+        "microcopy",
+        "bienvenida"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "int-onboarding-animado",
+      "nombre": "Onboarding guiado con movimiento",
+      "nombre_en": "Animated onboarding tour",
+      "categoria": "interaccion",
+      "subcategoria": "onboarding",
+      "resumen": "Una visita guiada que presenta el producto con animación: spotlights que resaltan zonas, pasos con transiciones y demostraciones vivas. Enseña haciendo.",
+      "esencia_visual": [
+        "Máscara de spotlight sobre la UI real",
+        "Tooltips secuenciales con progreso",
+        "Animaciones que muestran el gesto a realizar",
+        "Pantallas iniciales ilustradas con parallax"
+      ],
+      "fortalezas": [
+        "Acelera el tiempo hasta el primer valor",
+        "Comunica las funciones clave con claridad",
+        "Genera confianza y entusiasmo desde el inicio",
+        "Refuerza la identidad visual desde el primer minuto"
+      ],
+      "brilla_en": [
+        "SaaS con funciones nuevas",
+        "Apps móviles en primer arranque",
+        "Herramientas creativas",
+        "Productos con gestos no estándar"
+      ],
+      "como_potenciarlo": [
+        "Permite saltar y retomar el tour en cualquier momento",
+        "Gestiona el foco en cada paso y anuncia el contenido con aria-live",
+        "Limita a 3–5 pasos y prioriza lo esencial",
+        "Enseña en contexto, en el momento de uso, cuando sea posible"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Spotlight con box-shadow gigante o mask",
+          "Popover API + anchor positioning",
+          "Lottie para demostrar gestos"
+        ],
+        "librerias": [
+          "Driver.js",
+          "Shepherd.js",
+          "Intro.js",
+          "Rive",
+          "Lottie",
+          "Popover API"
+        ],
+        "snippet": "import {driver} from 'driver.js';\ndriver({showProgress:true,steps:[{element:'#new',popover:{title:'Crea tu primer proyecto',description:'Empieza aquí.'}}]}).drive();"
+      },
+      "parametros": {
+        "pasos": "3–5",
+        "transicion": "300ms ease-out",
+        "overlay": "rgba(0,0,0,.6)",
+        "radio_spotlight": "8–12px"
+      },
+      "combina_con": [
+        "int-estado-vacio-ilustrado",
+        "int-gamificacion-progreso",
+        "int-foco-accesible-expresivo"
+      ],
+      "referentes": [
+        "Headspace",
+        "Duolingo",
+        "Notion",
+        "Figma"
+      ],
+      "etiquetas": [
+        "onboarding",
+        "tour",
+        "product tour",
+        "walkthrough",
+        "coach marks",
+        "spotlight",
+        "bienvenida",
+        "primer uso",
+        "tutorial",
+        "guia"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "jugueton-ludico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "int-easter-egg-konami",
+      "nombre": "Easter eggs y código Konami",
+      "nombre_en": "Easter eggs & Konami code",
+      "categoria": "interaccion",
+      "subcategoria": "deleite",
+      "resumen": "Secretos escondidos para los curiosos: el código Konami, clics repetidos en el logo o palabras tecleadas que desbloquean animaciones, modos alternativos o mensajes. Premio a la exploración.",
+      "esencia_visual": [
+        "Secuencias de teclas que activan sorpresas",
+        "Modos alternativos (retro, fiesta, gravedad)",
+        "Mensajes en la consola para desarrolladores",
+        "Interacciones ocultas en el logo o footer"
+      ],
+      "fortalezas": [
+        "Recompensa la curiosidad y crea complicidad",
+        "Genera conversación y viralidad",
+        "Humaniza la marca",
+        "Coste bajo para un recuerdo duradero"
+      ],
+      "brilla_en": [
+        "Portfolios y agencias",
+        "Productos para desarrolladores",
+        "Marcas con humor",
+        "Sitios de juegos y entretenimiento"
+      ],
+      "como_potenciarlo": [
+        "Mantén el easter egg reversible con Esc o recargando",
+        "Respeta prefers-reduced-motion también en las sorpresas",
+        "Deja una pista sutil para que se descubra",
+        "Carga el código del easter egg de forma diferida (import dinámico)"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Buffer de teclas",
+          "Import dinámico",
+          "console.log con estilos"
+        ],
+        "librerias": [
+          "Vanilla JS",
+          "canvas-confetti",
+          "Matter.js",
+          "GSAP"
+        ],
+        "snippet": "const k=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let i=0;\naddEventListener('keydown',e=>{i=e.key===k[i]?i+1:0;if(i===k.length){i=0;import('./party.js').then(m=>m.default())}});"
+      },
+      "parametros": {
+        "secuencia": "↑↑↓↓←→←→BA",
+        "duracion_sorpresa": "3–8s",
+        "carga": "diferida"
+      },
+      "combina_con": [
+        "int-patio-fisicas",
+        "int-gamificacion-progreso",
+        "int-diseno-sonoro-ui"
+      ],
+      "referentes": [
+        "Konami (Kazuhisa Hashimoto)",
+        "Google \"do a barrel roll\"",
+        "Bruno Simon",
+        "Stripe console messages"
+      ],
+      "etiquetas": [
+        "easter egg",
+        "konami",
+        "secreto",
+        "sorpresa",
+        "hidden feature",
+        "huevo de pascua",
+        "deleite",
+        "delight",
+        "retro",
+        "juego"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "int-diseno-sonoro-ui",
+      "nombre": "Diseño sonoro de interfaz",
+      "nombre_en": "UI sound design",
+      "categoria": "interaccion",
+      "subcategoria": "sensorial",
+      "resumen": "Sonidos breves y afinados que acompañan clics, transiciones y logros: un clic de madera, una nota que confirma, un ambiente que envuelve. La interfaz se escucha además de verse.",
+      "esencia_visual": [
+        "Clics cortos y orgánicos",
+        "Notas musicales afinadas a una escala",
+        "Ambiente sonoro opcional",
+        "Botón de audio visible y elegante"
+      ],
+      "fortalezas": [
+        "Añade una dimensión sensorial que amplifica la marca",
+        "Refuerza confirmaciones y logros",
+        "Aumenta la inmersión en experiencias narrativas",
+        "Hace única una interacción común"
+      ],
+      "brilla_en": [
+        "Experiencias inmersivas y campañas",
+        "Juegos y apps lúdicas",
+        "Productos de música y audio",
+        "Apps de meditación"
+      ],
+      "como_potenciarlo": [
+        "Arranca en silencio y activa el audio tras un gesto del usuario con un control claro de sonido",
+        "Mantén los sonidos en 50–150 ms y volumen moderado (−18 a −12 dB)",
+        "Afina los sonidos a una misma escala para que suenen como un conjunto",
+        "Usa Web Audio con buffers precargados para latencia mínima"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Web Audio API",
+          "Sprites de audio",
+          "Síntesis procedural",
+          "Variación aleatoria de pitch ±5%"
+        ],
+        "librerias": [
+          "Howler.js",
+          "Tone.js",
+          "use-sound",
+          "Web Audio API",
+          "SwiftUI AVAudioPlayer"
+        ],
+        "snippet": "import useSound from 'use-sound';\nconst [play]=useSound('/click.mp3',{volume:.4,playbackRate:.95+Math.random()*.1});\n<button onClick={play}>Enviar</button>"
+      },
+      "parametros": {
+        "duracion_sonido": "50–150ms",
+        "volumen": "0.3–0.5",
+        "variacion_pitch": "±5%",
+        "formato": "mp3/ogg 32–64kbps"
+      },
+      "combina_con": [
+        "int-feedback-haptico",
+        "int-explosion-like",
+        "int-interfaz-voz",
+        "int-gamificacion-progreso"
+      ],
+      "referentes": [
+        "Josh Comeau (use-sound)",
+        "Active Theory",
+        "Material Sound",
+        "Teenage Engineering",
+        "Lusion"
+      ],
+      "etiquetas": [
+        "sonido",
+        "sound design",
+        "audio ui",
+        "ui sounds",
+        "earcons",
+        "feedback sonoro",
+        "web audio",
+        "howler",
+        "inmersivo",
+        "sensorial"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "jugueton-ludico",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "int-interfaz-voz",
+      "nombre": "Interfaz de voz",
+      "nombre_en": "Voice user interface",
+      "categoria": "interaccion",
+      "subcategoria": "conversacional",
+      "resumen": "El usuario habla y la interfaz responde con visualizaciones vivas: ondas, orbes que respiran y transcripción en tiempo real. La conversación como superficie de diseño.",
+      "esencia_visual": [
+        "Orbe o forma orgánica que reacciona al volumen",
+        "Transcripción palabra a palabra",
+        "Estados claros: escuchando, pensando, hablando",
+        "Botón de micrófono prominente"
+      ],
+      "fortalezas": [
+        "Interacción natural y manos libres",
+        "Abre el producto a nuevos contextos de uso",
+        "La visualización del audio crea presencia y personalidad",
+        "Muy expresiva para asistentes de IA"
+      ],
+      "brilla_en": [
+        "Asistentes de IA",
+        "Apps de cocina y conducción",
+        "Accesibilidad e inclusión",
+        "Experiencias de museo"
+      ],
+      "como_potenciarlo": [
+        "Muestra siempre la transcripción y una entrada de texto equivalente",
+        "Diseña cada estado con forma, color y movimiento diferenciados",
+        "Usa AnalyserNode para que la forma reaccione al audio real",
+        "Pide permiso de micrófono en el momento de uso, con contexto claro"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Web Speech API",
+          "AnalyserNode (FFT)",
+          "Shaders reactivos al audio",
+          "Máquinas de estado"
+        ],
+        "librerias": [
+          "Web Speech API",
+          "Web Audio API",
+          "Rive",
+          "Three.js",
+          "OpenAI Realtime / ElevenLabs SDK"
+        ],
+        "snippet": "const a=ctx.createAnalyser();a.fftSize=256;mic.connect(a);const d=new Uint8Array(a.frequencyBinCount);\n(function f(){a.getByteFrequencyData(d);const v=d.reduce((s,x)=>s+x,0)/d.length/255;orb.style.transform=`scale(${1+v*.4})`;requestAnimationFrame(f)})();"
+      },
+      "parametros": {
+        "escala_orbe": "1–1.4",
+        "fftSize": 256,
+        "estados": "idle, listening, thinking, speaking",
+        "suavizado": "smoothingTimeConstant 0.8"
+      },
+      "combina_con": [
+        "int-chat-ia",
+        "int-diseno-sonoro-ui",
+        "efe-webgl-shaders"
+      ],
+      "referentes": [
+        "ChatGPT Advanced Voice",
+        "Siri (Apple Intelligence)",
+        "Humane / Rabbit",
+        "ElevenLabs"
+      ],
+      "etiquetas": [
+        "voz",
+        "voice ui",
+        "vui",
+        "asistente de voz",
+        "voice assistant",
+        "speech",
+        "microfono",
+        "orbe",
+        "audio reactive",
+        "conversacional"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "retrofuturista",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "int-gamificacion-progreso",
+      "nombre": "Gamificación: progreso, rachas y confeti",
+      "nombre_en": "Gamification: progress, streaks, confetti",
+      "categoria": "interaccion",
+      "subcategoria": "motivacion",
+      "resumen": "Barras de progreso, rachas diarias, insignias y celebraciones con confeti que convierten objetivos en juego. Motivación visible y recompensa tangible.",
+      "esencia_visual": [
+        "Anillos y barras que se completan",
+        "Contadores de racha con llama",
+        "Insignias desbloqueables",
+        "Confeti y animaciones de nivel"
+      ],
+      "fortalezas": [
+        "Mantiene la motivación y la constancia",
+        "Hace visible el avance",
+        "Crea hitos emocionales celebrables",
+        "Fomenta el regreso diario"
+      ],
+      "brilla_en": [
+        "Apps de aprendizaje",
+        "Fitness y hábitos",
+        "Onboarding de SaaS",
+        "Finanzas personales"
+      ],
+      "como_potenciarlo": [
+        "Celebra los hitos importantes y deja los pequeños con un feedback sutil",
+        "Usa canvas-confetti con disableForReducedMotion: true",
+        "Acompaña cada logro con un texto descriptivo accesible",
+        "Diseña rachas con días de gracia para que el sistema se sienta amable"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG stroke-dashoffset para anillos",
+          "Confeti en canvas",
+          "Contadores animados",
+          "Rive state machines"
+        ],
+        "librerias": [
+          "canvas-confetti",
+          "Rive",
+          "Lottie",
+          "Framer Motion",
+          "SwiftUI Gauge"
+        ],
+        "snippet": "import confetti from 'canvas-confetti';\nconfetti({particleCount:120,spread:70,origin:{y:.7},colors:['#58CC02','#FFC800','#1CB0F6'],disableForReducedMotion:true});"
+      },
+      "parametros": {
+        "particulas": "80–150",
+        "spread": "60–90",
+        "duracion_anillo": "1–1.5s ease-out",
+        "colores": [
+          "#58CC02",
+          "#FFC800",
+          "#1CB0F6"
+        ]
+      },
+      "combina_con": [
+        "int-explosion-like",
+        "int-diseno-sonoro-ui",
+        "int-onboarding-animado",
+        "efe-particulas"
+      ],
+      "referentes": [
+        "Duolingo",
+        "Apple Fitness rings",
+        "Strava",
+        "Habitica"
+      ],
+      "etiquetas": [
+        "gamificacion",
+        "gamification",
+        "rachas",
+        "streaks",
+        "confeti",
+        "confetti",
+        "insignias",
+        "badges",
+        "progreso",
+        "logros",
+        "motivacion"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "int-patio-fisicas",
+      "nombre": "Patio de físicas",
+      "nombre_en": "Physics playground",
+      "categoria": "interaccion",
+      "subcategoria": "deleite",
+      "resumen": "Elementos de la interfaz —letras, logos, etiquetas— con gravedad, colisiones y rebote que el usuario puede lanzar y apilar. La web se vuelve un juguete.",
+      "esencia_visual": [
+        "Objetos que caen y se apilan",
+        "Arrastre y lanzamiento con inercia",
+        "Colisiones con los bordes del viewport",
+        "Tipografía o pegatinas como cuerpos físicos"
+      ],
+      "fortalezas": [
+        "Interactividad inmediatamente comprensible y divertida",
+        "Genera tiempo de permanencia y compartidos",
+        "Transmite energía y espontaneidad",
+        "Cada visita produce una composición única"
+      ],
+      "brilla_en": [
+        "Portfolios de diseñadores",
+        "Campañas y lanzamientos",
+        "Páginas 404",
+        "Footers con carácter"
+      ],
+      "como_potenciarlo": [
+        "Activa la simulación cuando la sección entra en viewport y pausa fuera de ella",
+        "Mantén el texto original en el DOM para lectores y SEO; los cuerpos pueden ser decorativos",
+        "Limita el número de cuerpos (20–60) para un frame budget holgado",
+        "Ofrece una composición estática con prefers-reduced-motion"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Motor de física 2D",
+          "Sincronización DOM ↔ cuerpos",
+          "Mouse constraints"
+        ],
+        "librerias": [
+          "Matter.js",
+          "Rapier (WASM)",
+          "Planck.js",
+          "React Three Rapier",
+          "Box2D"
+        ],
+        "snippet": "const {Engine,Bodies,Composite,Runner,Mouse,MouseConstraint}=Matter;const e=Engine.create();\nconst tags=[...document.querySelectorAll('.tag')].map(el=>({el,b:Bodies.rectangle(Math.random()*innerWidth,-50,el.offsetWidth,el.offsetHeight,{restitution:.6,chamfer:{radius:20}})}));\nComposite.add(e.world,tags.map(t=>t.b));Runner.run(e);"
+      },
+      "parametros": {
+        "restitucion": "0.4–0.7",
+        "friccion": "0.1",
+        "gravedad_y": 1,
+        "cuerpos": "20–60"
+      },
+      "combina_con": [
+        "int-easter-egg-konami",
+        "int-lienzo-infinito",
+        "int-camara-giroscopio"
+      ],
+      "referentes": [
+        "Bruno Simon",
+        "Google Gravity (Mr.doob)",
+        "Studio Lusion",
+        "Cuberto"
+      ],
+      "etiquetas": [
+        "fisica",
+        "physics",
+        "gravedad",
+        "gravity",
+        "matter.js",
+        "colisiones",
+        "drag and drop",
+        "juguete",
+        "playground",
+        "playful",
+        "pegatinas"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "int-transicion-tema",
+      "nombre": "Transición de tema claro/oscuro",
+      "nombre_en": "Theme switch transition",
+      "categoria": "interaccion",
+      "subcategoria": "control",
+      "resumen": "El cambio entre modo claro y oscuro se escenifica con una onda circular que se expande desde el interruptor, un fundido entre paletas o un amanecer animado. Un ajuste convertido en espectáculo.",
+      "esencia_visual": [
+        "Revelado circular desde el botón",
+        "Cruce suave de paletas",
+        "Iconografía sol/luna que se transforma",
+        "Toda la UI cambiando de una vez sin parpadeos"
+      ],
+      "fortalezas": [
+        "Hace memorable un ajuste cotidiano",
+        "Muestra el cuidado por el detalle",
+        "Comunica el cambio de estado con claridad espacial",
+        "Se implementa con la View Transitions API nativa"
+      ],
+      "brilla_en": [
+        "Blogs y portfolios de desarrolladores",
+        "Documentación",
+        "Apps de productividad",
+        "Sitios de marca con dos atmósferas"
+      ],
+      "como_potenciarlo": [
+        "Usa document.startViewTransition y clip-path circle en ::view-transition-new(root)",
+        "Respeta prefers-color-scheme como estado inicial y recuerda la preferencia",
+        "Con prefers-reduced-motion, aplica un cambio instantáneo",
+        "Define ambos temas con tokens (custom properties) para que todo cambie en un solo frame"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "View Transitions API",
+          "clip-path circle animado",
+          "Custom properties por tema",
+          "color-scheme y light-dark()"
+        ],
+        "librerias": [
+          "View Transitions API",
+          "CSS light-dark()",
+          "next-themes",
+          "Rive (icono)"
+        ],
+        "snippet": "btn.onclick=async e=>{const t=document.startViewTransition(()=>document.documentElement.classList.toggle('dark'));await t.ready;\nconst r=Math.hypot(Math.max(e.clientX,innerWidth-e.clientX),Math.max(e.clientY,innerHeight-e.clientY));\ndocument.documentElement.animate({clipPath:[`circle(0 at ${e.clientX}px ${e.clientY}px)`,`circle(${r}px at ${e.clientX}px ${e.clientY}px)`]},{duration:600,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})};"
+      },
+      "parametros": {
+        "duracion": "500–700ms",
+        "easing": "cubic-bezier(0.65,0,0.35,1)",
+        "origen": "centro del botón"
+      },
+      "combina_con": [
+        "int-toggle-con-personalidad",
+        "int-paleta-comandos",
+        "efe-neon-glow"
+      ],
+      "referentes": [
+        "Paco Coursey",
+        "Vercel",
+        "Jhey Tompkins",
+        "Chrome DevRel View Transitions demos"
+      ],
+      "etiquetas": [
+        "dark mode",
+        "modo oscuro",
+        "theme toggle",
+        "cambio de tema",
+        "view transitions",
+        "light dark",
+        "transicion circular",
+        "circular reveal",
+        "tema"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "int-filtro-flip",
+      "nombre": "Filtrado y ordenación con animación FLIP",
+      "nombre_en": "Filter & sort with FLIP animation",
+      "categoria": "interaccion",
+      "subcategoria": "datos",
+      "resumen": "Al filtrar u ordenar, los elementos se deslizan a su nueva posición en vez de saltar, y los que salen se desvanecen con elegancia. La reorganización se entiende de un vistazo.",
+      "esencia_visual": [
+        "Tarjetas que se recolocan con desplazamiento suave",
+        "Entradas y salidas con escala y opacidad",
+        "Chips de filtro con estados activos",
+        "Recuento de resultados animado"
+      ],
+      "fortalezas": [
+        "Mantiene la orientación espacial del usuario",
+        "Hace visibles las relaciones de causa y efecto",
+        "Transmite calidad y fluidez de producto",
+        "Funciona con cualquier layout gracias a FLIP"
+      ],
+      "brilla_en": [
+        "Ecommerce y catálogos",
+        "Portfolios filtrables",
+        "Dashboards y tablas",
+        "Directorios y equipos"
+      ],
+      "como_potenciarlo": [
+        "Usa la técnica First-Last-Invert-Play para animar solo transform",
+        "Anuncia el número de resultados con aria-live=\"polite\"",
+        "Mantén la duración en 300–450ms con stagger mínimo",
+        "Con prefers-reduced-motion, aplica fundido cruzado"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "FLIP",
+          "View Transitions con view-transition-name por elemento",
+          "Layout animations"
+        ],
+        "librerias": [
+          "GSAP Flip",
+          "Framer Motion layout",
+          "auto-animate (FormKit)",
+          "View Transitions API",
+          "Isotope"
+        ],
+        "snippet": "const state=Flip.getState('.card');applyFilter(tag);\nFlip.from(state,{duration:.45,ease:'power2.inOut',stagger:.02,absolute:true,onEnter:el=>gsap.fromTo(el,{opacity:0,scale:.9},{opacity:1,scale:1}),onLeave:el=>gsap.to(el,{opacity:0,scale:.9})});"
+      },
+      "parametros": {
+        "duracion": "350–450ms",
+        "ease": "power2.inOut",
+        "stagger": "0.015–0.03s",
+        "escala_salida": 0.9
+      },
+      "combina_con": [
+        "int-slider-antes-despues",
+        "int-mapa-interactivo",
+        "int-paleta-comandos"
+      ],
+      "referentes": [
+        "Paul Lewis (FLIP)",
+        "GSAP Flip plugin",
+        "Framer Motion",
+        "Apple Store filtering"
+      ],
+      "etiquetas": [
+        "flip",
+        "filtro",
+        "filter",
+        "sort",
+        "ordenar",
+        "layout animation",
+        "reordenar",
+        "gsap flip",
+        "animacion de layout",
+        "catalogo"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "poeta-de-datos",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "int-mapa-interactivo",
+      "nombre": "Mapa interactivo de autor",
+      "nombre_en": "Interactive custom map",
+      "categoria": "interaccion",
+      "subcategoria": "datos",
+      "resumen": "Mapas con estilo propio que responden al usuario: vuelos de cámara entre lugares, capas que se activan, marcadores animados y extrusiones 3D. La geografía como relato.",
+      "esencia_visual": [
+        "Estilos cartográficos personalizados (monocromo, ilustrado)",
+        "Transiciones flyTo con inclinación y rotación",
+        "Marcadores con pulso",
+        "Edificios o datos extruidos en 3D"
+      ],
+      "fortalezas": [
+        "Contextualiza historias y datos en el espacio",
+        "Invita a explorar a ritmo propio",
+        "Altísimo potencial estético con estilos a medida",
+        "Conecta con experiencias del mundo real"
+      ],
+      "brilla_en": [
+        "Periodismo y datos",
+        "Turismo, hoteles y real estate",
+        "Eventos y festivales",
+        "Logística y movilidad"
+      ],
+      "como_potenciarlo": [
+        "Ofrece una lista alternativa de ubicaciones para teclado y lectores de pantalla",
+        "Usa teselas vectoriales y clustering para datos densos",
+        "Activa el scroll-zoom solo tras foco o con modificador para que la página siga fluyendo",
+        "Respeta prefers-reduced-motion con jumpTo en lugar de flyTo"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Vector tiles",
+          "flyTo con curve y pitch",
+          "Capas deck.gl",
+          "Scrollytelling cartográfico"
+        ],
+        "librerias": [
+          "Mapbox GL JS",
+          "MapLibre GL",
+          "deck.gl",
+          "Leaflet",
+          "Google Maps 3D Tiles",
+          "Cesium"
+        ],
+        "snippet": "map.flyTo({center:[-3.7038,40.4168],zoom:14,pitch:60,bearing:-20,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:3000,essential:true});"
+      },
+      "parametros": {
+        "pitch": "45–60deg",
+        "duracion_vuelo": "2.5–4s",
+        "zoom_ciudad": "12–15",
+        "pulso_marcador": "2s infinite"
+      },
+      "combina_con": [
+        "int-lienzo-infinito",
+        "int-narrativa-elecciones",
+        "int-filtro-flip"
+      ],
+      "referentes": [
+        "Mapbox Studio",
+        "Stamen Design",
+        "NYT Graphics",
+        "Reuters Graphics"
+      ],
+      "etiquetas": [
+        "mapa",
+        "map",
+        "mapa interactivo",
+        "cartografia",
+        "mapbox",
+        "flyto",
+        "geografia",
+        "datos espaciales",
+        "3d map",
+        "storytelling"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "int-foco-accesible-expresivo",
+      "nombre": "Estados de foco accesibles como diseño",
+      "nombre_en": "Expressive accessible focus states",
+      "categoria": "interaccion",
+      "subcategoria": "accesibilidad",
+      "resumen": "Anillos de foco diseñados con la misma intención que el resto de la marca: contornos gruesos con offset, formas animadas, colores de acento. La accesibilidad convertida en estética.",
+      "esencia_visual": [
+        "Contornos de 2–3px con outline-offset",
+        "Doble anillo para contraste sobre cualquier fondo",
+        "Transición suave del anillo entre elementos",
+        "Formas que heredan el radio del componente"
+      ],
+      "fortalezas": [
+        "Hace la interfaz navegable y bella para todos",
+        "Refuerza la identidad con el color de acento",
+        "Comunica atención al detalle y calidad",
+        "Cumple y supera WCAG 2.2 (2.4.11, 2.4.13)"
+      ],
+      "brilla_en": [
+        "Cualquier producto digital",
+        "Sector público y educación",
+        "Formularios y apps complejas",
+        "Sistemas de diseño"
+      ],
+      "como_potenciarlo": [
+        "Usa :focus-visible para mostrarlo en navegación por teclado",
+        "Garantiza contraste de 3:1 con el fondo, por ejemplo con anillo doble claro/oscuro",
+        "Mantén el anillo fuera del contenido con outline-offset: 3px",
+        "Anima solo la aparición (100–150ms) para que el foco se perciba al instante"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          ":focus-visible",
+          "outline + outline-offset",
+          "box-shadow doble",
+          "Anchor positioning para anillos que viajan"
+        ],
+        "librerias": [
+          "CSS",
+          "Radix UI",
+          "React Aria",
+          "Flutter FocusableActionDetector"
+        ],
+        "snippet": ":focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:inherit;box-shadow:0 0 0 6px rgb(255 255 255/.9)}\n@media (prefers-reduced-motion:no-preference){:focus-visible{transition:outline-offset .12s}}"
+      },
+      "parametros": {
+        "grosor": "2–3px",
+        "offset": "2–4px",
+        "contraste_min": "3:1",
+        "transicion": "100–150ms"
+      },
+      "combina_con": [
+        "int-paleta-comandos",
+        "int-formulario-feedback-vivo",
+        "int-onboarding-animado"
+      ],
+      "referentes": [
+        "GOV.UK Design System",
+        "Sara Soueidan",
+        "Adrian Roselli",
+        "GitHub Primer"
+      ],
+      "etiquetas": [
+        "foco",
+        "focus",
+        "focus visible",
+        "accesibilidad",
+        "accessibility",
+        "a11y",
+        "teclado",
+        "keyboard",
+        "wcag",
+        "outline"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "minimalista-ma",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "int-toast-con-personalidad",
+      "nombre": "Notificaciones y toasts con personalidad",
+      "nombre_en": "Toasts with personality",
+      "categoria": "interaccion",
+      "subcategoria": "feedback",
+      "resumen": "Avisos breves que aparecen apilados con física suave, se expanden al pasar el ratón y hablan con la voz de la marca. Información efímera con presencia.",
+      "esencia_visual": [
+        "Pila de toasts con escalado en profundidad",
+        "Expansión al hover",
+        "Iconos animados por tipo (éxito, info)",
+        "Acción de deshacer integrada"
+      ],
+      "fortalezas": [
+        "Confirma acciones sin interrumpir el flujo",
+        "Transmite la voz de la marca en microcopy",
+        "Ofrece deshacer con elegancia",
+        "Ordena múltiples avisos de forma compacta"
+      ],
+      "brilla_en": [
+        "Apps SaaS y dashboards",
+        "Ecommerce (añadido al carrito)",
+        "Herramientas colaborativas",
+        "Apps móviles"
+      ],
+      "como_potenciarlo": [
+        "Usa role=\"status\" o aria-live=\"polite\" para anunciarlos",
+        "Pausa el temporizador en hover y en foco",
+        "Deja 4–6 s de duración y más tiempo para toasts con acción",
+        "Ofrece gesto de swipe para descartar en táctil"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Stack con translateY y scale",
+          "Swipe to dismiss",
+          "Live regions"
+        ],
+        "librerias": [
+          "Sonner (Emil Kowalski)",
+          "react-hot-toast",
+          "Radix Toast",
+          "Flutter SnackBar"
+        ],
+        "snippet": "import {toast} from 'sonner';\ntoast.success('Proyecto guardado',{description:'Todo a salvo en la nube.',action:{label:'Deshacer',onClick:undo}});"
+      },
+      "parametros": {
+        "duracion": "4000–6000ms",
+        "max_visibles": 3,
+        "offset_pila": "14px",
+        "escala_pila": "1, 0.95, 0.9",
+        "entrada": "400ms cubic-bezier(0.21,1.02,0.73,1)"
+      },
+      "combina_con": [
+        "int-formulario-feedback-vivo",
+        "int-estado-vacio-ilustrado",
+        "int-feedback-haptico"
+      ],
+      "referentes": [
+        "Sonner (Emil Kowalski)",
+        "Vercel",
+        "Linear",
+        "Dynamic Island"
+      ],
+      "etiquetas": [
+        "toast",
+        "notificacion",
+        "notification",
+        "snackbar",
+        "alerta",
+        "feedback",
+        "sonner",
+        "deshacer",
+        "undo",
+        "microcopy"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "int-long-press-peek",
+      "nombre": "Pulsación larga y vista previa (peek)",
+      "nombre_en": "Long-press & peek preview",
+      "categoria": "interaccion",
+      "subcategoria": "gesto",
+      "resumen": "Mantener pulsado un elemento revela una vista previa flotante con el fondo desenfocado y acciones contextuales. Profundidad de contenido sin cambiar de pantalla.",
+      "esencia_visual": [
+        "Elemento que se eleva y escala ligeramente",
+        "Fondo con desenfoque y oscurecimiento",
+        "Menú contextual de acciones",
+        "Indicador de progreso de pulsación"
+      ],
+      "fortalezas": [
+        "Permite inspeccionar sin perder el contexto",
+        "Añade una capa de profundidad a la interfaz",
+        "Agiliza acciones frecuentes",
+        "Se siente físico y premium"
+      ],
+      "brilla_en": [
+        "Apps móviles de contenido",
+        "Galerías de fotos",
+        "Bandejas de mensajes",
+        "Listas de productos"
+      ],
+      "como_potenciarlo": [
+        "Ofrece la misma función por menú visible o clic derecho / tecla de contexto",
+        "Acompaña el umbral con un háptico ligero",
+        "Mantén el umbral en 400–500 ms con feedback visual durante la espera",
+        "Cierra con tap fuera o Esc y devuelve el foco"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Timer de pulsación con pointerdown/up",
+          "backdrop-filter blur",
+          "Context menus nativos"
+        ],
+        "librerias": [
+          "SwiftUI contextMenu(preview:)",
+          "Flutter CupertinoContextMenu",
+          "React Native Reanimated",
+          "Radix Context Menu"
+        ],
+        "snippet": "let t;el.onpointerdown=()=>{el.classList.add('pressing');t=setTimeout(()=>{navigator.vibrate?.(10);openPeek(el)},450)};\nel.onpointerup=el.onpointerleave=()=>{clearTimeout(t);el.classList.remove('pressing')};"
+      },
+      "parametros": {
+        "umbral": "400–500ms",
+        "escala_presion": 0.97,
+        "blur_fondo": "20px",
+        "escala_preview": "1 → 1.05"
+      },
+      "combina_con": [
+        "int-feedback-haptico",
+        "int-menu-radial",
+        "efe-vidrio-esmerilado"
+      ],
+      "referentes": [
+        "Apple 3D Touch / Haptic Touch",
+        "Instagram peek",
+        "iOS context menus"
+      ],
+      "etiquetas": [
+        "long press",
+        "pulsacion larga",
+        "peek",
+        "preview",
+        "vista previa",
+        "context menu",
+        "haptic touch",
+        "3d touch",
+        "gesto",
+        "mobile"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "int-trazo-raton",
+      "nombre": "Trazo y dibujo con el ratón",
+      "nombre_en": "Mouse trail drawing",
+      "categoria": "interaccion",
+      "subcategoria": "puntero",
+      "resumen": "El movimiento del puntero deja huellas: estelas que se desvanecen, trazos de tinta, imágenes que se acumulan o pinceladas generativas. El usuario pinta mientras navega.",
+      "esencia_visual": [
+        "Estela de imágenes que aparecen a cada cierta distancia",
+        "Línea de tinta que se desvanece",
+        "Partículas que nacen del cursor",
+        "Huellas fluidas en WebGL"
+      ],
+      "fortalezas": [
+        "Hace al usuario coautor de la composición",
+        "Muy expresivo para marcas creativas",
+        "Cada visita genera una pieza única",
+        "Invita a quedarse y jugar"
+      ],
+      "brilla_en": [
+        "Portfolios de artistas e ilustradores",
+        "Heros de campañas",
+        "Sitios de fotografía",
+        "Experiencias lúdicas"
+      ],
+      "como_potenciarlo": [
+        "Usa canvas o WebGL con un pool de elementos reciclados",
+        "Activa el efecto solo en (pointer: fine) y ofrece versión táctil con el dedo si encaja",
+        "Con prefers-reduced-motion, muestra una composición estática",
+        "Limita la longitud de la estela para un rendimiento constante"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Image trail por distancia",
+          "Canvas 2D con fade por frame",
+          "Fluid simulation en WebGL",
+          "Pool de objetos"
+        ],
+        "librerias": [
+          "Canvas 2D",
+          "OGL",
+          "Three.js",
+          "p5.js",
+          "GSAP"
+        ],
+        "snippet": "let last={x:0,y:0},i=0;addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-last.x,e.clientY-last.y)<80)return;last={x:e.clientX,y:e.clientY};\nconst img=imgs[i++%imgs.length];gsap.fromTo(img,{x:e.clientX,y:e.clientY,opacity:1,scale:1},{opacity:0,scale:.6,duration:1.2,delay:.3,ease:'power2.in'})});"
+      },
+      "parametros": {
+        "umbral_distancia": "60–100px",
+        "num_imagenes_pool": "8–16",
+        "fade": "1–1.5s",
+        "fade_canvas": "rgba(bg, 0.05) por frame"
+      },
+      "combina_con": [
+        "int-cursor-personalizado",
+        "efe-particulas",
+        "efe-webgl-shaders"
+      ],
+      "referentes": [
+        "Codrops image trail",
+        "Pavel Dobryakov (WebGL Fluid)",
+        "Zach Lieberman",
+        "Active Theory"
+      ],
+      "etiquetas": [
+        "mouse trail",
+        "estela",
+        "trazo",
+        "dibujo",
+        "drawing",
+        "image trail",
+        "fluid",
+        "cursor",
+        "generativo",
+        "pincel",
+        "ink"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "jugueton-ludico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "int-camara-giroscopio",
+      "nombre": "Interacción con cámara y giroscopio",
+      "nombre_en": "Webcam & gyroscope interaction",
+      "categoria": "interaccion",
+      "subcategoria": "sensores",
+      "resumen": "La experiencia responde al cuerpo del usuario: inclinar el móvil mueve capas en paralaje, la cámara detecta manos o rostro y la escena reacciona. El dispositivo como mando.",
+      "esencia_visual": [
+        "Paralaje ligado a la orientación del dispositivo",
+        "Seguimiento de manos o rostro",
+        "Filtros y efectos AR sobre la cámara",
+        "Escenas 3D que se mueven con el móvil"
+      ],
+      "fortalezas": [
+        "Crea experiencias corporales y memorables",
+        "Rompe la barrera de la pantalla",
+        "Muy compartible en campañas",
+        "Abre posibilidades de juego y AR"
+      ],
+      "brilla_en": [
+        "Campañas y activaciones de marca",
+        "Experiencias de museo",
+        "Juegos web",
+        "Try-on de moda y gafas"
+      ],
+      "como_potenciarlo": [
+        "Pide permiso con contexto y tras un gesto (DeviceOrientationEvent.requestPermission en iOS)",
+        "Procesa la cámara en local y comunica claramente que nada se envía",
+        "Ofrece siempre un modo alternativo con ratón o táctil",
+        "Suaviza los datos del sensor con lerp para un movimiento sedoso y estable"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "DeviceOrientationEvent",
+          "MediaPipe hand/face landmarks",
+          "WebXR",
+          "Filtro low-pass"
+        ],
+        "librerias": [
+          "MediaPipe",
+          "TensorFlow.js",
+          "8th Wall",
+          "Three.js",
+          "WebXR",
+          "ARKit/ARCore"
+        ],
+        "snippet": "btn.onclick=async()=>{if(DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission();\naddEventListener('deviceorientation',e=>{tx=e.gamma/45;ty=(e.beta-45)/45})};\n// en el loop: x+=(tx-x)*.1; layer.style.transform=`translate3d(${x*20}px,${y*20}px,0)`"
+      },
+      "parametros": {
+        "rango_paralaje": "±15–30px",
+        "lerp": 0.1,
+        "fps_deteccion": "15–30"
+      },
+      "combina_con": [
+        "int-tarjeta-tilt-3d",
+        "int-patio-fisicas",
+        "efe-modelos-3d-gltf"
+      ],
+      "referentes": [
+        "Google Experiments (Teachable Machine)",
+        "8th Wall",
+        "Active Theory",
+        "Zach Lieberman"
+      ],
+      "etiquetas": [
+        "giroscopio",
+        "gyroscope",
+        "webcam",
+        "camara",
+        "device orientation",
+        "ar",
+        "realidad aumentada",
+        "hand tracking",
+        "mediapipe",
+        "sensores",
+        "parallax movil"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "jugueton-ludico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "int-chat-ia",
+      "nombre": "Patrones de interfaz de chat con IA",
+      "nombre_en": "AI chat UI patterns",
+      "categoria": "interaccion",
+      "subcategoria": "conversacional",
+      "resumen": "Conversaciones con IA diseñadas con oficio: texto que fluye en streaming, indicadores de pensamiento, sugerencias, artefactos generados en paneles y acciones sobre cada respuesta.",
+      "esencia_visual": [
+        "Streaming de texto con cursor parpadeante",
+        "Indicadores de estado (pensando, buscando, usando herramientas)",
+        "Chips de sugerencias de prompt",
+        "Panel lateral para artefactos generados",
+        "Acciones: copiar, regenerar, valorar"
+      ],
+      "fortalezas": [
+        "Hace tangible el razonamiento del sistema",
+        "Convierte la respuesta en un objeto útil y editable",
+        "Reduce la página en blanco con sugerencias",
+        "Crea una relación conversacional con el producto"
+      ],
+      "brilla_en": [
+        "Asistentes y copilotos SaaS",
+        "Atención al cliente",
+        "Herramientas creativas con IA",
+        "Buscadores y documentación"
+      ],
+      "como_potenciarlo": [
+        "Usa aria-live=\"polite\" con anuncios por bloques para que el streaming sea comprensible",
+        "Renderiza markdown de forma incremental y estable para un layout sereno mientras llega el texto",
+        "Distingue visualmente el texto del usuario, de la IA y de las herramientas",
+        "Ofrece detener la generación y editar el mensaje enviado"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Server-sent events / streaming",
+          "Markdown incremental",
+          "Auto-scroll con anclaje",
+          "Generative UI (componentes en la respuesta)"
+        ],
+        "librerias": [
+          "Vercel AI SDK",
+          "assistant-ui",
+          "LangChain",
+          "shadcn/ui",
+          "SwiftUI",
+          "Flutter"
+        ],
+        "snippet": "const {messages,input,handleInputChange,handleSubmit,stop,status}=useChat();\n{messages.map(m=><div key={m.id} data-role={m.role}>{m.parts.map(p=>p.type==='text'&&<Markdown>{p.text}</Markdown>)}</div>)}\n{status==='streaming'&&<button onClick={stop}>Detener</button>}"
+      },
+      "parametros": {
+        "ancho_columna": "640–760px",
+        "fundido_tokens": "150ms",
+        "sugerencias": "3–4 chips",
+        "radio_burbuja": "16–20px"
+      },
+      "combina_con": [
+        "int-paleta-comandos",
+        "int-interfaz-voz",
+        "int-formulario-feedback-vivo",
+        "int-texto-scramble"
+      ],
+      "referentes": [
+        "ChatGPT",
+        "Claude.ai",
+        "Perplexity",
+        "v0 by Vercel",
+        "Linear Asks"
+      ],
+      "etiquetas": [
+        "chat",
+        "ia",
+        "ai",
+        "chatbot",
+        "copilot",
+        "asistente",
+        "streaming",
+        "llm",
+        "conversational ui",
+        "generative ui",
+        "prompt"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "minimalista-ma",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "int-texto-scramble",
+      "nombre": "Texto que se descifra al hover",
+      "nombre_en": "Text scramble / decode effect",
+      "categoria": "interaccion",
+      "subcategoria": "tipografia",
+      "resumen": "Las letras se barajan con caracteres aleatorios antes de asentarse en la palabra final, como un terminal que descifra un mensaje. Tipografía con ritmo de máquina.",
+      "esencia_visual": [
+        "Caracteres aleatorios (glifos, números, símbolos) que se resuelven",
+        "Fuentes monoespaciadas",
+        "Activación en hover o al entrar en viewport",
+        "Resolución de izquierda a derecha"
+      ],
+      "fortalezas": [
+        "Aporta energía técnica y misteriosa",
+        "Destaca enlaces y titulares con poco código",
+        "Encaja con estéticas tech, hacker y retrofuturistas",
+        "Sorprende sin alterar el layout"
+      ],
+      "brilla_en": [
+        "Sitios de tecnología y cripto",
+        "Portfolios de desarrolladores",
+        "Campañas de lanzamiento",
+        "Interfaces sci-fi"
+      ],
+      "como_potenciarlo": [
+        "Usa fuente monoespaciada o anchos fijos para que el layout permanezca firme",
+        "Mantén el texto real en aria-label durante el efecto",
+        "Limita la duración a 400–800 ms",
+        "Con prefers-reduced-motion, muestra el texto final directamente"
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Sustitución por frame con probabilidad de fijar",
+          "Split por caracteres",
+          "requestAnimationFrame"
+        ],
+        "librerias": [
+          "GSAP ScrambleTextPlugin",
+          "Vanilla JS",
+          "Framer Motion"
+        ],
+        "snippet": "gsap.to(el,{duration:.8,scrambleText:{text:el.dataset.text,chars:'01<>/#*_',revealDelay:.1,speed:.6}});"
+      },
+      "parametros": {
+        "duracion": "400–800ms",
+        "caracteres": "01<>/#*_ o katakana",
+        "fps_cambio": "20–30"
+      },
+      "combina_con": [
+        "int-cursor-personalizado",
+        "efe-scanlines-crt",
+        "efe-ascii"
+      ],
+      "referentes": [
+        "Justin Windle (codepen)",
+        "GSAP ScrambleText",
+        "Mr Robot titles",
+        "Tron: Legacy UI"
+      ],
+      "etiquetas": [
+        "text scramble",
+        "descifrar",
+        "decode",
+        "texto aleatorio",
+        "glitch text",
+        "hacker",
+        "terminal",
+        "hover",
+        "tipografia",
+        "monospace"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "brutalista-digital",
+        "tipografo-suizo"
+      ]
+    }
+  ]
+}

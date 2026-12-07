@@ -1,0 +1,1470 @@
+{
+  "categoria": "producto",
+  "titulo": "Tipos de producto",
+  "descripcion": "Mapa de tipos de web, app y software hacia las voces del consejo y los conceptos de la base que mejor los potencian. 'brilla_en' lista sus momentos clave.",
+  "entradas": [
+    {
+      "id": "pro-landing-saas",
+      "nombre": "Landing de SaaS / startup",
+      "nombre_en": "SaaS landing page",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Página que explica un producto digital y convierte visitas en registros. Una dirección de arte con idea propia la separa de cientos de landings idénticas.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Hero con demo viva",
+        "Prueba social",
+        "Precios",
+        "CTA final"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-neo-brutalismo",
+        "est-bento-grid",
+        "lay-tipografico-gigante",
+        "mov-pinning-scrollytelling",
+        "int-paleta-comandos",
+        "col-monocromo-acento-electrico"
+      ],
+      "etiquetas": [
+        "saas",
+        "startup",
+        "landing",
+        "producto digital",
+        "b2b",
+        "conversion"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "brutalista-digital",
+        "poeta-de-datos",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "pro-ecommerce-moda",
+      "nombre": "E-commerce de moda",
+      "nombre_en": "Fashion e-commerce",
+      "categoria": "producto",
+      "subcategoria": "web/app",
+      "resumen": "Tienda donde la prenda es protagonista y la compra se siente como hojear una revista.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Lookbook",
+        "Ficha de producto",
+        "Carrito",
+        "Campaña de temporada"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-lujo-haute-couture",
+        "est-editorial-asimetrico",
+        "lay-full-bleed-cinematico",
+        "tra-morph-compartido",
+        "int-hover-imagen-sigue",
+        "tip-serif-display-grotesk"
+      ],
+      "etiquetas": [
+        "tienda",
+        "moda",
+        "ropa",
+        "ecommerce",
+        "shop",
+        "fashion",
+        "streetwear"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "brutalista-digital",
+        "maximalista-pop",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "pro-ecommerce-artesanal",
+      "nombre": "Tienda de producto artesanal / DTC",
+      "nombre_en": "Handmade / DTC store",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Venta directa de productos hechos con oficio: cerámica, café, cosmética natural, textil.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Historia del taller",
+        "Producto",
+        "Proceso",
+        "Comunidad"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-ilustrado-a-mano",
+        "est-arte-popular-latino",
+        "efe-textura-papel",
+        "efe-risografia",
+        "mov-trazo-svg",
+        "col-tierra-calida"
+      ],
+      "etiquetas": [
+        "artesania",
+        "hecho a mano",
+        "dtc",
+        "cafe",
+        "ceramica",
+        "handmade",
+        "tienda"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "minimalista-ma",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "pro-portfolio-creativo",
+      "nombre": "Portfolio creativo",
+      "nombre_en": "Creative portfolio",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Escaparate de un diseñador, estudio, fotógrafo o desarrollador creativo. Es la pieza donde más se permite experimentar.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Intro de marca personal",
+        "Índice de proyectos",
+        "Caso de estudio",
+        "Contacto"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "lay-indice-lista-hover",
+        "int-hover-imagen-sigue",
+        "int-cursor-personalizado",
+        "efe-webgl-shaders",
+        "tra-desplazamiento-webgl",
+        "est-tipografia-cinetica"
+      ],
+      "etiquetas": [
+        "portfolio",
+        "portafolio",
+        "estudio",
+        "freelance",
+        "fotografo",
+        "diseñador",
+        "showcase"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "brutalista-digital",
+        "tipografo-suizo",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "pro-agencia-estudio",
+      "nombre": "Web de agencia o estudio",
+      "nombre_en": "Agency / studio site",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Sitio que vende criterio creativo: debe demostrar, no contar.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Showreel",
+        "Trabajos",
+        "Manifiesto",
+        "Equipo"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "mov-intro-carga",
+        "mov-marquee",
+        "tra-cortina-wipe",
+        "lay-broken-grid",
+        "est-acid-new-ugly",
+        "int-boton-magnetico"
+      ],
+      "etiquetas": [
+        "agencia",
+        "estudio",
+        "creativo",
+        "branding",
+        "agency"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "maximalista-pop",
+        "tipografo-suizo",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "pro-restaurante",
+      "nombre": "Restaurante, café o bar",
+      "nombre_en": "Restaurant / café",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Web que abre el apetito y lleva a reservar: carta, ambiente y ubicación.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Ambiente",
+        "Carta",
+        "Reservas",
+        "Ubicación"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-mediterraneo",
+        "est-risograph",
+        "col-terracota-mediterranea",
+        "tip-serif-suave-retro",
+        "mov-loop-ambiental",
+        "int-mapa-interactivo"
+      ],
+      "etiquetas": [
+        "restaurante",
+        "cafe",
+        "bar",
+        "comida",
+        "gastronomia",
+        "menu",
+        "carta",
+        "reservas"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "maximalista-pop",
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "pro-hotel-turismo",
+      "nombre": "Hotel, turismo y experiencias",
+      "nombre_en": "Hotel & travel",
+      "categoria": "producto",
+      "subcategoria": "web/app",
+      "resumen": "Inspirar el viaje antes de vender la noche: lugar, luz y ritual.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Destino",
+        "Habitaciones",
+        "Experiencias",
+        "Reserva"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-white-cube",
+        "lay-full-bleed-cinematico",
+        "mov-scroll-parallax",
+        "tra-fundido-cruzado",
+        "col-oceano-profundo",
+        "lay-marco-passe-partout"
+      ],
+      "etiquetas": [
+        "hotel",
+        "turismo",
+        "viaje",
+        "travel",
+        "resort",
+        "airbnb",
+        "experiencias"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "minimalista-ma",
+        "director-cinematico",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "pro-fintech",
+      "nombre": "Fintech y banca",
+      "nombre_en": "Fintech & banking",
+      "categoria": "producto",
+      "subcategoria": "app/web",
+      "resumen": "Dinero, confianza y claridad. Un diseño con carácter convierte números en tranquilidad.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Saldo",
+        "Movimientos",
+        "Transferir",
+        "Inversión"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "col-fintech-oscura",
+        "tip-numeros-tabulares",
+        "mov-contador-rodante",
+        "lay-dashboard-denso",
+        "int-feedback-haptico",
+        "est-data-art-generativo"
+      ],
+      "etiquetas": [
+        "banco",
+        "fintech",
+        "finanzas",
+        "pagos",
+        "wallet",
+        "inversion",
+        "ahorro",
+        "cripto"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "tipografo-suizo",
+        "jugueton-ludico",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "pro-dashboard-analitica",
+      "nombre": "Dashboard y analítica",
+      "nombre_en": "Analytics dashboard",
+      "categoria": "producto",
+      "subcategoria": "software",
+      "resumen": "Herramienta de uso diario con mucha información. Densidad, jerarquía y belleza informativa.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Resumen",
+        "Exploración",
+        "Detalle",
+        "Reportes"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "lay-dashboard-denso",
+        "col-semantico-datos",
+        "tip-mono-tecnica",
+        "int-filtro-flip",
+        "mov-tokens-movimiento",
+        "est-hud-sci-fi"
+      ],
+      "etiquetas": [
+        "dashboard",
+        "analitica",
+        "bi",
+        "admin",
+        "panel",
+        "metricas",
+        "kpi"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "tipografo-suizo",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "pro-herramienta-dev",
+      "nombre": "Herramienta para desarrolladores",
+      "nombre_en": "Developer tool",
+      "categoria": "producto",
+      "subcategoria": "software/web",
+      "resumen": "Producto para gente técnica que valora velocidad, teclado y honestidad.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Landing",
+        "Docs",
+        "Consola",
+        "Changelog"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-terminal-ascii",
+        "int-paleta-comandos",
+        "tip-mono-tecnica",
+        "int-texto-scramble",
+        "col-monocromo-acento-electrico",
+        "efe-reticula-puntos"
+      ],
+      "etiquetas": [
+        "dev",
+        "developer",
+        "api",
+        "cli",
+        "devtools",
+        "documentacion",
+        "open source"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "brutalista-digital",
+        "tipografo-suizo",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "pro-producto-ia",
+      "nombre": "Producto de IA",
+      "nombre_en": "AI product",
+      "categoria": "producto",
+      "subcategoria": "app/web",
+      "resumen": "Asistentes, generadores y agentes. El reto creativo: dar forma visible a algo invisible.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Prompt / chat",
+        "Resultado",
+        "Historial",
+        "Onboarding"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "int-chat-ia",
+        "efe-malla-gradiente-aurora",
+        "efe-particulas",
+        "mov-ruido-organico",
+        "efe-patrones-generativos",
+        "glo-ui-optimista"
+      ],
+      "etiquetas": [
+        "ia",
+        "ai",
+        "inteligencia artificial",
+        "chatbot",
+        "asistente",
+        "llm",
+        "agente"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "arquitecto-espacial",
+        "retrofuturista",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "pro-bienestar-meditacion",
+      "nombre": "Bienestar y meditación",
+      "nombre_en": "Wellness & meditation",
+      "categoria": "producto",
+      "subcategoria": "app",
+      "resumen": "Apps para respirar, dormir y cuidarse. El ritmo del diseño es la propia terapia.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Inicio diario",
+        "Sesión",
+        "Progreso",
+        "Biblioteca"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-wabi-sabi",
+        "est-organico-biomorfico",
+        "mov-blob-liquido",
+        "mov-loop-ambiental",
+        "col-pastel-lavado",
+        "glo-reduced-motion"
+      ],
+      "etiquetas": [
+        "bienestar",
+        "meditacion",
+        "mindfulness",
+        "sueño",
+        "wellness",
+        "salud mental",
+        "yoga"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "artesano-organico",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "pro-fitness-habitos",
+      "nombre": "Fitness y hábitos",
+      "nombre_en": "Fitness & habits",
+      "categoria": "producto",
+      "subcategoria": "app",
+      "resumen": "Entrenamiento y constancia: cada día cuenta y merece celebrarse.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Plan del día",
+        "Entrenamiento en curso",
+        "Racha",
+        "Logros"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "int-gamificacion-progreso",
+        "int-explosion-like",
+        "mov-fisica-muelle",
+        "tip-condensada-poster",
+        "col-neon-sobre-negro",
+        "int-feedback-haptico"
+      ],
+      "etiquetas": [
+        "fitness",
+        "gym",
+        "deporte",
+        "habitos",
+        "running",
+        "entrenamiento",
+        "salud"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop",
+        "director-cinematico",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "pro-educacion",
+      "nombre": "Educación y aprendizaje",
+      "nombre_en": "Education & learning",
+      "categoria": "producto",
+      "subcategoria": "app/web",
+      "resumen": "Aprender con ganas: progreso visible, feedback inmediato y curiosidad.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Lección",
+        "Ejercicio",
+        "Progreso",
+        "Recompensa"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-claymorphism",
+        "int-gamificacion-progreso",
+        "mov-rive-estados",
+        "int-onboarding-animado",
+        "col-infantil-ludica",
+        "glo-gradiente-de-objetivo"
+      ],
+      "etiquetas": [
+        "educacion",
+        "aprendizaje",
+        "curso",
+        "escuela",
+        "idiomas",
+        "edtech",
+        "lms"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "artesano-organico",
+        "poeta-de-datos",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "pro-infantil",
+      "nombre": "Producto infantil y familiar",
+      "nombre_en": "Kids & family",
+      "categoria": "producto",
+      "subcategoria": "app",
+      "resumen": "Para niños y familias: táctil, sonoro, seguro y lleno de personajes.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Juego",
+        "Personaje guía",
+        "Zona de padres",
+        "Logros"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-kawaii",
+        "est-claymorphism",
+        "int-diseno-sonoro-ui",
+        "mov-squash-stretch",
+        "tip-redondeada-amigable",
+        "col-infantil-ludica"
+      ],
+      "etiquetas": [
+        "niños",
+        "kids",
+        "infantil",
+        "familia",
+        "juego",
+        "cuentos"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "pro-salud-clinica",
+      "nombre": "Salud y clínica",
+      "nombre_en": "Healthcare",
+      "categoria": "producto",
+      "subcategoria": "app/web",
+      "resumen": "Citas, resultados y cuidado. Calidez y claridad que bajan la ansiedad.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Citas",
+        "Resultados",
+        "Mensajes al médico",
+        "Historial"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "col-clinica-confianza",
+        "tip-humanista-sans",
+        "glo-accesibilidad",
+        "int-formulario-feedback-vivo",
+        "mov-microinteracciones",
+        "lay-columna-narrativa"
+      ],
+      "etiquetas": [
+        "salud",
+        "clinica",
+        "hospital",
+        "medico",
+        "telemedicina",
+        "health",
+        "pacientes"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "artesano-organico",
+        "poeta-de-datos",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "pro-inmobiliaria",
+      "nombre": "Inmobiliaria y arquitectura",
+      "nombre_en": "Real estate & architecture",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Vender espacios: luz, materiales, planos y la sensación de habitarlos.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Proyecto",
+        "Galería",
+        "Planos",
+        "Contacto"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-blueprint",
+        "efe-modelos-3d-gltf",
+        "mov-camara-3d",
+        "lay-split-screen",
+        "tra-zoom-ui",
+        "est-3d-inmersivo"
+      ],
+      "etiquetas": [
+        "inmobiliaria",
+        "arquitectura",
+        "real estate",
+        "vivienda",
+        "departamentos",
+        "interiorismo"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "alta-costura-editorial",
+        "minimalista-ma",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "pro-automocion-hardware",
+      "nombre": "Automoción y hardware",
+      "nombre_en": "Automotive & hardware",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Productos físicos de alta ingeniería presentados como estrellas de cine.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Revelación",
+        "Detalles técnicos",
+        "Configurador",
+        "Reserva"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "mov-secuencia-imagenes",
+        "efe-modelos-3d-gltf",
+        "est-dark-cinematic",
+        "col-oscura-cinematica",
+        "mov-pinning-scrollytelling",
+        "tra-corte-cinematico"
+      ],
+      "etiquetas": [
+        "auto",
+        "coche",
+        "hardware",
+        "gadget",
+        "producto fisico",
+        "configurador",
+        "ev"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "arquitecto-espacial",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "pro-musica-eventos",
+      "nombre": "Música, festivales y eventos",
+      "nombre_en": "Music & events",
+      "categoria": "producto",
+      "subcategoria": "web/app",
+      "resumen": "Energía de directo: line-up, entradas y la estética del cartel.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Cartel",
+        "Line-up",
+        "Entradas",
+        "Mapa del recinto"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-psicodelia",
+        "est-synthwave",
+        "mov-marquee",
+        "tip-mixta-collage",
+        "efe-aberracion-cromatica",
+        "tra-inundacion-color"
+      ],
+      "etiquetas": [
+        "musica",
+        "festival",
+        "concierto",
+        "evento",
+        "dj",
+        "banda",
+        "entradas",
+        "tickets"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "retrofuturista",
+        "brutalista-digital",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "pro-videojuego",
+      "nombre": "Videojuego y esports",
+      "nombre_en": "Game & esports",
+      "categoria": "producto",
+      "subcategoria": "web/app",
+      "resumen": "Sitios y apps de juegos que deben sentirse como parte del juego.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Tráiler",
+        "Mundo / lore",
+        "Personajes",
+        "Comunidad"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-pixel-8bit",
+        "est-hud-sci-fi",
+        "efe-scanlines-crt",
+        "int-easter-egg-konami",
+        "efe-webgl-shaders",
+        "mov-camara-3d"
+      ],
+      "etiquetas": [
+        "videojuego",
+        "game",
+        "gaming",
+        "esports",
+        "indie",
+        "juego"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "retrofuturista",
+        "director-cinematico",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "pro-medio-editorial",
+      "nombre": "Medio editorial, revista o blog",
+      "nombre_en": "Editorial / magazine",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Leer con placer: tipografía, ritmo y piezas especiales con narrativa visual.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Portada",
+        "Artículo",
+        "Especial interactivo",
+        "Newsletter"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-editorial-revista",
+        "lay-editorial-revista",
+        "tip-serif-lectura",
+        "tip-capitular",
+        "lay-scrollytelling-sticky",
+        "int-progreso-scroll"
+      ],
+      "etiquetas": [
+        "revista",
+        "blog",
+        "periodico",
+        "medio",
+        "noticias",
+        "magazine",
+        "newsletter",
+        "editorial"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial",
+        "poeta-de-datos",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "pro-ong-causa",
+      "nombre": "ONG y causa social",
+      "nombre_en": "Non-profit & cause",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Mover a la acción con historias humanas y datos que importan.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Historia",
+        "Impacto",
+        "Cómo ayudar",
+        "Donar"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-solarpunk",
+        "est-ilustrado-a-mano",
+        "lay-scrollytelling-sticky",
+        "mov-contador-rodante",
+        "glo-storytelling",
+        "col-verdes-botanicos"
+      ],
+      "etiquetas": [
+        "ong",
+        "causa",
+        "social",
+        "sostenibilidad",
+        "donacion",
+        "fundacion",
+        "clima",
+        "impacto"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "poeta-de-datos",
+        "director-cinematico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "pro-museo-cultura",
+      "nombre": "Museo, galería e institución cultural",
+      "nombre_en": "Museum & culture",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Exposiciones, colecciones y agenda cultural con la misma curaduría que las salas.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Exposición actual",
+        "Colección",
+        "Agenda",
+        "Visita"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-white-cube",
+        "lay-museo-aire",
+        "lay-infinite-canvas",
+        "tra-zoom-ui",
+        "est-constructivismo-ruso",
+        "tip-grotesk-suiza"
+      ],
+      "etiquetas": [
+        "museo",
+        "galeria",
+        "arte",
+        "cultura",
+        "exposicion",
+        "fundacion",
+        "teatro"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "tipografo-suizo",
+        "alta-costura-editorial",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "pro-lujo-joyeria",
+      "nombre": "Lujo, joyería y perfumería",
+      "nombre_en": "Luxury, jewelry & fragrance",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Deseo y ritual: cada pieza se descubre lentamente.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Colección",
+        "Pieza",
+        "Historia de la casa",
+        "Boutique"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-art-deco",
+        "col-lujo-negro-oro-marfil",
+        "tip-italica-editorial",
+        "mov-mask-reveal",
+        "efe-holografico",
+        "tra-fundido-cruzado"
+      ],
+      "etiquetas": [
+        "lujo",
+        "joyeria",
+        "perfume",
+        "reloj",
+        "premium",
+        "luxury",
+        "alta gama"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "minimalista-ma",
+        "director-cinematico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "pro-red-social",
+      "nombre": "Red social y comunidad",
+      "nombre_en": "Social & community app",
+      "categoria": "producto",
+      "subcategoria": "app",
+      "resumen": "Expresión personal y pertenencia: el contenido de la gente es el diseño.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Feed",
+        "Crear",
+        "Perfil",
+        "Notificaciones"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-y2k",
+        "int-pila-swipe",
+        "int-explosion-like",
+        "int-toast-con-personalidad",
+        "est-collage-scrapbook",
+        "tra-modal-sheet"
+      ],
+      "etiquetas": [
+        "red social",
+        "comunidad",
+        "social",
+        "chat",
+        "gen z",
+        "foro",
+        "creadores"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "jugueton-ludico",
+        "retrofuturista",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "pro-productividad",
+      "nombre": "Productividad y notas",
+      "nombre_en": "Productivity & notes",
+      "categoria": "producto",
+      "subcategoria": "app/software",
+      "resumen": "Herramientas para pensar y organizar: calma, foco y velocidad.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Bandeja",
+        "Editor",
+        "Vista de proyecto",
+        "Búsqueda"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-escandinavo",
+        "int-paleta-comandos",
+        "tip-serif-lectura",
+        "col-papel-y-tinta",
+        "mov-tokens-movimiento",
+        "glo-divulgacion-progresiva"
+      ],
+      "etiquetas": [
+        "productividad",
+        "notas",
+        "tareas",
+        "todo",
+        "calendario",
+        "workspace",
+        "editor"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "tipografo-suizo",
+        "poeta-de-datos",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "pro-marca-personal",
+      "nombre": "Marca personal y creador",
+      "nombre_en": "Personal brand / creator",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Link-in-bio, newsletter o página de un creador que debe sonar a su voz.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Presentación",
+        "Contenido destacado",
+        "Producto / curso",
+        "Suscripción"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-zine-punk",
+        "tip-tipo-como-imagen",
+        "int-cursor-personalizado",
+        "lay-bento-grid",
+        "mov-texto-cinetico",
+        "glo-tono-de-voz"
+      ],
+      "etiquetas": [
+        "creador",
+        "influencer",
+        "marca personal",
+        "link in bio",
+        "newsletter",
+        "podcast",
+        "curso"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "alta-costura-editorial",
+        "brutalista-digital",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "pro-cripto-web3",
+      "nombre": "Cripto y web3",
+      "nombre_en": "Crypto & web3",
+      "categoria": "producto",
+      "subcategoria": "web/app",
+      "resumen": "Productos descentralizados que buscan confianza y cultura a la vez.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Landing",
+        "Wallet",
+        "Panel",
+        "Comunidad / DAO"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-cyberpunk",
+        "efe-holografico",
+        "col-cyberpunk",
+        "efe-ascii",
+        "tra-corte-glitch",
+        "mov-particulas"
+      ],
+      "etiquetas": [
+        "cripto",
+        "crypto",
+        "web3",
+        "blockchain",
+        "nft",
+        "defi",
+        "wallet"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "arquitecto-espacial",
+        "poeta-de-datos",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "pro-evento-conferencia",
+      "nombre": "Conferencia o evento corporativo",
+      "nombre_en": "Conference site",
+      "categoria": "producto",
+      "subcategoria": "web",
+      "resumen": "Agenda, ponentes y ambiente: una identidad efímera con mucha personalidad.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Cartel",
+        "Ponentes",
+        "Agenda",
+        "Registro"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-bauhaus",
+        "tip-variable-expresiva",
+        "lay-reticula-modular",
+        "mov-grid-cinetico",
+        "col-primarios-bauhaus",
+        "mov-texto-variable"
+      ],
+      "etiquetas": [
+        "conferencia",
+        "evento",
+        "congreso",
+        "meetup",
+        "summit",
+        "agenda"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "brutalista-digital",
+        "maximalista-pop",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "pro-app-movilidad",
+      "nombre": "Movilidad, delivery y mapas",
+      "nombre_en": "Mobility & delivery",
+      "categoria": "producto",
+      "subcategoria": "app",
+      "resumen": "Moverse o recibir algo: mapa, tiempo y estado en tiempo real.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Mapa",
+        "Seguimiento",
+        "Pago",
+        "Historial"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "int-mapa-interactivo",
+        "est-cartografia",
+        "lay-thumb-zone-movil",
+        "tra-modal-sheet",
+        "mov-microinteracciones",
+        "int-feedback-haptico"
+      ],
+      "etiquetas": [
+        "movilidad",
+        "delivery",
+        "mapa",
+        "taxi",
+        "envios",
+        "logistica",
+        "transporte"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "poeta-de-datos",
+        "tipografo-suizo",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "pro-app-citas",
+      "nombre": "App de citas y relaciones",
+      "nombre_en": "Dating app",
+      "categoria": "producto",
+      "subcategoria": "app",
+      "resumen": "Conexión humana: química, juego y seguridad.",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Descubrir",
+        "Match",
+        "Chat",
+        "Perfil"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "int-pila-swipe",
+        "int-explosion-like",
+        "col-sunset-gradiente",
+        "tra-tarjeta-expande",
+        "mov-fisica-muelle",
+        "est-aurora-mesh"
+      ],
+      "etiquetas": [
+        "citas",
+        "dating",
+        "pareja",
+        "match",
+        "relaciones"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop",
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "pro-escritorio-pro",
+      "nombre": "Software profesional de escritorio",
+      "nombre_en": "Pro desktop software",
+      "categoria": "producto",
+      "subcategoria": "software",
+      "resumen": "Herramientas creativas o técnicas de uso intensivo (editores, DAW, CAD).",
+      "fortalezas": [
+        "Una dirección de arte propia lo hace memorable frente a la competencia del sector",
+        "Las propuestas del consejo cubren desde lo esperado hasta lo inesperado para el sector",
+        "El movimiento y las transiciones refuerzan los momentos clave del recorrido"
+      ],
+      "brilla_en": [
+        "Espacio de trabajo",
+        "Paneles",
+        "Inspector",
+        "Exportar"
+      ],
+      "como_potenciarlo": [
+        "Diseña primero los momentos clave y deriva el resto del sistema de ellos",
+        "Incluye al menos una voz inesperada para el sector en el consejo"
+      ],
+      "combina_con": [
+        "est-os-retro",
+        "lay-dashboard-denso",
+        "int-paleta-comandos",
+        "tip-numeros-tabulares",
+        "est-spatial-ui",
+        "glo-design-tokens"
+      ],
+      "etiquetas": [
+        "software",
+        "escritorio",
+        "desktop",
+        "editor",
+        "daw",
+        "cad",
+        "pro tools"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "tipografo-suizo",
+        "retrofuturista",
+        "arquitecto-espacial"
+      ]
+    }
+  ]
+}

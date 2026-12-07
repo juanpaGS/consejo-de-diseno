@@ -1,0 +1,3488 @@
+{
+  "categoria": "movimiento",
+  "titulo": "Movimiento y animación",
+  "descripcion": "Técnicas de animación y lenguajes de movimiento para web y apps: scroll, texto, física, SVG, formatos (Lottie, Rive), WebGL, sistemas de tokens y coreografía.",
+  "entradas": [
+    {
+      "id": "mov-scroll-parallax",
+      "nombre": "Parallax de scroll",
+      "nombre_en": "Scroll parallax",
+      "categoria": "movimiento",
+      "subcategoria": "scroll",
+      "resumen": "Capas que se desplazan a velocidades distintas según el scroll, creando profundidad y una lectura casi táctil del espacio. Convierte una página plana en un diorama.",
+      "esencia_visual": [
+        "capas a distinta velocidad",
+        "profundidad por desplazamiento diferencial",
+        "primer plano rápido, fondo lento",
+        "sensación de diorama"
+      ],
+      "fortalezas": [
+        "Aporta profundidad física sin 3D real",
+        "Hace del scroll un gesto narrativo",
+        "Refuerza la jerarquía entre fondo y figura",
+        "Recompensa la exploración con sutileza"
+      ],
+      "brilla_en": [
+        "landing de producto",
+        "portfolios fotográficos",
+        "sitios de turismo y destinos",
+        "storytelling editorial",
+        "campañas de marca"
+      ],
+      "como_potenciarlo": [
+        "Mantén factores de velocidad entre 0.1 y 0.4 para una profundidad elegante.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía.",
+        "Combínalo con scroll suave (Lenis) para que las capas respiren con continuidad."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "translate3d ligado al progreso del scroll",
+          "CSS scroll-driven animations",
+          "data-speed por capa"
+        ],
+        "librerias": [
+          "GSAP/ScrollTrigger",
+          "Lenis",
+          "CSS",
+          "Locomotive Scroll"
+        ],
+        "snippet": "gsap.utils.toArray('[data-speed]').forEach(el => {\n  gsap.to(el, { yPercent: -100 * el.dataset.speed, ease: 'none',\n    scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });\n});"
+      },
+      "parametros": {
+        "factor_velocidad": "0.1–0.4",
+        "easing": "linear (ease: none) con scrub",
+        "scrub": "true o 0.5–1 para inercia"
+      },
+      "combina_con": [
+        "mov-scroll-suave",
+        "mov-pinning-scrollytelling",
+        "mov-scroll-timeline-css",
+        "mov-tilt-giroscopio"
+      ],
+      "referentes": [
+        "Locomotive",
+        "Firewatch (web del juego)",
+        "Apple product pages",
+        "Studio Freight"
+      ],
+      "etiquetas": [
+        "parallax",
+        "paralaje",
+        "scroll",
+        "profundidad",
+        "depth",
+        "capas",
+        "layers",
+        "desplazamiento",
+        "scroll effect",
+        "diorama"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "mov-texto-cinetico",
+      "nombre": "Tipografía cinética",
+      "nombre_en": "Kinetic typography",
+      "categoria": "movimiento",
+      "subcategoria": "texto",
+      "resumen": "La tipografía se vuelve actor: se estira, gira, rebota y se recompone al ritmo del mensaje. Cada palabra tiene coreografía propia y la lectura se convierte en espectáculo.",
+      "esencia_visual": [
+        "letras con trayectorias propias",
+        "escala y peso que cambian en el tiempo",
+        "ritmo sincronizado con el significado",
+        "composición que se recompone"
+      ],
+      "fortalezas": [
+        "Convierte el mensaje en experiencia memorable",
+        "Da voz y entonación a la marca",
+        "Capta atención inmediata en hero y titulares",
+        "Funciona como identidad audiovisual"
+      ],
+      "brilla_en": [
+        "heros de campañas",
+        "sitios de festivales y música",
+        "presentaciones de producto",
+        "marcas editoriales y de moda",
+        "intros de video"
+      ],
+      "como_potenciarlo": [
+        "Mantén el texto final legible y estático tras la coreografía.",
+        "Usa fuentes variables para animar peso y anchura sin cambiar de archivo.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SplitText por letras/palabras",
+          "animación de ejes variables (wght, wdth)",
+          "timelines secuenciadas"
+        ],
+        "librerias": [
+          "GSAP (SplitText)",
+          "Motion",
+          "CSS",
+          "After Effects + Lottie"
+        ],
+        "snippet": "const split = new SplitText('.hero h1', { type: 'chars' });\ngsap.from(split.chars, { yPercent: 120, rotate: 8, opacity: 0,\n  duration: 0.9, ease: 'expo.out', stagger: 0.025 });"
+      },
+      "parametros": {
+        "duracion_ms": "600–1200 por frase",
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "stagger_ms": "20–40 por carácter"
+      },
+      "combina_con": [
+        "mov-split-text-reveal",
+        "mov-texto-variable",
+        "mov-texto-scramble",
+        "mov-intro-carga",
+        "mov-coreografia"
+      ],
+      "referentes": [
+        "Saul Bass",
+        "Kyle Cooper (Imaginary Forces)",
+        "Locomotive",
+        "DIA Studio",
+        "Jean-Luc Godard (títulos)"
+      ],
+      "etiquetas": [
+        "tipografia cinetica",
+        "kinetic type",
+        "texto animado",
+        "motion type",
+        "animated typography",
+        "titulares",
+        "letras",
+        "kinetic"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "tipografo-suizo",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "mov-scroll-timeline-css",
+      "nombre": "Animaciones ligadas al scroll en CSS",
+      "nombre_en": "CSS scroll-driven animations",
+      "categoria": "movimiento",
+      "subcategoria": "scroll",
+      "resumen": "Animaciones declarativas en CSS cuyo tiempo es el scroll (scroll-timeline) o la visibilidad de un elemento (view-timeline). Movimiento nativo, fluido y fuera del hilo principal.",
+      "esencia_visual": [
+        "progreso visual atado al scroll",
+        "barras de lectura",
+        "revelados al entrar en viewport",
+        "transformaciones suaves sin JS"
+      ],
+      "fortalezas": [
+        "Rendimiento excelente en el compositor",
+        "Código mínimo y declarativo",
+        "Se integra con @keyframes existentes",
+        "Progresivo: mejora donde está soportado"
+      ],
+      "brilla_en": [
+        "blogs y editoriales",
+        "barras de progreso de lectura",
+        "revelados de sección",
+        "landing ligeras",
+        "documentación"
+      ],
+      "como_potenciarlo": [
+        "Envuelve en @supports (animation-timeline: view()) para una mejora progresiva limpia.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU.",
+        "Respeta @media (prefers-reduced-motion: reduce) desactivando animation-timeline.",
+        "Usa animation-range para acotar con precisión entry/exit."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "animation-timeline: scroll() / view()",
+          "animation-range",
+          "@keyframes"
+        ],
+        "librerias": [
+          "CSS"
+        ],
+        "snippet": "@keyframes reveal { from { opacity: 0; transform: translateY(40px); } }\n.card { animation: reveal linear both;\n  animation-timeline: view(); animation-range: entry 10% cover 30%; }\n.progress { animation: grow linear; animation-timeline: scroll(root); transform-origin: left; }\n@keyframes grow { from { transform: scaleX(0); } }"
+      },
+      "parametros": {
+        "easing": "linear (el scroll marca el ritmo)",
+        "animation_range": "entry 0% cover 40%"
+      },
+      "combina_con": [
+        "mov-scroll-parallax",
+        "mov-stagger-reveal",
+        "mov-mask-reveal",
+        "mov-tarjetas-apiladas"
+      ],
+      "referentes": [
+        "Bramus Van Damme (scroll-driven-animations.style)",
+        "Chrome Developers",
+        "Jhey Tompkins"
+      ],
+      "etiquetas": [
+        "scroll timeline",
+        "scroll-driven",
+        "view timeline",
+        "css scroll",
+        "animacion scroll",
+        "animation-timeline",
+        "progreso lectura",
+        "nativo"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "mov-pinning-scrollytelling",
+      "nombre": "Pinning y scrollytelling",
+      "nombre_en": "Pinning & scrollytelling",
+      "categoria": "movimiento",
+      "subcategoria": "scroll",
+      "resumen": "Una sección queda fijada mientras el scroll avanza una historia en su interior: datos que se dibujan, escenas que cambian, capítulos que se encadenan. El lector controla el tempo narrativo.",
+      "esencia_visual": [
+        "escena fija con contenido que evoluciona",
+        "capítulos encadenados",
+        "texto lateral que dispara cambios",
+        "ritmo controlado por el usuario"
+      ],
+      "fortalezas": [
+        "Narrativa guiada con control total del lector",
+        "Ideal para explicar procesos complejos",
+        "Crea momentos inmersivos de alto impacto",
+        "Integra datos, imagen y texto en una sola escena"
+      ],
+      "brilla_en": [
+        "periodismo de datos",
+        "lanzamientos de producto",
+        "informes anuales",
+        "museos y cultura",
+        "explicadores científicos"
+      ],
+      "como_potenciarlo": [
+        "Diseña cada paso como un fotograma legible por sí mismo.",
+        "Usa scrub con ligera inercia (0.5–1) para un control sedoso.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, presenta los pasos como secciones apiladas.",
+        "Recalcula con ScrollTrigger.refresh() tras cargar imágenes y fuentes."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "position: sticky",
+          "ScrollTrigger pin + timeline scrub",
+          "IntersectionObserver por paso"
+        ],
+        "librerias": [
+          "GSAP/ScrollTrigger",
+          "Scrollama",
+          "Lenis",
+          "CSS"
+        ],
+        "snippet": "const tl = gsap.timeline({ scrollTrigger: {\n  trigger: '.story', pin: true, scrub: 0.8, end: '+=300%' } });\ntl.to('.chart path', { strokeDashoffset: 0 })\n  .to('.step-2', { opacity: 1 }, '<0.5');"
+      },
+      "parametros": {
+        "duracion_pin": "200%–400% de la altura de viewport",
+        "scrub": "0.5–1",
+        "easing": "none dentro del scrub"
+      },
+      "combina_con": [
+        "mov-trazo-svg",
+        "mov-contador-rodante",
+        "mov-secuencia-imagenes",
+        "tra-escena-scroll",
+        "mov-scroll-horizontal"
+      ],
+      "referentes": [
+        "The New York Times (Snow Fall)",
+        "The Pudding",
+        "Bloomberg Graphics",
+        "Apple product pages"
+      ],
+      "etiquetas": [
+        "scrollytelling",
+        "pinning",
+        "sticky",
+        "pin",
+        "narrativa scroll",
+        "storytelling",
+        "escena fija",
+        "scrub",
+        "data story"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "poeta-de-datos",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-scroll-horizontal",
+      "nombre": "Secciones de scroll horizontal",
+      "nombre_en": "Horizontal scroll sections",
+      "categoria": "movimiento",
+      "subcategoria": "scroll",
+      "resumen": "El scroll vertical se traduce en un desplazamiento lateral dentro de una sección fijada, como recorrer una galería o una película en tira.",
+      "esencia_visual": [
+        "tira lateral de paneles",
+        "pin con traslación en X",
+        "sensación de travelling cinematográfico",
+        "paneles de ancho completo"
+      ],
+      "fortalezas": [
+        "Rompe la monotonía vertical con un giro de cámara",
+        "Perfecto para líneas de tiempo y galerías",
+        "Evoca la lectura de un storyboard",
+        "Genera ritmo y sorpresa"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "líneas de tiempo",
+        "catálogos de producto",
+        "exposiciones digitales",
+        "casos de estudio"
+      ],
+      "como_potenciarlo": [
+        "Indica el avance con una barra de progreso o contador.",
+        "Añade parallax interno a las imágenes para enriquecer el travelling.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, apila los paneles verticalmente.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "pin + translateX ligado a scrub",
+          "containerAnimation para animaciones internas"
+        ],
+        "librerias": [
+          "GSAP/ScrollTrigger",
+          "Lenis",
+          "CSS scroll-snap"
+        ],
+        "snippet": "const panels = gsap.utils.toArray('.panel');\ngsap.to(panels, { xPercent: -100 * (panels.length - 1), ease: 'none',\n  scrollTrigger: { trigger: '.track', pin: true, scrub: 1,\n    end: () => '+=' + document.querySelector('.track').scrollWidth } });"
+      },
+      "parametros": {
+        "scrub": "1",
+        "easing": "none",
+        "snap": "1 / (paneles - 1) opcional"
+      },
+      "combina_con": [
+        "mov-pinning-scrollytelling",
+        "mov-scroll-parallax",
+        "mov-scroll-suave",
+        "mov-velocidad-scroll"
+      ],
+      "referentes": [
+        "Locomotive",
+        "Studio Freight",
+        "Awwwards SOTD portfolios",
+        "Codrops"
+      ],
+      "etiquetas": [
+        "scroll horizontal",
+        "horizontal scroll",
+        "galeria lateral",
+        "side scroll",
+        "timeline",
+        "travelling",
+        "pin",
+        "carrusel scroll"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-split-text-reveal",
+      "nombre": "Revelado de texto dividido",
+      "nombre_en": "Split-text reveal",
+      "categoria": "movimiento",
+      "subcategoria": "texto",
+      "resumen": "El titular se fragmenta en líneas, palabras o letras que emergen desde una máscara invisible, como si el texto subiera desde debajo del papel.",
+      "esencia_visual": [
+        "líneas que suben desde una máscara",
+        "overflow oculto por línea",
+        "escalonado preciso",
+        "tipografía grande y limpia"
+      ],
+      "fortalezas": [
+        "Da dramatismo editorial a cualquier titular",
+        "Guía la lectura línea a línea",
+        "Sensación de lujo y precisión",
+        "Muy reutilizable en todo un sistema"
+      ],
+      "brilla_en": [
+        "moda y lujo",
+        "agencias y estudios",
+        "editoriales",
+        "landing de producto premium"
+      ],
+      "como_potenciarlo": [
+        "Divide por líneas para textos largos y por letras para palabras clave.",
+        "Revierte el split (split.revert()) al terminar para conservar accesibilidad y reflujo.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía.",
+        "Mantén aria-label con el texto completo en el contenedor."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SplitText lines + mask",
+          "overflow: hidden por línea",
+          "yPercent 100 → 0"
+        ],
+        "librerias": [
+          "GSAP (SplitText)",
+          "Motion",
+          "Splitting.js",
+          "CSS"
+        ],
+        "snippet": "const s = new SplitText('.title', { type: 'lines', mask: 'lines' });\ngsap.from(s.lines, { yPercent: 110, duration: 1.1,\n  ease: 'power4.out', stagger: 0.08 });"
+      },
+      "parametros": {
+        "duracion_ms": "900–1200",
+        "easing": "cubic-bezier(0.77, 0, 0.175, 1) o power4.out",
+        "stagger_ms": "60–100 por línea"
+      },
+      "combina_con": [
+        "mov-texto-cinetico",
+        "mov-stagger-reveal",
+        "mov-mask-reveal",
+        "mov-intro-carga"
+      ],
+      "referentes": [
+        "Locomotive",
+        "Obys Agency",
+        "Cuberto",
+        "Codrops"
+      ],
+      "etiquetas": [
+        "split text",
+        "texto dividido",
+        "reveal",
+        "revelado",
+        "lineas",
+        "mask text",
+        "titulares animados",
+        "splittext"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "tipografo-suizo",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-stagger-reveal",
+      "nombre": "Revelados escalonados",
+      "nombre_en": "Staggered reveals",
+      "categoria": "movimiento",
+      "subcategoria": "coreografia",
+      "resumen": "Grupos de elementos que aparecen en cascada con un desfase constante, generando una ola de entrada ordenada y musical.",
+      "esencia_visual": [
+        "cascada rítmica",
+        "desfase constante entre ítems",
+        "dirección coherente",
+        "entrada en ola"
+      ],
+      "fortalezas": [
+        "Comunica orden y estructura de un vistazo",
+        "Da musicalidad a listas y rejillas",
+        "Dirige la mirada en la secuencia deseada",
+        "Eleva interfaces cotidianas con poco esfuerzo"
+      ],
+      "brilla_en": [
+        "rejillas de producto",
+        "dashboards",
+        "listas de navegación",
+        "menús a pantalla completa",
+        "galerías"
+      ],
+      "como_potenciarlo": [
+        "Limita el stagger total a ~600 ms para conservar agilidad.",
+        "Usa stagger desde el centro o por grid para rejillas (from: 'center', grid: 'auto').",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "stagger por índice",
+          "stagger por grid",
+          "IntersectionObserver por lote"
+        ],
+        "librerias": [
+          "GSAP (ScrollTrigger.batch)",
+          "Motion (staggerChildren)",
+          "CSS (--i custom property)"
+        ],
+        "snippet": ".item { animation: rise .6s cubic-bezier(.16,1,.3,1) both;\n  animation-delay: calc(var(--i) * 50ms); }\n@keyframes rise { from { opacity: 0; transform: translateY(24px); } }"
+      },
+      "parametros": {
+        "duracion_ms": "400–700",
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "stagger_ms": "30–80",
+        "stagger_total_max_ms": 600
+      },
+      "combina_con": [
+        "mov-coreografia",
+        "mov-split-text-reveal",
+        "mov-grid-cinetico",
+        "mov-tokens-movimiento"
+      ],
+      "referentes": [
+        "Material Design motion",
+        "Stripe",
+        "Linear",
+        "Vercel"
+      ],
+      "etiquetas": [
+        "stagger",
+        "escalonado",
+        "cascada",
+        "reveal",
+        "entrada",
+        "staggered",
+        "lista animada",
+        "grid animation",
+        "ola"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "mov-mask-reveal",
+      "nombre": "Revelados con máscara y clip-path",
+      "nombre_en": "Mask & clip-path reveals",
+      "categoria": "movimiento",
+      "subcategoria": "revelado",
+      "resumen": "Imágenes y bloques se descubren a través de formas que crecen: rectángulos que se abren, círculos que se expanden, polígonos que barren. El contenido parece desvelarse tras una cortina.",
+      "esencia_visual": [
+        "clip-path que se abre",
+        "formas geométricas como ventana",
+        "imagen que escala dentro de la máscara",
+        "bordes nítidos"
+      ],
+      "fortalezas": [
+        "Produce revelados limpios y cinematográficos",
+        "Aprovecha formas de marca como ventanas",
+        "Alto impacto con muy poco peso",
+        "Combina de forma natural con escala interna"
+      ],
+      "brilla_en": [
+        "fotografía y moda",
+        "arquitectura",
+        "portfolios",
+        "heros de producto"
+      ],
+      "como_potenciarlo": [
+        "Escala la imagen interna de 1.2 a 1 mientras abre la máscara para un efecto de lente.",
+        "Prefiere inset() y circle() que se interpolan con suavidad.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía.",
+        "clip-path se compone de forma eficiente; acompáñalo de transform para máxima fluidez."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "clip-path: inset()/circle()/polygon()",
+          "mask-image con gradientes",
+          "SVG clipPath"
+        ],
+        "librerias": [
+          "GSAP",
+          "Motion",
+          "CSS"
+        ],
+        "snippet": "gsap.fromTo('.reveal', { clipPath: 'inset(100% 0 0 0)' },\n  { clipPath: 'inset(0% 0 0 0)', duration: 1.2, ease: 'expo.inOut' });\ngsap.from('.reveal img', { scale: 1.25, duration: 1.6, ease: 'expo.out' });"
+      },
+      "parametros": {
+        "duracion_ms": "900–1400",
+        "easing": "cubic-bezier(0.87, 0, 0.13, 1)",
+        "escala_interna": "1.25 → 1"
+      },
+      "combina_con": [
+        "mov-split-text-reveal",
+        "tra-cortina-wipe",
+        "tra-iris",
+        "mov-scroll-timeline-css"
+      ],
+      "referentes": [
+        "Obys Agency",
+        "Aristide Benoist",
+        "Codrops",
+        "Resn"
+      ],
+      "etiquetas": [
+        "clip-path",
+        "mask",
+        "mascara",
+        "reveal",
+        "revelado",
+        "wipe",
+        "imagen revelada",
+        "inset",
+        "polygon"
+      ],
+      "agentes_afines": [
+        "alta-costura-editorial",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "mov-marquee",
+      "nombre": "Marquesina y ticker",
+      "nombre_en": "Marquee & ticker",
+      "categoria": "movimiento",
+      "subcategoria": "loop",
+      "resumen": "Bandas de texto o logos en desplazamiento continuo, a veces sensibles a la velocidad o dirección del scroll. Energía constante y sabor gráfico de póster.",
+      "esencia_visual": [
+        "bandas infinitas",
+        "texto gigante en movimiento",
+        "dirección alternada",
+        "reacción a la velocidad del scroll"
+      ],
+      "fortalezas": [
+        "Inyecta energía y ritmo constante",
+        "Muestra muchos mensajes o logos en poco espacio",
+        "Aporta carácter gráfico y urbano",
+        "Funciona como separador de secciones"
+      ],
+      "brilla_en": [
+        "moda y streetwear",
+        "festivales",
+        "agencias",
+        "clientes y logos",
+        "eventos"
+      ],
+      "como_potenciarlo": [
+        "Duplica el contenido y anima translateX(-50%) para un bucle perfecto sin saltos.",
+        "Pausa al hover o focus para facilitar la lectura.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, muestra la banda estática.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "translateX con keyframes infinitos",
+          "velocidad ligada a ScrollTrigger velocity"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP",
+          "Motion"
+        ],
+        "snippet": ".marquee__track { display: flex; width: max-content;\n  animation: marquee 20s linear infinite; }\n.marquee:hover .marquee__track { animation-play-state: paused; }\n@keyframes marquee { to { transform: translateX(-50%); } }"
+      },
+      "parametros": {
+        "duracion_ciclo_s": "15–40",
+        "easing": "linear",
+        "inclinacion_opcional": "-3deg a 3deg"
+      },
+      "combina_con": [
+        "mov-velocidad-scroll",
+        "mov-texto-cinetico",
+        "mov-loop-ambiental"
+      ],
+      "referentes": [
+        "Locomotive",
+        "Studio Dumbar",
+        "Pentagram (identidades de eventos)"
+      ],
+      "etiquetas": [
+        "marquee",
+        "marquesina",
+        "ticker",
+        "cinta",
+        "texto infinito",
+        "infinite scroll text",
+        "banda",
+        "loop"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "mov-magnetico",
+      "nombre": "Elementos magnéticos",
+      "nombre_en": "Magnetic elements",
+      "categoria": "movimiento",
+      "subcategoria": "interaccion",
+      "resumen": "Botones y enlaces que atraen sutilmente su contenido hacia el cursor cuando éste se acerca, como si existiera un campo magnético.",
+      "esencia_visual": [
+        "desplazamiento hacia el cursor",
+        "retorno elástico",
+        "capas internas con distinta intensidad",
+        "respuesta táctil"
+      ],
+      "fortalezas": [
+        "Hace que la interfaz parezca viva y atenta",
+        "Invita al clic con delicadeza",
+        "Firma de calidad artesanal",
+        "Pequeño gesto con gran recuerdo"
+      ],
+      "brilla_en": [
+        "portfolios creativos",
+        "agencias",
+        "CTAs principales",
+        "navegación de estudios"
+      ],
+      "como_potenciarlo": [
+        "Limita el desplazamiento a 20–40% del tamaño del elemento.",
+        "Usa gsap.quickTo para seguir el cursor con fluidez.",
+        "Activa sólo en dispositivos con (hover: hover) y respeta prefers-reduced-motion.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "pointermove + interpolación",
+          "retorno con elastic.out"
+        ],
+        "librerias": [
+          "GSAP (quickTo)",
+          "Motion (useSpring)",
+          "vanilla JS"
+        ],
+        "snippet": "const xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3' });\nconst yTo = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3' });\nbtn.addEventListener('pointermove', e => { const r = btn.getBoundingClientRect();\n  xTo((e.clientX - r.left - r.width / 2) * 0.35); yTo((e.clientY - r.top - r.height / 2) * 0.35); });\nbtn.addEventListener('pointerleave', () => gsap.to(btn, { x: 0, y: 0, ease: 'elastic.out(1, 0.3)', duration: 1 }));"
+      },
+      "parametros": {
+        "fuerza": "0.25–0.4",
+        "duracion_seguimiento_ms": "300–500",
+        "retorno": "elastic.out(1, 0.3) ~1000ms"
+      },
+      "combina_con": [
+        "mov-cursor-personalizado",
+        "mov-fisica-muelle",
+        "mov-microinteracciones"
+      ],
+      "referentes": [
+        "Cuberto",
+        "Dennis Snellenberg",
+        "Codrops"
+      ],
+      "etiquetas": [
+        "magnetic",
+        "magnetico",
+        "boton magnetico",
+        "hover",
+        "cursor",
+        "atraccion",
+        "magnetic button",
+        "interaccion"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "mov-fisica-muelle",
+      "nombre": "Física de muelle",
+      "nombre_en": "Spring physics",
+      "categoria": "movimiento",
+      "subcategoria": "fisica",
+      "resumen": "Movimiento definido por masa, rigidez y amortiguación en vez de duración fija. El resultado responde como un objeto real: interrumpible, continuo y orgánico.",
+      "esencia_visual": [
+        "rebote natural al asentarse",
+        "velocidad que se hereda al interrumpir",
+        "respuesta física al gesto",
+        "asentamiento suave"
+      ],
+      "fortalezas": [
+        "Se siente natural e instantáneamente creíble",
+        "Interrumpible sin saltos",
+        "Ideal para gestos y arrastres",
+        "Unifica el tacto de toda la interfaz"
+      ],
+      "brilla_en": [
+        "apps móviles",
+        "interfaces con gestos",
+        "drag & drop",
+        "sistemas de diseño de producto",
+        "widgets"
+      ],
+      "como_potenciarlo": [
+        "Define 2–3 presets (suave, ágil, juguetón) como tokens.",
+        "Usa amortiguación alta (critical damping) para UI seria y baja para marcas lúdicas.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, usa un spring sin rebote.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "stiffness/damping/mass",
+          "CSS linear() que aproxima springs",
+          "SwiftUI .spring"
+        ],
+        "librerias": [
+          "Motion (Framer Motion)",
+          "React Spring",
+          "SwiftUI",
+          "Jetpack Compose",
+          "CSS linear()"
+        ],
+        "snippet": "<motion.div animate={{ x: open ? 240 : 0 }}\n  transition={{ type: 'spring', stiffness: 380, damping: 30, mass: 1 }} />\n// SwiftUI: .animation(.spring(response: 0.4, dampingFraction: 0.8), value: open)"
+      },
+      "parametros": {
+        "stiffness": "200–500",
+        "damping": "20–40",
+        "mass": "0.8–1.2",
+        "swiftui_response": "0.35–0.55",
+        "dampingFraction": "0.7–0.9"
+      },
+      "combina_con": [
+        "mov-squash-stretch",
+        "mov-magnetico",
+        "mov-overscroll-elastico",
+        "tra-morph-compartido"
+      ],
+      "referentes": [
+        "Apple Human Interface Guidelines",
+        "Framer",
+        "Josh W. Comeau",
+        "Material 3 Expressive"
+      ],
+      "etiquetas": [
+        "spring",
+        "muelle",
+        "resorte",
+        "fisica",
+        "physics",
+        "rebote",
+        "bounce",
+        "damping",
+        "stiffness",
+        "natural motion"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "mov-squash-stretch",
+      "nombre": "Aplastar y estirar (12 principios de Disney)",
+      "nombre_en": "Squash & stretch — Disney's 12 principles in UI",
+      "categoria": "movimiento",
+      "subcategoria": "principios",
+      "resumen": "Aplicación de los 12 principios de animación de Disney a la interfaz: aplastar y estirar, anticipación, acción secundaria, arcos, seguimiento y exageración. Da peso, personalidad y vida a cada elemento.",
+      "esencia_visual": [
+        "deformación que conserva el volumen",
+        "anticipación antes del gesto",
+        "arcos en lugar de líneas rectas",
+        "seguimiento y superposición"
+      ],
+      "fortalezas": [
+        "Transmite peso y materialidad",
+        "Llena de personalidad iconos y personajes",
+        "Hace legible la intención del movimiento",
+        "Base atemporal reconocida por la industria"
+      ],
+      "brilla_en": [
+        "apps lúdicas y educativas",
+        "mascotas de marca",
+        "onboarding",
+        "botones e iconos animados",
+        "juegos"
+      ],
+      "como_potenciarlo": [
+        "Conserva el volumen: si scaleY baja a 0.8, scaleX sube a ~1.2.",
+        "Añade una anticipación breve (80–120 ms) antes del movimiento principal.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "scaleX/scaleY compensados",
+          "keyframes con anticipación",
+          "motion path en arco"
+        ],
+        "librerias": [
+          "GSAP (CustomBounce, MotionPath)",
+          "CSS",
+          "Lottie",
+          "Rive"
+        ],
+        "snippet": "@keyframes hop {\n  0% { transform: translateY(0) scale(1, 1); }\n  15% { transform: translateY(0) scale(1.2, 0.8); }   /* anticipación */\n  50% { transform: translateY(-60px) scale(0.9, 1.1); }/* estirar */\n  85% { transform: translateY(0) scale(1.15, 0.85); }  /* aplastar */\n  100% { transform: translateY(0) scale(1, 1); } }"
+      },
+      "parametros": {
+        "duracion_ms": "500–900",
+        "anticipacion_ms": "80–120",
+        "escala_compensada": "1.2 × 0.8"
+      },
+      "combina_con": [
+        "mov-fisica-muelle",
+        "mov-rive-estados",
+        "mov-lottie",
+        "mov-microinteracciones"
+      ],
+      "referentes": [
+        "Frank Thomas & Ollie Johnston (The Illusion of Life)",
+        "Disney Animation",
+        "Duolingo",
+        "Pixar"
+      ],
+      "etiquetas": [
+        "squash and stretch",
+        "aplastar estirar",
+        "12 principios",
+        "disney",
+        "anticipacion",
+        "follow through",
+        "exageracion",
+        "arcos",
+        "character animation"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-lenguaje-easing",
+      "nombre": "Lenguaje de easing",
+      "nombre_en": "Easing language",
+      "categoria": "movimiento",
+      "subcategoria": "sistema",
+      "resumen": "El vocabulario de curvas que define la voz del movimiento: expo para lujo y decisión, back para picardía, elastic para juego, y cubic-bezier a medida para firmas propias.",
+      "esencia_visual": [
+        "curvas con aceleración marcada",
+        "salidas rápidas y aterrizajes suaves",
+        "pequeños rebasamientos (overshoot)",
+        "curvas firmadas de marca"
+      ],
+      "fortalezas": [
+        "Da personalidad inmediata a todo el sistema",
+        "Convierte la misma animación en emociones distintas",
+        "Coherencia de marca en cada interacción",
+        "Fácil de tokenizar y compartir"
+      ],
+      "brilla_en": [
+        "sistemas de diseño",
+        "marcas con personalidad",
+        "interfaces premium",
+        "productos lúdicos"
+      ],
+      "como_potenciarlo": [
+        "Usa ease-out (salida) para entradas y ease-in para salidas; ease-in-out para desplazamientos en pantalla.",
+        "Expo out cubic-bezier(0.16, 1, 0.3, 1) aporta elegancia; back out cubic-bezier(0.34, 1.56, 0.64, 1) aporta chispa.",
+        "Con CSS linear() puedes expresar elastic y bounce de forma nativa.",
+        "En reducido, conserva la curva pero acorta la distancia recorrida."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "cubic-bezier()",
+          "CSS linear() multi-punto",
+          "CustomEase"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP (CustomEase)",
+          "Motion"
+        ],
+        "snippet": ":root {\n  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);\n  --ease-back-out: cubic-bezier(0.34, 1.56, 0.64, 1);\n  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);\n  --ease-elastic: linear(0, 0.22 7%, 0.9 18%, 1.12 27%, 1.02 38%, 0.98 52%, 1);\n}"
+      },
+      "parametros": {
+        "expo_out": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "back_out": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "quint_in_out": "cubic-bezier(0.83, 0, 0.17, 1)",
+        "standard_material": "cubic-bezier(0.2, 0, 0, 1)"
+      },
+      "combina_con": [
+        "mov-tokens-movimiento",
+        "mov-fisica-muelle",
+        "mov-coreografia"
+      ],
+      "referentes": [
+        "Robert Penner (ecuaciones de easing)",
+        "easings.net",
+        "Material Design 3 motion",
+        "Apple HIG"
+      ],
+      "etiquetas": [
+        "easing",
+        "curvas",
+        "cubic-bezier",
+        "ease out",
+        "expo",
+        "back",
+        "elastic",
+        "timing function",
+        "aceleracion",
+        "custom ease"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "mov-morph-svg",
+      "nombre": "Morphing SVG",
+      "nombre_en": "SVG shape morphing",
+      "categoria": "movimiento",
+      "subcategoria": "svg",
+      "resumen": "Una forma vectorial se transforma fluidamente en otra: un icono de menú que se vuelve cruz, una gota que se convierte en logo. Metamorfosis continua y precisa.",
+      "esencia_visual": [
+        "trazados que se interpolan",
+        "transformación fluida entre formas",
+        "iconos con estados",
+        "siluetas orgánicas"
+      ],
+      "fortalezas": [
+        "Expresa cambio de estado con una sola forma",
+        "Identidad de marca viva y memorable",
+        "Peso ligero y nitidez infinita",
+        "Narrativa visual elegante"
+      ],
+      "brilla_en": [
+        "iconografía interactiva",
+        "logos animados",
+        "ilustraciones de marca",
+        "onboarding",
+        "fondos orgánicos"
+      ],
+      "como_potenciarlo": [
+        "Prepara formas con número similar de puntos para transiciones limpias.",
+        "Usa shapeIndex para controlar cómo se reparten los vértices.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía.",
+        "Para formas muy complejas, rasteriza en canvas o WebGL y conserva 60fps."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "interpolación de atributo d",
+          "flubber para formas dispares",
+          "CSS d: path()"
+        ],
+        "librerias": [
+          "GSAP (MorphSVGPlugin)",
+          "flubber",
+          "Motion",
+          "Lottie"
+        ],
+        "snippet": "gsap.to('#blob', { morphSVG: '#logo', duration: 1.2,\n  ease: 'power2.inOut', yoyo: true, repeat: -1 });"
+      },
+      "parametros": {
+        "duracion_ms": "600–1400",
+        "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+      },
+      "combina_con": [
+        "mov-trazo-svg",
+        "mov-blob-liquido",
+        "mov-lottie",
+        "tra-tinta-liquida"
+      ],
+      "referentes": [
+        "GreenSock",
+        "Sarah Drasner",
+        "Stripe (ilustraciones)"
+      ],
+      "etiquetas": [
+        "morph",
+        "morphing",
+        "svg",
+        "metamorfosis",
+        "shape morph",
+        "transformar forma",
+        "path animation",
+        "icono animado"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-trazo-svg",
+      "nombre": "Dibujo de líneas SVG",
+      "nombre_en": "SVG line drawing",
+      "categoria": "movimiento",
+      "subcategoria": "svg",
+      "resumen": "Trazos vectoriales que se dibujan a sí mismos animando stroke-dashoffset, como si una mano invisible ilustrara en tiempo real.",
+      "esencia_visual": [
+        "línea que avanza",
+        "trazo continuo",
+        "firma o caligrafía viva",
+        "diagramas que se construyen"
+      ],
+      "fortalezas": [
+        "Evoca artesanía y proceso",
+        "Guía la mirada a lo largo de un recorrido",
+        "Ideal para diagramas y mapas",
+        "Ligero y nítido en cualquier resolución"
+      ],
+      "brilla_en": [
+        "firmas y logotipos",
+        "mapas de rutas",
+        "diagramas explicativos",
+        "ilustración editorial",
+        "infografías"
+      ],
+      "como_potenciarlo": [
+        "Usa pathLength=\"1\" para animar de 1 a 0 sin medir longitudes.",
+        "Liga el dibujo al scroll para rutas narrativas.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, muestra el trazo completo.",
+        "stroke-linecap: round aporta un acabado caligráfico."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "stroke-dasharray + stroke-dashoffset",
+          "pathLength normalizado",
+          "DrawSVG"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP (DrawSVGPlugin)",
+          "Motion (pathLength)"
+        ],
+        "snippet": "path { stroke-dasharray: 1; stroke-dashoffset: 1;\n  animation: draw 2s cubic-bezier(.65,0,.35,1) forwards; }\n@keyframes draw { to { stroke-dashoffset: 0; } }\n/* <path pathLength=\"1\" d=\"...\" /> */"
+      },
+      "parametros": {
+        "duracion_ms": "1200–3000",
+        "easing": "cubic-bezier(0.65, 0, 0.35, 1)"
+      },
+      "combina_con": [
+        "mov-morph-svg",
+        "mov-pinning-scrollytelling",
+        "mov-intro-carga"
+      ],
+      "referentes": [
+        "Jake Archibald (técnica original)",
+        "Stripe",
+        "Codrops"
+      ],
+      "etiquetas": [
+        "line drawing",
+        "dibujo de linea",
+        "stroke-dashoffset",
+        "svg",
+        "trazo",
+        "draw svg",
+        "firma",
+        "handwriting"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "mov-lottie",
+      "nombre": "Animaciones Lottie",
+      "nombre_en": "Lottie animations",
+      "categoria": "movimiento",
+      "subcategoria": "formato",
+      "resumen": "Animaciones de After Effects exportadas como JSON vectorial y reproducidas en web, iOS y Android con fidelidad total. El puente entre motion designers y producto.",
+      "esencia_visual": [
+        "ilustraciones vectoriales animadas",
+        "personajes e iconos complejos",
+        "reproducción idéntica multiplataforma",
+        "control de segmentos"
+      ],
+      "fortalezas": [
+        "Fidelidad exacta a la animación del motion designer",
+        "Archivos ligeros y escalables",
+        "Un mismo asset para web y nativo",
+        "Control programático de reproducción"
+      ],
+      "brilla_en": [
+        "onboarding",
+        "estados vacíos y de éxito",
+        "iconos animados",
+        "ilustraciones de marca",
+        "apps móviles"
+      ],
+      "como_potenciarlo": [
+        "Exporta con dotLottie (.lottie) para compresión y temas.",
+        "Usa el renderer canvas para escenas con muchas capas.",
+        "Con prefers-reduced-motion, muestra el fotograma final con goToAndStop.",
+        "Reproduce sólo cuando está en viewport para cuidar batería."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Bodymovin",
+          "dotLottie",
+          "control de segmentos y velocidad"
+        ],
+        "librerias": [
+          "Lottie (lottie-web, dotlottie-web)",
+          "lottie-ios",
+          "lottie-android",
+          "Flutter lottie"
+        ],
+        "snippet": "import { DotLottie } from '@lottiefiles/dotlottie-web';\nconst anim = new DotLottie({ canvas: document.querySelector('#c'),\n  src: '/success.lottie', autoplay: !matchMedia('(prefers-reduced-motion: reduce)').matches });"
+      },
+      "parametros": {
+        "fps": "30–60",
+        "duracion_ms": "800–2500 para microanimaciones"
+      },
+      "combina_con": [
+        "mov-rive-estados",
+        "mov-loader-marca",
+        "mov-squash-stretch",
+        "mov-microinteracciones"
+      ],
+      "referentes": [
+        "Airbnb (creador de Lottie)",
+        "LottieFiles",
+        "Duolingo",
+        "Google"
+      ],
+      "etiquetas": [
+        "lottie",
+        "bodymovin",
+        "after effects",
+        "json animation",
+        "dotlottie",
+        "animacion vectorial",
+        "icono animado",
+        "ilustracion animada"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "mov-rive-estados",
+      "nombre": "Máquinas de estado Rive",
+      "nombre_en": "Rive state machines",
+      "categoria": "movimiento",
+      "subcategoria": "formato",
+      "resumen": "Animaciones interactivas en tiempo real cuyo comportamiento se define con máquinas de estado: personajes y componentes que reaccionan a inputs, hover y datos.",
+      "esencia_visual": [
+        "personajes reactivos",
+        "transiciones entre estados con blending",
+        "inputs booleanos, numéricos y triggers",
+        "gráficos vectoriales en runtime"
+      ],
+      "fortalezas": [
+        "Interactividad rica sin código de animación",
+        "Transiciones fluidas entre estados",
+        "Runtime ligero y veloz",
+        "Diseñadores y devs comparten un solo archivo"
+      ],
+      "brilla_en": [
+        "mascotas interactivas",
+        "botones y toggles expresivos",
+        "juegos y gamificación",
+        "onboarding",
+        "dashboards lúdicos"
+      ],
+      "como_potenciarlo": [
+        "Diseña estados pensados para la interrupción: cualquier estado puede pasar a otro.",
+        "Expón pocos inputs con nombres claros como contrato con desarrollo.",
+        "Para movimiento reducido, define un estado estático accesible.",
+        "El renderer WebGL2 de Rive sostiene 60fps en escenas ricas."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "State Machine inputs",
+          "blend states",
+          "data binding",
+          "listeners"
+        ],
+        "librerias": [
+          "Rive (@rive-app/canvas, rive-react)",
+          "Rive iOS/Android",
+          "Flutter rive"
+        ],
+        "snippet": "const r = new rive.Rive({ src: 'mascot.riv', canvas, autoplay: true,\n  stateMachines: 'Main', onLoad: () => {\n    const inputs = r.stateMachineInputs('Main');\n    const happy = inputs.find(i => i.name === 'isHappy');\n    form.addEventListener('submit', () => happy.value = true);\n  } });"
+      },
+      "parametros": {
+        "fps": "60",
+        "transicion_blend_ms": "150–400"
+      },
+      "combina_con": [
+        "mov-lottie",
+        "mov-squash-stretch",
+        "mov-loader-marca",
+        "mov-microinteracciones"
+      ],
+      "referentes": [
+        "Rive",
+        "Duolingo (personajes)",
+        "Spotify Wrapped",
+        "Guido Rosso"
+      ],
+      "etiquetas": [
+        "rive",
+        "state machine",
+        "maquina de estados",
+        "animacion interactiva",
+        "mascota",
+        "interactive animation",
+        "runtime",
+        "personaje"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-particulas",
+      "nombre": "Sistemas de partículas",
+      "nombre_en": "Particle systems",
+      "categoria": "movimiento",
+      "subcategoria": "generativo",
+      "resumen": "Miles de puntos que fluyen, se agrupan y forman figuras, guiados por campos de fuerza o por el cursor. Materia digital que respira.",
+      "esencia_visual": [
+        "nubes de puntos",
+        "formas que se ensamblan y disuelven",
+        "flujo guiado por campos",
+        "brillo y profundidad"
+      ],
+      "fortalezas": [
+        "Sensación de tecnología y magia",
+        "Formas de marca que nacen del caos",
+        "Interacción hipnótica con el cursor",
+        "Escala del gesto sutil al espectáculo"
+      ],
+      "brilla_en": [
+        "tecnología e IA",
+        "lanzamientos",
+        "heros inmersivos",
+        "eventos y música",
+        "ciencia"
+      ],
+      "como_potenciarlo": [
+        "Simula en GPU (GPGPU / shaders) para cientos de miles de partículas a 60fps.",
+        "Ajusta densidad según dispositivo con un presupuesto de rendimiento.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, muestra la formación final estática.",
+        "Pausa la simulación fuera de viewport."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "BufferGeometry + Points",
+          "GPGPU con FBO",
+          "curl noise",
+          "tsParticles en 2D"
+        ],
+        "librerias": [
+          "Three.js",
+          "React Three Fiber",
+          "OGL",
+          "tsParticles"
+        ],
+        "snippet": "const geo = new THREE.BufferGeometry();\ngeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));\nconst pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.02, transparent: true }));\nrenderer.setAnimationLoop(t => { pts.rotation.y = t * 0.0001; renderer.render(scene, cam); });"
+      },
+      "parametros": {
+        "particulas": "5k–500k (GPU)",
+        "fps": 60,
+        "tamano_punto": "0.01–0.05"
+      },
+      "combina_con": [
+        "mov-ruido-organico",
+        "mov-camara-3d",
+        "mov-estela-cursor",
+        "tra-desplazamiento-webgl"
+      ],
+      "referentes": [
+        "Active Theory",
+        "Lusion",
+        "Bruno Simon",
+        "Refik Anadol"
+      ],
+      "etiquetas": [
+        "particulas",
+        "particles",
+        "particle system",
+        "webgl",
+        "three.js",
+        "puntos",
+        "nube",
+        "generativo",
+        "gpgpu"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "poeta-de-datos",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-blob-liquido",
+      "nombre": "Blobs y animación líquida",
+      "nombre_en": "Liquid & blob animation",
+      "categoria": "movimiento",
+      "subcategoria": "organico",
+      "resumen": "Formas blandas que ondulan, se fusionan y se separan como gotas de mercurio o lava. Movimiento táctil, sensual y orgánico.",
+      "esencia_visual": [
+        "formas redondeadas que ondulan",
+        "fusión metaball",
+        "superficies viscosas",
+        "gradientes en movimiento"
+      ],
+      "fortalezas": [
+        "Transmite calidez y suavidad",
+        "Hace visibles conceptos fluidos e intangibles",
+        "Atmósfera envolvente",
+        "Funciona como fondo vivo"
+      ],
+      "brilla_en": [
+        "bienestar y salud",
+        "fintech amable",
+        "marcas de belleza",
+        "heros atmosféricos",
+        "música"
+      ],
+      "como_potenciarlo": [
+        "Usa filtro goo (blur + contraste en feColorMatrix) para fusiones ligeras en SVG.",
+        "En WebGL, usa SDF y smooth-min para metaballs perfectas.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, congela la forma en un estado atractivo.",
+        "Mantén la frecuencia lenta (ciclos de 6–12 s) para un ritmo sereno."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "SVG goo filter",
+          "SDF + smin en shader",
+          "border-radius animado"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP",
+          "Three.js",
+          "OGL"
+        ],
+        "snippet": ".blob { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;\n  animation: blob 10s ease-in-out infinite alternate; }\n@keyframes blob { to { border-radius: 70% 30% 46% 54% / 30% 39% 61% 70%;\n  transform: rotate(40deg) scale(1.05); } }"
+      },
+      "parametros": {
+        "ciclo_s": "6–12",
+        "easing": "ease-in-out",
+        "blur_goo": "stdDeviation 10 + matriz alpha 18 -7"
+      },
+      "combina_con": [
+        "mov-ruido-organico",
+        "mov-morph-svg",
+        "tra-tinta-liquida",
+        "mov-loop-ambiental"
+      ],
+      "referentes": [
+        "Stripe (gradientes animados)",
+        "Codrops",
+        "Lusion"
+      ],
+      "etiquetas": [
+        "blob",
+        "liquido",
+        "liquid",
+        "metaball",
+        "goo",
+        "organico",
+        "fluido",
+        "lava",
+        "gooey"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "mov-ruido-organico",
+      "nombre": "Movimiento orgánico por ruido",
+      "nombre_en": "Noise-driven organic motion",
+      "categoria": "movimiento",
+      "subcategoria": "organico",
+      "resumen": "Funciones de ruido (Perlin, Simplex) gobiernan posiciones, deformaciones y colores para un movimiento que nunca se repite y parece natural, como hojas, agua o respiración.",
+      "esencia_visual": [
+        "oscilación irregular y natural",
+        "deformaciones suaves",
+        "variación infinita sin repetición",
+        "sensación de respiración"
+      ],
+      "fortalezas": [
+        "Movimiento vivo que nunca cansa",
+        "Se percibe natural y humano",
+        "Ideal para fondos y elementos ambientales",
+        "Parámetros simples, resultados ricos"
+      ],
+      "brilla_en": [
+        "marcas sostenibles",
+        "arte generativo",
+        "bienestar",
+        "fondos de hero",
+        "visualizaciones atmosféricas"
+      ],
+      "como_potenciarlo": [
+        "Usa frecuencia baja y amplitud contenida para elegancia.",
+        "Desplaza vértices en el vertex shader para máxima fluidez.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, presenta un fotograma fijo.",
+        "Usa una semilla para reproducir composiciones."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "simplex noise 2D/3D/4D",
+          "curl noise",
+          "vertex displacement"
+        ],
+        "librerias": [
+          "simplex-noise",
+          "Three.js",
+          "p5.js",
+          "GLSL"
+        ],
+        "snippet": "import { createNoise3D } from 'simplex-noise';\nconst noise = createNoise3D();\nfunction tick(t) { dots.forEach((d, i) => {\n  d.style.transform = `translate(${noise(i, 0, t * 0.0002) * 20}px, ${noise(0, i, t * 0.0002) * 20}px)`; });\n  requestAnimationFrame(tick); } requestAnimationFrame(tick);"
+      },
+      "parametros": {
+        "frecuencia": "0.0001–0.0005 por ms",
+        "amplitud_px": "5–30",
+        "octavas": "1–4"
+      },
+      "combina_con": [
+        "mov-blob-liquido",
+        "mov-particulas",
+        "mov-loop-ambiental",
+        "mov-lienzo-infinito"
+      ],
+      "referentes": [
+        "Ken Perlin",
+        "Tyler Hobbs",
+        "Lusion",
+        "Zach Lieberman"
+      ],
+      "etiquetas": [
+        "noise",
+        "ruido",
+        "perlin",
+        "simplex",
+        "organico",
+        "organic motion",
+        "generativo",
+        "natural",
+        "respiracion"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "mov-secuencia-imagenes",
+      "nombre": "Secuencia de imágenes en scroll",
+      "nombre_en": "Scroll-driven image sequence",
+      "categoria": "movimiento",
+      "subcategoria": "scroll",
+      "resumen": "Cientos de fotogramas renderizados que se reproducen en un canvas al ritmo del scroll: el producto gira, se despieza y se recompone con fidelidad fotográfica, al estilo Apple.",
+      "esencia_visual": [
+        "producto que rota con el scroll",
+        "despiece cinematográfico",
+        "fidelidad fotorrealista",
+        "canvas fijado"
+      ],
+      "fortalezas": [
+        "Calidad de render 3D con peso de imagen",
+        "Control total del lector sobre el tiempo",
+        "Presentación de producto de lujo",
+        "Narrativa de ingeniería tangible"
+      ],
+      "brilla_en": [
+        "lanzamientos de hardware",
+        "automoción",
+        "relojería",
+        "electrónica de consumo",
+        "productos industriales"
+      ],
+      "como_potenciarlo": [
+        "Precarga fotogramas en WebP/AVIF y dibuja en canvas con drawImage.",
+        "Usa 60–150 fotogramas y adapta resolución por dispositivo.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, muestra fotogramas clave como imágenes fijas.",
+        "Combina con pin para que la secuencia ocupe la escena completa."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "canvas + array de imágenes",
+          "ScrollTrigger scrub sobre índice de frame",
+          "video con currentTime como alternativa"
+        ],
+        "librerias": [
+          "GSAP/ScrollTrigger",
+          "Canvas 2D",
+          "Lenis"
+        ],
+        "snippet": "const seq = { frame: 0 };\ngsap.to(seq, { frame: frames.length - 1, snap: 'frame', ease: 'none',\n  scrollTrigger: { trigger: '#hero', pin: true, scrub: 0.5, end: '+=250%' },\n  onUpdate: () => ctx.drawImage(frames[seq.frame], 0, 0) });"
+      },
+      "parametros": {
+        "fotogramas": "60–150",
+        "formato": "WebP/AVIF",
+        "scrub": "0.3–0.6"
+      },
+      "combina_con": [
+        "mov-pinning-scrollytelling",
+        "mov-camara-3d",
+        "mov-scroll-suave",
+        "mov-contador-rodante"
+      ],
+      "referentes": [
+        "Apple product pages (AirPods Pro, iPhone)",
+        "Rally Interactive",
+        "Active Theory"
+      ],
+      "etiquetas": [
+        "image sequence",
+        "secuencia de imagenes",
+        "apple style",
+        "scroll video",
+        "frames",
+        "canvas",
+        "producto 360",
+        "scrub video"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-camara-3d",
+      "nombre": "Vuelo de cámara 3D",
+      "nombre_en": "3D camera fly-through",
+      "categoria": "movimiento",
+      "subcategoria": "3d",
+      "resumen": "La cámara viaja por un mundo tridimensional guiada por el scroll o el tiempo: atraviesa objetos, rodea esculturas y aterriza en escenas. Cine interactivo en el navegador.",
+      "esencia_visual": [
+        "travelling por escenas 3D",
+        "curvas de cámara suaves",
+        "profundidad de campo",
+        "luz y niebla atmosféricas"
+      ],
+      "fortalezas": [
+        "Inmersión máxima y memorable",
+        "Convierte la marca en un lugar",
+        "Narrativa espacial guiada",
+        "Diferenciación inmediata"
+      ],
+      "brilla_en": [
+        "experiencias de marca",
+        "lanzamientos",
+        "juegos y entretenimiento",
+        "arquitectura",
+        "museos virtuales"
+      ],
+      "como_potenciarlo": [
+        "Define la ruta con CatmullRomCurve3 y avanza con el progreso del scroll.",
+        "Optimiza con texturas KTX2, geometrías Draco y bakes de luz.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, ofrece capturas fijas de cada escena.",
+        "Adapta la calidad (DPR, sombras) al dispositivo para 60fps estables."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "CatmullRomCurve3 + getPointAt",
+          "lookAt dinámico",
+          "post-processing"
+        ],
+        "librerias": [
+          "Three.js",
+          "React Three Fiber (drei ScrollControls)",
+          "GSAP/ScrollTrigger",
+          "Theatre.js"
+        ],
+        "snippet": "const path = new THREE.CatmullRomCurve3(points);\nScrollTrigger.create({ trigger: '#world', scrub: 1, end: '+=500%', pin: true,\n  onUpdate: s => { camera.position.copy(path.getPointAt(s.progress));\n    camera.lookAt(path.getPointAt(Math.min(s.progress + 0.01, 1))); } });"
+      },
+      "parametros": {
+        "fov": "35–55",
+        "scrub": "1",
+        "dpr_max": "1.5–2"
+      },
+      "combina_con": [
+        "mov-zoom-through",
+        "mov-particulas",
+        "mov-secuencia-imagenes",
+        "tra-desplazamiento-webgl"
+      ],
+      "referentes": [
+        "Active Theory",
+        "Lusion",
+        "Bruno Simon",
+        "Igloo Inc (Abeto)",
+        "Resn"
+      ],
+      "etiquetas": [
+        "3d",
+        "camera",
+        "camara",
+        "fly-through",
+        "webgl",
+        "three.js",
+        "inmersivo",
+        "travelling",
+        "r3f",
+        "mundo 3d"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "arquitecto-espacial",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "mov-contador-rodante",
+      "nombre": "Contador y números rodantes",
+      "nombre_en": "Counter & number roll",
+      "categoria": "movimiento",
+      "subcategoria": "datos",
+      "resumen": "Cifras que ruedan como un odómetro o cuentan hasta su valor final, haciendo que los datos se sientan ganados y vivos.",
+      "esencia_visual": [
+        "dígitos en columnas que ruedan",
+        "conteo progresivo",
+        "tipografía tabular",
+        "aterrizaje preciso"
+      ],
+      "fortalezas": [
+        "Da peso emocional a las cifras",
+        "Atrae la mirada hacia los KPIs",
+        "Sensación de logro y precisión",
+        "Perfecto para datos en tiempo real"
+      ],
+      "brilla_en": [
+        "dashboards",
+        "informes de impacto",
+        "fintech",
+        "landing con métricas",
+        "marcadores deportivos"
+      ],
+      "como_potenciarlo": [
+        "Usa font-variant-numeric: tabular-nums para cifras de ancho estable.",
+        "Formatea con Intl.NumberFormat durante el conteo.",
+        "Anuncia el valor final con aria-live y, en reducido, muéstralo directamente.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "interpolación numérica",
+          "columnas de dígitos con translateY",
+          "@property para contar en CSS"
+        ],
+        "librerias": [
+          "GSAP",
+          "Motion (useSpring + useTransform)",
+          "CSS @property",
+          "NumberFlow"
+        ],
+        "snippet": "@property --n { syntax: '<integer>'; initial-value: 0; inherits: false; }\n.count { animation: count 2s cubic-bezier(.16,1,.3,1) forwards; counter-reset: n var(--n); }\n.count::after { content: counter(n); }\n@keyframes count { to { --n: 2480; } }"
+      },
+      "parametros": {
+        "duracion_ms": "1200–2500",
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+      },
+      "combina_con": [
+        "mov-pinning-scrollytelling",
+        "mov-texto-scramble",
+        "mov-stagger-reveal"
+      ],
+      "referentes": [
+        "Stripe",
+        "Barry Hertz (NumberFlow)",
+        "Robinhood"
+      ],
+      "etiquetas": [
+        "counter",
+        "contador",
+        "odometro",
+        "number roll",
+        "numeros animados",
+        "count up",
+        "kpi",
+        "metricas",
+        "odometer"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-maquina-escribir",
+      "nombre": "Efecto máquina de escribir",
+      "nombre_en": "Typewriter effect",
+      "categoria": "movimiento",
+      "subcategoria": "texto",
+      "resumen": "El texto aparece carácter a carácter con un cursor parpadeante, como si alguien lo escribiera en directo. Íntimo, conversacional y con aroma a terminal.",
+      "esencia_visual": [
+        "aparición carácter a carácter",
+        "cursor parpadeante",
+        "ritmo humano con pausas",
+        "tipografía mono"
+      ],
+      "fortalezas": [
+        "Crea expectación y cercanía",
+        "Evoca conversación y presencia",
+        "Encaja con estéticas tech y retro",
+        "Hace que el mensaje se sienta vivo"
+      ],
+      "brilla_en": [
+        "productos de IA y chat",
+        "herramientas para desarrolladores",
+        "portfolios",
+        "heros conversacionales",
+        "retro computing"
+      ],
+      "como_potenciarlo": [
+        "Varía el ritmo (30–80 ms) y añade pausas en puntuación para un tacto humano.",
+        "Expón el texto completo a lectores de pantalla desde el inicio.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, muestra el texto completo.",
+        "Con CSS steps() logras el efecto sin JavaScript en frases cortas."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "steps() con width en ch",
+          "inserción progresiva",
+          "cursor con animación blink"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP (TextPlugin)",
+          "Typed.js"
+        ],
+        "snippet": ".type { width: 22ch; white-space: nowrap; overflow: hidden;\n  border-right: 2px solid; font-family: ui-monospace, monospace;\n  animation: typing 2.2s steps(22), blink .8s step-end infinite; }\n@keyframes typing { from { width: 0; } }\n@keyframes blink { 50% { border-color: transparent; } }"
+      },
+      "parametros": {
+        "ms_por_caracter": "30–80",
+        "pausa_puntuacion_ms": "200–400",
+        "parpadeo_ms": 800
+      },
+      "combina_con": [
+        "mov-texto-scramble",
+        "mov-texto-cinetico",
+        "mov-intro-carga"
+      ],
+      "referentes": [
+        "Terminales Unix",
+        "ChatGPT (streaming)",
+        "Vercel"
+      ],
+      "etiquetas": [
+        "typewriter",
+        "maquina de escribir",
+        "typing",
+        "texto escribiendose",
+        "cursor",
+        "terminal",
+        "mono",
+        "streaming text"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "mov-texto-scramble",
+      "nombre": "Texto descifrado (scramble)",
+      "nombre_en": "Scramble / decoding text",
+      "categoria": "movimiento",
+      "subcategoria": "texto",
+      "resumen": "Los caracteres giran entre símbolos aleatorios antes de asentarse en el texto real, como un código que se descifra. Energía hacker y precisión digital.",
+      "esencia_visual": [
+        "caracteres aleatorios que se resuelven",
+        "glifos técnicos",
+        "resolución de izquierda a derecha",
+        "tipografía mono o grotesca"
+      ],
+      "fortalezas": [
+        "Sensación de inteligencia y tecnología",
+        "Microdrama en hover y titulares",
+        "Aporta misterio y descubrimiento",
+        "Muy ligero y versátil"
+      ],
+      "brilla_en": [
+        "ciberseguridad",
+        "IA y datos",
+        "portfolios tech",
+        "navegación de estudios",
+        "eventos de lanzamiento"
+      ],
+      "como_potenciarlo": [
+        "Usa un set de caracteres de marca (por ejemplo, sólo mayúsculas y símbolos).",
+        "Fija el ancho del contenedor o usa mono para un layout estable.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, muestra el texto directamente.",
+        "Expón aria-label con el texto final."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "sustitución aleatoria por frame",
+          "resolución progresiva"
+        ],
+        "librerias": [
+          "GSAP (ScrambleTextPlugin)",
+          "vanilla JS"
+        ],
+        "snippet": "gsap.to('.label', { duration: 1, ease: 'none',\n  scrambleText: { text: 'SYSTEM ONLINE', chars: 'XO#/<>_', revealDelay: 0.3, speed: 0.4 } });"
+      },
+      "parametros": {
+        "duracion_ms": "600–1200",
+        "chars": "A-Z0-9 o símbolos",
+        "revealDelay": "0.2–0.4"
+      },
+      "combina_con": [
+        "mov-maquina-escribir",
+        "mov-contador-rodante",
+        "tra-corte-glitch",
+        "mov-texto-cinetico"
+      ],
+      "referentes": [
+        "Mr. Robot (créditos)",
+        "Active Theory",
+        "The Matrix (código)"
+      ],
+      "etiquetas": [
+        "scramble",
+        "descifrar",
+        "decoding",
+        "decode text",
+        "hacker",
+        "glitch text",
+        "texto aleatorio",
+        "cipher",
+        "shuffle text"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "mov-loader-marca",
+      "nombre": "Loader como momento de marca",
+      "nombre_en": "Brand-moment loader",
+      "categoria": "movimiento",
+      "subcategoria": "carga",
+      "resumen": "La espera se convierte en un microespectáculo de identidad: el logo se construye, un contador avanza con estilo, una ilustración cobra vida. Primer contacto que ya cuenta la historia.",
+      "esencia_visual": [
+        "logo que se construye",
+        "contador porcentual expresivo",
+        "animación en bucle con identidad",
+        "salida que revela el contenido"
+      ],
+      "fortalezas": [
+        "Transforma la espera en anticipación",
+        "Primer impacto de marca memorable",
+        "Fija el tono de toda la experiencia",
+        "Encadena con la intro del sitio"
+      ],
+      "brilla_en": [
+        "sitios inmersivos WebGL",
+        "portfolios",
+        "lanzamientos",
+        "apps con carga inicial",
+        "juegos"
+      ],
+      "como_potenciarlo": [
+        "Vincula el progreso a la carga real de assets (LoadingManager).",
+        "Mantén la salida rápida y espectacular para dar paso al contenido.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, usa un indicador sobrio.",
+        "Muestra el loader sólo si la carga supera ~300 ms."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "progreso real de assets",
+          "timeline de salida",
+          "Lottie/Rive para el bucle"
+        ],
+        "librerias": [
+          "GSAP",
+          "Lottie",
+          "Rive",
+          "Three.js (LoadingManager)"
+        ],
+        "snippet": "const manager = new THREE.LoadingManager();\nmanager.onProgress = (_, loaded, total) => gsap.to(counter, { val: loaded / total * 100, duration: 0.4 });\nmanager.onLoad = () => gsap.timeline().to('.loader__logo', { scale: 1.2, opacity: 0 })\n  .to('.loader', { yPercent: -100, ease: 'expo.inOut', duration: 1 });"
+      },
+      "parametros": {
+        "duracion_min_ms": 300,
+        "salida_ms": "800–1200",
+        "easing_salida": "cubic-bezier(0.87, 0, 0.13, 1)"
+      },
+      "combina_con": [
+        "mov-intro-carga",
+        "tra-loader-transicion",
+        "mov-lottie",
+        "mov-rive-estados"
+      ],
+      "referentes": [
+        "Active Theory",
+        "Locomotive",
+        "Obys Agency",
+        "Resn"
+      ],
+      "etiquetas": [
+        "loader",
+        "precarga",
+        "preloader",
+        "pantalla de carga",
+        "loading",
+        "brand moment",
+        "intro",
+        "contador de carga"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "mov-skeleton-shimmer",
+      "nombre": "Skeleton con destello",
+      "nombre_en": "Skeleton shimmer",
+      "categoria": "movimiento",
+      "subcategoria": "carga",
+      "resumen": "Siluetas grises del layout final con un brillo que las recorre, anticipando la estructura del contenido mientras llega. Percepción de velocidad y calma.",
+      "esencia_visual": [
+        "bloques que imitan el layout",
+        "brillo diagonal en bucle",
+        "tonos neutros suaves",
+        "transición al contenido real"
+      ],
+      "fortalezas": [
+        "Reduce la percepción del tiempo de espera",
+        "Comunica estructura antes que contenido",
+        "Mantiene el layout estable",
+        "Sensación de producto pulido"
+      ],
+      "brilla_en": [
+        "feeds sociales",
+        "dashboards",
+        "e-commerce",
+        "apps móviles",
+        "listados de contenido"
+      ],
+      "como_potenciarlo": [
+        "Replica con fidelidad el layout final para una transición imperceptible.",
+        "Anima background-position o un pseudo-elemento con transform.",
+        "En reducido, usa un pulso de opacidad suave o tonos estáticos.",
+        "Haz crossfade de 150–250 ms al contenido real."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "gradiente lineal animado",
+          "pseudo-elemento con translateX"
+        ],
+        "librerias": [
+          "CSS",
+          "Flutter shimmer",
+          "Jetpack Compose placeholder"
+        ],
+        "snippet": ".skeleton { background: linear-gradient(90deg, #eee 25%, #f6f6f6 50%, #eee 75%);\n  background-size: 200% 100%; animation: shimmer 1.4s linear infinite; border-radius: 8px; }\n@keyframes shimmer { to { background-position: -200% 0; } }"
+      },
+      "parametros": {
+        "ciclo_ms": "1200–1600",
+        "colores": "#EEEEEE / #F6F6F6",
+        "crossfade_ms": "150–250"
+      },
+      "combina_con": [
+        "mov-tokens-movimiento",
+        "tra-fundido-cruzado",
+        "mov-stagger-reveal"
+      ],
+      "referentes": [
+        "Facebook",
+        "LinkedIn",
+        "Luke Wroblewski (patrones de carga)"
+      ],
+      "etiquetas": [
+        "skeleton",
+        "shimmer",
+        "esqueleto",
+        "placeholder",
+        "carga",
+        "loading state",
+        "destello",
+        "content loader"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "mov-distorsion-hover",
+      "nombre": "Distorsión al pasar el cursor",
+      "nombre_en": "Hover distortion",
+      "categoria": "movimiento",
+      "subcategoria": "webgl",
+      "resumen": "Imágenes que se ondulan, desplazan su RGB o se deforman como líquido al pasar el cursor, gracias a shaders. La imagen se vuelve materia.",
+      "esencia_visual": [
+        "ondas sobre la imagen",
+        "separación RGB",
+        "desplazamiento por mapa",
+        "deformación que sigue al cursor"
+      ],
+      "fortalezas": [
+        "Convierte cada imagen en un objeto táctil",
+        "Firma visual de estudio creativo",
+        "Engancha la exploración",
+        "Alta calidad con un solo shader"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "moda y fotografía",
+        "agencias",
+        "galerías de proyectos",
+        "e-commerce de autor"
+      ],
+      "como_potenciarlo": [
+        "Interpola la intensidad con lerp para una respuesta sedosa.",
+        "Usa un solo canvas WebGL para todas las imágenes del listado.",
+        "En reducido o sin hover, muestra la imagen limpia.",
+        "Precarga texturas para que el efecto sea inmediato."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "displacement map",
+          "RGB shift en fragment shader",
+          "planos sincronizados con el DOM"
+        ],
+        "librerias": [
+          "Three.js",
+          "OGL",
+          "Curtains.js",
+          "PixiJS"
+        ],
+        "snippet": "// fragment shader\nuniform sampler2D uTex; uniform vec2 uMouse; uniform float uHover; varying vec2 vUv;\nvoid main() { float d = distance(vUv, uMouse);\n  vec2 uv = vUv + normalize(vUv - uMouse) * 0.03 * uHover * smoothstep(0.4, 0.0, d);\n  gl_FragColor = vec4(texture2D(uTex, uv + vec2(0.005 * uHover, 0.)).r, texture2D(uTex, uv).g, texture2D(uTex, uv - vec2(0.005 * uHover, 0.)).b, 1.); }"
+      },
+      "parametros": {
+        "intensidad": "0.01–0.05",
+        "lerp": "0.08–0.12",
+        "rgb_shift": "0.003–0.01"
+      },
+      "combina_con": [
+        "tra-desplazamiento-webgl",
+        "mov-cursor-personalizado",
+        "mov-velocidad-scroll"
+      ],
+      "referentes": [
+        "Codrops (Yuri Artiukh)",
+        "Lusion",
+        "Aristide Benoist",
+        "Active Theory"
+      ],
+      "etiquetas": [
+        "hover",
+        "distorsion",
+        "distortion",
+        "webgl",
+        "shader",
+        "rgb shift",
+        "liquid hover",
+        "imagen interactiva",
+        "displacement"
+      ],
+      "agentes_afines": [
+        "retrofuturista",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-lienzo-infinito",
+      "nombre": "Lienzo infinito a la deriva",
+      "nombre_en": "Infinite canvas drift",
+      "categoria": "movimiento",
+      "subcategoria": "navegacion",
+      "resumen": "Una rejilla de imágenes o proyectos sin bordes que se arrastra en cualquier dirección y deriva con inercia, repitiéndose sin fin. Exploración libre y serendipia.",
+      "esencia_visual": [
+        "rejilla sin bordes",
+        "arrastre con inercia",
+        "repetición infinita",
+        "deriva lenta autónoma"
+      ],
+      "fortalezas": [
+        "Invita a la exploración libre",
+        "Muestra grandes colecciones con ligereza",
+        "Sensación de descubrimiento",
+        "Muy memorable en portfolios"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "archivos y colecciones",
+        "galerías de arte",
+        "moodboards",
+        "catálogos creativos"
+      ],
+      "como_potenciarlo": [
+        "Usa módulo (wrap) de posición para la repetición infinita.",
+        "Aplica inercia con lerp y una ligera deriva por defecto.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, desactiva la deriva y conserva el arrastre.",
+        "Virtualiza o usa WebGL para cientos de imágenes a 60fps."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "drag + inercia",
+          "gsap.utils.wrap",
+          "instancing en WebGL"
+        ],
+        "librerias": [
+          "GSAP (Draggable, Observer)",
+          "Three.js",
+          "OGL"
+        ],
+        "snippet": "const wrapX = gsap.utils.wrap(-W / 2, W / 2);\nlet tx = 0, x = 0;\nObserver.create({ target: window, type: 'wheel,touch,pointer', onChangeX: s => tx -= s.deltaX });\ngsap.ticker.add(() => { x += (tx - x) * 0.08; tiles.forEach(t => t.el.style.transform = `translate3d(${wrapX(t.x + x)}px,${t.y}px,0)`); });"
+      },
+      "parametros": {
+        "lerp": "0.06–0.1",
+        "deriva_px_frame": "0.2–0.5"
+      },
+      "combina_con": [
+        "mov-ruido-organico",
+        "mov-zoom-through",
+        "tra-zoom-ui",
+        "mov-distorsion-hover"
+      ],
+      "referentes": [
+        "Figma",
+        "Codrops",
+        "Locomotive",
+        "Studio Freight"
+      ],
+      "etiquetas": [
+        "infinite canvas",
+        "lienzo infinito",
+        "drag",
+        "arrastrar",
+        "grid infinito",
+        "deriva",
+        "exploracion",
+        "infinite grid",
+        "pan"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "mov-coreografia",
+      "nombre": "Coreografía y orquestación",
+      "nombre_en": "Motion choreography & orchestration",
+      "categoria": "movimiento",
+      "subcategoria": "sistema",
+      "resumen": "Dirección del conjunto: qué se mueve primero, qué sigue, qué permanece. La orquestación convierte animaciones sueltas en una escena con jerarquía, ritmo y relación causal.",
+      "esencia_visual": [
+        "jerarquía temporal clara",
+        "solapamientos calculados",
+        "elementos que se relacionan",
+        "un único foco por instante"
+      ],
+      "fortalezas": [
+        "Da claridad y lectura a interfaces complejas",
+        "Comunica relaciones entre elementos",
+        "Sensación de producción cinematográfica",
+        "Unifica el lenguaje de todo el producto"
+      ],
+      "brilla_en": [
+        "transiciones de producto",
+        "onboarding",
+        "dashboards",
+        "heros con varias capas",
+        "sistemas de diseño"
+      ],
+      "como_potenciarlo": [
+        "Establece un líder (elemento protagonista) y seguidores con desfase de 50–100 ms.",
+        "Usa timelines con posiciones relativas ('<', '-=0.2') para solapamientos naturales.",
+        "Mantén la duración total de una escena por debajo de ~1 s en producto.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "timelines con labels",
+          "variants y staggerChildren",
+          "solapamientos relativos"
+        ],
+        "librerias": [
+          "GSAP (timeline)",
+          "Motion (variants)",
+          "SwiftUI (withAnimation)",
+          "Jetpack Compose (updateTransition)"
+        ],
+        "snippet": "const container = { show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } };\nconst item = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0,\n  transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } } };\n<motion.ul variants={container} initial=\"hidden\" animate=\"show\">{items.map(i => <motion.li variants={item} key={i} />)}</motion.ul>"
+      },
+      "parametros": {
+        "desfase_lider_seguidores_ms": "50–100",
+        "duracion_escena_max_ms": 1000,
+        "solapamiento": "20–40%"
+      },
+      "combina_con": [
+        "mov-stagger-reveal",
+        "mov-tokens-movimiento",
+        "mov-lenguaje-easing",
+        "tra-material-container-transform"
+      ],
+      "referentes": [
+        "Material Design (choreography)",
+        "Issara Willenskomer (UX in Motion)",
+        "Disney (staging)"
+      ],
+      "etiquetas": [
+        "coreografia",
+        "choreography",
+        "orquestacion",
+        "orchestration",
+        "timeline",
+        "secuencia",
+        "jerarquia",
+        "staging",
+        "motion direction"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "ingeniero-de-movimiento",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "mov-tokens-movimiento",
+      "nombre": "Tokens de movimiento",
+      "nombre_en": "Motion tokens",
+      "categoria": "movimiento",
+      "subcategoria": "sistema",
+      "resumen": "Sistema de duraciones, curvas y distancias nombradas que todo el producto comparte. El movimiento deja de ser improvisado y se vuelve un lenguaje de marca coherente.",
+      "esencia_visual": [
+        "escala de duraciones",
+        "curvas con nombre semántico",
+        "distancias estándar",
+        "presets de spring"
+      ],
+      "fortalezas": [
+        "Coherencia total entre equipos y plataformas",
+        "Acelera el diseño y el desarrollo",
+        "Personalidad de marca en cada interacción",
+        "Facilita adaptar a movimiento reducido globalmente"
+      ],
+      "brilla_en": [
+        "sistemas de diseño",
+        "productos multiplataforma",
+        "equipos grandes",
+        "SaaS",
+        "apps nativas"
+      ],
+      "como_potenciarlo": [
+        "Nombra por intención (enter, exit, emphasis) y no por valor.",
+        "Escala duraciones según la distancia y el tamaño del elemento.",
+        "Define un modo reducido global que sustituya tokens por fundidos breves.",
+        "Exporta los tokens a CSS, Swift, Kotlin y Dart desde una única fuente."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "custom properties",
+          "Style Dictionary",
+          "design tokens W3C"
+        ],
+        "librerias": [
+          "CSS",
+          "Style Dictionary",
+          "SwiftUI",
+          "Jetpack Compose",
+          "Flutter"
+        ],
+        "snippet": ":root { --dur-xs: 100ms; --dur-sm: 200ms; --dur-md: 300ms; --dur-lg: 500ms; --dur-xl: 800ms;\n  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1); --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);\n  --ease-move: cubic-bezier(0.65, 0, 0.35, 1); }\n@media (prefers-reduced-motion: reduce) { :root { --dur-md: 1ms; --dur-lg: 1ms; } }"
+      },
+      "parametros": {
+        "duraciones_ms": [
+          100,
+          200,
+          300,
+          500,
+          800
+        ],
+        "enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "exit": "cubic-bezier(0.7, 0, 0.84, 0)",
+        "move": "cubic-bezier(0.65, 0, 0.35, 1)"
+      },
+      "combina_con": [
+        "mov-lenguaje-easing",
+        "mov-coreografia",
+        "mov-fisica-muelle",
+        "mov-microinteracciones"
+      ],
+      "referentes": [
+        "Material Design 3 (motion tokens)",
+        "IBM Carbon (productive/expressive motion)",
+        "Salesforce Lightning",
+        "Shopify Polaris"
+      ],
+      "etiquetas": [
+        "motion tokens",
+        "tokens de movimiento",
+        "design tokens",
+        "duraciones",
+        "easing system",
+        "sistema de movimiento",
+        "motion system",
+        "carbon"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-creativo",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "mov-intro-carga",
+      "nombre": "Secuencia de intro al cargar",
+      "nombre_en": "Page-load intro sequence",
+      "categoria": "movimiento",
+      "subcategoria": "carga",
+      "resumen": "Una apertura coreografiada al llegar al sitio: el titular se revela, la imagen se expande, la navegación aterriza. Como los títulos de crédito de una película.",
+      "esencia_visual": [
+        "apertura en varios actos",
+        "titular protagonista",
+        "imagen que se expande",
+        "navegación que aterriza al final"
+      ],
+      "fortalezas": [
+        "Primer impacto de alto nivel",
+        "Marca el tono y la calidad desde el segundo cero",
+        "Dirige la mirada con intención",
+        "Crea expectación narrativa"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "campañas",
+        "lanzamientos",
+        "moda y lujo",
+        "sitios de eventos"
+      ],
+      "como_potenciarlo": [
+        "Mantén la intro entre 1.5 y 3 s y permite interactuar cuanto antes.",
+        "Reproduce la secuencia completa sólo en la primera visita (sessionStorage).",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, muestra la composición final con un fundido.",
+        "Espera a document.fonts.ready para revelar texto sin saltos."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "timeline maestra",
+          "fonts.ready",
+          "sessionStorage para primera visita"
+        ],
+        "librerias": [
+          "GSAP",
+          "Motion",
+          "CSS"
+        ],
+        "snippet": "await document.fonts.ready;\ngsap.timeline({ defaults: { ease: 'expo.out', duration: 1.2 } })\n  .from('.hero__title .line', { yPercent: 110, stagger: 0.08 })\n  .from('.hero__img', { clipPath: 'inset(50% 50% 50% 50%)', scale: 1.3 }, '-=0.9')\n  .from('nav > *', { y: -20, opacity: 0, stagger: 0.05 }, '-=0.6');"
+      },
+      "parametros": {
+        "duracion_total_ms": "1500–3000",
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+      },
+      "combina_con": [
+        "mov-loader-marca",
+        "mov-split-text-reveal",
+        "mov-mask-reveal",
+        "mov-coreografia"
+      ],
+      "referentes": [
+        "Saul Bass",
+        "Locomotive",
+        "Obys Agency",
+        "Hello Monday"
+      ],
+      "etiquetas": [
+        "intro",
+        "page load",
+        "carga inicial",
+        "secuencia de entrada",
+        "opening",
+        "apertura",
+        "hero animation",
+        "entrance"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "mov-loop-ambiental",
+      "nombre": "Bucles ambientales",
+      "nombre_en": "Ambient loops",
+      "categoria": "movimiento",
+      "subcategoria": "loop",
+      "resumen": "Movimiento sutil y perpetuo que mantiene viva una composición en reposo: gradientes que respiran, objetos que flotan, luz que oscila. Presencia sin protagonismo.",
+      "esencia_visual": [
+        "oscilación lenta",
+        "flotación suave",
+        "gradientes que respiran",
+        "bucle sin costuras"
+      ],
+      "fortalezas": [
+        "Da vida a composiciones estáticas",
+        "Atmósfera envolvente y serena",
+        "Invita a permanecer",
+        "Refuerza el tono emocional de la marca"
+      ],
+      "brilla_en": [
+        "heros de marca",
+        "apps de meditación",
+        "productos premium",
+        "pantallas de espera",
+        "fondos de dashboards"
+      ],
+      "como_potenciarlo": [
+        "Ciclos largos (6–20 s) y amplitudes pequeñas para serenidad.",
+        "Desfasa varios bucles con duraciones primas para una variación que se siente infinita.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, conserva un estado estático armonioso.",
+        "Pausa con IntersectionObserver fuera de pantalla."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "keyframes alternate",
+          "duraciones primas desfasadas",
+          "gradientes animados con @property"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP",
+          "Lottie",
+          "Rive"
+        ],
+        "snippet": "@property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }\n.aura { background: conic-gradient(from var(--a), #ff9a8b, #a18cd1, #fbc2eb, #ff9a8b);\n  filter: blur(60px); animation: spin 17s linear infinite; }\n@keyframes spin { to { --a: 360deg; } }\n.float { animation: float 7s ease-in-out infinite alternate; }\n@keyframes float { to { transform: translateY(-12px); } }"
+      },
+      "parametros": {
+        "ciclo_s": "6–20",
+        "amplitud_px": "4–16",
+        "easing": "ease-in-out"
+      },
+      "combina_con": [
+        "mov-ruido-organico",
+        "mov-blob-liquido",
+        "mov-marquee",
+        "mov-particulas"
+      ],
+      "referentes": [
+        "Stripe (gradiente de hero)",
+        "Calm",
+        "Headspace",
+        "Apple (fondos dinámicos)"
+      ],
+      "etiquetas": [
+        "ambient",
+        "ambiental",
+        "loop",
+        "bucle",
+        "respirar",
+        "floating",
+        "flotar",
+        "idle animation",
+        "atmosfera"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "mov-estela-cursor",
+      "nombre": "Estelas de cursor",
+      "nombre_en": "Cursor trails",
+      "categoria": "movimiento",
+      "subcategoria": "interaccion",
+      "resumen": "El cursor deja tras de sí un rastro de imágenes, partículas, tinta o luz que se desvanece. Cada movimiento del usuario dibuja la página.",
+      "esencia_visual": [
+        "rastro que se desvanece",
+        "imágenes que aparecen tras el cursor",
+        "tinta fluida",
+        "luz persistente"
+      ],
+      "fortalezas": [
+        "Convierte el gesto del usuario en arte",
+        "Juego y descubrimiento inmediatos",
+        "Gran memorabilidad",
+        "Expresa personalidad creativa"
+      ],
+      "brilla_en": [
+        "portfolios de fotógrafos",
+        "agencias",
+        "sitios de arte",
+        "campañas lúdicas",
+        "eventos"
+      ],
+      "como_potenciarlo": [
+        "Limita el número de elementos activos y recicla nodos.",
+        "Usa canvas o WebGL para estelas fluidas y densas.",
+        "Activa sólo con (hover: hover) y respeta prefers-reduced-motion.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "pool de imágenes",
+          "simulación de fluidos",
+          "canvas con fade por frame"
+        ],
+        "librerias": [
+          "GSAP",
+          "Canvas 2D",
+          "Three.js",
+          "WebGL Fluid Simulation"
+        ],
+        "snippet": "let i = 0; window.addEventListener('pointermove', e => {\n  if (Math.hypot(e.movementX, e.movementY) < 4) return;\n  const img = imgs[i++ % imgs.length];\n  gsap.fromTo(img, { x: e.clientX, y: e.clientY, scale: 0.6, opacity: 1 },\n    { scale: 1, opacity: 0, duration: 1, ease: 'power2.out' }); });"
+      },
+      "parametros": {
+        "elementos_activos": "8–20",
+        "umbral_px": "4–80",
+        "fade_ms": "600–1200"
+      },
+      "combina_con": [
+        "mov-cursor-personalizado",
+        "mov-particulas",
+        "mov-distorsion-hover",
+        "mov-magnetico"
+      ],
+      "referentes": [
+        "Codrops (Image Trail)",
+        "Pavel Dobryakov (WebGL Fluid)",
+        "Lusion"
+      ],
+      "etiquetas": [
+        "cursor trail",
+        "estela",
+        "rastro",
+        "mouse trail",
+        "image trail",
+        "tinta",
+        "fluid cursor",
+        "cursor"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "mov-gravedad-fisica",
+      "nombre": "Gravedad y física de cuerpos",
+      "nombre_en": "Gravity & rigid-body physics",
+      "categoria": "movimiento",
+      "subcategoria": "fisica",
+      "resumen": "Elementos de la interfaz que caen, chocan, se apilan y se pueden lanzar con el ratón gracias a un motor de física. La página se vuelve un juguete tangible.",
+      "esencia_visual": [
+        "objetos que caen y rebotan",
+        "colisiones reales",
+        "arrastrar y lanzar",
+        "pilas caóticas"
+      ],
+      "fortalezas": [
+        "Diversión inmediata y compartible",
+        "Sensación de materialidad",
+        "Sorpresa que rompe expectativas",
+        "Ideal para momentos de celebración"
+      ],
+      "brilla_en": [
+        "páginas 404",
+        "campañas lúdicas",
+        "portfolios",
+        "footers con personalidad",
+        "eventos"
+      ],
+      "como_potenciarlo": [
+        "Sincroniza cuerpos de Matter.js con elementos DOM vía transform.",
+        "Limita el número de cuerpos y duerme los inactivos (enableSleeping).",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, muestra la composición asentada.",
+        "Inicia la simulación al entrar en viewport."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "Matter.js Engine + Runner",
+          "MouseConstraint",
+          "sincronía DOM/canvas"
+        ],
+        "librerias": [
+          "Matter.js",
+          "Rapier",
+          "cannon-es",
+          "Planck.js"
+        ],
+        "snippet": "const engine = Matter.Engine.create({ enableSleeping: true });\nconst bodies = tags.map(el => Matter.Bodies.rectangle(Math.random() * W, -50, el.offsetWidth, el.offsetHeight, { restitution: 0.5 }));\nMatter.Composite.add(engine.world, [...bodies, Matter.Bodies.rectangle(W / 2, H + 25, W, 50, { isStatic: true })]);\n(function loop() { Matter.Engine.update(engine, 1000 / 60);\n  bodies.forEach((b, i) => tags[i].style.transform = `translate(${b.position.x}px,${b.position.y}px) rotate(${b.angle}rad)`);\n  requestAnimationFrame(loop); })();"
+      },
+      "parametros": {
+        "gravedad_y": "1",
+        "restitution": "0.3–0.7",
+        "friccion": "0.1"
+      },
+      "combina_con": [
+        "mov-squash-stretch",
+        "mov-fisica-muelle",
+        "mov-overscroll-elastico"
+      ],
+      "referentes": [
+        "Liam Brummitt (Matter.js)",
+        "Google (Easter eggs)",
+        "Studio Lin"
+      ],
+      "etiquetas": [
+        "gravity",
+        "gravedad",
+        "fisica",
+        "physics",
+        "matter.js",
+        "colision",
+        "caida",
+        "drag and throw",
+        "juguete"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "mov-tilt-giroscopio",
+      "nombre": "Inclinación con parallax (giroscopio)",
+      "nombre_en": "Parallax tilt & gyroscope",
+      "categoria": "movimiento",
+      "subcategoria": "interaccion",
+      "resumen": "Tarjetas y escenas que se inclinan en 3D según el cursor o la orientación del teléfono, con capas internas a distinta profundidad y brillos que se desplazan.",
+      "esencia_visual": [
+        "inclinación 3D sutil",
+        "capas con translateZ",
+        "reflejo especular móvil",
+        "respuesta al giroscopio"
+      ],
+      "fortalezas": [
+        "Hace tangibles tarjetas y productos",
+        "Profundidad lúdica en móvil",
+        "Premium y coleccionable",
+        "Gran respuesta con poco código"
+      ],
+      "brilla_en": [
+        "tarjetas de producto",
+        "coleccionables y NFTs",
+        "tarjetas de pago",
+        "heros móviles",
+        "juegos"
+      ],
+      "como_potenciarlo": [
+        "Limita la rotación a 8–15° para un efecto elegante.",
+        "Solicita permiso de DeviceOrientation en iOS con un gesto del usuario.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, deja la tarjeta plana.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "perspective + rotateX/Y",
+          "transform-style: preserve-3d",
+          "deviceorientation"
+        ],
+        "librerias": [
+          "vanilla JS",
+          "vanilla-tilt.js",
+          "Motion",
+          "CSS"
+        ],
+        "snippet": "card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect();\n  const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;\n  card.style.transform = `perspective(900px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;\n  card.style.setProperty('--gx', `${(x + 0.5) * 100}%`); });"
+      },
+      "parametros": {
+        "rotacion_max_deg": "8–15",
+        "perspective_px": "800–1200",
+        "transicion_retorno_ms": "400–600"
+      },
+      "combina_con": [
+        "mov-scroll-parallax",
+        "mov-magnetico",
+        "mov-camara-3d"
+      ],
+      "referentes": [
+        "Apple TV (parallax icons)",
+        "Pokémon Cards CSS (Simon Goellner)",
+        "Stripe"
+      ],
+      "etiquetas": [
+        "tilt",
+        "inclinacion",
+        "giroscopio",
+        "gyroscope",
+        "parallax 3d",
+        "card 3d",
+        "holografico",
+        "device orientation",
+        "perspective"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "mov-grid-cinetico",
+      "nombre": "Rejilla cinética",
+      "nombre_en": "Kinetic grid",
+      "categoria": "movimiento",
+      "subcategoria": "generativo",
+      "resumen": "Una retícula de puntos, líneas o celdas que reacciona en ola al cursor, al scroll o al sonido. El orden suizo se pone a bailar.",
+      "esencia_visual": [
+        "retícula regular que ondula",
+        "celdas que escalan en ola",
+        "reacción por proximidad",
+        "patrones modulares"
+      ],
+      "fortalezas": [
+        "Une rigor geométrico y vitalidad",
+        "Interacción hipnótica y elegante",
+        "Fondo con significado sistemático",
+        "Escalable a datos y audio"
+      ],
+      "brilla_en": [
+        "tecnología y SaaS",
+        "identidades modulares",
+        "visualización de datos",
+        "eventos musicales",
+        "heros de producto"
+      ],
+      "como_potenciarlo": [
+        "Calcula la influencia con distancia y falloff suave (smoothstep).",
+        "Usa canvas o instancing para grids densas.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, muestra la retícula en reposo.",
+        "Desfasa por distancia al origen para olas legibles."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "stagger por grid",
+          "distancia al cursor",
+          "InstancedMesh"
+        ],
+        "librerias": [
+          "GSAP (stagger grid)",
+          "Canvas 2D",
+          "Three.js",
+          "p5.js"
+        ],
+        "snippet": "gsap.to('.cell', { scale: 0.2, yoyo: true, repeat: -1, ease: 'sine.inOut',\n  stagger: { grid: [12, 20], from: 'center', amount: 1.5 } });"
+      },
+      "parametros": {
+        "stagger_total_s": "1–2",
+        "easing": "sine.inOut",
+        "radio_influencia_px": "120–240"
+      },
+      "combina_con": [
+        "mov-stagger-reveal",
+        "mov-particulas",
+        "mov-ruido-organico"
+      ],
+      "referentes": [
+        "Karl Gerstner",
+        "Josef Müller-Brockmann",
+        "Zach Lieberman",
+        "Studio Dumbar"
+      ],
+      "etiquetas": [
+        "kinetic grid",
+        "rejilla cinetica",
+        "grid",
+        "reticula",
+        "dots",
+        "puntos",
+        "ola",
+        "wave",
+        "modular",
+        "swiss"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "mov-overscroll-elastico",
+      "nombre": "Overscroll elástico",
+      "nombre_en": "Elastic overscroll",
+      "categoria": "movimiento",
+      "subcategoria": "fisica",
+      "resumen": "Al llegar al límite de una lista o lienzo, el contenido se estira con resistencia y vuelve con rebote, como una goma. El límite se siente, no se golpea.",
+      "esencia_visual": [
+        "resistencia progresiva",
+        "rebote al soltar",
+        "estiramiento del contenedor",
+        "feedback de límite"
+      ],
+      "fortalezas": [
+        "Comunica límites de forma amable",
+        "Sensación física y nativa",
+        "Da continuidad al gesto",
+        "Añade carácter a carruseles y listas"
+      ],
+      "brilla_en": [
+        "apps móviles",
+        "carruseles",
+        "lienzos y mapas",
+        "listas de contenido",
+        "pull-to-refresh"
+      ],
+      "como_potenciarlo": [
+        "Aplica resistencia logarítmica (distancia × 0.3–0.5) más allá del límite.",
+        "Devuelve con un spring de rebote ligero.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, detén el contenido en el límite con suavidad.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "rubber-banding",
+          "bounds con edgeResistance",
+          "spring de retorno"
+        ],
+        "librerias": [
+          "GSAP (Draggable edgeResistance)",
+          "Motion (dragElastic)",
+          "SwiftUI",
+          "Jetpack Compose (overscroll)"
+        ],
+        "snippet": "<motion.div drag=\"x\" dragConstraints={{ left: -maxX, right: 0 }}\n  dragElastic={0.2} dragTransition={{ bounceStiffness: 400, bounceDamping: 25 }} />"
+      },
+      "parametros": {
+        "dragElastic": "0.1–0.35",
+        "bounceStiffness": "300–500",
+        "bounceDamping": "20–30"
+      },
+      "combina_con": [
+        "mov-fisica-muelle",
+        "mov-squash-stretch",
+        "mov-lienzo-infinito"
+      ],
+      "referentes": [
+        "Apple iOS (rubber-banding)",
+        "Bas Ording",
+        "Framer"
+      ],
+      "etiquetas": [
+        "overscroll",
+        "elastico",
+        "rubber band",
+        "rebote",
+        "bounce",
+        "pull to refresh",
+        "drag elastic",
+        "resistencia"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "mov-tarjetas-apiladas",
+      "nombre": "Tarjetas apiladas sticky",
+      "nombre_en": "Sticky stacking cards",
+      "categoria": "movimiento",
+      "subcategoria": "scroll",
+      "resumen": "Tarjetas que se fijan una tras otra al hacer scroll y se apilan, con las anteriores escalando y oscureciéndose al fondo. Un mazo que se construye con el lector.",
+      "esencia_visual": [
+        "tarjetas sticky superpuestas",
+        "escala decreciente al fondo",
+        "sombra y oscurecimiento",
+        "pila que crece"
+      ],
+      "fortalezas": [
+        "Presenta pasos o servicios con ritmo",
+        "Sensación de capas físicas",
+        "Navegación clara y satisfactoria",
+        "Implementación ligera con sticky"
+      ],
+      "brilla_en": [
+        "servicios de agencias",
+        "procesos en pasos",
+        "features de SaaS",
+        "casos de estudio",
+        "pricing"
+      ],
+      "como_potenciarlo": [
+        "Usa position: sticky con top escalonado para un apilado visible.",
+        "Escala la tarjeta anterior a 0.9–0.95 con view-timeline.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, apila sin escalado.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "position: sticky",
+          "view-timeline para escalar",
+          "ScrollTrigger por tarjeta"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP/ScrollTrigger",
+          "Motion (useScroll)"
+        ],
+        "snippet": ".card { position: sticky; top: calc(10vh + var(--i) * 24px);\n  animation: shrink linear both; animation-timeline: view();\n  animation-range: exit-crossing 0% exit-crossing 100%; }\n@keyframes shrink { to { transform: scale(0.9); filter: brightness(0.7); } }"
+      },
+      "parametros": {
+        "escala_fondo": "0.9–0.95",
+        "offset_top_px": "16–32 por tarjeta",
+        "brillo_fondo": "0.6–0.8"
+      },
+      "combina_con": [
+        "mov-scroll-timeline-css",
+        "mov-pinning-scrollytelling",
+        "tra-tarjeta-expande"
+      ],
+      "referentes": [
+        "Linear",
+        "Studio Freight",
+        "Awwwards"
+      ],
+      "etiquetas": [
+        "stacking cards",
+        "tarjetas apiladas",
+        "sticky",
+        "stack",
+        "mazo",
+        "scroll cards",
+        "pila",
+        "cards"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "mov-zoom-through",
+      "nombre": "Zoom a través",
+      "nombre_en": "Zoom-through",
+      "categoria": "movimiento",
+      "subcategoria": "espacio",
+      "resumen": "El scroll hace que la cámara atraviese una imagen, una letra o una ventana para aterrizar en la siguiente escena. El paso entre mundos se vive como un viaje.",
+      "esencia_visual": [
+        "escala extrema hacia el interior",
+        "letras o huecos como portales",
+        "capas que se atraviesan",
+        "aterrizaje en nueva escena"
+      ],
+      "fortalezas": [
+        "Crea transiciones de capítulo memorables",
+        "Sensación de profundidad infinita",
+        "Narrativa de 'entrar' en la marca",
+        "Alto impacto con elementos 2D"
+      ],
+      "brilla_en": [
+        "campañas",
+        "storytelling de producto",
+        "festivales",
+        "portfolios",
+        "experiencias de marca"
+      ],
+      "como_potenciarlo": [
+        "Escala con transform-origin preciso hacia el hueco elegido.",
+        "Usa SVG o texto vectorial para mantener nitidez en escalas grandes.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, cambia de escena con fundido.",
+        "Desvanece la capa atravesada al final para limpiar la composición."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "scale + transform-origin",
+          "pin + scrub",
+          "máscara de texto como portal"
+        ],
+        "librerias": [
+          "GSAP/ScrollTrigger",
+          "CSS",
+          "Three.js"
+        ],
+        "snippet": "gsap.timeline({ scrollTrigger: { trigger: '.portal', pin: true, scrub: 1, end: '+=200%' } })\n  .to('.portal__word', { scale: 60, transformOrigin: '52% 48%', ease: 'power2.in' })\n  .to('.portal__word', { opacity: 0 }, '>-0.1');"
+      },
+      "parametros": {
+        "escala_final": "30–80",
+        "scrub": "1",
+        "easing": "power2.in"
+      },
+      "combina_con": [
+        "mov-camara-3d",
+        "tra-zoom-ui",
+        "mov-pinning-scrollytelling",
+        "mov-lienzo-infinito"
+      ],
+      "referentes": [
+        "Eames (Powers of Ten)",
+        "Active Theory",
+        "Locomotive"
+      ],
+      "etiquetas": [
+        "zoom",
+        "zoom through",
+        "atravesar",
+        "portal",
+        "escala",
+        "infinite zoom",
+        "entrar",
+        "dive in"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "mov-scroll-suave",
+      "nombre": "Scroll suave con inercia",
+      "nombre_en": "Smooth inertial scroll",
+      "categoria": "movimiento",
+      "subcategoria": "scroll",
+      "resumen": "El scroll se interpola con inercia, dando un deslizamiento sedoso y continuo que sirve de base para parallax y animaciones sincronizadas.",
+      "esencia_visual": [
+        "deslizamiento sedoso",
+        "inercia al detenerse",
+        "sincronía perfecta con animaciones",
+        "ritmo de lectura pausado"
+      ],
+      "fortalezas": [
+        "Sensación premium inmediata",
+        "Base estable para efectos ligados al scroll",
+        "Unifica la experiencia entre ratones y trackpads",
+        "Conserva el scroll nativo y accesible con Lenis"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "sitios de marca",
+        "editoriales inmersivos",
+        "experiencias WebGL"
+      ],
+      "como_potenciarlo": [
+        "Usa Lenis, que respeta el scroll nativo, anclas y accesibilidad.",
+        "Sincroniza con gsap.ticker para un único bucle de render.",
+        "Con prefers-reduced-motion, deja el scroll nativo directo.",
+        "Ajusta lerp 0.08–0.12 para un tacto natural."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "lerp sobre scroll nativo",
+          "sincronización con ticker"
+        ],
+        "librerias": [
+          "Lenis",
+          "GSAP (ScrollSmoother)",
+          "Locomotive Scroll"
+        ],
+        "snippet": "const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });\nlenis.on('scroll', ScrollTrigger.update);\ngsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);"
+      },
+      "parametros": {
+        "lerp": "0.08–0.12",
+        "duration_s": "1–1.4"
+      },
+      "combina_con": [
+        "mov-scroll-parallax",
+        "mov-pinning-scrollytelling",
+        "mov-scroll-horizontal",
+        "mov-velocidad-scroll"
+      ],
+      "referentes": [
+        "Studio Freight / darkroom.engineering (Lenis)",
+        "Locomotive",
+        "GreenSock"
+      ],
+      "etiquetas": [
+        "smooth scroll",
+        "scroll suave",
+        "lenis",
+        "inercia",
+        "inertia",
+        "locomotive",
+        "scroll smoother",
+        "sedoso"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-velocidad-scroll",
+      "nombre": "Deformación por velocidad de scroll",
+      "nombre_en": "Scroll-velocity skew",
+      "categoria": "movimiento",
+      "subcategoria": "scroll",
+      "resumen": "Imágenes y textos se inclinan, estiran o difuminan en función de la velocidad del scroll y vuelven a su forma al detenerse. El contenido acusa la inercia.",
+      "esencia_visual": [
+        "inclinación proporcional a la velocidad",
+        "estiramiento vertical",
+        "retorno suave al reposo",
+        "sensación de masa"
+      ],
+      "fortalezas": [
+        "Da peso físico al contenido",
+        "Feedback directo del gesto del usuario",
+        "Energía sin saturar",
+        "Firma típica de sitios premiados"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "galerías",
+        "moda",
+        "agencias creativas"
+      ],
+      "como_potenciarlo": [
+        "Limita la inclinación a ±10° con clamp.",
+        "Suaviza la velocidad con quickTo o lerp.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, desactiva la deformación.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "ScrollTrigger getVelocity",
+          "clamp + quickSetter",
+          "uniform de velocidad en shader"
+        ],
+        "librerias": [
+          "GSAP/ScrollTrigger",
+          "Lenis",
+          "Three.js"
+        ],
+        "snippet": "const skewTo = gsap.quickTo('.skew', 'skewY', { duration: 0.5, ease: 'power3' });\nconst clamp = gsap.utils.clamp(-10, 10);\nScrollTrigger.create({ onUpdate: s => skewTo(clamp(s.getVelocity() / -300)) });"
+      },
+      "parametros": {
+        "skew_max_deg": 10,
+        "divisor_velocidad": "300–600",
+        "retorno_ms": "400–600"
+      },
+      "combina_con": [
+        "mov-marquee",
+        "mov-scroll-suave",
+        "mov-distorsion-hover",
+        "mov-scroll-horizontal"
+      ],
+      "referentes": [
+        "Codrops",
+        "Locomotive",
+        "Studio Freight"
+      ],
+      "etiquetas": [
+        "skew",
+        "velocidad",
+        "velocity",
+        "inclinacion",
+        "scroll skew",
+        "inercia",
+        "deformacion",
+        "stretch"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "mov-microinteracciones",
+      "nombre": "Microinteracciones expresivas",
+      "nombre_en": "Expressive micro-interactions",
+      "categoria": "movimiento",
+      "subcategoria": "interaccion",
+      "resumen": "Respuestas breves a acciones concretas: un corazón que estalla, un toggle que rebota, un check que se dibuja. El detalle que hace sentir cuidado.",
+      "esencia_visual": [
+        "feedback inmediato",
+        "pequeñas celebraciones",
+        "iconos que cambian de estado",
+        "rebotes contenidos"
+      ],
+      "fortalezas": [
+        "Confirma acciones con claridad",
+        "Añade alegría a lo cotidiano",
+        "Refuerza la personalidad de marca",
+        "Mejora la percepción de calidad"
+      ],
+      "brilla_en": [
+        "apps sociales",
+        "formularios",
+        "e-commerce (añadir al carrito)",
+        "toggles y ajustes",
+        "productividad"
+      ],
+      "como_potenciarlo": [
+        "Mantén la duración entre 150 y 400 ms para no frenar el flujo.",
+        "Acompaña con háptica en móvil para un feedback multisensorial.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. Conserva el cambio de estado instantáneo.",
+        "Anima sólo transform y opacity (con will-change puntual) para sostener 60fps en la GPU."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "triggers → reglas → feedback → loops (Dan Saffer)",
+          "keyframes cortos",
+          "estados con Rive"
+        ],
+        "librerias": [
+          "CSS",
+          "Motion",
+          "Rive",
+          "Lottie",
+          "SwiftUI (symbolEffect)"
+        ],
+        "snippet": ".like[aria-pressed=\"true\"] svg { animation: pop .35s cubic-bezier(.34,1.56,.64,1); }\n@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }\n/* SwiftUI: Image(systemName: \"heart.fill\").symbolEffect(.bounce, value: liked) */"
+      },
+      "parametros": {
+        "duracion_ms": "150–400",
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+      },
+      "combina_con": [
+        "mov-squash-stretch",
+        "mov-rive-estados",
+        "mov-lottie",
+        "mov-tokens-movimiento"
+      ],
+      "referentes": [
+        "Dan Saffer (Microinteractions)",
+        "Twitter (corazón)",
+        "Apple SF Symbols",
+        "Duolingo"
+      ],
+      "etiquetas": [
+        "microinteraccion",
+        "microinteraction",
+        "feedback",
+        "boton",
+        "toggle",
+        "like",
+        "detalle",
+        "delight",
+        "micro animation"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "mov-cursor-personalizado",
+      "nombre": "Cursor personalizado",
+      "nombre_en": "Custom cursor",
+      "categoria": "movimiento",
+      "subcategoria": "interaccion",
+      "resumen": "Un cursor diseñado que sigue al puntero con suavidad, cambia de forma según lo que señala y puede mezclarse con el fondo (mix-blend-mode). La mano del usuario lleva la marca.",
+      "esencia_visual": [
+        "círculo que sigue con retardo",
+        "estados contextuales (ver, arrastrar, play)",
+        "mezcla difference",
+        "escala al hover"
+      ],
+      "fortalezas": [
+        "Comunica affordances de forma creativa",
+        "Refuerza la identidad en cada gesto",
+        "Sensación de pieza artesanal",
+        "Une interacciones dispersas en un lenguaje"
+      ],
+      "brilla_en": [
+        "portfolios",
+        "agencias",
+        "galerías",
+        "sitios de arte y moda"
+      ],
+      "como_potenciarlo": [
+        "Mantén el cursor del sistema visible o un indicador claro para precisión.",
+        "Usa quickTo para un seguimiento fluido a 60fps.",
+        "Activa sólo con (pointer: fine) y respeta prefers-reduced-motion.",
+        "Etiqueta estados con texto breve (VER, ARRASTRAR)."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "seguimiento con lerp",
+          "mix-blend-mode: difference",
+          "estados por data-cursor"
+        ],
+        "librerias": [
+          "GSAP (quickTo)",
+          "Motion",
+          "vanilla JS"
+        ],
+        "snippet": "const cx = gsap.quickTo('.cursor', 'x', { duration: 0.35, ease: 'power3' });\nconst cy = gsap.quickTo('.cursor', 'y', { duration: 0.35, ease: 'power3' });\nwindow.addEventListener('pointermove', e => { cx(e.clientX); cy(e.clientY); });\n/* .cursor { mix-blend-mode: difference; background: #fff; } */"
+      },
+      "parametros": {
+        "diametro_px": "12–40",
+        "escala_hover": "2–4",
+        "seguimiento_ms": "250–400"
+      },
+      "combina_con": [
+        "mov-magnetico",
+        "mov-estela-cursor",
+        "mov-distorsion-hover"
+      ],
+      "referentes": [
+        "Cuberto",
+        "Dennis Snellenberg",
+        "Awwwards SOTD"
+      ],
+      "etiquetas": [
+        "custom cursor",
+        "cursor personalizado",
+        "mouse follower",
+        "blend mode",
+        "difference",
+        "puntero",
+        "cursor",
+        "pointer",
+        "cursor creativo"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "mov-texto-variable",
+      "nombre": "Animación de fuentes variables",
+      "nombre_en": "Variable font animation",
+      "categoria": "movimiento",
+      "subcategoria": "texto",
+      "resumen": "Animar los ejes de una fuente variable (peso, anchura, inclinación, ejes personalizados) para que la tipografía respire, se ensanche o reaccione al cursor sin cambiar de archivo.",
+      "esencia_visual": [
+        "peso que pulsa",
+        "anchura que se estira",
+        "ejes personalizados expresivos",
+        "transiciones tipográficas continuas"
+      ],
+      "fortalezas": [
+        "Expresividad tipográfica con un solo archivo",
+        "Rendimiento excelente",
+        "Reacción sutil e inteligente al usuario",
+        "Ideal para identidades tipográficas"
+      ],
+      "brilla_en": [
+        "identidades tipográficas",
+        "heros editoriales",
+        "festivales",
+        "foundries",
+        "marcas culturales"
+      ],
+      "como_potenciarlo": [
+        "Anima font-variation-settings o font-weight con transición suave.",
+        "Desfasa por letra para olas de peso.",
+        "Ofrece una versión prefers-reduced-motion: fundido de opacidad corto o estado final estático que conserve la jerarquía. En reducido, fija un peso intermedio.",
+        "Elige fuentes con rangos amplios (100–900, wdth 75–125)."
+      ],
+      "implementacion": {
+        "tecnicas": [
+          "font-variation-settings",
+          "proximidad del cursor por letra",
+          "@keyframes de ejes"
+        ],
+        "librerias": [
+          "CSS",
+          "GSAP",
+          "Splitting.js"
+        ],
+        "snippet": ".wave span { animation: weight 2.4s ease-in-out infinite alternate;\n  animation-delay: calc(var(--char-index) * 80ms); }\n@keyframes weight { from { font-variation-settings: 'wght' 100, 'wdth' 75; }\n  to { font-variation-settings: 'wght' 900, 'wdth' 125; } }"
+      },
+      "parametros": {
+        "wght": "100–900",
+        "wdth": "75–125",
+        "ciclo_ms": "1800–3000"
+      },
+      "combina_con": [
+        "mov-texto-cinetico",
+        "mov-split-text-reveal",
+        "mov-grid-cinetico"
+      ],
+      "referentes": [
+        "DJR (Decovar)",
+        "Dinamo",
+        "Google Fonts (Roboto Flex)",
+        "Underware"
+      ],
+      "etiquetas": [
+        "variable font",
+        "fuente variable",
+        "font variation",
+        "wght",
+        "peso animado",
+        "tipografia variable",
+        "kinetic type",
+        "font-weight animation",
+        "ejes tipograficos"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial"
+      ]
+    }
+  ]
+}

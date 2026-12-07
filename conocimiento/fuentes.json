@@ -1,0 +1,1943 @@
+{
+  "categoria": "fuente",
+  "titulo": "Fuentes de inspiración y conocimiento",
+  "descripcion": "Lugares curados (galerías, repositorios, guías, herramientas y libros) donde se reúne la mejor inspiración y conocimiento de diseño, con indicaciones de cómo aprovecharlos.",
+  "entradas": [
+    {
+      "id": "fue-awwwards",
+      "nombre": "Awwwards",
+      "nombre_en": "Awwwards",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://www.awwwards.com",
+      "resumen": "Premios diarios a sitios web juzgados por diseño, usabilidad, creatividad y contenido. Los agentes lo usan para medir el listón actual de la web experimental y filtrar por categoría, tecnología o estudio.",
+      "fortalezas": [
+        "Jurado internacional de profesionales",
+        "Filtros por color, tecnología, sector y tipo de interacción",
+        "Colecciones curadas de elementos (menús, cursores, scroll)"
+      ],
+      "brilla_en": [
+        "Encontrar el estado del arte en webs inmersivas",
+        "Buscar referentes por sector o por técnica (WebGL, scroll)",
+        "Descubrir estudios y freelances de alto nivel"
+      ],
+      "etiquetas": [
+        "awwwards",
+        "premios web",
+        "site of the day",
+        "sotd",
+        "inspiración web",
+        "webgl"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "director-cinematico",
+        "arquitecto-espacial",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "fue-the-fwa",
+      "nombre": "The FWA",
+      "nombre_en": "The FWA (Favourite Website Awards)",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://thefwa.com",
+      "resumen": "Galería histórica de premios a la innovación digital desde el año 2000. Ideal para estudiar campañas, experiencias interactivas y piezas que empujaron la tecnología de su época.",
+      "fortalezas": [
+        "Archivo de más de dos décadas de innovación digital",
+        "Foco en experimentación y campañas de marca",
+        "Casos con fuerte dirección de arte"
+      ],
+      "brilla_en": [
+        "Campañas interactivas y microsites de marca",
+        "Investigar la evolución histórica de la web creativa",
+        "Inspiración para experiencias inmersivas"
+      ],
+      "etiquetas": [
+        "fwa",
+        "favourite website awards",
+        "campañas digitales",
+        "innovación",
+        "experiencias interactivas"
+      ],
+      "agentes_afines": [
+        "director-cinematico",
+        "retrofuturista",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "fue-cssda",
+      "nombre": "CSS Design Awards",
+      "nombre_en": "CSS Design Awards",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://www.cssdesignawards.com",
+      "resumen": "Galería de premios que valora interfaz, experiencia e innovación por separado. Útil para comparar cómo puntúan distintos ejes de calidad en un mismo sitio.",
+      "fortalezas": [
+        "Puntuación separada en UI, UX e innovación",
+        "Selección diaria y anual",
+        "Amplia variedad de sectores"
+      ],
+      "brilla_en": [
+        "Comparar soluciones de UI y UX",
+        "Buscar sitios con equilibrio entre belleza y usabilidad"
+      ],
+      "etiquetas": [
+        "cssda",
+        "css design awards",
+        "website of the day",
+        "ui",
+        "ux",
+        "premios"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "tipografo-suizo",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "fue-godly",
+      "nombre": "Godly",
+      "nombre_en": "Godly",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://godly.website",
+      "resumen": "Galería de webs contemporáneas presentadas en vídeo, lo que permite ver el movimiento real de cada sitio. Excelente para captar tendencias actuales de motion y tipografía.",
+      "fortalezas": [
+        "Previsualización en vídeo del movimiento real",
+        "Selección muy contemporánea y exigente",
+        "Filtros por tipo y estilo"
+      ],
+      "brilla_en": [
+        "Estudiar transiciones y scroll en vivo",
+        "Detectar tendencias actuales de landing pages",
+        "Referencias de motion para startups y estudios"
+      ],
+      "etiquetas": [
+        "godly",
+        "inspiración web",
+        "vídeo",
+        "motion",
+        "landing page",
+        "tendencias"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "fue-siteinspire",
+      "nombre": "Siteinspire",
+      "nombre_en": "Siteinspire",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://www.siteinspire.com",
+      "resumen": "Archivo curado de sitios web organizado por estilo, tipo y tema. Brilla para encontrar diseño editorial, portfolios y webs culturales con criterio sobrio.",
+      "fortalezas": [
+        "Curaduría cuidada y constante desde hace años",
+        "Clasificación por estilo, tipo y sector",
+        "Fuerte presencia de diseño editorial y cultural"
+      ],
+      "brilla_en": [
+        "Portfolios, museos, editoriales y estudios",
+        "Buscar por estilo concreto (minimal, tipográfico, retícula)"
+      ],
+      "etiquetas": [
+        "siteinspire",
+        "portfolio",
+        "editorial",
+        "web cultural",
+        "minimal",
+        "inspiración"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "fue-land-book",
+      "nombre": "Land-book",
+      "nombre_en": "Land-book",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://land-book.com",
+      "resumen": "Galería de landing pages, portfolios y tiendas organizada por categoría y estilo. Los agentes la usan para comparar estructuras de páginas de producto y secciones de conversión.",
+      "fortalezas": [
+        "Gran volumen de landing pages actuales",
+        "Filtros por industria, estilo y color",
+        "Capturas de página completa"
+      ],
+      "brilla_en": [
+        "Landing pages SaaS y de producto",
+        "Estudiar estructura de secciones de una home"
+      ],
+      "etiquetas": [
+        "land-book",
+        "landing page",
+        "saas",
+        "home",
+        "plantillas",
+        "inspiración"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "estratega-de-concepto",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "fue-lapa-ninja",
+      "nombre": "Lapa Ninja",
+      "nombre_en": "Lapa Ninja",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://www.lapa.ninja",
+      "resumen": "Colección extensa de landing pages con capturas completas, además de recursos y libros gratuitos de diseño. Práctica para auditar patrones de hero, precios y testimonios.",
+      "fortalezas": [
+        "Miles de ejemplos clasificados por categoría",
+        "Capturas de página entera",
+        "Recursos complementarios gratuitos"
+      ],
+      "brilla_en": [
+        "Comparar secciones de precios, heros y CTAs",
+        "Landing pages de startups y apps"
+      ],
+      "etiquetas": [
+        "lapa ninja",
+        "landing page",
+        "hero",
+        "pricing",
+        "startup",
+        "capturas"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "fue-minimal-gallery",
+      "nombre": "Minimal Gallery",
+      "nombre_en": "Minimal Gallery",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://minimal.gallery",
+      "resumen": "Galería dedicada a webs minimalistas y funcionales con gran cuidado del espacio y la tipografía. Ideal para inspiración de calma, contención y claridad.",
+      "fortalezas": [
+        "Curaduría centrada en el minimalismo",
+        "Mucho espacio negativo y tipografía depurada",
+        "Selección coherente y serena"
+      ],
+      "brilla_en": [
+        "Portfolios y estudios de arquitectura",
+        "Marcas que buscan calma y sofisticación"
+      ],
+      "etiquetas": [
+        "minimal gallery",
+        "minimalismo",
+        "espacio en blanco",
+        "clean",
+        "sobrio"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "tipografo-suizo",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "fue-one-page-love",
+      "nombre": "One Page Love",
+      "nombre_en": "One Page Love",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://onepagelove.com",
+      "resumen": "Galería y recursos sobre sitios de una sola página: portfolios, lanzamientos, eventos y plantillas. Útil para narrativas lineales y lanzamientos concisos.",
+      "fortalezas": [
+        "Especialización en sitios de una página",
+        "Ejemplos de narrativa vertical",
+        "Plantillas y recursos asociados"
+      ],
+      "brilla_en": [
+        "Lanzamientos, eventos, portfolios personales",
+        "Storytelling en scroll lineal"
+      ],
+      "etiquetas": [
+        "one page love",
+        "one page",
+        "single page",
+        "portfolio",
+        "lanzamiento",
+        "evento"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "director-cinematico",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "fue-hoverstates",
+      "nombre": "Hoverstat.es",
+      "nombre_en": "Hoverstat.es",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://www.hoverstat.es",
+      "resumen": "Galería centrada en webs experimentales, artísticas y de vanguardia. Excelente para buscar interacciones inesperadas y direcciones de arte arriesgadas.",
+      "fortalezas": [
+        "Selección muy experimental",
+        "Foco en interacción y arte digital",
+        "Descubrimiento de estudios independientes"
+      ],
+      "brilla_en": [
+        "Webs de artistas, estudios y cultura",
+        "Buscar interacciones de firma"
+      ],
+      "etiquetas": [
+        "hoverstates",
+        "experimental",
+        "arte digital",
+        "vanguardia",
+        "interacción"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "maximalista-pop",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "fue-httpster",
+      "nombre": "Httpster",
+      "nombre_en": "Httpster",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://httpster.net",
+      "resumen": "Escaparate de webs con actitud: tipografía expresiva, layouts audaces y estética contemporánea. Funciona bien como termómetro del gusto actual en diseño independiente.",
+      "fortalezas": [
+        "Selección con carácter y personalidad",
+        "Mucha tipografía expresiva",
+        "Filtros por tipo y estilo"
+      ],
+      "brilla_en": [
+        "Marcas jóvenes y estudios creativos",
+        "Tipografía protagonista"
+      ],
+      "etiquetas": [
+        "httpster",
+        "tipografía expresiva",
+        "web audaz",
+        "estudios",
+        "inspiración"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "brutalista-digital",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "fue-brutalist-websites",
+      "nombre": "Brutalist Websites",
+      "nombre_en": "Brutalist Websites",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://brutalistwebsites.com",
+      "resumen": "Archivo de sitios brutalistas: estructura cruda, HTML visible y estética deliberadamente directa. Referencia esencial para el agente brutalista.",
+      "fortalezas": [
+        "Colección emblemática del brutalismo web",
+        "Cada sitio acompañado de la voz de su autor",
+        "Gran variedad dentro de la crudeza"
+      ],
+      "brilla_en": [
+        "Marcas contraculturales, artistas, editoriales independientes",
+        "Buscar honestidad estructural radical"
+      ],
+      "etiquetas": [
+        "brutalismo",
+        "brutalist",
+        "web cruda",
+        "anti-diseño",
+        "raw html"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "fue-typewolf",
+      "nombre": "Typewolf",
+      "nombre_en": "Typewolf",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://www.typewolf.com",
+      "resumen": "Guía de tipografía en la web real: fuentes del día, combinaciones, alternativas gratuitas y listas de recomendación. Los agentes lo usan para justificar y emparejar tipografías.",
+      "fortalezas": [
+        "Ejemplos de fuentes en sitios reales",
+        "Guías de combinaciones y alternativas libres",
+        "Listas curadas por género tipográfico"
+      ],
+      "brilla_en": [
+        "Elegir pareja tipográfica",
+        "Encontrar alternativas gratuitas a fuentes comerciales"
+      ],
+      "etiquetas": [
+        "typewolf",
+        "tipografía",
+        "font pairing",
+        "fuentes",
+        "combinaciones"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "fue-fonts-in-use",
+      "nombre": "Fonts In Use",
+      "nombre_en": "Fonts In Use",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://fontsinuse.com",
+      "resumen": "Archivo público de tipografía aplicada en todo tipo de soportes: libros, carteles, marcas y webs, indexado por fuente, formato e industria.",
+      "fortalezas": [
+        "Archivo enorme e investigado",
+        "Índice por tipografía, sector y época",
+        "Contexto histórico de cada uso"
+      ],
+      "brilla_en": [
+        "Investigar cómo se ha usado una fuente",
+        "Dirección de arte con referencia histórica"
+      ],
+      "etiquetas": [
+        "fonts in use",
+        "tipografía aplicada",
+        "archivo",
+        "branding",
+        "cartelería"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "fue-savee",
+      "nombre": "Savee",
+      "nombre_en": "Savee",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://savee.it",
+      "resumen": "Plataforma de guardado visual con una comunidad de diseñadores muy exigente. Perfecta para construir moodboards de alto nivel estético.",
+      "fortalezas": [
+        "Curaduría comunitaria de gran gusto",
+        "Interfaz limpia para moodboards",
+        "Descubrimiento por afinidad visual"
+      ],
+      "brilla_en": [
+        "Moodboards de dirección de arte",
+        "Exploración estética inicial"
+      ],
+      "etiquetas": [
+        "savee",
+        "moodboard",
+        "inspiración visual",
+        "dirección de arte"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "fue-cosmos",
+      "nombre": "Cosmos",
+      "nombre_en": "Cosmos",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://www.cosmos.so",
+      "resumen": "Espacio de curaduría visual para coleccionar imágenes, vídeos y referencias en clusters. Muy útil para moodboards vivos y búsquedas por similitud.",
+      "fortalezas": [
+        "Colecciones visuales elegantes",
+        "Búsqueda por similitud visual",
+        "Admite imagen y vídeo"
+      ],
+      "brilla_en": [
+        "Moodboards colaborativos",
+        "Exploración de mundos de marca"
+      ],
+      "etiquetas": [
+        "cosmos",
+        "moodboard",
+        "curaduría",
+        "referencias visuales",
+        "clusters"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "estratega-de-concepto",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "fue-are-na",
+      "nombre": "Are.na",
+      "nombre_en": "Are.na",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://www.are.na",
+      "resumen": "Plataforma de investigación visual y conceptual basada en canales interconectados. Favorece conexiones de ideas más allá de la estética superficial.",
+      "fortalezas": [
+        "Canales que conectan ideas, textos e imágenes",
+        "Comunidad de investigación creativa",
+        "Navegación por asociación"
+      ],
+      "brilla_en": [
+        "Investigación de concepto creativo",
+        "Construir un universo de referencias profundas"
+      ],
+      "etiquetas": [
+        "are.na",
+        "arena",
+        "investigación",
+        "canales",
+        "concepto",
+        "referencias"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "poeta-de-datos",
+        "artesano-organico"
+      ]
+    },
+    {
+      "id": "fue-pinterest",
+      "nombre": "Pinterest",
+      "nombre_en": "Pinterest",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://www.pinterest.com",
+      "resumen": "Motor visual masivo para descubrir imágenes por tema y similitud. Excelente para primeras exploraciones amplias y para entender el imaginario popular de un tema.",
+      "fortalezas": [
+        "Volumen inmenso de imágenes",
+        "Búsqueda visual por similitud",
+        "Tableros fáciles de compartir"
+      ],
+      "brilla_en": [
+        "Exploración amplia de un tema",
+        "Moodboards rápidos con el cliente"
+      ],
+      "etiquetas": [
+        "pinterest",
+        "moodboard",
+        "tableros",
+        "inspiración",
+        "búsqueda visual"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "artesano-organico",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "fue-dribbble",
+      "nombre": "Dribbble",
+      "nombre_en": "Dribbble",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://dribbble.com",
+      "resumen": "Comunidad de diseñadores que comparten shots de UI, ilustración, iconografía y motion. Rica en exploraciones visuales y microinteracciones.",
+      "fortalezas": [
+        "Enorme variedad de exploraciones de UI",
+        "Mucho motion e ilustración",
+        "Fácil localizar talento"
+      ],
+      "brilla_en": [
+        "Explorar microinteracciones y estilos de UI",
+        "Ilustración e iconografía"
+      ],
+      "etiquetas": [
+        "dribbble",
+        "ui",
+        "shots",
+        "ilustración",
+        "microinteracciones",
+        "iconos"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "maximalista-pop",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "fue-behance",
+      "nombre": "Behance",
+      "nombre_en": "Behance",
+      "categoria": "fuente",
+      "subcategoria": "galeria de inspiracion",
+      "url": "https://www.behance.net",
+      "resumen": "Plataforma de portfolios con casos de estudio completos: branding, dirección de arte, UX y editorial. Ideal para ver el proceso y el sistema detrás de una marca.",
+      "fortalezas": [
+        "Casos de estudio extensos con proceso",
+        "Branding y sistemas de identidad completos",
+        "Filtros por herramienta y disciplina"
+      ],
+      "brilla_en": [
+        "Estudiar sistemas de marca completos",
+        "Casos de UX y dirección de arte"
+      ],
+      "etiquetas": [
+        "behance",
+        "case study",
+        "branding",
+        "portfolio",
+        "identidad visual"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "alta-costura-editorial",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "fue-mobbin",
+      "nombre": "Mobbin",
+      "nombre_en": "Mobbin",
+      "categoria": "fuente",
+      "subcategoria": "patrones de apps",
+      "url": "https://mobbin.com",
+      "resumen": "Biblioteca de capturas y flujos reales de apps iOS, Android y web, buscable por pantalla, patrón y elemento. Los agentes la usan para fundamentar patrones de producto.",
+      "fortalezas": [
+        "Capturas reales de apps líderes",
+        "Búsqueda por patrón, pantalla y flujo",
+        "Actualización constante"
+      ],
+      "brilla_en": [
+        "Onboarding, checkout, ajustes, paywalls",
+        "Comparar cómo resuelven un flujo varias apps"
+      ],
+      "etiquetas": [
+        "mobbin",
+        "patrones ui",
+        "flujos",
+        "ios",
+        "android",
+        "apps"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "estratega-de-concepto",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "fue-page-flows",
+      "nombre": "Page Flows",
+      "nombre_en": "Page Flows",
+      "categoria": "fuente",
+      "subcategoria": "patrones de apps",
+      "url": "https://pageflows.com",
+      "resumen": "Grabaciones en vídeo de flujos completos de usuario en productos reales. Excelente para estudiar el ritmo y la secuencia de una experiencia.",
+      "fortalezas": [
+        "Flujos grabados de principio a fin",
+        "Organizado por tarea de usuario",
+        "Incluye web y móvil"
+      ],
+      "brilla_en": [
+        "Onboarding y registro",
+        "Estudiar la cadencia de transiciones en flujos"
+      ],
+      "etiquetas": [
+        "page flows",
+        "user flows",
+        "onboarding",
+        "vídeo",
+        "ux"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "fue-screenlane",
+      "nombre": "Screenlane",
+      "nombre_en": "Screenlane",
+      "categoria": "fuente",
+      "subcategoria": "patrones de apps",
+      "url": "https://screenlane.com",
+      "resumen": "Galería de pantallas y componentes de apps y web clasificada por patrón. Práctica para buscar soluciones puntuales de UI.",
+      "fortalezas": [
+        "Clasificación por componente y patrón",
+        "Ejemplos web y móvil",
+        "Búsqueda rápida"
+      ],
+      "brilla_en": [
+        "Encontrar un componente concreto",
+        "Inspiración de UI de producto"
+      ],
+      "etiquetas": [
+        "screenlane",
+        "componentes",
+        "ui patterns",
+        "pantallas",
+        "móvil"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "fue-ui-sources",
+      "nombre": "UI Sources",
+      "nombre_en": "UI Sources",
+      "categoria": "fuente",
+      "subcategoria": "patrones de apps",
+      "url": "https://www.uisources.com",
+      "resumen": "Colección de interacciones y flujos de apps destacadas, con foco en microinteracciones y momentos de producto.",
+      "fortalezas": [
+        "Foco en interacciones grabadas",
+        "Apps de alta calidad",
+        "Organizado por patrón"
+      ],
+      "brilla_en": [
+        "Microinteracciones de apps",
+        "Momentos de deleite en producto"
+      ],
+      "etiquetas": [
+        "ui sources",
+        "interacciones",
+        "microinteracciones",
+        "apps",
+        "patrones"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "fue-codrops",
+      "nombre": "Codrops",
+      "nombre_en": "Codrops",
+      "categoria": "fuente",
+      "subcategoria": "motion y código creativo",
+      "url": "https://tympanus.net/codrops",
+      "resumen": "Revista de tutoriales y demos de efectos web creativos: WebGL, scroll, tipografía animada y transiciones de página, siempre con código abierto.",
+      "fortalezas": [
+        "Demos con código descargable",
+        "Tutoriales paso a paso de técnicas avanzadas",
+        "Gran archivo de efectos experimentales"
+      ],
+      "brilla_en": [
+        "Implementar efectos WebGL o de scroll",
+        "Transiciones de página y hover creativos"
+      ],
+      "etiquetas": [
+        "codrops",
+        "tutoriales",
+        "webgl",
+        "efectos",
+        "demos",
+        "creative coding"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "fue-gsap-showcase",
+      "nombre": "Showcase de GSAP",
+      "nombre_en": "GSAP Showcase",
+      "categoria": "fuente",
+      "subcategoria": "motion y código creativo",
+      "url": "https://gsap.com/showcase",
+      "resumen": "Escaparate de sitios que usan GSAP para animación de alto nivel. Útil para ver ScrollTrigger, timelines y coreografía en producción.",
+      "fortalezas": [
+        "Sitios de producción con animación pulida",
+        "Referencia directa a técnicas GSAP",
+        "Variedad de sectores"
+      ],
+      "brilla_en": [
+        "Coreografía con timelines y ScrollTrigger",
+        "Inspiración de motion de marca"
+      ],
+      "etiquetas": [
+        "gsap",
+        "greensock",
+        "scrolltrigger",
+        "animación web",
+        "showcase"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "fue-shadertoy",
+      "nombre": "Shadertoy",
+      "nombre_en": "Shadertoy",
+      "categoria": "fuente",
+      "subcategoria": "motion y código creativo",
+      "url": "https://www.shadertoy.com",
+      "resumen": "Comunidad para crear y compartir shaders GLSL que se ejecutan en el navegador. Fuente infinita de texturas, ruido, ray marching y efectos generativos.",
+      "fortalezas": [
+        "Miles de shaders con código editable en vivo",
+        "Técnicas de vanguardia en GPU",
+        "Comunidad experta"
+      ],
+      "brilla_en": [
+        "Fondos generativos y efectos de GPU",
+        "Aprender ruido, SDF y ray marching"
+      ],
+      "etiquetas": [
+        "shadertoy",
+        "glsl",
+        "shaders",
+        "gpu",
+        "generativo",
+        "ray marching"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "retrofuturista",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "fue-codepen",
+      "nombre": "CodePen",
+      "nombre_en": "CodePen",
+      "categoria": "fuente",
+      "subcategoria": "motion y código creativo",
+      "url": "https://codepen.io",
+      "resumen": "Editor social de front-end donde se comparten experimentos HTML, CSS y JS. Ideal para encontrar soluciones concretas de interacción y prototipar rápido.",
+      "fortalezas": [
+        "Experimentos editables al instante",
+        "Colecciones y picks destacados",
+        "Enorme comunidad de CSS creativo"
+      ],
+      "brilla_en": [
+        "Prototipar microinteracciones",
+        "Encontrar efectos CSS puros"
+      ],
+      "etiquetas": [
+        "codepen",
+        "css",
+        "prototipo",
+        "front-end",
+        "experimentos",
+        "pens"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico",
+        "brutalista-digital"
+      ]
+    },
+    {
+      "id": "fue-threejs-examples",
+      "nombre": "Ejemplos de Three.js",
+      "nombre_en": "Three.js Examples",
+      "categoria": "fuente",
+      "subcategoria": "motion y código creativo",
+      "url": "https://threejs.org/examples",
+      "resumen": "Colección oficial de ejemplos de la librería Three.js: materiales, luces, postprocesado, física y cargadores 3D, todos con código fuente.",
+      "fortalezas": [
+        "Ejemplos oficiales mantenidos",
+        "Cubre todo el abanico de 3D en web",
+        "Código fuente accesible"
+      ],
+      "brilla_en": [
+        "Escenas 3D, productos en 3D y postprocesado",
+        "Prototipos de experiencias espaciales"
+      ],
+      "etiquetas": [
+        "three.js",
+        "threejs",
+        "webgl",
+        "3d",
+        "ejemplos",
+        "postprocesado"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "director-cinematico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "fue-rive-community",
+      "nombre": "Comunidad de Rive",
+      "nombre_en": "Rive Community",
+      "categoria": "fuente",
+      "subcategoria": "motion y código creativo",
+      "url": "https://rive.app/community",
+      "resumen": "Archivo de animaciones interactivas de Rive con máquinas de estado, remixables. Excelente para personajes, iconos vivos y UI reactiva.",
+      "fortalezas": [
+        "Animaciones interactivas con state machines",
+        "Archivos remixables",
+        "Ligero y multiplataforma"
+      ],
+      "brilla_en": [
+        "Iconos y mascotas interactivas",
+        "Microinteracciones en apps móviles y web"
+      ],
+      "etiquetas": [
+        "rive",
+        "state machine",
+        "animación interactiva",
+        "mascota",
+        "iconos animados"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "fue-lottiefiles",
+      "nombre": "LottieFiles",
+      "nombre_en": "LottieFiles",
+      "categoria": "fuente",
+      "subcategoria": "motion y código creativo",
+      "url": "https://lottiefiles.com",
+      "resumen": "Plataforma y comunidad de animaciones Lottie listas para usar, con editor y herramientas de optimización.",
+      "fortalezas": [
+        "Biblioteca enorme de animaciones",
+        "Herramientas para editar colores y exportar",
+        "Integración en web y apps"
+      ],
+      "brilla_en": [
+        "Ilustraciones animadas y estados vacíos",
+        "Onboarding animado"
+      ],
+      "etiquetas": [
+        "lottie",
+        "lottiefiles",
+        "animación vectorial",
+        "after effects",
+        "bodymovin"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "fue-motion-examples",
+      "nombre": "Ejemplos de Motion",
+      "nombre_en": "Motion.dev Examples",
+      "categoria": "fuente",
+      "subcategoria": "motion y código creativo",
+      "url": "https://motion.dev/examples",
+      "resumen": "Galería de ejemplos de la librería Motion (antes Framer Motion) para React y JavaScript: layout animations, gestos, scroll y springs.",
+      "fortalezas": [
+        "Ejemplos listos para copiar",
+        "Muestra springs y layout animations",
+        "Cubre React y vanilla JS"
+      ],
+      "brilla_en": [
+        "Microinteracciones en React",
+        "Animaciones de layout y gestos"
+      ],
+      "etiquetas": [
+        "motion",
+        "framer motion",
+        "react",
+        "spring",
+        "layout animation",
+        "gestos"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico"
+      ]
+    },
+    {
+      "id": "fue-bruno-simon",
+      "nombre": "Portfolio de Bruno Simon",
+      "nombre_en": "Bruno Simon's portfolio",
+      "categoria": "fuente",
+      "subcategoria": "motion y código creativo",
+      "url": "https://bruno-simon.com",
+      "resumen": "Portfolio jugable en 3D donde se conduce un coche por un mundo interactivo. Referente emblemático de web lúdica e inmersiva con Three.js.",
+      "fortalezas": [
+        "Portfolio convertido en juego",
+        "Física y 3D en tiempo real",
+        "Muestra memorable de signature interaction"
+      ],
+      "brilla_en": [
+        "Portfolios lúdicos",
+        "Experiencias de marca jugables"
+      ],
+      "etiquetas": [
+        "bruno simon",
+        "portfolio 3d",
+        "three.js",
+        "juego",
+        "web inmersiva"
+      ],
+      "agentes_afines": [
+        "jugueton-ludico",
+        "arquitecto-espacial",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "fue-book-of-shaders",
+      "nombre": "The Book of Shaders",
+      "nombre_en": "The Book of Shaders",
+      "categoria": "fuente",
+      "subcategoria": "motion y código creativo",
+      "url": "https://thebookofshaders.com",
+      "resumen": "Guía abierta y paso a paso para aprender fragment shaders: formas, color, patrones, ruido y movimiento generativo.",
+      "fortalezas": [
+        "Explicaciones claras con editores en vivo",
+        "Base sólida en ruido y patrones",
+        "Gratuito y abierto"
+      ],
+      "brilla_en": [
+        "Aprender shaders desde cero",
+        "Fondos generativos y texturas procedurales"
+      ],
+      "etiquetas": [
+        "book of shaders",
+        "glsl",
+        "shaders",
+        "ruido",
+        "generativo",
+        "patrones"
+      ],
+      "agentes_afines": [
+        "arquitecto-espacial",
+        "poeta-de-datos",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "fue-awesome-design-systems",
+      "nombre": "awesome-design-systems",
+      "nombre_en": "awesome-design-systems",
+      "categoria": "fuente",
+      "subcategoria": "repos open source",
+      "url": "https://github.com/alexpate/awesome-design-systems",
+      "resumen": "Lista colaborativa en GitHub de design systems públicos, con enlaces a componentes, voz y tono, y tokens de grandes organizaciones.",
+      "fortalezas": [
+        "Índice amplio de sistemas públicos",
+        "Indica qué incluye cada sistema",
+        "Mantenido por la comunidad"
+      ],
+      "brilla_en": [
+        "Estudiar cómo organizan tokens y componentes otras marcas",
+        "Benchmark de sistemas de diseño"
+      ],
+      "etiquetas": [
+        "awesome",
+        "design systems",
+        "github",
+        "componentes",
+        "tokens",
+        "open source"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "fue-awesome-creative-coding",
+      "nombre": "awesome-creative-coding",
+      "nombre_en": "awesome-creative-coding",
+      "categoria": "fuente",
+      "subcategoria": "repos open source",
+      "url": "https://github.com/terkelg/awesome-creative-coding",
+      "resumen": "Lista curada de recursos de creative coding: librerías, libros, cursos, herramientas generativas y shaders.",
+      "fortalezas": [
+        "Muy completa y organizada por tema",
+        "Recursos de arte generativo y shaders",
+        "Libre y abierta"
+      ],
+      "brilla_en": [
+        "Iniciar un proyecto de arte generativo",
+        "Descubrir librerías creativas"
+      ],
+      "etiquetas": [
+        "awesome",
+        "creative coding",
+        "generativo",
+        "processing",
+        "p5.js",
+        "shaders"
+      ],
+      "agentes_afines": [
+        "poeta-de-datos",
+        "arquitecto-espacial",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "fue-awesome-web-animation",
+      "nombre": "awesome-web-animation",
+      "nombre_en": "awesome-web-animation",
+      "categoria": "fuente",
+      "subcategoria": "repos open source",
+      "url": "https://github.com/sergey-pimenov/awesome-web-animation",
+      "resumen": "Recopilación de librerías, herramientas y artículos de animación web: CSS, JS, SVG, canvas y WebGL.",
+      "fortalezas": [
+        "Mapa completo del ecosistema de animación",
+        "Organizado por tecnología",
+        "Incluye aprendizaje y herramientas"
+      ],
+      "brilla_en": [
+        "Elegir librería de animación",
+        "Explorar técnicas de SVG y canvas"
+      ],
+      "etiquetas": [
+        "awesome",
+        "web animation",
+        "css animation",
+        "svg",
+        "librerías",
+        "motion"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "fue-awesome-design-tools",
+      "nombre": "Awesome Design Tools",
+      "nombre_en": "Awesome Design Tools",
+      "categoria": "fuente",
+      "subcategoria": "repos open source",
+      "url": "https://github.com/goabstract/Awesome-Design-Tools",
+      "resumen": "Gran catálogo de herramientas de diseño: prototipado, color, tipografía, accesibilidad, iconos, design systems y más.",
+      "fortalezas": [
+        "Catálogo exhaustivo por categoría",
+        "Incluye plugins y utilidades",
+        "Actualizado por la comunidad"
+      ],
+      "brilla_en": [
+        "Encontrar la herramienta adecuada para una tarea",
+        "Explorar utilidades de color y accesibilidad"
+      ],
+      "etiquetas": [
+        "awesome",
+        "design tools",
+        "herramientas",
+        "plugins",
+        "prototipado"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "fue-awesome-design",
+      "nombre": "awesome-design",
+      "nombre_en": "awesome-design",
+      "categoria": "fuente",
+      "subcategoria": "repos open source",
+      "url": "https://github.com/gztchan/awesome-design",
+      "resumen": "Lista curada de recursos de diseño: inspiración, tipografía, color, iconos, mockups y aprendizaje.",
+      "fortalezas": [
+        "Recopilación amplia y transversal",
+        "Cubre inspiración y recursos prácticos",
+        "Fácil de recorrer"
+      ],
+      "brilla_en": [
+        "Arrancar una investigación de recursos",
+        "Descubrir sitios de inspiración menos conocidos"
+      ],
+      "etiquetas": [
+        "awesome",
+        "design resources",
+        "recursos",
+        "inspiración",
+        "iconos"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "fue-apple-hig",
+      "nombre": "Human Interface Guidelines de Apple",
+      "nombre_en": "Apple Human Interface Guidelines",
+      "categoria": "fuente",
+      "subcategoria": "guias y sistemas",
+      "url": "https://developer.apple.com/design/human-interface-guidelines",
+      "resumen": "Guías oficiales de Apple para diseñar en iOS, iPadOS, macOS, watchOS y visionOS: componentes, patrones, movimiento, tipografía y accesibilidad.",
+      "fortalezas": [
+        "Criterio claro sobre claridad, deferencia y profundidad",
+        "Detalle de componentes nativos",
+        "Guías de accesibilidad y movimiento"
+      ],
+      "brilla_en": [
+        "Apps nativas de Apple",
+        "Diseño espacial para visionOS"
+      ],
+      "etiquetas": [
+        "apple",
+        "hig",
+        "human interface guidelines",
+        "ios",
+        "swiftui",
+        "visionos"
+      ],
+      "agentes_afines": [
+        "minimalista-ma",
+        "arquitecto-espacial",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "fue-material-3",
+      "nombre": "Material Design 3",
+      "nombre_en": "Material Design 3",
+      "categoria": "fuente",
+      "subcategoria": "guias y sistemas",
+      "url": "https://m3.material.io",
+      "resumen": "Sistema de diseño de Google con color dinámico, tokens, tipografía, componentes y especificaciones de movimiento.",
+      "fortalezas": [
+        "Tokens y color dinámico bien documentados",
+        "Especificaciones de motion y easing",
+        "Componentes multiplataforma"
+      ],
+      "brilla_en": [
+        "Apps Android y Flutter",
+        "Sistemas basados en tokens"
+      ],
+      "etiquetas": [
+        "material design",
+        "material 3",
+        "m3",
+        "google",
+        "tokens",
+        "dynamic color"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "fue-laws-of-ux",
+      "nombre": "Laws of UX",
+      "nombre_en": "Laws of UX",
+      "categoria": "fuente",
+      "subcategoria": "guias y sistemas",
+      "url": "https://lawsofux.com",
+      "resumen": "Compendio visual de leyes y principios psicológicos aplicados al diseño de interfaces, de Jon Yablonski.",
+      "fortalezas": [
+        "Leyes explicadas de forma clara y visual",
+        "Referencias a la investigación original",
+        "Fácil de citar en decisiones"
+      ],
+      "brilla_en": [
+        "Fundamentar decisiones de UX",
+        "Explicar el porqué de un diseño al cliente"
+      ],
+      "etiquetas": [
+        "laws of ux",
+        "leyes ux",
+        "psicología",
+        "fitts",
+        "hick",
+        "jakob"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "fue-refactoring-ui",
+      "nombre": "Refactoring UI",
+      "nombre_en": "Refactoring UI",
+      "categoria": "fuente",
+      "subcategoria": "guias y sistemas",
+      "url": "https://www.refactoringui.com",
+      "resumen": "Libro y recursos de Adam Wathan y Steve Schoger con tácticas concretas para mejorar interfaces: jerarquía, espaciado, color y profundidad.",
+      "fortalezas": [
+        "Consejos tácticos y accionables",
+        "Ejemplos antes y después",
+        "Muy orientado a desarrolladores"
+      ],
+      "brilla_en": [
+        "Pulir una UI funcional",
+        "Sistemas de espaciado y color"
+      ],
+      "etiquetas": [
+        "refactoring ui",
+        "tailwind",
+        "jerarquía",
+        "espaciado",
+        "ui tips"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "fue-wcag-22",
+      "nombre": "WCAG 2.2",
+      "nombre_en": "Web Content Accessibility Guidelines 2.2",
+      "categoria": "fuente",
+      "subcategoria": "guias y sistemas",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "resumen": "Estándar del W3C para accesibilidad web: contraste, foco visible, tamaño de objetivos, movimiento y más, organizado en niveles A, AA y AAA.",
+      "fortalezas": [
+        "Estándar internacional de referencia",
+        "Criterios verificables",
+        "Base de normativas legales"
+      ],
+      "brilla_en": [
+        "Garantizar diseño inclusivo",
+        "Auditorías de contraste, foco y movimiento"
+      ],
+      "etiquetas": [
+        "wcag",
+        "wcag 2.2",
+        "accesibilidad",
+        "a11y",
+        "w3c",
+        "contraste"
+      ],
+      "agentes_afines": [
+        "director-creativo",
+        "ingeniero-de-movimiento",
+        "tipografo-suizo"
+      ]
+    },
+    {
+      "id": "fue-nngroup",
+      "nombre": "Nielsen Norman Group",
+      "nombre_en": "Nielsen Norman Group",
+      "categoria": "fuente",
+      "subcategoria": "guias y sistemas",
+      "url": "https://www.nngroup.com",
+      "resumen": "Artículos e investigación de usabilidad basados en estudios con usuarios: heurísticas, patrones, escritura y evaluación.",
+      "fortalezas": [
+        "Investigación empírica sólida",
+        "Heurísticas de usabilidad clásicas",
+        "Gran archivo de artículos"
+      ],
+      "brilla_en": [
+        "Fundamentar decisiones con evidencia",
+        "Evaluación heurística"
+      ],
+      "etiquetas": [
+        "nngroup",
+        "nielsen norman",
+        "usabilidad",
+        "heurísticas",
+        "investigación ux"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "arquitecto-espacial"
+      ]
+    },
+    {
+      "id": "fue-smashing-magazine",
+      "nombre": "Smashing Magazine",
+      "nombre_en": "Smashing Magazine",
+      "categoria": "fuente",
+      "subcategoria": "guias y sistemas",
+      "url": "https://www.smashingmagazine.com",
+      "resumen": "Publicación técnica de referencia sobre diseño y desarrollo web: CSS, UX, accesibilidad, tipografía y rendimiento.",
+      "fortalezas": [
+        "Artículos profundos y técnicos",
+        "Autores expertos",
+        "Cubre diseño y código"
+      ],
+      "brilla_en": [
+        "Aprender técnicas modernas de CSS y UX",
+        "Profundizar en accesibilidad y tipografía web"
+      ],
+      "etiquetas": [
+        "smashing magazine",
+        "css",
+        "ux",
+        "front-end",
+        "artículos"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "fue-view-transitions",
+      "nombre": "Guía de View Transitions API",
+      "nombre_en": "View Transitions API guide",
+      "categoria": "fuente",
+      "subcategoria": "guias y sistemas",
+      "url": "https://developer.chrome.com/docs/web-platform/view-transitions",
+      "resumen": "Documentación oficial de la View Transitions API para animar cambios de estado y navegación entre páginas de forma nativa en el navegador.",
+      "fortalezas": [
+        "API nativa con poco código",
+        "Transiciones entre documentos y dentro de SPA",
+        "Ejemplos y demos oficiales"
+      ],
+      "brilla_en": [
+        "Transiciones de página fluidas",
+        "Continuidad visual entre vistas"
+      ],
+      "etiquetas": [
+        "view transitions",
+        "api",
+        "transiciones de página",
+        "css",
+        "navegación"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "fue-google-fonts",
+      "nombre": "Google Fonts",
+      "nombre_en": "Google Fonts",
+      "categoria": "fuente",
+      "subcategoria": "tipografia",
+      "url": "https://fonts.google.com",
+      "resumen": "Catálogo libre de cientos de familias tipográficas, incluidas fuentes variables, con herramientas para probar y emparejar.",
+      "fortalezas": [
+        "Gratuito y de licencia abierta",
+        "Muchas fuentes variables",
+        "Fácil integración web"
+      ],
+      "brilla_en": [
+        "Proyectos con presupuesto abierto",
+        "Prototipado tipográfico rápido"
+      ],
+      "etiquetas": [
+        "google fonts",
+        "fuentes gratis",
+        "variable fonts",
+        "tipografía web"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "fue-fontshare",
+      "nombre": "Fontshare",
+      "nombre_en": "Fontshare",
+      "categoria": "fuente",
+      "subcategoria": "tipografia",
+      "url": "https://www.fontshare.com",
+      "resumen": "Fundición gratuita de Indian Type Foundry con tipografías de calidad profesional para uso personal y comercial.",
+      "fortalezas": [
+        "Calidad de fundición profesional",
+        "Gratuita para uso comercial",
+        "Familias contemporáneas y con carácter"
+      ],
+      "brilla_en": [
+        "Branding con presupuesto contenido",
+        "Titulares contemporáneos"
+      ],
+      "etiquetas": [
+        "fontshare",
+        "itf",
+        "fuentes gratis",
+        "tipografía contemporánea"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "fue-velvetyne",
+      "nombre": "Velvetyne",
+      "nombre_en": "Velvetyne Type Foundry",
+      "categoria": "fuente",
+      "subcategoria": "tipografia",
+      "url": "https://velvetyne.fr",
+      "resumen": "Fundición libre francesa con tipografías experimentales y expresivas bajo licencias abiertas.",
+      "fortalezas": [
+        "Tipos experimentales y radicales",
+        "Licencias libres",
+        "Fuerte identidad cultural"
+      ],
+      "brilla_en": [
+        "Proyectos culturales y artísticos",
+        "Titulares con carácter"
+      ],
+      "etiquetas": [
+        "velvetyne",
+        "libre",
+        "tipografía experimental",
+        "open source fonts"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "maximalista-pop",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "fue-collletttivo",
+      "nombre": "Collletttivo",
+      "nombre_en": "Collletttivo",
+      "categoria": "fuente",
+      "subcategoria": "tipografia",
+      "url": "https://www.collletttivo.it",
+      "resumen": "Colectivo italiano que publica tipografías libres de diseño contemporáneo y experimental.",
+      "fortalezas": [
+        "Tipos libres con estética muy actual",
+        "Proyecto colectivo y abierto",
+        "Gran personalidad"
+      ],
+      "brilla_en": [
+        "Identidades jóvenes y culturales",
+        "Tipografía display"
+      ],
+      "etiquetas": [
+        "collletttivo",
+        "tipografía libre",
+        "display",
+        "experimental"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "fue-use-and-modify",
+      "nombre": "Use & Modify",
+      "nombre_en": "Use & Modify",
+      "categoria": "fuente",
+      "subcategoria": "tipografia",
+      "url": "https://usemodify.com",
+      "resumen": "Selección personal de tipografías open source bellas y con carácter, recopiladas por Raphaël Bastide.",
+      "fortalezas": [
+        "Curaduría de fuentes libres con criterio",
+        "Mucha tipografía experimental",
+        "Licencias abiertas"
+      ],
+      "brilla_en": [
+        "Descubrir fuentes libres poco vistas",
+        "Proyectos artísticos"
+      ],
+      "etiquetas": [
+        "use and modify",
+        "open source fonts",
+        "tipografía libre",
+        "experimental"
+      ],
+      "agentes_afines": [
+        "brutalista-digital",
+        "retrofuturista"
+      ]
+    },
+    {
+      "id": "fue-coolors",
+      "nombre": "Coolors",
+      "nombre_en": "Coolors",
+      "categoria": "fuente",
+      "subcategoria": "color",
+      "url": "https://coolors.co",
+      "resumen": "Generador de paletas rápido con bloqueo de colores, exploración y exportación en múltiples formatos.",
+      "fortalezas": [
+        "Generación muy rápida",
+        "Exportación a CSS y otros formatos",
+        "Explorador de paletas populares"
+      ],
+      "brilla_en": [
+        "Exploración inicial de paleta",
+        "Variaciones rápidas para presentar"
+      ],
+      "etiquetas": [
+        "coolors",
+        "paletas",
+        "color",
+        "generador"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "fue-realtime-colors",
+      "nombre": "Realtime Colors",
+      "nombre_en": "Realtime Colors",
+      "categoria": "fuente",
+      "subcategoria": "color",
+      "url": "https://www.realtimecolors.com",
+      "resumen": "Herramienta que aplica una paleta y tipografía a una web de ejemplo en tiempo real, con chequeo de contraste.",
+      "fortalezas": [
+        "Visualiza la paleta aplicada en UI real",
+        "Comprueba contraste",
+        "Exporta a CSS y Tailwind"
+      ],
+      "brilla_en": [
+        "Validar paleta en contexto",
+        "Modo claro y oscuro"
+      ],
+      "etiquetas": [
+        "realtime colors",
+        "paleta",
+        "contraste",
+        "ui",
+        "tailwind"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "fue-oklch-picker",
+      "nombre": "Selector OKLCH",
+      "nombre_en": "OKLCH Color Picker",
+      "categoria": "fuente",
+      "subcategoria": "color",
+      "url": "https://oklch.com",
+      "resumen": "Selector de color en espacio OKLCH, perceptualmente uniforme, con soporte de gamut P3 y conversión a CSS.",
+      "fortalezas": [
+        "Espacio de color perceptual",
+        "Soporte de gamut amplio P3",
+        "Ideal para escalas consistentes"
+      ],
+      "brilla_en": [
+        "Escalas de color coherentes",
+        "Tokens de color modernos en CSS"
+      ],
+      "etiquetas": [
+        "oklch",
+        "color picker",
+        "p3",
+        "css color",
+        "perceptual"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "ingeniero-de-movimiento",
+        "poeta-de-datos"
+      ]
+    },
+    {
+      "id": "fue-adobe-color",
+      "nombre": "Adobe Color",
+      "nombre_en": "Adobe Color",
+      "categoria": "fuente",
+      "subcategoria": "color",
+      "url": "https://color.adobe.com",
+      "resumen": "Rueda cromática y comunidad de paletas con reglas de armonía, extracción desde imágenes y comprobaciones de accesibilidad.",
+      "fortalezas": [
+        "Reglas de armonía clásicas",
+        "Extracción de paleta desde imagen",
+        "Herramientas de accesibilidad"
+      ],
+      "brilla_en": [
+        "Paletas desde fotografía de marca",
+        "Armonías cromáticas"
+      ],
+      "etiquetas": [
+        "adobe color",
+        "rueda de color",
+        "armonía",
+        "paleta",
+        "kuler"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "director-creativo"
+      ]
+    },
+    {
+      "id": "fue-huemint",
+      "nombre": "Huemint",
+      "nombre_en": "Huemint",
+      "categoria": "fuente",
+      "subcategoria": "color",
+      "url": "https://huemint.com",
+      "resumen": "Generador de paletas con aprendizaje automático que propone combinaciones aplicadas a marcas, webs y gradientes.",
+      "fortalezas": [
+        "Paletas en contexto de uso",
+        "Exploración generativa",
+        "Propuestas sorprendentes"
+      ],
+      "brilla_en": [
+        "Branding exploratorio",
+        "Gradientes y combinaciones inesperadas"
+      ],
+      "etiquetas": [
+        "huemint",
+        "paletas ia",
+        "machine learning",
+        "color",
+        "branding"
+      ],
+      "agentes_afines": [
+        "maximalista-pop",
+        "estratega-de-concepto"
+      ]
+    },
+    {
+      "id": "fue-grid-systems",
+      "nombre": "Sistemas de retícula — Josef Müller-Brockmann",
+      "nombre_en": "Grid Systems in Graphic Design — Josef Müller-Brockmann",
+      "categoria": "fuente",
+      "subcategoria": "libros",
+      "url": "https://en.wikipedia.org/wiki/Josef_M%C3%BCller-Brockmann",
+      "resumen": "Manual clásico del Estilo Tipográfico Internacional sobre cómo construir retículas modulares para ordenar texto e imagen.",
+      "fortalezas": [
+        "Fundamento de la maquetación modular",
+        "Ejemplos rigurosos y atemporales",
+        "Base del diseño suizo"
+      ],
+      "brilla_en": [
+        "Diseño editorial y layouts con retícula",
+        "Sistemas de diseño ordenados"
+      ],
+      "etiquetas": [
+        "grid systems",
+        "müller-brockmann",
+        "retícula",
+        "diseño suizo",
+        "libro"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "fue-elements-typographic-style",
+      "nombre": "Los elementos del estilo tipográfico — Robert Bringhurst",
+      "nombre_en": "The Elements of Typographic Style — Robert Bringhurst",
+      "categoria": "fuente",
+      "subcategoria": "libros",
+      "url": "https://en.wikipedia.org/wiki/The_Elements_of_Typographic_Style",
+      "resumen": "Tratado de referencia sobre ritmo, proporción, espaciado y elección tipográfica, escrito con gran sensibilidad.",
+      "fortalezas": [
+        "Profundidad histórica y técnica",
+        "Criterios de medida, interlineado y escala",
+        "Prosa inspiradora"
+      ],
+      "brilla_en": [
+        "Tipografía de lectura",
+        "Escalas tipográficas y proporción"
+      ],
+      "etiquetas": [
+        "bringhurst",
+        "elements of typographic style",
+        "tipografía",
+        "libro",
+        "proporción"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "fue-thinking-with-type",
+      "nombre": "Pensar con tipos — Ellen Lupton",
+      "nombre_en": "Thinking with Type — Ellen Lupton",
+      "categoria": "fuente",
+      "subcategoria": "libros",
+      "url": "http://thinkingwithtype.com",
+      "resumen": "Guía clara sobre letra, texto y retícula para diseñadores, estudiantes y escritores, con ejemplos contemporáneos.",
+      "fortalezas": [
+        "Muy didáctico y visual",
+        "Cubre letra, texto y retícula",
+        "Ejemplos modernos"
+      ],
+      "brilla_en": [
+        "Formación tipográfica de equipos",
+        "Referencia rápida de jerarquía"
+      ],
+      "etiquetas": [
+        "ellen lupton",
+        "thinking with type",
+        "tipografía",
+        "libro",
+        "retícula"
+      ],
+      "agentes_afines": [
+        "tipografo-suizo",
+        "alta-costura-editorial"
+      ]
+    },
+    {
+      "id": "fue-interaction-of-color",
+      "nombre": "La interacción del color — Josef Albers",
+      "nombre_en": "Interaction of Color — Josef Albers",
+      "categoria": "fuente",
+      "subcategoria": "libros",
+      "url": "https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/",
+      "resumen": "Obra fundamental que demuestra mediante ejercicios cómo el color cambia según su contexto.",
+      "fortalezas": [
+        "Enseña a ver el color relativo",
+        "Ejercicios prácticos memorables",
+        "Legado de la Bauhaus"
+      ],
+      "brilla_en": [
+        "Construir paletas con relaciones sutiles",
+        "Entender contraste simultáneo"
+      ],
+      "etiquetas": [
+        "albers",
+        "interaction of color",
+        "color",
+        "bauhaus",
+        "libro"
+      ],
+      "agentes_afines": [
+        "artesano-organico",
+        "minimalista-ma",
+        "maximalista-pop"
+      ]
+    },
+    {
+      "id": "fue-illusion-of-life",
+      "nombre": "La ilusión de la vida — Thomas y Johnston",
+      "nombre_en": "The Illusion of Life — Frank Thomas & Ollie Johnston",
+      "categoria": "fuente",
+      "subcategoria": "libros",
+      "url": "https://en.wikipedia.org/wiki/The_Illusion_of_Life",
+      "resumen": "Libro de los animadores de Disney que formaliza los 12 principios de la animación, base del motion design.",
+      "fortalezas": [
+        "Origen de los 12 principios",
+        "Explicaciones de los maestros de Disney",
+        "Aplicable a microinteracciones"
+      ],
+      "brilla_en": [
+        "Dar personalidad al movimiento",
+        "Motion de marca y personajes"
+      ],
+      "etiquetas": [
+        "illusion of life",
+        "12 principios",
+        "disney",
+        "animación",
+        "libro"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento",
+        "jugueton-ludico",
+        "director-cinematico"
+      ]
+    },
+    {
+      "id": "fue-designing-interface-animation",
+      "nombre": "Diseñar animación de interfaz — Val Head",
+      "nombre_en": "Designing Interface Animation — Val Head",
+      "categoria": "fuente",
+      "subcategoria": "libros",
+      "url": "https://rosenfeldmedia.com/books/designing-interface-animation/",
+      "resumen": "Libro práctico sobre cómo usar la animación en interfaces con propósito, coherencia y accesibilidad.",
+      "fortalezas": [
+        "Enfoque en propósito y coherencia",
+        "Incluye accesibilidad del movimiento",
+        "Guía para crear un lenguaje de motion"
+      ],
+      "brilla_en": [
+        "Definir principios de motion de un producto",
+        "Animación accesible"
+      ],
+      "etiquetas": [
+        "val head",
+        "interface animation",
+        "motion",
+        "ux",
+        "libro"
+      ],
+      "agentes_afines": [
+        "ingeniero-de-movimiento"
+      ]
+    },
+    {
+      "id": "fue-dont-make-me-think",
+      "nombre": "No me hagas pensar — Steve Krug",
+      "nombre_en": "Don't Make Me Think — Steve Krug",
+      "categoria": "fuente",
+      "subcategoria": "libros",
+      "url": "https://sensible.com/dont-make-me-think/",
+      "resumen": "Clásico de usabilidad web que explica cómo los usuarios escanean, eligen y navegan, y cómo hacer interfaces evidentes.",
+      "fortalezas": [
+        "Lectura breve y muy práctica",
+        "Principios de claridad duraderos",
+        "Pruebas de usabilidad sencillas"
+      ],
+      "brilla_en": [
+        "Navegación y arquitectura de información",
+        "Simplificar flujos"
+      ],
+      "etiquetas": [
+        "steve krug",
+        "dont make me think",
+        "usabilidad",
+        "libro",
+        "navegación"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "minimalista-ma"
+      ]
+    },
+    {
+      "id": "fue-design-everyday-things",
+      "nombre": "El diseño de las cosas cotidianas — Don Norman",
+      "nombre_en": "The Design of Everyday Things — Don Norman",
+      "categoria": "fuente",
+      "subcategoria": "libros",
+      "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things",
+      "resumen": "Obra fundacional del diseño centrado en las personas: affordances, significantes, mapeo y feedback.",
+      "fortalezas": [
+        "Vocabulario esencial del diseño de interacción",
+        "Ejemplos cotidianos memorables",
+        "Base del diseño centrado en las personas"
+      ],
+      "brilla_en": [
+        "Diseño de interacción y producto",
+        "Fundamentar affordances y feedback"
+      ],
+      "etiquetas": [
+        "don norman",
+        "design of everyday things",
+        "affordance",
+        "significante",
+        "libro"
+      ],
+      "agentes_afines": [
+        "estratega-de-concepto",
+        "arquitecto-espacial"
+      ]
+    }
+  ]
+}
