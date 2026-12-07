@@ -36,7 +36,9 @@ Hecho: contrato `propuesta@1` con esquema, ejemplo y `herramientas/contrato.py`;
 | Exportar tokens DTCG completos (semánticos, escalas, modo oscuro), Tailwind v4 y Figma Variables desde un único generador probado | alto | M |
 | Dividir `asistente.js` e `index.html` en módulos ES con Prettier y ESLint; el `?v=` de caché, calculado por hash | medio | L |
 
-## Hito 3: el «momento wow» y la demo pública
+## Hito 3: el «momento wow» y la demo pública ✅
+
+Hecho: **Exprés** (una URL o una web de ejemplo → tres direcciones lado a lado, sobre la página real), **Comparar** con deslizador antes/después y scroll sincronizado, **Ver como** (protanopia, deuteranopia, tritanopia, acromatopsia, baja visión y zoom al 200 %), flujo de GitHub Pages con el GIF grabado por Playwright, `servidor.py --abrir`, insignias y README en inglés. La demo se publica en cuanto el repositorio esté en GitHub con Pages activado.
 
 | Tarea | Impacto | Esfuerzo |
 |---|---|---|

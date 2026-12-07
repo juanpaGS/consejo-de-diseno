@@ -213,8 +213,17 @@ function validar(c) {
   };
 }
 let listo = false;
+/* ---------- Comparar antes/después: el scroll de una vista arrastra al de la otra ---------- */
+let callarHasta = 0;
+const alto = () => Math.max(1, doc.documentElement.scrollHeight - win.innerHeight);
+win.addEventListener("scroll", () => {
+  if (Date.now() < callarHasta) return;
+  try { win.parent.postMessage({ consejo: "scroll", r: win.scrollY / alto() }, "*"); } catch {}
+}, { passive: true });
 win.addEventListener("message", e => {
-  if (e.source !== win.parent || !e.data || e.data.consejo !== "pintar") return;
+  if (e.source !== win.parent || !e.data) return;
+  if (e.data.consejo === "desplazar") { const r = +e.data.r; if (r >= 0 && r <= 1) { callarHasta = Date.now() + 120; win.scrollTo(0, r * alto()); } return; }
+  if (e.data.consejo !== "pintar") return;
   const c = validar(e.data.config); if (!c) return;
   config = c;
   if (!listo) { listo = true; preparar(); vigilar(); pintar(true); } else pintar(!!e.data.anim);

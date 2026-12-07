@@ -61,6 +61,17 @@ select:focus-visible, .btn:focus-visible, .chipx:focus-visible, .muestra:focus-v
 /* Vista por dispositivo y referencia superpuesta */
 #vista[data-disp="tablet"] #marco { width:min(820px, 100%); align-self:center; }
 #vista[data-disp="movil"] #marco { width:min(390px, 100%); align-self:center; border-radius:28px; border-width:8px; border-color:#2a2723; }
+/* Ver como lo ve otra persona: daltonismo, baja visión y zoom al 200 % */
+.sim { display:flex; align-items:center; gap:6px; }
+.sim select { background:var(--ui-campo); color:var(--ui-fg); border:1px solid var(--ui-line); font:11px var(--ui-mono); padding:4px 6px; }
+#vista[data-sim="protanopia"] :is(#marco, #marco-tp, #tp-tres) { filter:url(#sim-protanopia); }
+#vista[data-sim="deuteranopia"] :is(#marco, #marco-tp, #tp-tres) { filter:url(#sim-deuteranopia); }
+#vista[data-sim="tritanopia"] :is(#marco, #marco-tp, #tp-tres) { filter:url(#sim-tritanopia); }
+#vista[data-sim="acromatopsia"] :is(#marco, #marco-tp, #tp-tres) { filter:grayscale(1); }
+#vista[data-sim="baja-vision"] :is(#marco, #marco-tp, #tp-tres) { filter:blur(1.6px) contrast(.78) brightness(1.04); }
+#vista[data-sim="zoom"] #marco #escenario { zoom:2; }
+#vista[data-sim="zoom"] #marco-tp iframe { inset:auto; top:0; left:0; width:50%; height:50%; transform:scale(2); transform-origin:0 0; }
+#vista[data-sim]:not([data-sim=""]) .barra .sim select { border-color:var(--ui-acc); color:var(--ui-acc); }
 #ref-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; z-index:60; pointer-events:none; display:none; opacity:.5; }
 #ref-img.ver { display:block; }
 
@@ -352,6 +363,12 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
   </section>
 </aside>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Simulación de daltonismo (matrices de Viénot / Machado para sRGB) -->
+  <filter id="sim-protanopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter>
+  <filter id="sim-deuteranopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
+  <filter id="sim-tritanopia" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
+</svg>
 <section id="vista">
   <div class="barra"><div class="pts"><i></i><i></i><i></i></div><div class="url" id="url-demo">nimbo.estudio/inicio</div>
     <div class="disp" role="radiogroup" aria-label="Dispositivo de la vista previa">
@@ -359,6 +376,11 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
       <button role="radio" data-disp="tablet" aria-checked="false" title="Tablet">▯ <span>Tablet</span></button>
       <button role="radio" data-disp="movil" aria-checked="false" title="Móvil">▮ <span>Móvil</span></button>
     </div>
+    <label class="sim" title="Simula cómo ve tu página otra persona">Ver como <select id="sim" aria-label="Simular cómo ve la página otra persona">
+      <option value="">Visión típica</option>
+      <optgroup label="Color"><option value="protanopia">Protanopia (sin rojo)</option><option value="deuteranopia">Deuteranopia (sin verde)</option><option value="tritanopia">Tritanopia (sin azul)</option><option value="acromatopsia">Acromatopsia (sin color)</option></optgroup>
+      <optgroup label="Visión y zoom"><option value="baja-vision">Baja visión (borroso, poco contraste)</option><option value="zoom">Zoom al 200 %</option></optgroup>
+    </select></label>
     <label class="ref-ctl" id="ref-ctl" hidden title="Superponer tu referencia sobre la vista previa">Referencia <input type="range" id="ref-op" min="0" max="100" value="0" aria-label="Opacidad de la referencia"></label>
   </div>
   <div id="marco">
@@ -376,7 +398,7 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
 <dialog id="ayuda" aria-labelledby="ayuda-tit"></dialog>
 <dialog id="copia" aria-label="Texto para copiar"></dialog>
 
-<link rel="stylesheet" href="asistente.css?v=4c03275fdf">
+<link rel="stylesheet" href="asistente.css?v=f342324e8c">
 <script src="../explorador/datos.js"></script>
 <script>
 (() => {
@@ -770,7 +792,7 @@ if (suelto === "int-hover-imagen-sigue") ir("obra");
 })();
 </script>
 <script src="tokens.js?v=7cae85d0ed"></script>
-<script src="asistente.js?v=6a0d41911e"></script>
-<script src="tu-pagina.js?v=f6922e01ad"></script>
+<script src="asistente.js?v=b6b47e64a2"></script>
+<script src="tu-pagina.js?v=0f33c64b42"></script>
 </body>
 </html>

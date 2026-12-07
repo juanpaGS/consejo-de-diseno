@@ -286,13 +286,70 @@ function proponer() {
   $("#emp-propuestas").innerHTML = tarjetas.join("") + debate + `<p class="ayuda">Prueba cada una sobre tu contenido. Después afina en <b>Diseño</b> y revisa en <b>Revisar</b>. Para el consejo completo con argumentos y animaciones, usa el prompt de <b>Llevártelo</b>.</p>`;
 }
 $("#emp-proponer").addEventListener("click", proponer);
-$("#emp-propuestas").addEventListener("click", e => { const b = e.target.closest("[data-aplicar]"); if (!b) return;
-  L.usarKit(b.dataset.aplicar); estado.sitio = ""; $("#sel-sitio").value = ""; $("#sitio-info").style.display = "none";
+function aplicarDireccion(est) {
+  L.usarKit(est); estado.sitio = ""; $("#sel-sitio").value = ""; $("#sitio-info").style.display = "none";
   const p = PROD_PLANTILLA[$("#emp-producto").value]; if (p) usarPlantilla(p);
   refrescar(true); sincronizarContenido();
-  $$(".propuesta").forEach(c => c.classList.toggle("activa", c.dataset.est === b.dataset.aplicar));
+  $$(".propuesta").forEach(c => c.classList.toggle("activa", c.dataset.est === est));
   L.toast((estado.ajustes.acc || estado.ajustes.bg) ? "Dirección aplicada con tus colores importados" : "Dirección aplicada");
-});
+}
+$("#emp-propuestas").addEventListener("click", e => { const b = e.target.closest("[data-aplicar]"); if (b) aplicarDireccion(b.dataset.aplicar); });
+
+/* ---- Exprés: pega una dirección y mira tres direcciones sobre tu propia página ---- */
+const DEMOS = { huerta: "Huerta del Barrio", pulso: "Pulso", brujula: "Academia Brújula" };
+$(".bienvenida", tabEmp).insertAdjacentHTML("afterend", `
+  <div class="grupo expres">
+    <p class="paso">Exprés · Tu web en tres direcciones</p>
+    <p class="ayuda">Pega la dirección de tu web: el consejo la rediseña desde dentro con tres voces distintas y las ves lado a lado.</p>
+    <div class="fila"><label class="oculto" for="ex-url">Dirección de tu web</label><input class="btn campo-btn" id="ex-url" type="url" inputmode="url" placeholder="https://tu-web.com" autocomplete="url"><button class="btn prim ajustado" id="ex-ir">Rediseñar</button></div>
+    <p class="ayuda">¿Sin web a mano? Prueba un ejemplo: ${Object.entries(DEMOS).map(([k, n]) => `<button class="chip-sug" data-demo="${k}">${h(n)}</button>`).join(" ")}</p>
+    <div id="ex-estado" aria-live="polite"></div>
+  </div>`);
+const normal = t => String(t || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
+/** El tipo de producto más parecido a lo que dice la página: sus etiquetas, buscadas en el título,
+ *  el titular y la descripción (pesan doble) y en las secciones. Sin coincidencias claras, ninguno. */
+function adivinarProducto(a) {
+  const palabras = t => normal(t).split(/[^a-z0-9ñ]+/).filter(w => w.length > 3);
+  const fuerte = palabras([a.titulo, a.h1, a.descripcion].join(" ")), debil = palabras((a.h2 || []).join(" "));
+  const hay = (lista, w) => lista.some(x => x.startsWith(w));
+  let mejor = null, max = 1;
+  for (const p of PRODUCTOS) {
+    const tags = [...new Set((p.etiquetas || []).flatMap(palabras))];
+    const n = tags.reduce((s, w) => s + (hay(fuerte, w) ? 2 : hay(debil, w) ? 1 : 0), 0);
+    if (n > max) { max = n; mejor = p; }
+  }
+  return mejor;
+}
+async function expres(url, demo) {
+  const t0 = performance.now(), out = $("#ex-estado"), boton = $("#ex-ir");
+  out.innerHTML = `<p class="ayuda">Leyendo ${h(demo ? DEMOS[demo] : url)}…</p>`; boton.disabled = true;
+  try {
+    // Los ejemplos viven junto al laboratorio (también en GitHub Pages); las demás webs pasan por el servidor local
+    const r = demo ? await fetch(url).then(async x => x.ok ? { html: await x.text(), final: url } : null).catch(() => null) : await traerPagina(url);
+    if (!r?.html) {
+      out.innerHTML = `<div class="informe">${r?.error ? `<b>No he podido leer esa web:</b> ${h(r.error)}.` : `<b>Para leer otras webs hace falta el servidor local</b> (el navegador no lo permite por seguridad): <code>python3 herramientas/servidor.py</code>.`} Mientras tanto, prueba con uno de los ejemplos.</div>`;
+      return;
+    }
+    const a = analizarCodigo(r.html, r.css || "");
+    const host = demo ? `${demo}.ejemplo` : (() => { try { return new URL(r.final || url).hostname.replace(/^www\./, ""); } catch { return url; } })();
+    await L.tuPagina.cargar(L.tuPagina.desdeHTML(r.html, r.css || "", r.final || url, a.marca || host, host));
+    const prod = adivinarProducto(a); $("#emp-producto").value = prod?.id || "";
+    $("#emp-idea").value = [a.h1, a.descripcion].filter(Boolean).join(". ").slice(0, 280);
+    Object.assign(estado.ajustes, { bg: "", fg: "", acc: "", sup: "", mut: "" }); // cada voz con su propia paleta
+    proponer();
+    const ests = $$("#emp-propuestas .propuesta").map(c => c.dataset.est);
+    const items = ests.map(est => { L.usarKit(est); L.aplicar(); const ev = evitaDe(est)[0];
+      return { est, titulo: nombre(est), voz: vozDe(est), nota: ev ? "Evita: " + ev.toLowerCase() : "", config: L.tuPagina.config("rediseno") }; });
+    L.usarKit(ests[0]); refrescar();
+    await L.tuPagina.triptico(items, aplicarDireccion);
+    const seg = Math.max(.1, (performance.now() - t0) / 1000).toLocaleString("es", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    out.innerHTML = `<p class="informe"><b>Tres direcciones en ${seg} s</b>${prod ? ` para «${h(prod.nombre.toLowerCase())}»` : ""}. A la derecha ves tu página con cada voz; elige una para afinarla, o usa <b>Comparar</b> para el antes y después.</p>`;
+  } finally { boton.disabled = false; }
+}
+$("#ex-ir").addEventListener("click", () => { let u = $("#ex-url").value.trim(); if (!u) return L.toast("Escribe una dirección o prueba un ejemplo"); if (!/^https?:\/\//i.test(u)) u = "https://" + u; $("#ex-url").value = u; expres(u); });
+$("#ex-url").addEventListener("keydown", e => { if (e.key === "Enter") $("#ex-ir").click(); });
+tabEmp.addEventListener("click", e => { const d = e.target.closest("[data-demo]"); if (d) expres(new URL(`demos/${d.dataset.demo}.html`, location.href).href, d.dataset.demo); });
+L.expres = expres;
 
 /* =====================================================================
  * 8. IMPORTAR: imagen, URL y código
@@ -802,10 +859,22 @@ function planMejoras() {
   const prodId = $("#emp-producto").value, prod = POR_ID[prodId], pl = estado.contenido.plantilla || PROD_PLANTILLA[prodId] || "estudio";
   return { prod, ux: UX[pl] || UX.estudio, momentos: prod?.brilla_en || [], potenciar: prod?.como_potenciarlo || [] };
 }
+const SIM_AVISO = { protanopia: "Así la ve quien no distingue el rojo (protanopia)", deuteranopia: "Así la ve quien no distingue el verde (deuteranopia, la más frecuente)", tritanopia: "Así la ve quien no distingue el azul (tritanopia)", acromatopsia: "Así se ve sin color: ¿se entiende igual la jerarquía?", "baja-vision": "Así la ve alguien con baja visión: el tamaño y el contraste mandan", zoom: "Con zoom al 200 %: ¿sigue cabiendo todo sin desplazarse en horizontal?" };
+function simular(k) {
+  $("#vista").dataset.sim = k; $("#sim").value = k;
+  $$("[data-sim]", tabRev).forEach(b => b.setAttribute("aria-pressed", b.dataset.sim === k));
+  if (k) L.toast(SIM_AVISO[k]);
+}
+$("#sim").addEventListener("change", e => simular(e.target.value));
+tabRev.addEventListener("click", e => { const b = e.target.closest("[data-sim]"); if (b) simular(b.dataset.sim); });
+L.simular = simular;
 function pintarRevision() {
   const { items } = revision(), p = planMejoras();
   const etiqueta = { ok: "✓ Bien", mejora: "↗ Mejorable", info: "◆ Idea" };
   tabRev.innerHTML = `
+    <div class="grupo"><p class="paso">Ver como lo ve otra persona</p>
+      <p class="ayuda">Una de cada doce personas ve los colores de otra forma, y mucha gente navega con zoom. Mira tu página con sus ojos: también funciona en «Tu página», «Comparar» y «Tres».</p>
+      <div class="fila">${[["", "Típica"], ["deuteranopia", "Sin verde"], ["protanopia", "Sin rojo"], ["tritanopia", "Sin azul"], ["acromatopsia", "Sin color"], ["baja-vision", "Baja visión"], ["zoom", "Zoom 200 %"]].map(([k, t]) => `<button class="chip-sug" data-sim="${k}" aria-pressed="${($("#vista").dataset.sim || "") === k}">${t}</button>`).join("")}</div></div>
     <div class="grupo"><p class="paso">Accesibilidad y legibilidad (en vivo)</p>
       ${items.map(i => `<div class="chequeo"><span class="estado ${i.e}">${etiqueta[i.e]}</span><div><b>${h(i.t)}</b><p>${h(i.d)}</p>${i.fix ? `<button class="btn" data-fix="${i.fix}">${i.fix === "movil" ? "Ver en móvil" : "Ajustar automáticamente"}</button>` : ""}</div></div>`).join("")}
     </div>
@@ -1000,5 +1069,6 @@ aplicarPrefs();
 abrirPestana(q.get("tab") || (L.urlInicial.length > 1 && prefs.visto ? "diseno" : "empezar"));
 prefs.visto = true; guardar("prefs", prefs);
 sincronizarTodo(); botonesHist();
+if (DEMOS[q.get("demo")]) { abrirPestana("empezar"); expres(new URL(`demos/${q.get("demo")}.html`, location.href).href, q.get("demo")); }
 if (q.get("plantilla") && PLANTILLAS[q.get("plantilla")]) { usarPlantilla(q.get("plantilla"), { forzar: true }); refrescar(true); sincronizarContenido(); }
 })();

@@ -1,0 +1,62 @@
+name: Demo en GitHub Pages
+
+# Publica el laboratorio, el atlas y la documentación como sitio estático.
+# Sin servidor: funcionan las webs de ejemplo, las carpetas de tu ordenador,
+# el código pegado y todo el diseño. Para leer cualquier web, usa el servidor local.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Grabar el GIF de la demo (Playwright, solo para grabar)
+        continue-on-error: true
+        run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg >/dev/null
+          node herramientas/grabar_demo.mjs
+
+      - name: Montar el sitio
+        run: |
+          mkdir -p _site
+          cp -r index.html laboratorio explorador docs _site/
+          cp README.md README.en.md LICENSE _site/ 2>/dev/null || true
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}laboratorio/?demo=brujula
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

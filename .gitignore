@@ -4,3 +4,5 @@ __pycache__/
 consejo/
 .env
 .claude/
+node_modules/
+docs/demo.webm

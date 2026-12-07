@@ -125,3 +125,7 @@ details.mas summary { cursor:pointer; color:var(--ui-mut); font:11px var(--ui-mo
 
 /* Reglas duras de cada voz en las tarjetas de propuesta */
 .propuesta .evita { font-size: .86em; color: var(--ui-texto2, inherit); border-left: 2px solid var(--ui-line, currentColor); padding-left: 8px; }
+
+/* Exprés: la puerta de entrada más rápida */
+.grupo.expres { border:1px solid var(--ui-acc); padding:12px 14px; background:color-mix(in srgb, var(--ui-acc) 6%, transparent); }
+.grupo.expres .chip-sug { margin:2px 2px 0 0; }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulso · el panel de salud de tu equipo</title>
+<meta name="description" content="Pulso mide la carga de trabajo y el ánimo de tu equipo con una pregunta a la semana y te avisa antes de que alguien se queme.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #1f2937; background: #f9fafb; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 16px 8vw; background: #ffffff; border-bottom: 1px solid #e5e7eb; }
+  header nav a { margin-left: 24px; color: #4b5563; text-decoration: none; }
+  .logo { font-weight: 700; color: #2563eb; font-size: 22px; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 90px 8vw; }
+  .hero h1 { font-size: 48px; line-height: 1.1; margin: 0 0 18px; }
+  .hero p { font-size: 18px; color: #6b7280; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; background: #2563eb; color: #ffffff; text-decoration: none; font-weight: 600; margin-right: 8px; }
+  .btn.sec { background: #e0e7ff; color: #1e40af; }
+  .panel { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+  .barra { height: 10px; border-radius: 5px; background: #e5e7eb; margin: 10px 0 18px; overflow: hidden; }
+  .barra i { display: block; height: 100%; background: #10b981; }
+  .metricas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 40px 8vw; text-align: center; }
+  .metricas b { display: block; font-size: 40px; color: #2563eb; }
+  section { padding: 60px 8vw; }
+  h2 { font-size: 32px; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; }
+  .card h3 { margin-top: 0; }
+  footer { padding: 30px 8vw; color: #9ca3af; font-size: 14px; border-top: 1px solid #e5e7eb; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .metricas { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><span class="logo">Pulso</span><nav><a href="#producto">Producto</a><a href="#precios">Precios</a><a href="#equipo">Para equipos</a></nav></header>
+<div class="hero">
+  <div>
+    <h1>Sabe cómo está tu equipo antes de que sea tarde</h1>
+    <p>Una pregunta a la semana, treinta segundos para responder y un panel que te avisa cuando la carga sube o el ánimo baja.</p>
+    <a class="btn" href="#precios">Probar 14 días gratis</a><a class="btn sec" href="#producto">Ver una demo</a>
+  </div>
+  <div class="panel">
+    <b>Equipo de producto · semana 23</b>
+    <p>Ánimo</p><div class="barra"><i style="width:78%"></i></div>
+    <p>Carga de trabajo</p><div class="barra"><i style="width:64%; background:#f59e0b"></i></div>
+    <p>Claridad de objetivos</p><div class="barra"><i style="width:85%"></i></div>
+  </div>
+</div>
+<div class="metricas"><div><b>92 %</b>responden cada semana</div><div><b>30 s</b>por respuesta</div><div><b>3×</b>antes detectas la sobrecarga</div></div>
+<section id="producto">
+  <h2>Todo lo que necesitas, nada que no uses</h2>
+  <div class="grid">
+    <div class="card"><h3>Pregunta semanal</h3><p>Rotamos preguntas validadas para que nunca se haga repetitivo.</p></div>
+    <div class="card"><h3>Alertas tempranas</h3><p>Te avisamos cuando una tendencia cambia tres semanas seguidas.</p></div>
+    <div class="card"><h3>Anónimo de verdad</h3><p>Los resultados solo se muestran con cinco respuestas o más.</p></div>
+  </div>
+</section>
+<footer>Pulso · Proyecto de ejemplo del Consejo de Diseño (marca inventada)</footer>
+</body>
+</html>

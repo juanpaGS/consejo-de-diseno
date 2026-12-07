@@ -1,19 +1,33 @@
 # Consejo de Diseño
 
+**Español** · [English](README.en.md)
+
 [![CI](https://github.com/juanpaGS/consejo-de-diseno/actions/workflows/ci.yml/badge.svg)](https://github.com/juanpaGS/consejo-de-diseno/actions/workflows/ci.yml)
+[![Demo en vivo](https://img.shields.io/badge/demo-en%20vivo-ff3d00.svg)](https://juanpags.github.io/consejo-de-diseno/laboratorio/?demo=brujula)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 ![Sin dependencias](https://img.shields.io/badge/dependencias-0-brightgreen.svg)
+![Tokens W3C DTCG](https://img.shields.io/badge/tokens-W3C%20DTCG-6b4fbb.svg)
 
 **Un consejo de agentes diseñadores con estilos artísticos distintos que debaten entre sí y te
 proponen varios diseños de autor —con animaciones, transiciones de escena y microinteracciones—
 para cualquier web, app o software.** Respaldado por un atlas abierto y buscable de conceptos de
 diseño.
 
-> *English:* A council of AI designer agents, each with a distinct artistic point of view, that
-> debate internally and deliver several non-generic, professional design proposals (art
-> direction, motion, scene transitions) for any website, app or software — backed by an open,
-> searchable design knowledge base. Content is in Spanish; every entry has an English name and
-> bilingual search tags.
+![Una web de ejemplo en tres direcciones del consejo, el deslizador antes/después y la simulación de daltonismo](docs/demo.gif)
+
+## Pruébalo en 30 segundos
+
+- **En el navegador, sin instalar nada:** abre la [demo en vivo](https://juanpags.github.io/consejo-de-diseno/laboratorio/?demo=brujula),
+  elige una web de ejemplo y mira tres direcciones de diseño sobre ella, lado a lado.
+- **Con cualquier web (también la tuya), en un comando:**
+  ```bash
+  git clone https://github.com/juanpaGS/consejo-de-diseno && python3 consejo-de-diseno/herramientas/servidor.py --abrir
+  ```
+  Pega una dirección en **Exprés** y pulsa *Rediseñar*. Solo hace falta Python 3; ninguna dependencia.
+- **En Claude Code:** `/plugin marketplace add juanpaGS/consejo-de-diseno` (más abajo, el detalle).
+
+Después: **Comparar** para el antes y después con un deslizador, **Ver como** para verla con
+daltonismo, baja visión o zoom al 200 %, y **Llevártelo** para exportar los tokens.
 
 ---
 
@@ -46,8 +60,11 @@ tres tarjetas. Este repositorio hace lo contrario:
   (colores exactos, radios, escala, densidad, Google Fonts). Deshacer/rehacer, proyectos
   guardados, vista escritorio/tablet/móvil, atajos de teclado y panel accesible.
 - **Más allá de lo visual.** Revisión en vivo de contraste y legibilidad con arreglos de un clic,
-  y un plan de cambios de experiencia, accesibilidad y contenido que tu IA aplica en tu código con
-  `/personalizar`.
+  simulación de daltonismo, baja visión y zoom al 200 %, y un plan de cambios de experiencia,
+  accesibilidad y contenido que tu IA aplica en tu código con `/personalizar`.
+- **Un contrato, no solo texto.** Cada propuesta termina en un JSON `consejo-de-diseno/propuesta@1`
+  con tokens en formato W3C (DTCG), validado con contraste AA. El laboratorio lo aplica a tu página
+  y lo exporta a CSS, Tailwind v4 y Figma Variables desde un único generador probado.
 
 ## Qué contiene
 
@@ -62,11 +79,12 @@ commands/                /disenar · /personalizar · /buscar-diseno · /estilo-
 conocimiento/            Atlas en JSON: estilos, movimiento, transiciones, interacciones, efectos,
                          tipografía, color, layout, tipos de producto, glosario, fuentes y
                          webs famosas (553 entradas)
-herramientas/            buscar.py · analizar_web.py · servidor.py · validar.py · construir_explorador.py · generar_*.py
+herramientas/            buscar.py · analizar_web.py · servidor.py · validar.py · contrato.py · versionar.py ·
+                         grabar_demo.mjs · construir_explorador.py · generar_*.py
 explorador/              Atlas visual navegable (HTML estático, apto para GitHub Pages)
 laboratorio/             Laboratorio y asistente: vista previa en vivo, importación, contenido propio,
                          ajustes finos, revisión de accesibilidad y exportación
-docs/                    Reglas del consejo, formato de propuesta, plantilla de brief
+docs/                    Reglas del consejo, formato y esquema de propuesta, ejemplos, hoja de ruta
 ```
 
 ## Uso
@@ -106,23 +124,26 @@ Abre `http://localhost:8000/` (portada), `/laboratorio/` o `/explorador/` (atlas
 escucha en tu equipo y permite que el laboratorio lea webs por URL (los navegadores no lo dejan
 hacer directamente). Sin él, todo lo demás funciona igual, también publicado en GitHub Pages.
 
-El laboratorio se organiza en siete pasos, con un **modo guiado** para empezar y un **modo
+Con `--abrir` se abre solo en el navegador (`--abrir brujula` arranca con una web de ejemplo en
+tres direcciones). El laboratorio se organiza en siete pasos, con un **modo guiado** para empezar y un **modo
 profesional** con todo el control:
 
 | Pestaña | Qué haces |
 |---|---|
-| ① Empezar | Eliges qué quieres diseñar o cambiar (32 tipos de proyecto) y qué sensación buscas; recibes tres propuestas de voces distintas, con su debate «Sí, y…». |
+| ① Empezar | **Exprés:** pegas una URL (o eliges un ejemplo) y ves tu página en tres direcciones de voces distintas, lado a lado. O eliges qué quieres diseñar (32 tipos de proyecto) y qué sensación buscas, y recibes tres propuestas con su debate «Sí, y…». |
 | ② Importar | Traes tu web (URL), tu app o imágenes: extrae paleta, tipografías, radios, movimiento, tecnologías y, si es tuya, sus textos. También lee **proyectos sin publicar de tu ordenador** (elige la carpeta o los archivos `.html`, `.css`, `.jsx`, `.vue`…; se procesan en tu navegador, nada sale del equipo) y admite pegar HTML/CSS. Puedes superponer una captura como referencia. |
 | ③ Contenido | Plantillas por tipo (tienda, SaaS, app, portfolio, restaurante, hotel, salud, educación, evento, ONG, medio) y edición de todos los textos; sube tus fotos. |
 | ④ Diseño | Estilo, paleta, tipografía, layout, animación, transición, efectos, interacciones y ADN de 78 webs famosas. |
 | ⑤ Ajustes finos | Color exacto, radio, escala de titular y texto, espaciado, sombras, bordes y cualquier fuente de Google Fonts. |
-| ⑥ Revisar | Contraste WCAG, tamaño de lectura, tipografía, movimiento y móvil en vivo, con arreglos automáticos; ideas de experiencia según tu tipo de proyecto. |
-| ⑦ Llevártelo | Plan de cambios (Markdown), prompt para tu IA (`/personalizar` o `/disenar`), tokens CSS/JSON (W3C)/Tailwind y proyectos guardados o exportados en `.json`. Con **＋ Proyecto nuevo** varias personas (o varios encargos) trabajan en el mismo navegador, cada una con su proyecto guardado. |
+| ⑥ Revisar | Contraste WCAG, tamaño de lectura, tipografía, movimiento y móvil en vivo, con arreglos automáticos; **ver como** alguien con protanopia, deuteranopia, tritanopia, acromatopsia, baja visión o zoom al 200 %; ideas de experiencia según tu tipo de proyecto. |
+| ⑦ Llevártelo | Plan de cambios (Markdown), prompt para tu IA (`/personalizar` o `/disenar`), tokens con modo claro y oscuro en CSS, JSON DTCG (W3C), Tailwind v4 y Figma Variables, la propuesta en `.json` (se puede volver a importar) y proyectos guardados o exportados. Con **＋ Proyecto nuevo** varias personas (o varios encargos) trabajan en el mismo navegador, cada una con su proyecto guardado. |
 
 ### Tu página, rediseñada (no una plantilla)
 En cuanto importas tu proyecto, la vista previa muestra **tu propia página o app** —su HTML, su
 CSS y su JavaScript— con el diseño elegido aplicado encima. Arriba de la vista cambias entre
-**Original**, **Rediseño** y **Maqueta** (la página de ejemplo). Sobre tu página, el laboratorio:
+**Original**, **Rediseño**, **Comparar** (un deslizador antes/después con el scroll sincronizado),
+**Tres** (las tres direcciones del consejo a la vez) y **Maqueta** (la página de ejemplo). Sobre tu
+página, el laboratorio:
 
 - traduce cada color de tu CSS (también variables y SVG) a la nueva paleta **conservando su papel**:
   fondos, superficies, bordes, textos secundarios y acentos siguen siendo lo que eran;
@@ -192,11 +213,15 @@ animación), `director-creativo` (síntesis).
 ## Calidad y seguridad
 
 ```bash
-python3 herramientas/validar.py --estricto      # base de conocimiento, agentes y skills
-python3 -m unittest discover -s tests -v        # tests (sin dependencias)
+python3 herramientas/validar.py --estricto      # base de conocimiento, agentes, skills y ejemplos
+python3 -m unittest discover -s tests -v        # tests de Python (sin dependencias)
+node --test tests/*.test.mjs                    # tests del generador de tokens (node:test)
+python3 herramientas/contrato.py docs/ejemplos/*.json   # valida propuestas del consejo
 ```
-El [CI](.github/workflows/ci.yml) ejecuta ambos en cada cambio, comprueba que los archivos generados
-(agentes, skills y explorador) están al día y revisa la sintaxis del JavaScript. El modelo de
+El [CI](.github/workflows/ci.yml) ejecuta todo en cada cambio, comprueba que los archivos generados
+(agentes, skills y explorador) y las versiones de caché (`?v=` por hash) están al día y revisa la
+sintaxis del JavaScript. [Pages](.github/workflows/pages.yml) publica la demo y graba el GIF con
+Playwright (`node herramientas/grabar_demo.mjs`). El modelo de
 amenazas y cómo informar de un problema están en [SECURITY.md](SECURITY.md). La
 [hoja de ruta](docs/hoja-de-ruta.md) recoge lo que viene.
 

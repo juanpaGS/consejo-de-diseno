@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huerta del Barrio · verdura de temporada a domicilio</title>
+<meta name="description" content="Cestas de verdura y fruta ecológica de huertas a menos de 50 km, en tu puerta cada semana.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #2b2b2b; background: #ffffff; line-height: 1.5; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 18px 6vw; background: #4caf50; color: #ffffff; }
+  header a { color: #ffffff; text-decoration: none; margin-left: 22px; }
+  .logo { font-weight: bold; font-size: 20px; }
+  .hero { padding: 80px 6vw; background: #e8f5e9; }
+  .hero h1 { font-size: 44px; margin: 0 0 14px; max-width: 720px; color: #1b5e20; }
+  .hero p { font-size: 19px; max-width: 560px; color: #555555; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 4px; background: #ff9800; color: #ffffff; text-decoration: none; font-weight: bold; margin-right: 10px; }
+  .btn.sec { background: #ffffff; color: #2e7d32; border: 1px solid #2e7d32; }
+  section { padding: 60px 6vw; }
+  h2 { font-size: 30px; color: #1b5e20; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .card { background: #f5f5f5; border: 1px solid #dddddd; border-radius: 6px; padding: 22px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .card h3 { margin: 0 0 8px; color: #2e7d32; }
+  .precio { font-size: 26px; font-weight: bold; color: #ff9800; }
+  blockquote { margin: 0; padding: 24px; border-left: 4px solid #4caf50; background: #fafafa; font-size: 18px; color: #444444; }
+  footer { padding: 30px 6vw; background: #263238; color: #b0bec5; font-size: 14px; }
+</style>
+</head>
+<body>
+<header><span class="logo">Huerta del Barrio</span><nav><a href="#cestas">Cestas</a><a href="#como">Cómo funciona</a><a href="#huertas">Nuestras huertas</a></nav></header>
+<div class="hero">
+  <h1>Verdura de temporada, recogida ayer, en tu puerta mañana</h1>
+  <p>Cestas de huertas a menos de 50 km. Sin intermediarios, sin plásticos y con recetas para aprovecharlo todo.</p>
+  <a class="btn" href="#cestas">Elegir mi cesta</a><a class="btn sec" href="#como">Ver cómo funciona</a>
+</div>
+<section id="cestas">
+  <h2>Elige tu cesta</h2>
+  <div class="grid">
+    <div class="card"><h3>Pequeña</h3><p>Para una o dos personas. 4 kg de verdura y fruta.</p><p class="precio">18 €</p></div>
+    <div class="card"><h3>Familiar</h3><p>Para tres o cuatro personas. 8 kg variados cada semana.</p><p class="precio">29 €</p></div>
+    <div class="card"><h3>Solo fruta</h3><p>Fruta de temporada para el desayuno y la merienda.</p><p class="precio">15 €</p></div>
+  </div>
+</section>
+<section id="como">
+  <h2>Cómo funciona</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Eliges</h3><p>Tamaño, frecuencia y lo que no quieres recibir.</p></div>
+    <div class="card"><h3>2. Recogemos</h3><p>Las huertas cosechan el día antes del reparto.</p></div>
+    <div class="card"><h3>3. Llega</h3><p>Reparto en bicicleta de carga los martes y viernes.</p></div>
+  </div>
+</section>
+<section id="huertas">
+  <h2>Lo que dicen los vecinos</h2>
+  <blockquote>«Hemos vuelto a comer acelgas. Y nos gustan.» — Marta, cliente desde hace dos años</blockquote>
+</section>
+<footer>Huerta del Barrio · Proyecto de ejemplo del Consejo de Diseño (marca inventada)</footer>
+</body>
+</html>

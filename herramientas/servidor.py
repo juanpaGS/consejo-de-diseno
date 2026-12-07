@@ -29,6 +29,7 @@ import json
 import pathlib
 import sys
 import threading
+import webbrowser
 import urllib.parse
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -222,6 +223,8 @@ def main():
                     help="puerto (otro origen) donde se sirven tus proyectos; por defecto, el siguiente")
     ap.add_argument("--proyecto", action="append", default=[], metavar="CARPETA",
                     help="carpeta de tu web o app (sin publicar) para verla y rediseñarla en el laboratorio; puedes repetirlo")
+    ap.add_argument("--abrir", nargs="?", const="laboratorio", default=None, metavar="DEMO",
+                    help="abre el laboratorio en el navegador; con un nombre (huerta, pulso, brujula) arranca con esa web de ejemplo en tres direcciones")
     args = ap.parse_args()
     PUERTOS["lab"] = args.puerto
     PUERTOS["proyectos"] = args.puerto_proyectos or args.puerto + 1
@@ -238,6 +241,9 @@ def main():
         for n, c in PROYECTOS.items():
             print(f"  Proyecto «{c.name}» en http://localhost:{PUERTOS['proyectos']}/proyecto/{n}/  → ábrelo en Importar · Desde tu ordenador")
     print("  Sólo accesible desde este equipo. Ctrl+C para parar.")
+    if args.abrir:
+        demo = "" if args.abrir == "laboratorio" else f"?demo={urllib.parse.quote(args.abrir)}"
+        threading.Timer(.6, webbrowser.open, [f"http://localhost:{PUERTOS['lab']}/laboratorio/{demo}"]).start()
     try:
         servidor.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,183 @@
+# Consejo de Diseño — a design council
+
+[Español](README.md) · **English**
+
+[![CI](https://github.com/juanpaGS/consejo-de-diseno/actions/workflows/ci.yml/badge.svg)](https://github.com/juanpaGS/consejo-de-diseno/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/demo-live-ff3d00.svg)](https://juanpags.github.io/consejo-de-diseno/laboratorio/?demo=brujula)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
+![W3C DTCG tokens](https://img.shields.io/badge/tokens-W3C%20DTCG-6b4fbb.svg)
+
+**A council of AI designer agents, each with a distinct artistic voice, that debate each other and
+hand you several authored design proposals — with motion, scene transitions and
+micro-interactions — for any website, app or software.** Backed by an open, searchable atlas of
+design concepts.
+
+> **Native in Spanish, on purpose.** The agents, the knowledge base and the lab speak Spanish:
+> there are very few serious open-source design tools in Spanish. Every knowledge entry also has an
+> English name (`nombre_en`) and bilingual search tags, and the code, formats and tokens follow
+> international standards. This page is a guide in English.
+
+![A sample website in three directions from the council, the before/after slider and the colour-blindness simulation](docs/demo.gif)
+
+## Try it in 30 seconds
+
+- **In your browser, nothing to install:** open the [live demo](https://juanpags.github.io/consejo-de-diseno/laboratorio/?demo=brujula),
+  pick a sample website and see three design directions applied to it, side by side.
+- **With any website (yours too), in one command:**
+  ```bash
+  git clone https://github.com/juanpaGS/consejo-de-diseno && python3 consejo-de-diseno/herramientas/servidor.py --abrir
+  ```
+  Paste a URL in **Exprés** and press *Rediseñar* (redesign). Only Python 3 is needed; no dependencies.
+- **In Claude Code:** `/plugin marketplace add juanpaGS/consejo-de-diseno` (details below).
+
+Then use **Comparar** for a before/after slider, **Ver como** ("see as") to view it with colour
+blindness, low vision or 200 % zoom, and **Llevártelo** ("take it with you") to export the tokens.
+
+---
+
+## Why it exists
+
+Interface generators tend to produce the same page: centred hero, Inter, purple gradient and three
+cards. This repository does the opposite:
+
+- **Several proposals, several points of view.** 11 artistic voices (Swiss, cinematic, brutalist,
+  Japanese minimalist, pop maximalist, 3D spatial, handmade, retrofuturist, haute couture, data
+  poet and playful) propose in parallel. Each one has **hard rules** — what it avoids, what it
+  requires, its easing, durations, density, maximum radius and signature move — so the proposals
+  really differ.
+- **A "Yes, and…" debate.** Each voice reads the others, admires, builds on them and proposes
+  blends. Nobody throws ideas away: that is where hybrids come from.
+- **No design is ever rejected.** Each proposal explains *why it works* and *how to take it to its
+  best version*. No list of "cons".
+- **Complete design, in motion.** Typography, colour (hex), layout, iconography, animations, scene
+  transitions, micro-interactions, a signature interaction and a calm version
+  (`prefers-reduced-motion`), with implementable code.
+- **A contract, not just prose.** Every proposal ends with a `consejo-de-diseno/propuesta@1` JSON
+  block with W3C (DTCG) design tokens, validated for WCAG AA contrast. The lab applies it to your
+  page and exports it to CSS, Tailwind v4 and Figma Variables from a single tested generator.
+- **Your own page, redesigned.** The lab restyles *your* real page or app from the inside (in an
+  isolated frame), not a template: three directions side by side, a before/after slider, and a
+  simulator for colour blindness, low vision and 200 % zoom.
+- **Learn from websites famous for their design.** 78 sites with their visual DNA explained, a
+  preview of that DNA in the lab and a prompt to adapt it to your project — always with original
+  content, never their brand.
+
+## What's inside
+
+```
+agents/                  14 agents (11 artistic voices + strategist, motion engineer, creative director)
+skills/consejo-de-diseno Council orchestration (brief → proposals → debate → synthesis)
+skills/adaptar-estilo    Adapts the DNA of a famous website to your project, with original content
+skills/personalizar-proyecto  Changes an existing project (code, URL, screenshots or a lab plan)
+skills/estilo-*          10 skills, one per style family
+commands/                /disenar · /personalizar · /buscar-diseno · /estilo-de
+conocimiento/            JSON atlas: styles, motion, transitions, interactions, effects, typography,
+                         colour, layout, product types, glossary, fonts and famous sites (553 entries)
+herramientas/            search, website analysis, local server, validators, proposal contract,
+                         cache versioning, demo recorder and generators
+explorador/              Browsable visual atlas (static HTML)
+laboratorio/             The lab: live preview, import, your content, fine tuning, accessibility
+                         review and export (+ tokens.js, the single token generator)
+docs/                    Council rules, proposal format and JSON Schema, examples, roadmap
+```
+
+## Usage
+
+### As a Claude Code plugin
+```bash
+/plugin marketplace add juanpaGS/consejo-de-diseno
+/plugin install consejo-de-diseno@consejo-de-diseno
+```
+Then, inside any project (prompts work in English too; the council answers in your language):
+```
+/disenar booking app for a ceramics studio in Oaxaca, I want it to feel handmade
+/personalizar improve the design of this app and make it more accessible
+/buscar-diseno cinematic transitions
+```
+
+### With any other agent (Codex, Cursor, Gemini CLI, Copilot…)
+Clone the repo and point your agent to [`AGENTS.md`](AGENTS.md): it describes the process and the
+roles in plain text. Agents are Markdown and the knowledge base is JSON, with no dependencies.
+
+### Search concepts from the terminal
+```bash
+python3 herramientas/buscar.py "cinematic transition"
+python3 herramientas/buscar.py luxury --categoria estilo --limite 5
+python3 herramientas/buscar.py --agente retrofuturista
+```
+
+### The lab
+```bash
+python3 herramientas/servidor.py --abrir          # opens http://localhost:8000/laboratorio/
+python3 herramientas/servidor.py --abrir brujula  # starts with a sample site in three directions
+python3 herramientas/servidor.py --proyecto ~/my-site --proyecto ~/my-app/dist   # your unpublished projects
+```
+The server only listens on your machine and lets the lab read websites by URL (browsers don't
+allow it directly). Without it, everything else works the same — that is what GitHub Pages serves.
+
+| Tab | What you do |
+|---|---|
+| ① Empezar (start) | **Exprés:** paste a URL (or pick a sample) and see your page in three directions side by side. Or choose what you are designing (32 project types) and how it should feel, and get three proposals with their "Yes, and…" debate. |
+| ② Importar (import) | Bring your website (URL), a project folder from your computer (read in the browser; nothing leaves it), pasted HTML/CSS or images: palette, fonts, radii, motion and, if it's yours, its copy. |
+| ③ Contenido (content) | Templates per project type and editing of every text; upload your photos. |
+| ④ Diseño (design) | Style, palette, typography, layout, animation, transition, effects, interactions and the DNA of 78 famous sites. |
+| ⑤ Ajustes finos (fine tuning, pro mode) | Exact colours, radius, type scale, density, shadows, borders and any Google Font. |
+| ⑥ Revisar (review) | Live WCAG contrast, reading size, motion and mobile checks with one-click fixes; **see it as** someone with protanopia, deuteranopia, tritanopia, achromatopsia, low vision or at 200 % zoom. |
+| ⑦ Llevártelo (export) | Change plan (Markdown), a prompt for your AI, tokens with light and dark modes in CSS, DTCG JSON, Tailwind v4 and Figma Variables, the proposal `.json` (re-importable) and saved projects. |
+
+Your page runs **isolated**: it never shares an origin with the lab, and the design reaches it via
+`postMessage` to a small engine running inside it. Details in [SECURITY.md](SECURITY.md).
+
+### Adapt the style of a famous website
+```
+/estilo-de Stripe for my architecture studio's website
+```
+> **Ethics:** the *visual language* is adapted (techniques, rhythm, typography, motion), never the
+> brand: no logos, copy, images or code from the reference sites.
+>
+> **No affiliation:** the sites and brands mentioned belong to their owners. This project is not
+> related to or endorsed by them; they are cited for educational reference only.
+
+## The council
+
+| Voice | Point of view |
+|---|---|
+| `tipografo-suizo` | Grid, rigour, type as image |
+| `director-cinematico` | Scroll as film, scenes and cuts |
+| `brutalista-digital` | Raw web material, anti-template, character |
+| `minimalista-ma` | Silence, air, wabi-sabi |
+| `maximalista-pop` | Colour, collage, energy |
+| `arquitecto-espacial` | 3D, WebGL, depth, immersion |
+| `artesano-organico` | Handmade, paper, folk art |
+| `retrofuturista` | Y2K, cyber, terminal, glitch |
+| `alta-costura-editorial` | Editorial luxury, serifs, photography |
+| `poeta-de-datos` | Data, generative, systems |
+| `jugueton-ludico` | Play, physics, characters |
+
+Support: `estratega-de-concepto` (brief), `ingeniero-de-movimiento` (motion tokens and code),
+`director-creativo` (synthesis).
+
+## Quality and security
+
+```bash
+python3 herramientas/validar.py --estricto      # knowledge base, agents, skills and examples
+python3 -m unittest discover -s tests -v        # Python tests (no dependencies)
+node --test tests/*.test.mjs                    # token generator tests (node:test)
+python3 herramientas/contrato.py docs/ejemplos/*.json   # validate council proposals
+```
+[CI](.github/workflows/ci.yml) runs all of it on every change and checks that generated files and
+hashed cache versions are up to date. [Pages](.github/workflows/pages.yml) publishes the demo and
+records the GIF with Playwright. Threat model: [SECURITY.md](SECURITY.md). What comes next:
+[roadmap](docs/hoja-de-ruta.md) (in Spanish).
+
+## Contributing
+
+Know a style, an animation technique or a website famous for its design that is missing? Add it.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [`conocimiento/ESQUEMA.md`](conocimiento/ESQUEMA.md).
+Contributions in English are welcome; entries keep Spanish content plus `nombre_en`.
+
+## License
+
+[MIT](LICENSE). Brands, works and sites cited as references belong to their authors and are
+mentioned for educational reference only.
