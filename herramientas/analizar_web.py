@@ -15,6 +15,8 @@ menú y botones. No guarda nada ni ejecuta el JavaScript de la página.
 """
 import argparse
 import collections
+import concurrent.futures
+import http.client
 import ipaddress
 import json
 import pathlib
@@ -35,20 +37,54 @@ class ErrorAnalisis(Exception):
     pass
 
 
+def ip_publica(host, puerto):
+    """Resuelve el dominio y devuelve una IP pública. Rechaza la red local, CGNAT, loopback…"""
+    try:
+        infos = socket.getaddrinfo(host, puerto, type=socket.SOCK_STREAM)
+    except socket.gaierror:
+        raise ErrorAnalisis(f"No encuentro el dominio «{host}»")
+    ips = []
+    for info in infos:
+        ip = ipaddress.ip_address(info[4][0].split("%")[0])
+        mapeada = getattr(ip, "ipv4_mapped", None)
+        if not ip.is_global or ip.is_multicast or (mapeada and not mapeada.is_global):
+            raise ErrorAnalisis("Por seguridad, sólo se analizan webs públicas de internet")
+        ips.append(str(ip))
+    if not ips:
+        raise ErrorAnalisis(f"No encuentro el dominio «{host}»")
+    return ips[0]
+
+
 def comprobar_url(url):
     """Sólo http(s) y sólo direcciones públicas (evita leer servicios de tu red local)."""
     partes = urllib.parse.urlparse(url)
     if partes.scheme not in ("http", "https") or not partes.hostname:
         raise ErrorAnalisis("La dirección debe empezar por http:// o https://")
-    try:
-        infos = socket.getaddrinfo(partes.hostname, partes.port or (443 if partes.scheme == "https" else 80))
-    except socket.gaierror:
-        raise ErrorAnalisis(f"No encuentro el dominio «{partes.hostname}»")
-    for info in infos:
-        ip = ipaddress.ip_address(info[4][0])
-        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
-            raise ErrorAnalisis("Por seguridad, sólo se analizan webs públicas de internet")
+    ip_publica(partes.hostname, partes.port or (443 if partes.scheme == "https" else 80))
     return url
+
+
+# La conexión va a la IP ya comprobada (no se vuelve a resolver el dominio: evita el «DNS rebinding»).
+# El nombre se mantiene en la cabecera Host y en el certificado TLS.
+class _ConexionHTTP(http.client.HTTPConnection):
+    def connect(self):
+        self.sock = socket.create_connection((ip_publica(self.host, self.port), self.port), self.timeout)
+
+
+class _ConexionHTTPS(http.client.HTTPSConnection):
+    def connect(self):
+        crudo = socket.create_connection((ip_publica(self.host, self.port), self.port), self.timeout)
+        self.sock = self._context.wrap_socket(crudo, server_hostname=self.host)
+
+
+class _ManejadorHTTP(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(_ConexionHTTP, req)
+
+
+class _ManejadorHTTPS(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(_ConexionHTTPS, req, context=self._context)
 
 
 class RedireccionSegura(urllib.request.HTTPRedirectHandler):
@@ -57,7 +93,8 @@ class RedireccionSegura(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-ABRIDOR = urllib.request.build_opener(RedireccionSegura)
+# Sin proxies del sistema: la comprobación de IP debe aplicarse a la conexión real
+ABRIDOR = urllib.request.build_opener(urllib.request.ProxyHandler({}), _ManejadorHTTP, _ManejadorHTTPS, RedireccionSegura)
 
 
 def descargar(url, limite):
@@ -212,14 +249,22 @@ def traer_pagina(url):
     html, final = descargar(url, MAX_HTML)
     lector = Lector()
     lector.feed(html)
-    css = []
-    for href in lector.hojas[:MAX_HOJAS]:
+    # Las hojas se descargan en paralelo y con un tiempo total máximo
+    urls = [urllib.parse.urljoin(final, href) for href in lector.hojas[:MAX_HOJAS]]
+    css = [""] * len(urls)
+    if urls:
+        grupo = concurrent.futures.ThreadPoolExecutor(max_workers=4)
+        tareas = {grupo.submit(descargar, u, MAX_CSS): i for i, u in enumerate(urls)}
         try:
-            texto, _ = descargar(urllib.parse.urljoin(final, href), MAX_CSS)
-            css.append(texto)
-        except ErrorAnalisis:
-            continue
-    return {"html": html, "css": "\n".join(css), "final": final}
+            for t in concurrent.futures.as_completed(tareas, timeout=20):
+                try:
+                    css[tareas[t]] = t.result()[0]
+                except ErrorAnalisis:
+                    pass
+        except concurrent.futures.TimeoutError:
+            pass  # lo que no llegó a tiempo se queda fuera
+        grupo.shutdown(wait=False, cancel_futures=True)
+    return {"html": html, "css": "\n".join(c for c in css if c), "final": final}
 
 
 def informe(a):

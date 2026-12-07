@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    name: Validar, generar y probar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Base de conocimiento, agentes y skills
+        run: python3 herramientas/validar.py --estricto
+
+      - name: Los archivos generados están al día
+        run: |
+          python3 herramientas/generar_agentes.py
+          python3 herramientas/generar_skills_familias.py
+          python3 herramientas/construir_explorador.py
+          git diff --exit-code || (echo "::error::Hay archivos generados sin regenerar. Ejecuta los generadores de herramientas/ y haz commit." && exit 1)
+
+      - name: Tests de Python (sin dependencias)
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Sintaxis del JavaScript del laboratorio y del explorador
+        run: |
+          for f in laboratorio/*.js explorador/*.js; do node --check "$f"; done

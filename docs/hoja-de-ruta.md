@@ -14,7 +14,7 @@ Cada hito se apoya en el anterior. Por ejemplo, el modo con LLM real exige antes
 
 Impacto: alto, medio o bajo. Esfuerzo: S (pequeño), M (medio) o L (grande).
 
-## Hito 1: base fiable, segura y accesible
+## Hito 1: base fiable, segura y accesible ✅
 
 | Tarea | Impacto | Esfuerzo |
 |---|---|---|
@@ -23,7 +23,7 @@ Impacto: alto, medio o bajo. Esfuerzo: S (pequeño), M (medio) o L (grande).
 | `/api/*`: códigos HTTP correctos (400/502/500 en JSON) y exigir que la petición venga del propio origen | medio | S |
 | Alt+número no debe cambiar de pestaña al escribir (en teclado español, `@` y `#` se escriben con Alt); controles accesibles con teclado y con nombre; `prefers-reduced-motion` también en el panel | alto | S |
 | CI en GitHub Actions: `validar.py`, `pytest` (`buscar`, `analizar_web`, URL e IP, `translate_path`), comprobar que los archivos generados están al día y `node --check` | alto | S–M |
-| `SECURITY.md` con modelo de amenazas, nota de no afiliación con marcas y sin marcadores como `<usuario>` | medio | S |
+| `SECURITY.md` con modelo de amenazas, nota de no afiliación con marcas y sin marcadores en la instalación | medio | S |
 
 ## Hito 2: contrato y entregable profesional
 

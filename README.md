@@ -1,5 +1,9 @@
 # Consejo de Diseño
 
+[![CI](https://github.com/juanpaGS/consejo-de-diseno/actions/workflows/ci.yml/badge.svg)](https://github.com/juanpaGS/consejo-de-diseno/actions/workflows/ci.yml)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
+![Sin dependencias](https://img.shields.io/badge/dependencias-0-brightgreen.svg)
+
 **Un consejo de agentes diseñadores con estilos artísticos distintos que debaten entre sí y te
 proponen varios diseños de autor —con animaciones, transiciones de escena y microinteracciones—
 para cualquier web, app o software.** Respaldado por un atlas abierto y buscable de conceptos de
@@ -69,7 +73,7 @@ docs/                    Reglas del consejo, formato de propuesta, plantilla de 
 
 ### Como plugin de Claude Code
 ```bash
-/plugin marketplace add <usuario>/consejo-de-diseno
+/plugin marketplace add juanpaGS/consejo-de-diseno
 /plugin install consejo-de-diseno@consejo-de-diseno
 ```
 Luego, dentro de cualquier proyecto:
@@ -132,8 +136,11 @@ Tres formas de traerla:
 | Desde | Cómo | Qué se ve |
 |---|---|---|
 | **Carpeta de tu ordenador** | ② Importar → *Elegir carpeta* | Todo, incluido su JavaScript (también módulos ES). Se lee en tu navegador. |
-| **Servidor local** | `python3 herramientas/servidor.py --proyecto ~/mi-web --proyecto ~/mi-app/dist` | Igual, servida como una web real; aparece como botón en ② Importar y se recuerda al guardar el proyecto. |
+| **Servidor local** | `python3 herramientas/servidor.py --proyecto ~/mi-web --proyecto ~/mi-app/dist` | Igual, servida como una web real en su propio puerto; aparece como botón en ② Importar y se recuerda al guardar el proyecto. |
 | **Web publicada** | ② Importar → *Desde una web* (con `servidor.py`) | Su HTML y CSS (sin sus scripts, por seguridad). |
+
+Tu página corre **aislada**: nunca comparte origen con el laboratorio, y el diseño le llega por
+`postMessage` a un pequeño motor que se ejecuta dentro de ella. Detalles en [SECURITY.md](SECURITY.md).
 
 Si tu app usa un framework que se compila (React, Vue, Svelte…), ejecuta `npm run build` y elige
 la carpeta `dist` o `build`. Cada proyecto guardado en *Tus proyectos* recuerda su página.
@@ -159,6 +166,9 @@ O en lenguaje natural: "quiero que mi app se sienta como Linear". Cada ficha de 
 > **Ética:** se adapta el *lenguaje visual* (técnicas, ritmo, tipografía, movimiento), nunca la
 > marca: sin logos, textos, imágenes ni código de las webs de referencia, y sin presentar el
 > resultado como si fuera de ellas.
+>
+> **Sin afiliación:** las webs y marcas citadas pertenecen a sus titulares. Este proyecto no tiene
+> relación con ellas ni cuenta con su respaldo; se mencionan solo como referencia educativa.
 
 ## El consejo
 
@@ -178,6 +188,17 @@ O en lenguaje natural: "quiero que mi app se sienta como Linear". Cada ficha de 
 
 Soporte: `estratega-de-concepto` (brief), `ingeniero-de-movimiento` (tokens y código de
 animación), `director-creativo` (síntesis).
+
+## Calidad y seguridad
+
+```bash
+python3 herramientas/validar.py --estricto      # base de conocimiento, agentes y skills
+python3 -m unittest discover -s tests -v        # tests (sin dependencias)
+```
+El [CI](.github/workflows/ci.yml) ejecuta ambos en cada cambio, comprueba que los archivos generados
+(agentes, skills y explorador) están al día y revisa la sintaxis del JavaScript. El modelo de
+amenazas y cómo informar de un problema están en [SECURITY.md](SECURITY.md). La
+[hoja de ruta](docs/hoja-de-ruta.md) recoge lo que viene.
 
 ## Contribuir
 

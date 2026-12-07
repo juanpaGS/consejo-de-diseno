@@ -103,7 +103,7 @@ document.addEventListener("keydown", e => {
   const mod = e.metaKey || e.ctrlKey;
   if (mod && e.key.toLowerCase() === "z" && !escribiendo(document.activeElement)) { e.preventDefault(); e.shiftKey ? rehacer() : deshacer(); return; }
   if (mod && e.key.toLowerCase() === "y" && !escribiendo(document.activeElement)) { e.preventDefault(); rehacer(); return; }
-  if (e.altKey && /^Digit[1-7]$/.test(e.code)) { const t = tabs()[+e.code.slice(5) - 1]; if (t) { e.preventDefault(); abrirPestana(t.id.slice(2), true); } return; }
+  if (e.altKey && !e.metaKey && /^Digit[1-7]$/.test(e.code) && !escribiendo(document.activeElement)) { const t = tabs()[+e.code.slice(5) - 1]; if (t) { e.preventDefault(); abrirPestana(t.id.slice(2), true); } return; }
   if (e.key === "?" && !escribiendo(document.activeElement)) { e.preventDefault(); abrirAyuda(); }
 });
 const dlg = $("#ayuda");
@@ -120,7 +120,7 @@ dlg.innerHTML = `<h2 id="ayuda-tit">Cómo usar el laboratorio</h2>
   <table>
     <tr><td><kbd>Ctrl/⌘</kbd> + <kbd>Z</kbd></td><td>Deshacer</td></tr>
     <tr><td><kbd>Ctrl/⌘</kbd> + <kbd>Mayús</kbd> + <kbd>Z</kbd></td><td>Rehacer</td></tr>
-    <tr><td><kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>7</kbd></td><td>Ir a una pestaña</td></tr>
+    <tr><td><kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>7</kbd></td><td>Ir a una pestaña (fuera de los campos de texto)</td></tr>
     <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Moverte entre pestañas</td></tr>
     <tr><td><kbd>Enter</kbd> sobre una tarjeta</td><td>Abrir la pieza en la vista previa</td></tr>
     <tr><td><kbd>?</kbd></td><td>Esta ayuda</td></tr>
@@ -300,7 +300,7 @@ tabImp.innerHTML = `
   <div class="grupo">
     <p class="paso">Desde una imagen</p>
     <p class="ayuda">Capturas de tu web o app, un moodboard, tu logo o fotos de producto. Extraigo la paleta, leo el ambiente y te sugiero estilos.</p>
-    <label class="zona" id="imp-zona" tabindex="0"><input type="file" id="imp-archivo" accept="image/*" multiple hidden>
+    <label class="zona" id="imp-zona" tabindex="0" role="button"><input type="file" id="imp-archivo" accept="image/*" multiple hidden>
       <span><b>Arrastra imágenes aquí</b>o haz clic para elegirlas · también puedes pegar con Ctrl/⌘+V</span></label>
     <div class="miniaturas" id="imp-minis"></div>
     <div id="imp-resultado"></div>
@@ -399,7 +399,7 @@ function pintarImportadas() {
   const todas = importadas.flatMap(m => m.paleta.colores).sort((a, b) => b[3] - a[3]).slice(0, 8);
   rolesImp = roles(importadas[0].paleta); const amb = ambiente(todas, rolesImp);
   $("#imp-resultado").innerHTML = `
-    <div class="paleta-imp" role="group" aria-label="Colores extraídos">${todas.map(c => `<button data-color="${hex(c)}" aria-pressed="false" style="background:${hex(c)}" title="${hex(c)} · ${Math.round(c[3] * 100)} %"><span>${hex(c)}</span></button>`).join("")}</div>
+    <div class="paleta-imp" role="group" aria-label="Colores extraídos">${todas.map(c => `<button data-color="${hex(c)}" aria-pressed="false" aria-label="Color ${hex(c)}, ${Math.round(c[3] * 100)} % de la imagen" style="background:${hex(c)}" title="${hex(c)} · ${Math.round(c[3] * 100)} %"><span>${hex(c)}</span></button>`).join("")}</div>
     ${pintarRoles(rolesImp)}
     <div class="informe"><b>Lectura:</b> ${amb.desc}<br>Estilos que encajan:
       <div>${amb.sug.map(s => `<button class="chip-sug" data-kit="${s}">${h(nombre(s))}</button>`).join("")}</div></div>
@@ -432,7 +432,7 @@ function aplicarColores(r) { if (!r) return; Object.assign(estado.ajustes, { bg:
 
 // ---- Web y código ----
 async function traerPagina(url) {
-  try { const r = await fetch("/api/pagina?url=" + encodeURIComponent(url)); if (r.ok && (r.headers.get("content-type") || "").includes("json")) { const j = await r.json(); if (j.error) return { error: j.error }; if (j.html != null) return j; } } catch {}
+  try { const r = await fetch("/api/pagina?url=" + encodeURIComponent(url)); if ((r.headers.get("content-type") || "").includes("json")) { /* 502/400 también traen {error} en lenguaje llano */ const j = await r.json(); if (j.error) return { error: j.error }; if (j.html != null) return j; } } catch {}
   try { const r = await fetch(url, { mode: "cors" }); if (r.ok) return { html: await r.text(), css: "", final: url }; } catch {}
   return null;
 }
@@ -509,7 +509,7 @@ function pintarAnalisis(a, destino, origen) {
   destino.innerHTML = `<div class="informe">
     <b>${h(a.marca || a.titulo || origen)}</b>${a.h1 ? ` — «${h(a.h1.slice(0, 90))}»` : ""}
     <ul>
-      ${a.colores.length ? `<li>Colores: <span class="paleta-imp" style="display:inline-flex;margin:0">${a.colores.slice(0, 8).map(c => `<i title="${c}" style="display:inline-block;width:16px;height:16px;background:${c};border:1px solid var(--ui-line)"></i>`).join("")}</span></li>` : ""}
+      ${a.colores.length ? `<li>Colores: <span class="paleta-imp en-linea">${a.colores.slice(0, 8).map(c => `<i class="muestra-color" role="img" aria-label="${h(c)}" title="${h(c)}" style="background:${h(c)}"></i>`).join("")}</span></li>` : ""}
       ${a.fuentes.length ? `<li>Tipografías: ${a.fuentes.map(h).join(", ")}</li>` : ""}
       ${a.radio != null ? `<li>Radio de esquinas habitual: ${a.radio}px</li>` : ""}
       <li>Movimiento: ${mov ? `${a.movimiento.keyframes} animaciones y ${a.movimiento.transiciones} transiciones en su CSS` : "sobrio, con margen para añadir carácter"}</li>
@@ -664,7 +664,7 @@ tabCon.innerHTML = `
     ${campo("cinta", "Cinta de mensajes (se ve con la animación Marquee)")}
   </div>
   <div class="grupo"><p class="paso">Tus fotos</p>
-    <label class="zona" tabindex="0"><input type="file" id="con-fotos" accept="image/*" multiple hidden><span><b>Sube tus fotos</b>sustituyen a las ilustraciones de la vista previa</span></label>
+    <label class="zona" tabindex="0" role="button"><input type="file" id="con-fotos" accept="image/*" multiple hidden><span><b>Sube tus fotos</b>sustituyen a las ilustraciones de la vista previa</span></label>
     <div class="miniaturas" id="con-minis"></div>
   </div>
   <div class="grupo solo-pro"><p class="paso">Segunda y tercera página</p>
@@ -833,10 +833,10 @@ tabExp.insertAdjacentHTML("beforeend", `
     <div class="fila"><button class="btn" data-exp="tok-json">JSON (W3C)</button><button class="btn" data-exp="tok-tailwind">Tailwind</button></div></div>
   <div class="grupo"><div class="tit">Tus proyectos</div>
     <p class="ayuda">Se guardan en este navegador. Exporta el archivo para moverlos a otro equipo o compartirlos.</p>
-    <div class="fila"><input class="btn" id="pr-nombre" placeholder="Nombre del proyecto" style="cursor:text;text-align:left"><button class="btn prim" id="pr-guardar" style="flex:none;width:auto">Guardar</button></div>
+    <div class="fila"><label class="oculto" for="pr-nombre">Nombre del proyecto</label><input class="btn campo-btn" id="pr-nombre" placeholder="Nombre del proyecto" autocomplete="off"><button class="btn prim ajustado" id="pr-guardar">Guardar</button></div>
     <ul class="proyectos" id="pr-lista"></ul>
     <div class="fila"><button class="btn" data-nuevo>＋ Proyecto nuevo</button></div>
-    <div class="fila"><button class="btn" data-exp="pr-exportar">Exportar .json</button><label class="btn" style="cursor:pointer">Importar .json<input type="file" id="pr-importar" accept="application/json,.json" hidden></label></div></div>`);
+    <div class="fila"><button class="btn" data-exp="pr-exportar">Exportar .json</button><button class="btn" type="button" id="pr-importar-btn">Importar .json</button><input type="file" id="pr-importar" accept="application/json,.json" hidden></div></div>`);
 function tokens() {
   const cs = getComputedStyle(L.marco), v = k => (L.marco.style.getPropertyValue(k) || cs.getPropertyValue(k)).trim();
   return { fondo: hex(colorActual("--bg")), texto: hex(colorActual("--fg")), acento: hex(colorActual("--acc")), superficie: hex(colorActual("--sup")), secundario: hex(colorActual("--mut")),
@@ -949,6 +949,7 @@ function proyectoNuevo() {
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-nuevo]")) proyectoNuevo(); });
 L.proyectoNuevo = proyectoNuevo;
+$("#pr-importar-btn").addEventListener("click", () => $("#pr-importar").click());
 $("#pr-importar").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return;
   try { const j = JSON.parse(await f.text()); if (!j.estado) throw 0; restaurar(JSON.stringify(j.estado), true); reiniciarHist(); abrirPaginaGuardada(j.pagina); L.toast("Proyecto importado"); } catch { L.toast("Ese archivo no es un proyecto del laboratorio"); }
   e.target.value = ""; });

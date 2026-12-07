@@ -111,3 +111,14 @@ details.mas summary { cursor:pointer; color:var(--ui-mut); font:11px var(--ui-mo
 .grupo > label.rango { display:grid; font:12px "Space Grotesk",sans-serif; text-transform:none; letter-spacing:0; }
 .paleta-imp button span { display:none; }
 .roles { grid-template-columns:1fr 1fr; margin-top:10px; }
+
+/* Accesibilidad del propio panel */
+.oculto { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.campo-btn { cursor:text; text-align:left; }
+.ajustado { flex:none; width:auto; }
+.paleta-imp.en-linea { display:inline-flex; margin:0; }
+.muestra-color { display:inline-block; width:16px; height:16px; border:1px solid var(--ui-line); }
+@media (prefers-reduced-motion: reduce) {
+  .pestana { animation:none; }
+  *, *::before, *::after { scroll-behavior:auto !important; }
+}
