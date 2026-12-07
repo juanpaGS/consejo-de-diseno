@@ -47,7 +47,12 @@ Elige **3–5** (o las que pida el usuario) cumpliendo:
 ## 4. Propuestas en paralelo
 Lanza a todas las voces elegidas **en un mismo mensaje** (en paralelo) con:
 - `RAIZ`, el brief completo, la idea original del usuario literal y el stack si existe.
-- La instrucción: "Entrega tu propuesta completa con `docs/formato-propuesta.md`".
+- La instrucción: "Entrega tu propuesta completa con `docs/formato-propuesta.md`, respeta tus
+  reglas duras y termina con el bloque JSON `consejo-de-diseno/propuesta@1`".
+
+Cada voz tiene **reglas duras** (qué evita, qué exige, easing, duraciones, densidad, radio
+máximo y firma) en `herramientas/agentes.json` y en su archivo de `agents/`. Son las que
+garantizan que las propuestas no se parezcan entre sí.
 
 ## 5. Debate interno "Sí, y…"
 Cuando tengas todas las propuestas, lanza de nuevo a cada voz (en paralelo, o continúa su
@@ -60,11 +65,16 @@ Lanza `ingeniero-de-movimiento` con las propuestas para obtener tokens de movimi
 transiciones de escena y snippets en el stack del usuario. Puede ir en paralelo con el paso 5.
 
 ## 7. Síntesis
-Lanza `director-creativo` con brief + propuestas + debate + especificación de movimiento, o
-redacta tú la síntesis siguiendo su formato. Entrega:
+Esta skill es la **única orquestación**: el `director-creativo` no lanza agentes, solo sintetiza.
+Lánzalo con brief + propuestas + debate + especificación de movimiento, o redacta tú la síntesis
+siguiendo su formato.
+
+Antes de entregar, guarda los bloques JSON y valídalos:
+`python3 <raíz>/herramientas/contrato.py consejo/<proyecto>-<fecha>.md`. Si algo falla (contraste,
+`id` inexistente), corrígelo en la propuesta, sin cambiar su carácter. Entrega:
 
 1. Lectura del concepto.
-2. Cada propuesta íntegra, con su voz y su nombre evocador.
+2. Cada propuesta íntegra, con su voz, su nombre evocador y su bloque JSON validado.
 3. Extracto del debate (las mejores frases "Sí, y…").
 4. 1–2 **híbridos** nacidos del debate.
 5. **Mapa para decidir**: "Si quieres que tu usuario sienta X → propuesta Y".
@@ -80,3 +90,4 @@ está trabajando en uno, y ofrece prototipar en HTML la propuesta que elija.
 - Cada propuesta incluye animaciones, transiciones de escena, microinteracciones y su
   versión serena (`prefers-reduced-motion`).
 - Cita los `id` de la base de conocimiento usados.
+- Cada propuesta (y cada híbrido) termina con su bloque JSON `consejo-de-diseno/propuesta@1`.

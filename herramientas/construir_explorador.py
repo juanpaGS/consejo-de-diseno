@@ -16,15 +16,19 @@ def main():
     for archivo in sorted((RAIZ / "conocimiento").glob("*.json")):
         datos = json.loads(archivo.read_text(encoding="utf-8"))
         categorias.append(datos)
+    voces = json.loads((RAIZ / "herramientas" / "agentes.json").read_text(encoding="utf-8"))["artistas"]
+    REGLAS = {v["id"]: v.get("reglas", {}) for v in voces}  # se muestran en el laboratorio («Esta voz evita…»)
     agentes = []
     for md in sorted((RAIZ / "agents").glob("*.md")):
         texto = md.read_text(encoding="utf-8")
         titulo = re.search(r"^# (.+)$", texto, re.M)
         manifiesto = re.search(r"^> (.+)$", texto, re.M)
+        reglas = REGLAS.get(md.stem, {})
         agentes.append({
             "id": md.stem,
             "titulo": titulo.group(1) if titulo else md.stem,
             "manifiesto": manifiesto.group(1) if manifiesto else "",
+            **({"evita": reglas["evita"], "exige": reglas["exige"], "firma": reglas["firma"]} if reglas else {}),
         })
     salida = RAIZ / "explorador" / "datos.js"
     salida.write_text(

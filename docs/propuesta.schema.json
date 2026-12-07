@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/juanpaGS/consejo-de-diseno/docs/propuesta.schema.json",
+  "title": "Propuesta del Consejo de Diseño",
+  "description": "Bloque JSON con el que termina cada propuesta (consejo-de-diseno/propuesta@1). Los tokens siguen el formato W3C Design Tokens (DTCG). El contraste AA y la existencia de los id se comprueban con herramientas/contrato.py.",
+  "type": "object",
+  "required": ["formato", "voz", "nombre", "tokens"],
+  "properties": {
+    "formato": { "const": "consejo-de-diseno/propuesta@1" },
+    "voz": { "type": "string", "minLength": 1, "description": "Archivo de agents/ sin .md, «hibrido» o «laboratorio»." },
+    "origen": { "type": "array", "items": { "type": "string" }, "description": "Voces que mezcla un híbrido." },
+    "nombre": { "type": "string", "minLength": 1 },
+    "concepto": { "type": "string" },
+    "conceptos": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^(est|mov|tra|int|efe|tip|col|lay|pro|sit|fue|glo)-[a-z0-9-]+$" }
+    },
+    "movimiento": {
+      "type": "object",
+      "properties": {
+        "easing": { "type": "string" },
+        "duracion_ms": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2, "maxItems": 2 },
+        "entrada": { "type": "string" },
+        "reducido": { "type": "string" }
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "required": ["color"],
+      "properties": {
+        "color": { "$ref": "#/$defs/paleta" },
+        "color-oscuro": { "$ref": "#/$defs/paleta" },
+        "color-claro": { "$ref": "#/$defs/paleta" }
+      },
+      "patternProperties": {
+        "^[^$]": { "$ref": "#/$defs/grupo" }
+      }
+    }
+  },
+  "$defs": {
+    "token": {
+      "type": "object",
+      "required": ["$value"],
+      "properties": {
+        "$type": { "type": "string" },
+        "$value": {},
+        "$description": { "type": "string" }
+      }
+    },
+    "grupo": {
+      "type": "object",
+      "properties": { "$description": { "type": "string" } },
+      "patternProperties": { "^[^$]": { "$ref": "#/$defs/token" } }
+    },
+    "color": {
+      "type": "object",
+      "required": ["$value"],
+      "properties": {
+        "$type": { "const": "color" },
+        "$value": { "type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$" }
+      }
+    },
+    "paleta": {
+      "type": "object",
+      "required": ["fondo", "texto", "acento"],
+      "properties": { "$description": { "type": "string" } },
+      "patternProperties": { "^[^$]": { "$ref": "#/$defs/color" } }
+    }
+  }
+}

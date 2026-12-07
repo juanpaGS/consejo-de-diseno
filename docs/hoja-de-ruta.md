@@ -25,7 +25,9 @@ Impacto: alto, medio o bajo. Esfuerzo: S (pequeño), M (medio) o L (grande).
 | CI en GitHub Actions: `validar.py`, `pytest` (`buscar`, `analizar_web`, URL e IP, `translate_path`), comprobar que los archivos generados están al día y `node --check` | alto | S–M |
 | `SECURITY.md` con modelo de amenazas, nota de no afiliación con marcas y sin marcadores en la instalación | medio | S |
 
-## Hito 2: contrato y entregable profesional
+## Hito 2: contrato y entregable profesional ✅
+
+Hecho: contrato `propuesta@1` con esquema, ejemplo y `herramientas/contrato.py`; una sola orquestación; reglas duras por voz; generador único `laboratorio/tokens.js` (DTCG, CSS, Tailwind v4, Figma) con tests `node:test`; `?v=` por hash con `herramientas/versionar.py`. Queda para más adelante: dividir `asistente.js` en módulos ES con Prettier y ESLint.
 
 | Tarea | Impacto | Esfuerzo |
 |---|---|---|

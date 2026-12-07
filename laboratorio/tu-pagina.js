@@ -53,7 +53,7 @@ modo.addEventListener("keydown", e => {
  * · Proyecto servido con --proyecto → otro puerto (otro origen) del servidor local.
  * En ambos casos el motor va dentro de la página y sólo recibe el diseño por postMessage. */
 let fuenteMotor = null;
-const motor = () => fuenteMotor ||= fetch(new URL("tu-pagina-motor.js?v=1", document.baseURI)).then(r => r.ok ? r.text() : "").catch(() => "");
+const motor = () => fuenteMotor ||= fetch(new URL("tu-pagina-motor.js?v=5f0af0942d", document.baseURI)).then(r => r.ok ? r.text() : "").catch(() => "");
 const inyectar = (html, js) => { const tag = `<script>${js.replace(/<\/script/gi, "<\\/script")}<\/script>`; return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + tag) : tag + html; };
 
 let carga = 0, vigia = 0;

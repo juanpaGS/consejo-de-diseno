@@ -122,3 +122,6 @@ details.mas summary { cursor:pointer; color:var(--ui-mut); font:11px var(--ui-mo
   .pestana { animation:none; }
   *, *::before, *::after { scroll-behavior:auto !important; }
 }
+
+/* Reglas duras de cada voz en las tarjetas de propuesta */
+.propuesta .evita { font-size: .86em; color: var(--ui-texto2, inherit); border-left: 2px solid var(--ui-line, currentColor); padding-left: 8px; }

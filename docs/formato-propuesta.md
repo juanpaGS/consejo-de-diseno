@@ -57,7 +57,40 @@ Cada agente artístico entrega su propuesta con esta estructura (Markdown):
 
 ### Conceptos para profundizar
 `est-…`, `mov-…`, `tra-…`, `int-…`, `efe-…`, `tip-…`, `col-…`, `lay-…`
+
+### Tokens (contrato)
+```json
+{ "formato": "consejo-de-diseno/propuesta@1", "voz": "<agente>", "nombre": "…", … }
 ```
+```
+
+## Bloque JSON final (contrato `consejo-de-diseno/propuesta@1`)
+
+Toda propuesta termina con un bloque ```` ```json ```` que traduce su sistema visual a
+**tokens DTCG** (formato W3C Design Tokens). Es lo que permite que el laboratorio la aplique a
+la página real, que se exporte a CSS, Tailwind v4 o Figma Variables y que las evals la midan.
+
+- Esquema: [`docs/propuesta.schema.json`](propuesta.schema.json).
+- Ejemplo válido: [`docs/ejemplos/propuesta-ejemplo.json`](ejemplos/propuesta-ejemplo.json).
+- Validación: `python3 herramientas/contrato.py <archivo.json|archivo.md>` comprueba el formato,
+  que la voz exista, que los `id` de `conceptos` estén en la base y el contraste AA
+  (texto/fondo, sobre-acento/acento y texto-suave/fondo).
+
+Campos:
+
+| Campo | Qué contiene |
+|---|---|
+| `formato` | Siempre `consejo-de-diseno/propuesta@1` |
+| `voz` | Nombre del archivo de `agents/` sin `.md`; `hibrido` (con `origen: [voces]`) para las mezclas |
+| `nombre`, `concepto` | El nombre evocador y el concepto en una frase |
+| `conceptos` | Los `id` de la base que usa la propuesta |
+| `movimiento` | `easing`, `duracion_ms` [mín, máx], `entrada` y `reducido` (versión serena) |
+| `tokens.color` | Al menos `fondo`, `texto` y `acento`; idealmente también `superficie`, `texto-suave`, `sobre-acento`, `borde` y `foco` |
+| `tokens.color-oscuro` / `color-claro` | El modo opuesto, con los mismos nombres |
+| `tokens.fuente`, `tamano`, `espacio`, `radio`, `sombra`, `movimiento` | Grupos DTCG: cada token es `{"$type": …, "$value": …}` |
+
+Atajo: en el laboratorio, **Exportar → Propuesta .json** genera este bloque desde los ajustes
+actuales, y **Importar .json** aplica cualquier propuesta válida a «Tu página».
 
 ## Debate interno (ronda "Sí, y…")
 

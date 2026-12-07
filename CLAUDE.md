@@ -29,10 +29,11 @@ Sigue [`skills/personalizar-proyecto/SKILL.md`](skills/personalizar-proyecto/SKI
 - Búsqueda: `python3 herramientas/buscar.py "<consulta>" [--categoria X] [--agente Y] [--json]`.
 
 ## Si modificas el repositorio
-- Ejecuta `python3 herramientas/validar.py` y `python3 -m unittest discover -s tests` antes de terminar (deben salir sin errores).
+- Ejecuta `python3 herramientas/validar.py`, `python3 -m unittest discover -s tests` y `node --test tests/*.test.mjs` antes de terminar (deben salir sin errores).
+- Las propuestas del consejo terminan en un bloque JSON `consejo-de-diseno/propuesta@1`; valídalo con `python3 herramientas/contrato.py <archivo>` (esquema en `docs/propuesta.schema.json`).
 - Si tocas `conocimiento/` o `agents/`, regenera el explorador: `python3 herramientas/construir_explorador.py`.
 - Si tocas `conocimiento/sitios-*.json`, regenera las skills de familia: `python3 herramientas/generar_skills_familias.py`.
 - Piezas nuevas para el laboratorio: añade el `id` a `laboratorio/soportados.json` y su CSS/JS en `laboratorio/index.html`.
-- El asistente del laboratorio (pestañas, importación, contenido, revisión, exportación) vive en `laboratorio/asistente.js` y `asistente.css`; usa la API `window.LAB` que expone `index.html`. La vista «Tu página» (el proyecto real del usuario con el diseño aplicado encima) vive en `laboratorio/tu-pagina.js`, y el motor que la rediseña desde dentro, aislado y por `postMessage`, en `laboratorio/tu-pagina-motor.js` (nunca accedas al documento del iframe desde el laboratorio; ver `SECURITY.md`). Si cambias esos archivos, sube el `?v=` de sus enlaces en `index.html` (el del motor está en `tu-pagina.js`).
+- El asistente del laboratorio (pestañas, importación, contenido, revisión, exportación) vive en `laboratorio/asistente.js` y `asistente.css`; usa la API `window.LAB` que expone `index.html`. La vista «Tu página» (el proyecto real del usuario con el diseño aplicado encima) vive en `laboratorio/tu-pagina.js`, y el motor que la rediseña desde dentro, aislado y por `postMessage`, en `laboratorio/tu-pagina-motor.js` (nunca accedas al documento del iframe desde el laboratorio; ver `SECURITY.md`). Si cambias archivos del laboratorio, ejecuta `python3 herramientas/versionar.py`: recalcula los `?v=` de caché por hash (también el del motor, en `tu-pagina.js`). Los tokens (CSS, DTCG, Tailwind v4, Figma) salen de un único generador, `laboratorio/tokens.js`.
 - Las voces artísticas se generan desde `herramientas/agentes.json` con `herramientas/generar_agentes.py`; no edites a mano sus `.md`.
 - Tono: siempre positivo, sin "debilidades" ni "contras"; nunca rechazar estilos.

@@ -34,9 +34,18 @@ jobs:
           python3 herramientas/construir_explorador.py
           git diff --exit-code || (echo "::error::Hay archivos generados sin regenerar. Ejecuta los generadores de herramientas/ y haz commit." && exit 1)
 
+      - name: Versiones de caché del laboratorio (?v= por hash)
+        run: python3 herramientas/versionar.py --comprobar
+
+      - name: Ejemplos del contrato de propuesta
+        run: python3 herramientas/contrato.py docs/ejemplos/*.json
+
       - name: Tests de Python (sin dependencias)
         run: python3 -m unittest discover -s tests -v
 
       - name: Sintaxis del JavaScript del laboratorio y del explorador
         run: |
           for f in laboratorio/*.js explorador/*.js; do node --check "$f"; done
+
+      - name: Tests del generador de tokens (node:test)
+        run: node --test tests/*.test.mjs

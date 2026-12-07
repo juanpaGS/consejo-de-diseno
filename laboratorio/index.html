@@ -376,7 +376,7 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
 <dialog id="ayuda" aria-labelledby="ayuda-tit"></dialog>
 <dialog id="copia" aria-label="Texto para copiar"></dialog>
 
-<link rel="stylesheet" href="asistente.css?v=8">
+<link rel="stylesheet" href="asistente.css?v=4c03275fdf">
 <script src="../explorador/datos.js"></script>
 <script>
 (() => {
@@ -722,8 +722,7 @@ function mostrarTexto(t) { const d = $("#copia"); d.innerHTML = `<h2>Copia el te
   d.querySelector("#copia-cerrar").onclick = () => d.close(); d.showModal(); d.querySelector("textarea").select(); }
 const copiar = (t, msg) => (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => toast(msg), () => mostrarTexto(t));
 $("#btn-enlace").addEventListener("click", () => copiar(location.href, "Enlace copiado"));
-$("#btn-tokens").addEventListener("click", () => { const cs = getComputedStyle(marco), v = k => (marco.style.getPropertyValue(k) || cs.getPropertyValue(k)).trim();
-  copiar(`:root {\n  --color-fondo: ${v("--bg")};\n  --color-texto: ${v("--fg")};\n  --color-acento: ${v("--acc")};\n  --color-superficie: ${v("--sup")};\n  --fuente-display: ${v("--display")};\n  --fuente-texto: ${v("--body")};\n  --peso-titular: ${v("--peso-titular")};\n  --radio: ${v("--radio")};\n  --sombra: ${v("--sombra")};\n  --ease-firma: cubic-bezier(.77,0,.175,1);\n}`, "Tokens CSS copiados"); });
+$("#btn-tokens").addEventListener("click", () => copiar(TOKENS.aCSS(window.LAB.tokensDTCG()), "Tokens CSS copiados (con modo claro y oscuro)"));
 $("#btn-prompt").addEventListener("click", () => {
   const s = POR_ID[estado.sitio];
   const lista = [["Estilo", estado.estilo], ["Tipografía", estado.tipografia], ["Paleta", estado.color], ["Layout", estado.layout], ["Animación de entrada", estado.movimiento], ["Transición de escena", estado.transicion]].map(([k, id]) => `- ${k}: ${nombre(id)} (\`${id}\`)`).join("\n");
@@ -770,7 +769,8 @@ if (suelto && POR_ID[suelto]?.categoria === "transicion") setTimeout(() => ir("o
 if (suelto === "int-hover-imagen-sigue") ir("obra");
 })();
 </script>
-<script src="asistente.js?v=20"></script>
-<script src="tu-pagina.js?v=12"></script>
+<script src="tokens.js?v=7cae85d0ed"></script>
+<script src="asistente.js?v=6a0d41911e"></script>
+<script src="tu-pagina.js?v=f6922e01ad"></script>
 </body>
 </html>

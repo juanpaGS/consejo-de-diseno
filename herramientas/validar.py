@@ -18,6 +18,7 @@ PREFIJOS = {
 }
 NEGATIVAS = re.compile(r"\b(debilidad|debilidades|desventaja|desventajas|contras?|punto d[eé]bil|evitar)\b", re.I)
 AGENTES = {p.stem for p in (RAIZ / "agents").glob("*.md")}
+REGLAS = ["evita", "exige", "easing", "duracion_ms", "densidad", "radio_max_px", "firma"]
 
 
 def main():
@@ -72,6 +73,24 @@ def main():
             clave, _, valor = linea.partition(": ")
             if valor and not valor.startswith(('"', "'")) and (": " in valor or valor.startswith(("[", "{", "*", "&", "!", "%", "@", "`"))):
                 errores.append(f"{md.relative_to(RAIZ)}: «{clave}» debe ir entre comillas (YAML inválido)")
+    # Reglas duras de cada voz artística
+    for a in json.loads((RAIZ / "herramientas" / "agentes.json").read_text(encoding="utf-8"))["artistas"]:
+        r = a.get("reglas") or {}
+        faltan = [k for k in REGLAS if k not in r]
+        if faltan:
+            errores.append(f"agentes.json#{a['id']}: faltan reglas {faltan}")
+        elif not (isinstance(r["duracion_ms"], list) and len(r["duracion_ms"]) == 2 and r["duracion_ms"][0] <= r["duracion_ms"][1]):
+            errores.append(f"agentes.json#{a['id']}: duracion_ms debe ser [mín, máx]")
+
+    # Ejemplos del contrato de propuesta
+    sys.path.insert(0, str(RAIZ / "herramientas"))
+    import contrato
+    ids_base, voces = set(ids), contrato.voces()
+    for ej in sorted((RAIZ / "docs" / "ejemplos").glob("*.json")):
+        for p in contrato.propuestas_de(str(ej)):
+            for problema in contrato.validar(p, ids_base, voces):
+                errores.append(f"{ej.relative_to(RAIZ)}: {problema}")
+
     for a in avisos:
         print("⚠", a)
     for e in errores:

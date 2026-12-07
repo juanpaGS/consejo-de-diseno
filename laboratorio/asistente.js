@@ -205,6 +205,7 @@ const SENSACIONES = {
 };
 const PRODUCTOS = TODAS.filter(e => e.categoria === "producto");
 const AGENTES = Object.fromEntries((L.D.agentes || []).map(a => [a.id, a]));
+const evitaDe = est => AGENTES[POR_ID[est]?.agentes_afines?.[0]]?.evita || [];
 const vozDe = est => { const a = AGENTES[POR_ID[est]?.agentes_afines?.[0]]; return a ? a.titulo.split(" — ")[0] : "Una voz del consejo"; };
 const paletaDe = id => POR_ID[id]?.parametros?.paleta || {};
 const grupos = arr => Object.entries(arr.reduce((m, e) => ((m[e.subcategoria || "otros"] ||= []).push(e), m), {}));
@@ -274,6 +275,7 @@ function proponer() {
       <div class="tira" aria-hidden="true"><i style="background:${p.fondo}"></i><i style="background:${p.texto}"></i><i style="background:${p.acento}"></i></div>
       <p>${h(e?.fortalezas?.[0] || e?.resumen || "")}. ${h(e?.fortalezas?.[1] || "")}</p>
       <p><b>Brilla en:</b> ${h(brilla.slice(0, 2).join(" y ").toLowerCase())}, con ${h(nombre(k[3]).toLowerCase())} y ${h(nombre(k[4]).toLowerCase())}.</p>
+      ${evitaDe(est).length ? `<p class="evita"><b>Esta voz evita:</b> ${h(evitaDe(est).slice(0, 3).join(" · ").toLowerCase())}.</p>` : ""}
       <div class="fila"><button class="btn prim" data-aplicar="${est}">Probar esta dirección</button><a class="btn" href="../explorador/#${est}" target="_blank" rel="noopener">Ficha ↗</a></div>
     </article>`; });
   const [a, b, c] = elegidos, ka = KITS[a], kb = KITS[b], kc = KITS[c];
@@ -830,7 +832,11 @@ tabExp.insertAdjacentHTML("beforeend", `
     <div class="fila"><button class="btn prim" data-exp="ia-personalizar">Prompt para cambiar mi proyecto</button></div>
     <div class="fila"><button class="btn" data-exp="ia-consejo">Prompt para el consejo completo</button></div></div>
   <div class="grupo"><div class="tit">Tokens de diseño</div>
-    <div class="fila"><button class="btn" data-exp="tok-json">JSON (W3C)</button><button class="btn" data-exp="tok-tailwind">Tailwind</button></div></div>
+    <p class="ayuda">Un único generador: colores semánticos con contraste AA, modo claro y oscuro, escala tipográfica, espaciado, radio, sombra y movimiento.</p>
+    <div class="fila"><button class="btn" data-exp="tok-css">Copiar CSS</button><button class="btn" data-exp="tok-tailwind">Copiar Tailwind v4</button></div>
+    <div class="fila"><button class="btn" data-exp="tok-json">JSON DTCG (W3C)</button><button class="btn" data-exp="tok-figma">Figma Variables</button></div>
+    <div class="fila"><button class="btn prim" data-exp="tok-propuesta">Propuesta .json</button></div>
+    <p class="ayuda">La propuesta sigue el contrato <code>consejo-de-diseno/propuesta@1</code>: la misma que entregan las voces del consejo. Impórtala con «Importar .json».</p></div>
   <div class="grupo"><div class="tit">Tus proyectos</div>
     <p class="ayuda">Se guardan en este navegador. Exporta el archivo para moverlos a otro equipo o compartirlos.</p>
     <div class="fila"><label class="oculto" for="pr-nombre">Nombre del proyecto</label><input class="btn campo-btn" id="pr-nombre" placeholder="Nombre del proyecto" autocomplete="off"><button class="btn prim ajustado" id="pr-guardar">Guardar</button></div>
@@ -841,6 +847,30 @@ function tokens() {
   const cs = getComputedStyle(L.marco), v = k => (L.marco.style.getPropertyValue(k) || cs.getPropertyValue(k)).trim();
   return { fondo: hex(colorActual("--bg")), texto: hex(colorActual("--fg")), acento: hex(colorActual("--acc")), superficie: hex(colorActual("--sup")), secundario: hex(colorActual("--mut")),
     display: v("--display"), body: v("--body"), peso: v("--peso-titular"), radio: v("--radio") || "0px", sombra: v("--sombra") || "none" };
+}
+/** Tokens DTCG completos desde lo que se ve ahora (generador único: tokens.js). */
+function tokensDTCG() {
+  const a = estado.ajustes, ease = getComputedStyle(L.marco).getPropertyValue("--ease-firma").trim();
+  return TOKENS.construir({ ...tokens(), easing: ease, kTit: a.kTit, kTxt: a.kTxt, dens: a.dens });
+}
+L.tokensDTCG = tokensDTCG;
+function propuestaActual() {
+  const ids = [estado.estilo, estado.tipografia, estado.color, estado.layout, estado.movimiento, estado.transicion, ...estado.efecto, ...estado.interaccion].filter(Boolean);
+  const voz = POR_ID[estado.estilo]?.agentes_afines?.[0] || "laboratorio";
+  return TOKENS.propuesta(tokensDTCG(), { voz, nombre: `${estado.contenido.marca || "Proyecto"} · ${nombre(estado.estilo)}`,
+    concepto: POR_ID[estado.estilo]?.resumen || "", conceptos: ids,
+    movimiento: { easing: getComputedStyle(L.marco).getPropertyValue("--ease-firma").trim(), entrada: nombre(estado.movimiento), transicion: nombre(estado.transicion), reducido: "Versión serena con prefers-reduced-motion: fundidos breves sin desplazamiento" } });
+}
+/** Aplica una propuesta del consejo (consejo-de-diseno/propuesta@1) a los ajustes. */
+function aplicarPropuesta(p) {
+  const v = TOKENS.leer(p), a = estado.ajustes, s = p.tokens.sombra?.base?.$value;
+  const est = (p.conceptos || []).find(id => id.startsWith("est-") && KITS[id]); // su estilo, si el laboratorio lo sabe pintar
+  if (est) { L.usarKit(est); estado.sitio = ""; }
+  Object.assign(a, { bg: v.bg, fg: v.fg, acc: v.acc, sup: v.sup, mut: v.mut });
+  if (v.display) a.display = v.display; if (v.body) a.body = v.body;
+  if (v.radio != null) a.radio = Math.round(v.radio);
+  a.sombra = !p.tokens.sombra ? "ninguna" : (s.blur?.value || 0) === 0 ? "dura" : s.blur.value >= 40 ? "marcada" : "suave";
+  L.aplicar(); L.renderPagina(); sincronizarAjustes();
 }
 function textoPlan() {
   const t = tokens(), c = estado.contenido, p = planMejoras(), { items } = revision(), idea = $("#emp-idea").value.trim();
@@ -907,9 +937,12 @@ tabExp.addEventListener("click", e => { const k = e.target.closest("[data-exp]")
   if (k === "plan-md") descargar(`plan-${archivoBase()}.md`, textoPlan(), "text/markdown");
   if (k === "ia-personalizar") L.copiar(promptPersonalizar(), "Prompt copiado: pégalo en tu IA dentro de tu proyecto");
   if (k === "ia-consejo") L.copiar(promptConsejo(), "Prompt del consejo copiado");
-  if (k === "tok-json") L.copiar(JSON.stringify({ color: { fondo: { $type: "color", $value: t.fondo }, texto: { $type: "color", $value: t.texto }, acento: { $type: "color", $value: t.acento }, superficie: { $type: "color", $value: t.superficie }, secundario: { $type: "color", $value: t.secundario } },
-    fuente: { display: { $type: "fontFamily", $value: t.display }, texto: { $type: "fontFamily", $value: t.body } }, radio: { base: { $type: "dimension", $value: t.radio } }, sombra: { base: { $type: "shadow", $value: t.sombra } } }, null, 2), "Tokens JSON copiados");
-  if (k === "tok-tailwind") L.copiar(`// tailwind.config.js — theme.extend\nmodule.exports = {\n  theme: {\n    extend: {\n      colors: { fondo: "${t.fondo}", texto: "${t.texto}", acento: "${t.acento}", superficie: "${t.superficie}", secundario: "${t.secundario}" },\n      fontFamily: { display: [${JSON.stringify(t.display)}], sans: [${JSON.stringify(t.body)}] },\n      borderRadius: { DEFAULT: "${t.radio}" },\n      boxShadow: { marca: ${JSON.stringify(t.sombra)} },\n    },\n  },\n};`, "Configuración de Tailwind copiada");
+  if (k.startsWith("tok-")) { const d = tokensDTCG(), b = archivoBase();
+    if (k === "tok-css") L.copiar(TOKENS.aCSS(d), "Tokens CSS copiados (con modo claro y oscuro)");
+    if (k === "tok-tailwind") L.copiar(TOKENS.aTailwind4(d), "Tema de Tailwind v4 copiado");
+    if (k === "tok-json") descargar(`${b}.tokens.json`, JSON.stringify(d, null, 2), "application/json");
+    if (k === "tok-figma") descargar(`${b}.figma-variables.json`, JSON.stringify(TOKENS.aFigma(d), null, 2), "application/json");
+    if (k === "tok-propuesta") { const p = propuestaActual(), e = TOKENS.validar(p); if (e.length) return L.toast("Revisa antes: " + e[0]); descargar(`${b}.propuesta.json`, JSON.stringify(p, null, 2), "application/json"); } }
   if (k === "pr-exportar") descargar(`${archivoBase()}.consejo.json`, JSON.stringify({ formato: "consejo-de-diseno/proyecto@1", fecha: new Date().toISOString(), estado: JSON.parse(foto()) }, null, 2), "application/json");
 });
 function pintarProyectos() {
@@ -951,7 +984,11 @@ document.addEventListener("click", e => { if (e.target.closest("[data-nuevo]")) 
 L.proyectoNuevo = proyectoNuevo;
 $("#pr-importar-btn").addEventListener("click", () => $("#pr-importar").click());
 $("#pr-importar").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return;
-  try { const j = JSON.parse(await f.text()); if (!j.estado) throw 0; restaurar(JSON.stringify(j.estado), true); reiniciarHist(); abrirPaginaGuardada(j.pagina); L.toast("Proyecto importado"); } catch { L.toast("Ese archivo no es un proyecto del laboratorio"); }
+  let j; try { j = JSON.parse(await f.text()); } catch { j = null; }
+  if (j?.formato === TOKENS.FORMATO) { const errs = TOKENS.validar(j);
+    if (errs.length) L.toast("La propuesta no es válida: " + errs[0]); else { aplicarPropuesta(j); L.toast(`Propuesta «${j.nombre}» aplicada. Puedes deshacerlo con Ctrl/⌘+Z`); }
+    e.target.value = ""; return; }
+  try { if (!j?.estado) throw 0; restaurar(JSON.stringify(j.estado), true); reiniciarHist(); abrirPaginaGuardada(j.pagina); L.toast("Proyecto importado"); } catch { L.toast("Ese archivo no es un proyecto del laboratorio"); }
   e.target.value = ""; });
 
 /* =====================================================================

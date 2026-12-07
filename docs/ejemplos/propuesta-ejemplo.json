@@ -1,0 +1,272 @@
+{
+  "formato": "consejo-de-diseno/propuesta@1",
+  "voz": "alta-costura-editorial",
+  "nombre": "Papel y tinta",
+  "concepto": "Una revista impresa que respira: titulares de serifa enorme, fotografía protagonista y márgenes generosos.",
+  "conceptos": [
+    "est-editorial-revista",
+    "lay-editorial-revista",
+    "tip-escala-modular"
+  ],
+  "movimiento": {
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "duracion_ms": [
+      700,
+      1400
+    ],
+    "entrada": "Titular que se revela letra a letra sobre la fotografía",
+    "reducido": "Fundido simple de 200 ms, sin desplazamiento"
+  },
+  "tokens": {
+    "$description": "Tokens del Consejo de Diseño · formato W3C Design Tokens (DTCG)",
+    "color": {
+      "$description": "Modo claro (el elegido)",
+      "fondo": {
+        "$type": "color",
+        "$value": "#f4efe6"
+      },
+      "superficie": {
+        "$type": "color",
+        "$value": "#ebe6de"
+      },
+      "texto": {
+        "$type": "color",
+        "$value": "#1c1a17"
+      },
+      "texto-suave": {
+        "$type": "color",
+        "$value": "#68655f"
+      },
+      "acento": {
+        "$type": "color",
+        "$value": "#b3401e"
+      },
+      "acento-texto": {
+        "$type": "color",
+        "$value": "#b3401e"
+      },
+      "sobre-acento": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
+      "borde": {
+        "$type": "color",
+        "$value": "#d1cdc5"
+      },
+      "foco": {
+        "$type": "color",
+        "$value": "#b3401e"
+      }
+    },
+    "color-oscuro": {
+      "$description": "Modo oscuro, derivado con contraste AA",
+      "fondo": {
+        "$type": "color",
+        "$value": "#181817"
+      },
+      "superficie": {
+        "$type": "color",
+        "$value": "#242423"
+      },
+      "texto": {
+        "$type": "color",
+        "$value": "#e4e4e3"
+      },
+      "texto-suave": {
+        "$type": "color",
+        "$value": "#9d9d9c"
+      },
+      "acento": {
+        "$type": "color",
+        "$value": "#b3401e"
+      },
+      "acento-texto": {
+        "$type": "color",
+        "$value": "#c67056"
+      },
+      "sobre-acento": {
+        "$type": "color",
+        "$value": "#ffffff"
+      },
+      "borde": {
+        "$type": "color",
+        "$value": "#393938"
+      },
+      "foco": {
+        "$type": "color",
+        "$value": "#b3401e"
+      }
+    },
+    "fuente": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": [
+          "Fraunces",
+          "serif"
+        ]
+      },
+      "texto": {
+        "$type": "fontFamily",
+        "$value": [
+          "Inter",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "JetBrains Mono",
+          "ui-monospace",
+          "monospace"
+        ]
+      },
+      "peso-titular": {
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    },
+    "tamano": {
+      "pequeno": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.8,
+          "unit": "rem"
+        }
+      },
+      "texto": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "grande": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        }
+      },
+      "h3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.563,
+          "unit": "rem"
+        }
+      },
+      "h2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.953,
+          "unit": "rem"
+        }
+      },
+      "h1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3.052,
+          "unit": "rem"
+        }
+      }
+    },
+    "espacio": {
+      "1": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        }
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        }
+      },
+      "12": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "16": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      }
+    },
+    "radio": {
+      "base": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "movimiento": {
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.16,
+          1,
+          0.3,
+          1
+        ]
+      },
+      "corta": {
+        "$type": "duration",
+        "$value": {
+          "value": 700,
+          "unit": "ms"
+        }
+      },
+      "media": {
+        "$type": "duration",
+        "$value": {
+          "value": 1050,
+          "unit": "ms"
+        }
+      },
+      "larga": {
+        "$type": "duration",
+        "$value": {
+          "value": 1400,
+          "unit": "ms"
+        }
+      }
+    }
+  }
+}

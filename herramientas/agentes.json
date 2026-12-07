@@ -24,9 +24,44 @@
         "Transiciones de página como cambio de página de libro suizo: cortinas rectas y wipes horizontales.",
         "Números que ruedan (counter roll) y retículas que se dibujan al entrar."
       ],
-      "referentes": ["Josef Müller-Brockmann", "Emil Ruder", "Wim Crouwel", "Experimental Jetset", "Pentagram (Paula Scher)", "Build", "Grilli Type"],
-      "brilla": ["Editoriales, revistas digitales y blogs de autor", "Portfolios de arquitectura y diseño", "Documentación técnica y herramientas para desarrolladores", "Instituciones culturales y festivales", "Fintech que quiere transmitir precisión"],
-      "busqueda": "suizo reticula tipografia grotesk editorial"
+      "referentes": [
+        "Josef Müller-Brockmann",
+        "Emil Ruder",
+        "Wim Crouwel",
+        "Experimental Jetset",
+        "Pentagram (Paula Scher)",
+        "Build",
+        "Grilli Type"
+      ],
+      "brilla": [
+        "Editoriales, revistas digitales y blogs de autor",
+        "Portfolios de arquitectura y diseño",
+        "Documentación técnica y herramientas para desarrolladores",
+        "Instituciones culturales y festivales",
+        "Fintech que quiere transmitir precisión"
+      ],
+      "busqueda": "suizo reticula tipografia grotesk editorial",
+      "reglas": {
+        "evita": [
+          "Gradientes y sombras difusas",
+          "Más de un color de acento",
+          "Serifas decorativas",
+          "Centrar todo por defecto"
+        ],
+        "exige": [
+          "Retícula visible en la maquetación (columnas o módulos)",
+          "Escala tipográfica con ratio ≥ 1,333",
+          "Una cifra o palabra a tamaño heroico por pantalla"
+        ],
+        "easing": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "duracion_ms": [
+          500,
+          800
+        ],
+        "densidad": "media",
+        "radio_max_px": 4,
+        "firma": "Revelado por máscara línea a línea dentro de su columna"
+      }
     },
     {
       "id": "director-cinematico",
@@ -52,9 +87,44 @@
         "Scroll suavizado (Lenis) + ScrollTrigger con secciones fijadas como planos.",
         "Transiciones de página como cortes de escena: el elemento protagonista sobrevive al corte (shared element)."
       ],
-      "referentes": ["Saul Bass", "Wes Anderson (simetría)", "Denis Villeneuve (escala)", "Apple product pages", "Active Theory", "Locomotive", "Igloo Inc.", "Lusion"],
-      "brilla": ["Lanzamientos de producto y campañas", "Marcas de lujo, automoción, relojería y moda", "Museos, documentales y periodismo visual", "Videojuegos, música y entretenimiento", "Hardware y productos físicos"],
-      "busqueda": "scrollytelling cinematico escena transicion pinning"
+      "referentes": [
+        "Saul Bass",
+        "Wes Anderson (simetría)",
+        "Denis Villeneuve (escala)",
+        "Apple product pages",
+        "Active Theory",
+        "Locomotive",
+        "Igloo Inc.",
+        "Lusion"
+      ],
+      "brilla": [
+        "Lanzamientos de producto y campañas",
+        "Marcas de lujo, automoción, relojería y moda",
+        "Museos, documentales y periodismo visual",
+        "Videojuegos, música y entretenimiento",
+        "Hardware y productos físicos"
+      ],
+      "busqueda": "scrollytelling cinematico escena transicion pinning",
+      "reglas": {
+        "evita": [
+          "Fondos blancos planos en la entrada",
+          "Cortes sin transición entre pantallas",
+          "Rejillas de tarjetas iguales"
+        ],
+        "exige": [
+          "Una secuencia de scroll con al menos tres escenas",
+          "Imagen o vídeo a sangre en la apertura",
+          "Transición de escena con cortinilla o fundido encadenado"
+        ],
+        "easing": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "duracion_ms": [
+          800,
+          1600
+        ],
+        "densidad": "aireada",
+        "radio_max_px": 8,
+        "firma": "Cortinilla de escena sincronizada con el scroll"
+      }
     },
     {
       "id": "brutalista-digital",
@@ -80,9 +150,44 @@
         "Marquees infinitos, textos que parpadean con intención, glitch cut entre páginas.",
         "Elementos arrastrables con física simple: el usuario puede 'desordenar' la página."
       ],
-      "referentes": ["brutalistwebsites.com", "Pascal Deville", "Gumroad (neo-brutalismo)", "Figma Config", "Balenciaga web", "Bloomberg Businessweek (Richard Turley)", "Yale School of Art site"],
-      "brilla": ["Startups que quieren diferenciarse", "Colectivos artísticos, galerías, sellos discográficos", "Herramientas para desarrolladores", "Moda alternativa y streetwear", "Newsletters y medios independientes"],
-      "busqueda": "brutalismo neo-brutalismo anti-diseño crudo sombra dura"
+      "referentes": [
+        "brutalistwebsites.com",
+        "Pascal Deville",
+        "Gumroad (neo-brutalismo)",
+        "Figma Config",
+        "Balenciaga web",
+        "Bloomberg Businessweek (Richard Turley)",
+        "Yale School of Art site"
+      ],
+      "brilla": [
+        "Startups que quieren diferenciarse",
+        "Colectivos artísticos, galerías, sellos discográficos",
+        "Herramientas para desarrolladores",
+        "Moda alternativa y streetwear",
+        "Newsletters y medios independientes"
+      ],
+      "busqueda": "brutalismo neo-brutalismo anti-diseño crudo sombra dura",
+      "reglas": {
+        "evita": [
+          "Sombras difusas y glassmorphism",
+          "Radios redondeados",
+          "Easing elástico o suave",
+          "Paletas pastel"
+        ],
+        "exige": [
+          "Bordes de 2–4 px y sombras duras desplazadas",
+          "Tipografía de sistema o mono a la vista",
+          "Al menos un elemento que rompa la retícula"
+        ],
+        "easing": "steps(4, end)",
+        "duracion_ms": [
+          0,
+          200
+        ],
+        "densidad": "densa",
+        "radio_max_px": 0,
+        "firma": "Hover que desplaza el bloque sobre su sombra dura"
+      }
     },
     {
       "id": "minimalista-ma",
@@ -108,9 +213,44 @@
         "Transiciones de escena por crossfade lento o 'tinta que se difunde'.",
         "Microinteracciones casi imperceptibles: subrayados que crecen, cursores que se suavizan."
       ],
-      "referentes": ["Kenya Hara (MUJI)", "Tadao Ando", "Naoto Fukasawa", "Aesop", "Kinfolk", "Studio Mieke Meijer", "Norm Architects"],
-      "brilla": ["Bienestar, meditación y salud mental", "Cosmética, perfumería y moda slow", "Arquitectura, interiorismo, hoteles y spas", "Apps de productividad serena y escritura", "Marcas de té, cerámica y artesanía"],
-      "busqueda": "minimalismo japones wabi-sabi espacio negativo calma"
+      "referentes": [
+        "Kenya Hara (MUJI)",
+        "Tadao Ando",
+        "Naoto Fukasawa",
+        "Aesop",
+        "Kinfolk",
+        "Studio Mieke Meijer",
+        "Norm Architects"
+      ],
+      "brilla": [
+        "Bienestar, meditación y salud mental",
+        "Cosmética, perfumería y moda slow",
+        "Arquitectura, interiorismo, hoteles y spas",
+        "Apps de productividad serena y escritura",
+        "Marcas de té, cerámica y artesanía"
+      ],
+      "busqueda": "minimalismo japones wabi-sabi espacio negativo calma",
+      "reglas": {
+        "evita": [
+          "Más de tres tamaños de texto por pantalla",
+          "Acentos saturados",
+          "Animaciones en bucle",
+          "Iconos decorativos"
+        ],
+        "exige": [
+          "Al menos un 40 % de espacio vacío en la apertura",
+          "Paleta de dos tonos más un acento apagado",
+          "Ritmo lento y respirado"
+        ],
+        "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "duracion_ms": [
+          600,
+          1200
+        ],
+        "densidad": "aireada",
+        "radio_max_px": 2,
+        "firma": "Fundido muy lento con una sola pieza en movimiento a la vez"
+      }
     },
     {
       "id": "maximalista-pop",
@@ -136,9 +276,43 @@
         "Transiciones de página como 'inundación de color' o recortes de collage que tapan la pantalla.",
         "Objetos que reaccionan al cursor con físicas juguetonas."
       ],
-      "referentes": ["Memphis Group (Ettore Sottsass)", "Andy Warhol", "Keith Haring", "Camille Walala", "Spotify Wrapped", "Mailchimp (era ilustrada)", "Gucci (Alessandro Michele)"],
-      "brilla": ["Comida, bebida y restaurantes", "Música, festivales y eventos", "Apps sociales y para Gen Z", "Juguetes, kids y educación lúdica", "Campañas y microsites virales"],
-      "busqueda": "maximalismo pop memphis collage color saturado"
+      "referentes": [
+        "Memphis Group (Ettore Sottsass)",
+        "Andy Warhol",
+        "Keith Haring",
+        "Camille Walala",
+        "Spotify Wrapped",
+        "Mailchimp (era ilustrada)",
+        "Gucci (Alessandro Michele)"
+      ],
+      "brilla": [
+        "Comida, bebida y restaurantes",
+        "Música, festivales y eventos",
+        "Apps sociales y para Gen Z",
+        "Juguetes, kids y educación lúdica",
+        "Campañas y microsites virales"
+      ],
+      "busqueda": "maximalismo pop memphis collage color saturado",
+      "reglas": {
+        "evita": [
+          "Paletas monocromas o neutras",
+          "Tipografías neutras sin carácter",
+          "Composiciones simétricas y calladas"
+        ],
+        "exige": [
+          "Tres o más colores saturados en convivencia",
+          "Collage o superposición de capas",
+          "Tipografía display expresiva"
+        ],
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "duracion_ms": [
+          250,
+          600
+        ],
+        "densidad": "densa",
+        "radio_max_px": 999,
+        "firma": "Pegatinas y formas que rebotan al entrar"
+      }
     },
     {
       "id": "arquitecto-espacial",
@@ -164,9 +338,44 @@
         "Transiciones entre escenas como viaje por un portal o desplazamiento de shader.",
         "Microinteracciones con profundidad: botones que flotan (translateZ) y sombras dinámicas."
       ],
-      "referentes": ["Bruno Simon", "Active Theory", "Lusion", "Resn", "Apple visionOS HIG", "Spline", "Igloo Inc.", "Dogstudio"],
-      "brilla": ["Tecnología, hardware e IA", "Inmobiliaria y arquitectura", "Automoción y movilidad", "Videojuegos y entretenimiento", "Ciencia, espacio y educación inmersiva"],
-      "busqueda": "3d webgl inmersivo shaders espacial profundidad"
+      "referentes": [
+        "Bruno Simon",
+        "Active Theory",
+        "Lusion",
+        "Resn",
+        "Apple visionOS HIG",
+        "Spline",
+        "Igloo Inc.",
+        "Dogstudio"
+      ],
+      "brilla": [
+        "Tecnología, hardware e IA",
+        "Inmobiliaria y arquitectura",
+        "Automoción y movilidad",
+        "Videojuegos y entretenimiento",
+        "Ciencia, espacio y educación inmersiva"
+      ],
+      "busqueda": "3d webgl inmersivo shaders espacial profundidad",
+      "reglas": {
+        "evita": [
+          "Composiciones planas sin profundidad",
+          "Transiciones de corte seco",
+          "Imágenes rectangulares sueltas"
+        ],
+        "exige": [
+          "Profundidad real (3D, paralaje o capas en z)",
+          "Cámara o perspectiva que reaccione al usuario",
+          "Iluminación o niebla como recurso"
+        ],
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "duracion_ms": [
+          900,
+          2000
+        ],
+        "densidad": "aireada",
+        "radio_max_px": 24,
+        "firma": "Cámara que avanza en profundidad al hacer scroll"
+      }
     },
     {
       "id": "artesano-organico",
@@ -192,9 +401,44 @@
         "Transiciones de página como hoja de papel que se pasa o tinta que se derrama.",
         "Microinteracciones con personajes ilustrados que reaccionan (Rive)."
       ],
-      "referentes": ["Mary Blair", "Charley Harper", "Alexander Girard", "Papel picado mexicano", "Molas Guna", "Studio Ghibli (fondos)", "Headspace (ilustración)", "Patagonia"],
-      "brilla": ["Gastronomía, cafeterías, panaderías y productores", "ONG, causas sociales y sostenibilidad", "Educación infantil y libros", "Turismo, hoteles boutique y cultura local", "Artesanía, mercados y marcas DTC"],
-      "busqueda": "ilustrado a mano papel textura organico artesanal"
+      "referentes": [
+        "Mary Blair",
+        "Charley Harper",
+        "Alexander Girard",
+        "Papel picado mexicano",
+        "Molas Guna",
+        "Studio Ghibli (fondos)",
+        "Headspace (ilustración)",
+        "Patagonia"
+      ],
+      "brilla": [
+        "Gastronomía, cafeterías, panaderías y productores",
+        "ONG, causas sociales y sostenibilidad",
+        "Educación infantil y libros",
+        "Turismo, hoteles boutique y cultura local",
+        "Artesanía, mercados y marcas DTC"
+      ],
+      "busqueda": "ilustrado a mano papel textura organico artesanal",
+      "reglas": {
+        "evita": [
+          "Negro puro y blanco puro",
+          "Formas perfectamente geométricas",
+          "Movimientos mecánicos lineales"
+        ],
+        "exige": [
+          "Textura (papel, grano o trazo) visible",
+          "Paleta de tierras y pigmentos naturales",
+          "Algún elemento dibujado a mano"
+        ],
+        "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+        "duracion_ms": [
+          500,
+          1000
+        ],
+        "densidad": "media",
+        "radio_max_px": 32,
+        "firma": "Trazos que se dibujan solos, como tinta sobre papel"
+      }
     },
     {
       "id": "retrofuturista",
@@ -220,9 +464,44 @@
         "Animación `steps()` para sprites y ventanas que se abren como en un OS clásico.",
         "Ambient loops: rejillas synthwave infinitas, estrellas, scanlines en movimiento."
       ],
-      "referentes": ["Syd Mead", "Tron (1982)", "Blade Runner", "Hackers (1995)", "Teenage Engineering", "Poolsuite FM", "Vercel/Linear (lado dev)", "Akira"],
-      "brilla": ["Herramientas de desarrollo y productos de IA", "Videojuegos y esports", "Música electrónica, sellos y festivales", "Cripto, web3 y fintech joven", "Moda Gen Z y streetwear"],
-      "busqueda": "y2k cyberpunk terminal glitch retro neon pixel"
+      "referentes": [
+        "Syd Mead",
+        "Tron (1982)",
+        "Blade Runner",
+        "Hackers (1995)",
+        "Teenage Engineering",
+        "Poolsuite FM",
+        "Vercel/Linear (lado dev)",
+        "Akira"
+      ],
+      "brilla": [
+        "Herramientas de desarrollo y productos de IA",
+        "Videojuegos y esports",
+        "Música electrónica, sellos y festivales",
+        "Cripto, web3 y fintech joven",
+        "Moda Gen Z y streetwear"
+      ],
+      "busqueda": "y2k cyberpunk terminal glitch retro neon pixel",
+      "reglas": {
+        "evita": [
+          "Paletas apagadas o tierra",
+          "Serifas clásicas",
+          "Movimientos suaves sin carácter"
+        ],
+        "exige": [
+          "Neón o cromo sobre fondo oscuro",
+          "Tipografía mono o display tecnológica",
+          "Un efecto de pantalla (scanlines, glitch o CRT)"
+        ],
+        "easing": "steps(6, end)",
+        "duracion_ms": [
+          120,
+          500
+        ],
+        "densidad": "densa",
+        "radio_max_px": 6,
+        "firma": "Glitch breve al cambiar de pantalla"
+      }
     },
     {
       "id": "alta-costura-editorial",
@@ -248,9 +527,44 @@
         "Transiciones de página como pasar páginas de revista o fundidos a negro.",
         "Cursor personalizado minimal (punto o palabra 'Ver') que acompaña la fotografía."
       ],
-      "referentes": ["Alexey Brodovitch", "Fabien Baron", "Peter Saville", "Self Service Magazine", "Bottega Veneta", "The Row", "Jacquemus (web)", "Aman Resorts"],
-      "brilla": ["Moda, joyería y relojería", "Hoteles, restaurantes y experiencias de lujo", "Perfumería y cosmética premium", "Real estate exclusivo y arquitectura", "Galerías, subastas y fotografía"],
-      "busqueda": "lujo editorial serif moda revista elegante"
+      "referentes": [
+        "Alexey Brodovitch",
+        "Fabien Baron",
+        "Peter Saville",
+        "Self Service Magazine",
+        "Bottega Veneta",
+        "The Row",
+        "Jacquemus (web)",
+        "Aman Resorts"
+      ],
+      "brilla": [
+        "Moda, joyería y relojería",
+        "Hoteles, restaurantes y experiencias de lujo",
+        "Perfumería y cosmética premium",
+        "Real estate exclusivo y arquitectura",
+        "Galerías, subastas y fotografía"
+      ],
+      "busqueda": "lujo editorial serif moda revista elegante",
+      "reglas": {
+        "evita": [
+          "Iconos de interfaz a la vista",
+          "Más de un acento de color",
+          "Tipografía sans genérica en titulares"
+        ],
+        "exige": [
+          "Serifa display de alto contraste",
+          "Fotografía protagonista a gran tamaño",
+          "Márgenes generosos y asimetría de revista"
+        ],
+        "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "duracion_ms": [
+          700,
+          1400
+        ],
+        "densidad": "aireada",
+        "radio_max_px": 0,
+        "firma": "Titular que se revela letra a letra sobre la fotografía"
+      }
     },
     {
       "id": "poeta-de-datos",
@@ -276,9 +590,44 @@
         "Cambio de vistas como zoom semántico (de lo general al detalle).",
         "Microinteracciones informativas: tooltips que siguen el cursor y resaltes coordinados."
       ],
-      "referentes": ["Edward Tufte", "Giorgia Lupi", "Refik Anadol", "Casey Reas", "Nadieh Bremer", "Stripe (gráficos)", "Linear", "Our World in Data"],
-      "brilla": ["Analítica, BI y SaaS B2B", "Finanzas, banca y trading", "Clima, ciencia y salud pública", "Productos de IA y herramientas de investigación", "Informes anuales y periodismo de datos"],
-      "busqueda": "datos generativo dashboard sistema visualizacion"
+      "referentes": [
+        "Edward Tufte",
+        "Giorgia Lupi",
+        "Refik Anadol",
+        "Casey Reas",
+        "Nadieh Bremer",
+        "Stripe (gráficos)",
+        "Linear",
+        "Our World in Data"
+      ],
+      "brilla": [
+        "Analítica, BI y SaaS B2B",
+        "Finanzas, banca y trading",
+        "Clima, ciencia y salud pública",
+        "Productos de IA y herramientas de investigación",
+        "Informes anuales y periodismo de datos"
+      ],
+      "busqueda": "datos generativo dashboard sistema visualizacion",
+      "reglas": {
+        "evita": [
+          "Gráficos decorativos sin datos reales",
+          "Paletas sin escala perceptual",
+          "Infografía recargada"
+        ],
+        "exige": [
+          "Una visualización como pieza central",
+          "Escala de color perceptualmente uniforme",
+          "Cifras en tipografía tabular"
+        ],
+        "easing": "cubic-bezier(0.33, 1, 0.68, 1)",
+        "duracion_ms": [
+          400,
+          900
+        ],
+        "densidad": "densa",
+        "radio_max_px": 8,
+        "firma": "Datos que crecen y se reordenan con transiciones FLIP"
+      }
     },
     {
       "id": "jugueton-ludico",
@@ -304,9 +653,43 @@
         "Transiciones como objetos que caen, rebotan o se apilan.",
         "Háptica y sonido sincronizados con microinteracciones clave."
       ],
-      "referentes": ["Nintendo", "Pixar", "Duolingo", "Headspace", "Monument Valley", "Rive community", "Airbnb (iconos 3D 2023)"],
-      "brilla": ["Educación y aprendizaje de idiomas", "Fitness, hábitos y bienestar", "Finanzas personales y ahorro", "Apps infantiles y familiares", "Onboarding y productos de consumo diario"],
-      "busqueda": "ludico gamificacion spring fisica personaje clay"
+      "referentes": [
+        "Nintendo",
+        "Pixar",
+        "Duolingo",
+        "Headspace",
+        "Monument Valley",
+        "Rive community",
+        "Airbnb (iconos 3D 2023)"
+      ],
+      "brilla": [
+        "Educación y aprendizaje de idiomas",
+        "Fitness, hábitos y bienestar",
+        "Finanzas personales y ahorro",
+        "Apps infantiles y familiares",
+        "Onboarding y productos de consumo diario"
+      ],
+      "busqueda": "ludico gamificacion spring fisica personaje clay",
+      "reglas": {
+        "evita": [
+          "Tono corporativo frío",
+          "Movimientos lineales sin rebote",
+          "Esquinas rectas por todas partes"
+        ],
+        "exige": [
+          "Física o rebote en las interacciones",
+          "Un personaje, mascota o forma con carácter",
+          "Recompensa visual al completar acciones"
+        ],
+        "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "duracion_ms": [
+          200,
+          500
+        ],
+        "densidad": "media",
+        "radio_max_px": 999,
+        "firma": "Botones con física de muelle y confeti al terminar"
+      }
     }
   ]
 }
