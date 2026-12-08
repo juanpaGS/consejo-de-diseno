@@ -102,17 +102,78 @@ def de_propuesta(p, ids_validos=None):
     }
 
 
+DIMENSIONES = ("color", "tipografia", "radio", "movimiento")
+PESOS = {"legibilidad": 35, "originalidad": 25, "divergencia": 25, "rigor": 15}
+METODO = "consejo-de-diseno/metricas@1"
+
+
+def _num(x, d):
+    return x if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) else d
+
+
+def _curva(e):
+    return re.sub(r"\s+", "", str(e or "")).lower() or "ease"
+
+
+def _duraciones(p):
+    d = p.get("duracion_ms") if isinstance(p.get("duracion_ms"), list) else []
+    return [_num(d[0] if len(d) > 0 else None, 200), _num(d[1] if len(d) > 1 else None, 600)]
+
+
+def _redondeo(x):
+    """Redondeo como Math.round de JavaScript (la mitad, hacia arriba)."""
+    return math.floor(x + 0.5)
+
+
+def dimensiones(a, b):
+    """Lo distintas que son dos propuestas en cada dimensión, de 0 (iguales) a 1 (otro mundo)."""
+    color = sum(delta_e(a[k], b[k]) for k in ("fondo", "texto", "acento")) / 3
+    da, db = _duraciones(a), _duraciones(b)
+    return {
+        "color": min(1, color / 30),
+        "tipografia": 0.7 * (_familia(a.get("display")) != _familia(b.get("display")))
+        + 0.3 * min(1, abs(_num(a.get("peso"), 700) - _num(b.get("peso"), 700)) / 300),
+        "radio": min(1, abs(_num(a.get("radio_px"), 0) - _num(b.get("radio_px"), 0)) / 16),
+        "movimiento": 0.5 * (_curva(a.get("easing")) != _curva(b.get("easing")))
+        + 0.5 * min(1, (abs(da[0] - db[0]) + abs(da[1] - db[1])) / 600),
+    }
+
+
 def de_grupo(props):
     """Métricas de las propuestas de un mismo brief: ¿de verdad son distintas?"""
     validas = [p for p in props if all(isinstance(p.get(k), str) and HEX.match(p[k]) for k in ("fondo", "texto", "acento"))]
     pares = list(itertools.combinations(validas, 2))
     div = (sum(sum(delta_e(a[k], b[k]) for k in ("fondo", "texto", "acento")) / 3 for a, b in pares) / len(pares)) if pares else None
+    dims = [dimensiones(a, b) for a, b in pares]
     familias = {_familia(p.get("display")) for p in validas}
     return {
         "n": len(props),
         "divergencia": _r(div),
         "diversidad_tipografica": _r(len(familias) / len(validas)) if validas else None,
+        "divergencia_dims": {k: _r(sum(d[k] for d in dims) / len(dims)) for k in DIMENSIONES} if dims else None,
+        "divergencia_multi": _r(sum(sum(d[k] for k in DIMENSIONES) / len(DIMENSIONES) for d in dims) / len(dims)) if dims else None,
     }
+
+
+def sello(r):
+    """Sello de calidad 0–100 con su desglose. Lo que no se puede medir no cuenta.
+
+    Legibilidad 35 · Originalidad 25 · Divergencia 25 (la del brief que menos diverge; 0,6 o más es la nota entera) · Rigor 15
+    (válidas y con conceptos de la base).
+    """
+    def parte(v, maximo):
+        return None if v is None else _redondeo(max(0, min(1, v)) * maximo * 10) / 10
+    d = {
+        "legibilidad": None if r.get("aa_texto") is None
+        else parte((25 * r["aa_texto"] + 10 * (r.get("acento_visible") or 0)) / 35, PESOS["legibilidad"]),
+        "originalidad": None if r.get("genericidad") is None else parte(1 - r["genericidad"], PESOS["originalidad"]),
+        "divergencia": None if r.get("divergencia_minima") is None else parte(r["divergencia_minima"] / 0.6, PESOS["divergencia"]),
+        "rigor": None if r.get("validas") is None
+        else parte(r["validas"] * (r.get("ids_validos") or 0), PESOS["rigor"]),
+    }
+    cuentan = [k for k in d if d[k] is not None]
+    maximo = sum(PESOS[k] for k in cuentan)
+    return {"total": _redondeo(100 * sum(d[k] for k in cuentan) / maximo) if maximo else None, "desglose": d}
 
 
 def resumen(propuestas, ids_validos=None):
@@ -128,7 +189,8 @@ def resumen(propuestas, ids_validos=None):
     total_ids = sum(m["ids"] for m in ok)
     media = lambda xs: _r(sum(xs) / len(xs)) if xs else None
     frecuencia = {k: sum(k in m["banderas"] for m in ok) for k in BANDERAS}
-    return {
+    multis = [g["divergencia_multi"] for g in grupos.values() if g["divergencia_multi"] is not None]
+    out = {
         "propuestas": len(propuestas),
         "briefs": len(grupos),
         "validas": _r(len(ok) / len(propuestas)) if propuestas else None,
@@ -138,6 +200,60 @@ def resumen(propuestas, ids_validos=None):
         "divergencia": media(divs),
         "diversidad_tipografica": media(tips),
         "genericidad": media([m["genericidad"] for m in ok]),
+        "divergencia_multi": media(multis),
+        "divergencia_minima": min(multis) if multis else None,
         "banderas": frecuencia,
         "por_brief": grupos,
     }
+    out["sello"] = sello(out)
+    return out
+
+
+def compacta(p, brief=""):
+    """Pasa una propuesta completa (consejo-de-diseno/propuesta@1) al formato compacto que se mide."""
+    t = p.get("tokens") or {}
+    c = t.get("color") or {}
+    v = lambda x: x.get("$value") if isinstance(x, dict) else None  # noqa: E731
+    fuente = t.get("fuente") or {}
+    mv = t.get("movimiento") or {}
+
+    def fam(x):
+        val = v(x)
+        return (val[0] if val else "") if isinstance(val, list) else (val or "")
+
+    def dim(d):
+        return f"{_js(d['value'])}{d['unit']}" if d else "0"
+    s = v((t.get("sombra") or {}).get("base"))
+    e = v(mv.get("easing"))
+    try:
+        peso = float(v(fuente.get("peso-titular")))
+        peso = int(peso) if peso.is_integer() else peso
+    except (TypeError, ValueError):
+        peso = 0
+    radio = (v((t.get("radio") or {}).get("base")) or {}).get("value")
+    return {
+        "brief": brief, "voz": p.get("voz") or "laboratorio", "nombre": p.get("nombre") or "", "concepto": p.get("concepto") or "",
+        "fondo": v(c.get("fondo")), "texto": v(c.get("texto")), "acento": v(c.get("acento")),
+        "superficie": v(c.get("superficie")) or v(c.get("fondo")),
+        "display": fam(fuente.get("display")), "body": fam(fuente.get("texto")),
+        "peso": peso or 700, "radio_px": 0 if radio is None else radio,
+        "sombra": f"{dim(s.get('offsetX'))} {dim(s.get('offsetY'))} {dim(s.get('blur'))} {dim(s.get('spread'))} {s.get('color')}" if s else "none",
+        "easing": f"cubic-bezier({', '.join(_js(x) for x in e)})" if isinstance(e, list) else "ease",
+        "duracion_ms": [(v(mv.get("corta")) or {}).get("value") or 200, (v(mv.get("larga")) or {}).get("value") or 600],
+        "conceptos": p.get("conceptos") or [],
+    }
+
+
+def _js(x):
+    """Número escrito como lo escribe JavaScript (1.0 → 1)."""
+    return str(int(x)) if isinstance(x, float) and x.is_integer() else str(x)
+
+
+def evidencia(p):
+    """«Pasaporte de diseño»: lo que cualquiera puede volver a medir de una propuesta@1."""
+    c = compacta(p, p.get("brief") or "")
+    m = de_propuesta(c)
+    if not m["valida"]:
+        return None
+    return {"metodo": METODO, "contraste_texto": m["contraste_texto"], "contraste_acento": m["contraste_acento"],
+            "banderas": m["banderas"], "genericidad": m["genericidad"], "sello": resumen([c])["sello"]["total"]}

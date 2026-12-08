@@ -22,6 +22,20 @@ class TestContrato(unittest.TestCase):
     def test_el_ejemplo_es_valido(self):
         self.assertEqual(contrato.validar(EJEMPLO, self.ids, self.voces), [])
 
+    def test_el_pasaporte_se_vuelve_a_medir(self):
+        self.assertIn("evidencia", EJEMPLO)
+        p = copy.deepcopy(EJEMPLO)
+        p["evidencia"]["sello"] = 40
+        p["evidencia"]["banderas"] = ["fondo_blanco"]
+        problemas = " | ".join(contrato.validar(p, self.ids, self.voces))
+        self.assertIn("evidencia.sello", problemas)
+        self.assertIn("evidencia.banderas", problemas)
+        p["evidencia"]["metodo"] = "otro"
+        self.assertIn("evidencia.metodo", " ".join(contrato.validar(p, self.ids, self.voces)))
+        sin = copy.deepcopy(EJEMPLO)
+        del sin["evidencia"]
+        self.assertEqual(contrato.validar(sin, self.ids, self.voces), [])
+
     def test_contraste_como_wcag(self):
         self.assertAlmostEqual(contrato.contraste("#000000", "#ffffff"), 21, places=1)
         self.assertEqual(contrato.contraste("#abc", "#aabbcc"), 1)

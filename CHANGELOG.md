@@ -5,9 +5,19 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 ## [Sin publicar]
 
 El laboratorio, jugable: lo que el atlas cuenta, ahora se puede ver. Y el Hito 6, «alcance»: cualquiera
-llega al resultado sin instalar nada.
+llega al resultado sin instalar nada. Y el Hito 7, «prueba»: la calidad se mide y se enseña.
 
 ### Añadido
+- **Sello de calidad 0–100** con su desglose (legibilidad 35, originalidad 25, divergencia 25 y rigor 15)
+  en el Exprés, en «Revisar», en el consejo en vivo, en la batalla y en el plan de cambios. La misma fórmula
+  vive en `evals/metricas.py` y `laboratorio/metricas.js`; el consejo saca 98 y el prompt plano 73.
+- **Divergencia multidimensional:** las propuestas se comparan en color, tipografía, radio y movimiento, y
+  el CI exige un mínimo en el brief que menos diverge, no solo la media.
+- **Revisión de tu página ya rediseñada** en «Revisar»: contraste de cada texto sobre su fondo real,
+  imágenes, botones y enlaces, campos, títulos, idioma y zonas táctiles (WCAG 2.2). La hace el motor dentro
+  de tu página y solo devuelve recuentos; «Reforzar el contraste» ajusta por rondas y vuelve a revisar.
+- **Pasaporte de diseño:** campo opcional `evidencia` en `propuesta@1` (contrastes, tópicos, genericidad y
+  sello). El laboratorio lo añade al exportar y `herramientas/contrato.py` lo vuelve a medir.
 - **Una sola puerta de entrada** en «Empezar»: «Ya tengo web o app» o «Parto de cero», y la elección se
   recuerda. Los ejemplos funcionan siempre y el consejo en vivo queda plegado como opción.
 - **Exprés también sin servidor:** pega el código de tu página (o usa el marcador **Copiar mi página**,

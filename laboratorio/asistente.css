@@ -156,3 +156,13 @@ button.enlace { background:none; border:0; padding:0; color:var(--ui-acc); text-
 .paleta { display:inline-flex; gap:3px; vertical-align:middle; }
 .paleta i { width:16px; height:16px; border-radius:50%; border:1px solid var(--ui-line, #888); display:inline-block; }
 .vivo-lectura ul { margin:6px 0; padding-left:18px; }
+
+/* Sello de calidad 0–100 con su desglose */
+.sello { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; align-items:center; margin-top:10px; padding:10px 12px; border:1px solid var(--ui-line); border-radius:10px; }
+.sello-num { margin:0; font-size:12px; color:var(--ui-texto2); line-height:1; }
+.sello-num b { font-size:34px; font-weight:800; color:var(--ui-fg); letter-spacing:-.02em; }
+.sello-partes { list-style:none; margin:0; padding:0; display:grid; gap:3px; font-size:12px; color:var(--ui-texto2); }
+.sello-partes li { display:grid; grid-template-columns:7.5em 1fr 3.6em; gap:8px; align-items:center; }
+.sello-partes b { color:var(--ui-fg); font-weight:600; text-align:right; font-variant-numeric:tabular-nums; }
+.sello-partes meter { width:100%; height:8px; }
+.sello .ayuda { grid-column:1 / -1; margin:2px 0 0; }

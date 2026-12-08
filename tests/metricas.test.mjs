@@ -51,3 +51,27 @@ test("tres propuestas iguales no divergen", () => {
   assert.equal(g.divergencia, 0);
   assert.equal(g.diversidad_tipografica, Math.round(1000 / 3) / 1000);
 });
+
+test("el pasaporte (evidencia) del ejemplo coincide con lo que mide la gemela JS", () => {
+  const ej = json("docs/ejemplos/propuesta-ejemplo.json");
+  parecido(M.evidencia(ej), ej.evidencia, "evidencia");
+});
+
+test("la divergencia mira más que el color: misma paleta, otra tipografía, radio y movimiento", () => {
+  const a = { fondo: "#f4efe6", texto: "#1c1a17", acento: "#b3401e", display: "Fraunces", peso: 700, radio_px: 0, easing: "ease", duracion_ms: [200, 600] };
+  const b = { ...a, display: "Space Mono", peso: 400, radio_px: 24, easing: "cubic-bezier(0.16, 1, 0.3, 1)", duracion_ms: [120, 900] };
+  const d = M.dimensiones(a, b);
+  assert.equal(d.color, 0);
+  assert.equal(d.radio, 1);
+  assert.ok(d.tipografia > 0.9 && d.movimiento > 0.7);
+  assert.ok(M.deGrupo([a, b]).divergencia_multi > 0.6);
+});
+
+test("el sello solo cuenta lo que se puede medir y premia lo legible y propio", () => {
+  const propia = { fondo: "#f4efe6", texto: "#1c1a17", acento: "#b3401e", display: "Fraunces", radio_px: 2, easing: "cubic-bezier(0.16, 1, 0.3, 1)", conceptos: ["est-editorial-suizo"] };
+  const tipica = { fondo: "#ffffff", texto: "#999999", acento: "#6d28d9", display: "Inter", radio_px: 12, easing: "ease" };
+  const s1 = M.resumen([propia]).sello, s2 = M.resumen([tipica]).sello;
+  assert.equal(s1.desglose.divergencia, null);
+  assert.equal(s1.total, 100);
+  assert.ok(s2.total < 40, `sello ${s2.total}`);
+});

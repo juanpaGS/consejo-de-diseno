@@ -153,7 +153,7 @@ allow it directly). Without it, everything else works the same — that is what 
 | ③ Contenido (content) | Templates per project type and editing of every text; upload your photos. |
 | ④ Diseño (design) | Style, palette, typography, layout, animation, transition, effects, interactions and the DNA of 78 famous sites. |
 | ⑤ Ajustes finos (fine tuning, pro mode) | Exact colours, radius, type scale, density, shadows, borders and any Google Font. |
-| ⑥ Revisar (review) | Live WCAG contrast, reading size, motion and mobile checks with one-click fixes; **see it as** someone with protanopia, deuteranopia, tritanopia, achromatopsia, low vision or at 200 % zoom. |
+| ⑥ Revisar (review) | **0–100 quality seal** with its breakdown; **audit of your redesigned page** (contrast of every text, images, buttons, fields, headings, language and touch targets); live WCAG contrast, reading size, motion and mobile checks with one-click fixes; **see it as** someone with protanopia, deuteranopia, tritanopia, achromatopsia, low vision or at 200 % zoom. |
 | ⑦ Llevártelo (export) | **Llevar a mi IA** ("take it to my AI") in one click and a **full link** to the design (settings and texts in the `#hash`). Also: change plan (Markdown), prompts for your AI, tokens with light and dark modes in CSS, DTCG JSON, Tailwind v4 and Figma Variables, the proposal `.json` (re-importable) and saved projects. |
 
 Your page runs **isolated**: it never shares an origin with the lab, and the design reaches it via

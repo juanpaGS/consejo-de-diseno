@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Valida propuestas del consejo en formato «consejo-de-diseno/propuesta@1».
 
-Misma lógica que TOKENS.validar (laboratorio/tokens.js), más una comprobación
-extra: cada `id` de «conceptos» debe existir en conocimiento/.
+Misma lógica que TOKENS.validar (laboratorio/tokens.js), más dos comprobaciones
+extra: cada `id` de «conceptos» debe existir en conocimiento/ y, si la propuesta
+trae «evidencia» (su pasaporte de diseño), se vuelve a medir y tiene que coincidir.
 
 Uso:  python3 herramientas/contrato.py <archivo.json> [más archivos…]
       Acepta también Markdown: valida cada bloque ```json con el formato.
@@ -14,6 +15,8 @@ import re
 import sys
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "evals"))
+import metricas  # noqa: E402
 FORMATO = "consejo-de-diseno/propuesta@1"
 HEX = re.compile(r"^#([0-9a-f]{3}|[0-9a-f]{6})$", re.I)
 PREFIJOS = re.compile(r"^(est|mov|tra|int|efe|tip|col|lay|pro|sit|fue|glo)-[a-z0-9-]+$")
@@ -96,6 +99,8 @@ def validar(p, ids_validos=None, voces_validas=None):
                 err.append(f"tokens.color.{k} debe ser un color #rrggbb")
             else:
                 par(k, base, 4.5, f"{k}/{base}")
+    if "evidencia" in p:
+        err += comprobar_evidencia(p)
     for g, items in tokens.items():
         if g.startswith("$") or not isinstance(items, dict):
             continue
@@ -104,6 +109,26 @@ def validar(p, ids_validos=None, voces_validas=None):
                 continue
             if not isinstance(v, dict) or "$value" not in v:
                 err.append(f"tokens.{g}.{k} no es un token DTCG (falta $value)")
+    return err
+
+
+def comprobar_evidencia(p):
+    """Vuelve a medir la propuesta y compara con lo que dice su «evidencia» (pasaporte de diseño)."""
+    ev = p.get("evidencia")
+    if not isinstance(ev, dict):
+        return ["«evidencia» debe ser un objeto"]
+    if ev.get("metodo") != metricas.METODO:
+        return [f"«evidencia.metodo» debe ser «{metricas.METODO}»"]
+    medida = metricas.evidencia(p)
+    if medida is None:
+        return ["La evidencia no se puede volver a medir: faltan colores #rrggbb"]
+    err = []
+    for k, tol in (("contraste_texto", 0.01), ("contraste_acento", 0.01), ("genericidad", 0.01), ("sello", 1)):
+        v = ev.get(k)
+        if not isinstance(v, (int, float)) or abs(v - medida[k]) > tol:
+            err.append(f"evidencia.{k} dice {v!r} y al volver a medir sale {medida[k]!r}")
+    if sorted(ev.get("banderas") or []) != sorted(medida["banderas"]):
+        err.append(f"evidencia.banderas dice {ev.get('banderas')!r} y al volver a medir sale {medida['banderas']!r}")
     return err
 
 

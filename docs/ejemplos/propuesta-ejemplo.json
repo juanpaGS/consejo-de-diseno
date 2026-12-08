@@ -268,5 +268,13 @@
         }
       }
     }
+  },
+  "evidencia": {
+    "metodo": "consejo-de-diseno/metricas@1",
+    "contraste_texto": 15.16,
+    "contraste_acento": 4.998,
+    "banderas": [],
+    "genericidad": 0.0,
+    "sello": 100
   }
 }

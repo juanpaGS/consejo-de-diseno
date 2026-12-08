@@ -72,7 +72,10 @@ function pintar(props, titulo) {
   const g = M.deGrupo(props);
   const sueltas = props.map(p => M.dePropuesta(p));
   const evitados = sueltas.reduce((s, m) => s + (M.BANDERAS.length - m.banderas.length), 0);
-  res.innerHTML = `<span>Divergencia de color entre las tres: <b>${fmt(g.divergencia)}</b> ΔE OKLab</span>
+  const sello = M.resumen(props).sello, dims = g.divergencia_dims || {};
+  res.innerHTML = `${sello.total != null ? `<span>Sello de calidad: <b>${sello.total}/100</b></span>` : ""}
+    <span>Divergencia en conjunto: <b>${fmt(g.divergencia_multi, 2)}</b> (color ${fmt(dims.color, 2)} · tipografía ${fmt(dims.tipografia, 2)} · radio ${fmt(dims.radio, 2)} · movimiento ${fmt(dims.movimiento, 2)})</span>
+    <span>Divergencia de color entre las tres: <b>${fmt(g.divergencia)}</b> ΔE OKLab</span>
     <span>Familias tipográficas distintas: <b>${new Set(props.map(p => p.display.toLowerCase())).size}/${props.length}</b></span>
     <span>Tópicos evitados: <b>${evitados}/${M.BANDERAS.length * props.length}</b></span>`;
   lista.innerHTML = props.map((p, i) => {

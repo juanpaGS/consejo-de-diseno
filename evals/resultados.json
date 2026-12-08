@@ -26,6 +26,8 @@
       "divergencia": 24.047,
       "diversidad_tipografica": 1.0,
       "genericidad": 0.067,
+      "divergencia_multi": 0.745,
+      "divergencia_minima": 0.617,
       "banderas": {
         "fuente_generica": 0,
         "acento_violeta": 2,
@@ -37,27 +39,71 @@
         "b01-ceramica": {
           "n": 3,
           "divergencia": 7.962,
-          "diversidad_tipografica": 1.0
+          "diversidad_tipografica": 1.0,
+          "divergencia_dims": {
+            "color": 0.265,
+            "tipografia": 0.933,
+            "radio": 1.0,
+            "movimiento": 0.917
+          },
+          "divergencia_multi": 0.779
         },
         "b02-fintech-jovenes": {
           "n": 3,
           "divergencia": 47.059,
-          "diversidad_tipografica": 1.0
+          "diversidad_tipografica": 1.0,
+          "divergencia_dims": {
+            "color": 0.843,
+            "tipografia": 0.833,
+            "radio": 0.75,
+            "movimiento": 0.889
+          },
+          "divergencia_multi": 0.829
         },
         "b03-clinica": {
           "n": 3,
           "divergencia": 42.159,
-          "diversidad_tipografica": 1.0
+          "diversidad_tipografica": 1.0,
+          "divergencia_dims": {
+            "color": 0.763,
+            "tipografia": 0.833,
+            "radio": 0.75,
+            "movimiento": 0.889
+          },
+          "divergencia_multi": 0.809
         },
         "b04-festival": {
           "n": 3,
           "divergencia": 11.511,
-          "diversidad_tipografica": 1.0
+          "diversidad_tipografica": 1.0,
+          "divergencia_dims": {
+            "color": 0.384,
+            "tipografia": 0.767,
+            "radio": 0.667,
+            "movimiento": 0.95
+          },
+          "divergencia_multi": 0.692
         },
         "b05-devtool": {
           "n": 3,
           "divergencia": 11.543,
-          "diversidad_tipografica": 1.0
+          "diversidad_tipografica": 1.0,
+          "divergencia_dims": {
+            "color": 0.385,
+            "tipografia": 0.833,
+            "radio": 0.25,
+            "movimiento": 1.0
+          },
+          "divergencia_multi": 0.617
+        }
+      },
+      "sello": {
+        "total": 98,
+        "desglose": {
+          "legibilidad": 35.0,
+          "originalidad": 23.3,
+          "divergencia": 25.0,
+          "rigor": 15.0
         }
       }
     }
@@ -89,6 +135,8 @@
       "divergencia": 31.22,
       "diversidad_tipografica": 1.0,
       "genericidad": 0.227,
+      "divergencia_multi": 0.601,
+      "divergencia_minima": 0.488,
       "banderas": {
         "fuente_generica": 0,
         "acento_violeta": 2,
@@ -100,27 +148,71 @@
         "b01-ceramica": {
           "n": 3,
           "divergencia": 37.82,
-          "diversidad_tipografica": 1.0
+          "diversidad_tipografica": 1.0,
+          "divergencia_dims": {
+            "color": 0.753,
+            "tipografia": 0.833,
+            "radio": 0.75,
+            "movimiento": 0.694
+          },
+          "divergencia_multi": 0.758
         },
         "b02-fintech-jovenes": {
           "n": 3,
           "divergencia": 47.865,
-          "diversidad_tipografica": 1.0
+          "diversidad_tipografica": 1.0,
+          "divergencia_dims": {
+            "color": 0.821,
+            "tipografia": 0.767,
+            "radio": 0.25,
+            "movimiento": 0.561
+          },
+          "divergencia_multi": 0.6
         },
         "b03-clinica": {
           "n": 3,
           "divergencia": 9.388,
-          "diversidad_tipografica": 1.0
+          "diversidad_tipografica": 1.0,
+          "divergencia_dims": {
+            "color": 0.313,
+            "tipografia": 0.833,
+            "radio": 0.25,
+            "movimiento": 0.556
+          },
+          "divergencia_multi": 0.488
         },
         "b04-festival": {
           "n": 3,
           "divergencia": 13.869,
-          "diversidad_tipografica": 1.0
+          "diversidad_tipografica": 1.0,
+          "divergencia_dims": {
+            "color": 0.462,
+            "tipografia": 0.9,
+            "radio": 0.083,
+            "movimiento": 0.678
+          },
+          "divergencia_multi": 0.531
         },
         "b05-devtool": {
           "n": 3,
           "divergencia": 47.157,
-          "diversidad_tipografica": 1.0
+          "diversidad_tipografica": 1.0,
+          "divergencia_dims": {
+            "color": 0.797,
+            "tipografia": 0.833,
+            "radio": 0.167,
+            "movimiento": 0.706
+          },
+          "divergencia_multi": 0.626
+        }
+      },
+      "sello": {
+        "total": 73,
+        "desglose": {
+          "legibilidad": 33.7,
+          "originalidad": 19.3,
+          "divergencia": 20.3,
+          "rigor": 0.0
         }
       }
     }

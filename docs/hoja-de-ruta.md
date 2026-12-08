@@ -84,7 +84,7 @@ de accesibilidad y del consejo en vivo.
 | Enlace completo (ajustes y textos) y recarga sin pérdida | alto | S |
 | Un único botón principal en «Llevártelo» | medio | S |
 
-## Hito 7: prueba, la calidad como argumento
+## Hito 7: prueba, la calidad como argumento ✅
 
 | Tarea | Impacto | Esfuerzo |
 |---|---|---|

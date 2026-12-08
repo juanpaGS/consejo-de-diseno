@@ -29,9 +29,12 @@ UMBRALES = {
     "ids_validos": (">=", 1.0),
     "divergencia": (">=", 15.0),
     "genericidad": ("<=", 0.3),
+    "divergencia_minima": (">=", 0.5),
+    "sello": (">=", 85),
 }
 
 FILAS = [
+    ("sello", "Sello de calidad (0–100)", "int", "más es mejor"),
     ("validas", "Propuestas válidas", "%", "más es mejor"),
     ("aa_texto", "Texto legible (WCAG AA ≥ 4.5:1)", "%", "más es mejor"),
     ("acento_visible", "Acento visible sobre el fondo (≥ 3:1)", "%", "más es mejor"),
@@ -39,7 +42,13 @@ FILAS = [
     ("divergencia", "Divergencia entre propuestas (ΔE OKLab medio)", "num", "más es mejor"),
     ("diversidad_tipografica", "Diversidad tipográfica (familias distintas / propuestas)", "%", "más es mejor"),
     ("genericidad", "Genericidad (tópicos por propuesta, 0–1)", "num", "menos es mejor"),
+    ("divergencia_multi", "Divergencia multidimensional (color, tipografía, radio, movimiento; 0–1)", "num", "más es mejor"),
+    ("divergencia_minima", "Divergencia del brief que menos diverge (0–1)", "num", "más es mejor"),
 ]
+
+
+def valor(resumen, k):
+    return resumen["sello"]["total"] if k == "sello" else resumen[k]
 
 
 def ejecuciones():
@@ -53,6 +62,8 @@ def ejecuciones():
 def _fmt(v, tipo):
     if v is None:
         return "—"
+    if tipo == "int":
+        return str(v)
     return f"{v * 100:.0f} %" if tipo == "%" else f"{v:.2f}"
 
 
@@ -71,19 +82,27 @@ def tabla(runs):
                 f"| Métrica | Consejo (`{c['nombre']}`) | Prompt plano (`{p['nombre']}`) | |",
                 "|---|---|---|---|"]
         for k, etiqueta, tipo, sentido in FILAS:
-            out.append(f"| {etiqueta} | {_fmt(c['resumen'][k], tipo)} | {_fmt(p['resumen'][k], tipo)} | {sentido} |")
+            out.append(f"| {etiqueta} | {_fmt(valor(c['resumen'], k), tipo)} | {_fmt(valor(p['resumen'], k), tipo)} | {sentido} |")
+        out += ["", "Desglose del sello (legibilidad /35 · originalidad /25 · divergencia /25 · rigor /15):", "",
+                "| Parte | Consejo | Plano |", "|---|---|---|"]
+        for k in metricas.PESOS:
+            out.append(f"| {k} | {c['resumen']['sello']['desglose'][k]} | {p['resumen']['sello']['desglose'][k]} |")
         out += ["", "Tópicos encontrados (número de propuestas):", "",
                 "| Tópico | Consejo | Plano |", "|---|---|---|"]
         for k in metricas.BANDERAS:
             out.append(f"| `{k}` | {c['resumen']['banderas'][k]} | {p['resumen']['banderas'][k]} |")
-        out += ["", "Divergencia por brief (ΔE OKLab medio entre las tres propuestas):", "",
+        out += ["", "Divergencia por brief (ΔE OKLab medio de color · divergencia multidimensional 0–1):", "",
                 "| Brief | Consejo | Plano |", "|---|---|---|"]
         for b in mc["briefs"]:
-            dc = c["resumen"]["por_brief"].get(b, {}).get("divergencia")
-            dp = p["resumen"]["por_brief"].get(b, {}).get("divergencia")
-            out.append(f"| `{b}` | {_fmt(dc, 'num')} | {_fmt(dp, 'num')} |")
+            gc = c["resumen"]["por_brief"].get(b, {})
+            gp = p["resumen"]["por_brief"].get(b, {})
+            out.append(f"| `{b}` | {_fmt(gc.get('divergencia'), 'num')} · {_fmt(gc.get('divergencia_multi'), 'num')} "
+                       f"| {_fmt(gp.get('divergencia'), 'num')} · {_fmt(gp.get('divergencia_multi'), 'num')} |")
         out += ["", f"**Consejo:** {mc['metodo']}  ", f"**Plano:** {mp['metodo']}", ""]
     out += ["## Cómo leerlo", "",
+            "- El sello suma legibilidad (35), originalidad (25), divergencia (25, la del brief que menos diverge) y",
+            "  rigor (15, conceptos citados que existen en la base). La misma fórmula vive en `evals/metricas.py` y",
+            "  `laboratorio/metricas.js`, y el laboratorio la enseña en cada propuesta.",
             "- Es una muestra pequeña (5 briefs × 3 propuestas por condición, una sola tirada): indica una tendencia,",
             "  no demuestra nada por sí sola. Las dos condiciones usan el mismo modelo, los mismos briefs y el mismo",
             "  formato de salida; solo cambia el proceso.",
@@ -104,7 +123,7 @@ def comprobar(runs, texto):
         if r["manifest"]["condicion"] != "consejo":
             continue
         for k, (op, lim) in UMBRALES.items():
-            v = r["resumen"][k]
+            v = valor(r["resumen"], k)
             ok = v is not None and (v >= lim if op == ">=" else v <= lim)
             if not ok:
                 fallos.append(f"{r['nombre']}: {k} = {v} (umbral {op} {lim})")

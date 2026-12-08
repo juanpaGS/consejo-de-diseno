@@ -446,7 +446,9 @@ async function expres(url, demo, pegado) {
     L.usarKit(ests[0]); refrescar();
     await L.tuPagina.triptico(items, aplicarDireccion);
     const seg = Math.max(.1, (performance.now() - t0) / 1000).toLocaleString("es", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    out.innerHTML = `<p class="informe"><b>Tres direcciones en ${seg} s</b>${prod ? ` para «${h(prod.nombre.toLowerCase())}»` : ""}. A la derecha ves tu página con cada voz; elige una para afinarla, o usa <b>Comparar</b> para el antes y después.</p>`;
+    const sello = window.METRICAS ? METRICAS.resumen(items.map(i => i.compacta).filter(Boolean), idsBase()).sello : null;
+    out.innerHTML = `<p class="informe"><b>Tres direcciones en ${seg} s</b>${prod ? ` para «${h(prod.nombre.toLowerCase())}»` : ""}. A la derecha ves tu página con cada voz; elige una para afinarla, o usa <b>Comparar</b> para el antes y después.</p>
+      ${selloHTML(sello, "Sello de las tres juntas: legibles, propias, distintas entre sí (color, tipografía, radio y movimiento) y con conceptos de la base. Revisa tu página ya rediseñada en <b>Revisar</b>.")}`;
     if (window.BATALLA_ENLACE) {
       const enlace = await BATALLA_ENLACE({ titulo: a.marca || host, propuestas: items.map(i => i.compacta).filter(Boolean) });
       out.insertAdjacentHTML("beforeend", `<p class="fila"><a class="btn" href="${h(enlace)}" target="_blank" rel="noopener">Compartir batalla</a> <span class="ayuda">las tres lado a lado, con sus métricas, en un enlace</span></p>`);
@@ -555,7 +557,8 @@ async function vivoPintar(r, seg) {
   const M = window.METRICAS, ps = r.propuestas, out = $("#vivo-res");
   const g = M.deGrupo(ps), med = ps.map(p => M.dePropuesta(p)), lec = r.lectura;
   const antes = lec ? M.contraste(lec.texto, lec.fondo) : null, fmt = (x, d = 1) => x == null ? "—" : x.toFixed(d).replace(".", ",");
-  out.innerHTML = `<p class="informe"><b>Tres voces en ${fmt(seg)} s</b> con ${h(r.modelo)} · divergencia de color ${fmt(g.divergencia)} ΔE · ${new Set(ps.map(p => p.display.toLowerCase())).size} tipografías distintas.</p>
+  out.innerHTML = `<p class="informe"><b>Tres voces en ${fmt(seg)} s</b> con ${h(r.modelo)} · divergencia de color ${fmt(g.divergencia)} ΔE · en conjunto ${fmt(g.divergencia_multi, 2)} (color, tipografía, radio y movimiento) · ${new Set(ps.map(p => p.display.toLowerCase())).size} tipografías distintas.</p>
+    ${selloHTML(M.resumen(ps, idsBase()).sello)}
     ${lec ? `<div class="informe vivo-lectura"><b>Lo que el consejo ve en tu captura:</b> ${h(lec.lo_que_funciona)}
       <ul>${(lec.a_potenciar || []).slice(0, 4).map(x => `<li>${h(x)}</li>`).join("")}</ul>
       <span class="paleta">${[lec.fondo, lec.texto, lec.acento].map(c => `<i style="background:${c}" title="${c}"></i>`).join("")}</span> contraste del texto ${fmt(antes, 2)}:1</div>` : ""}
@@ -1052,6 +1055,66 @@ const UX = {
   editorial: ["Tipografía de lectura cómoda (60–75 caracteres por línea)", "Tiempo de lectura y sección visibles", "Boletín y suscripción sin interrumpir la lectura", "Navegación por temas y artículos relacionados"],
   estudio: ["Una historia clara de quién eres y qué haces", "Obra o servicios con imágenes grandes", "Contacto o compra siempre a mano", "Detalle de cada pieza con su proceso"],
 };
+/* ---------- Sello de calidad (misma fórmula que evals/metricas.py) ---------- */
+const PARTES_SELLO = { legibilidad: ["Legibilidad", 35], originalidad: ["Originalidad", 25], divergencia: ["Divergencia", 25], rigor: ["Rigor", 15] };
+const coma = x => String(x).replace(".", ",");
+const idsBase = () => new Set(Object.keys(POR_ID));
+function selloHTML(s, nota = "") {
+  if (!s || s.total == null) return "";
+  return `<div class="sello"><p class="sello-num"><b>${s.total}</b><span>/100</span> <span class="oculto">sello de calidad</span></p>
+    <ul class="sello-partes">${Object.entries(PARTES_SELLO).filter(([k]) => s.desglose[k] != null).map(([k, [t, max]]) =>
+      `<li><span>${t}</span><meter min="0" max="${max}" value="${s.desglose[k]}" aria-label="${t}: ${coma(s.desglose[k])} de ${max}"></meter><b>${coma(s.desglose[k])}/${max}</b></li>`).join("")}</ul>
+    ${nota ? `<p class="ayuda">${nota}</p>` : ""}</div>`;
+}
+/** Sello del diseño que se ve ahora (una sola propuesta: la divergencia no cuenta). */
+function selloActual() { return window.METRICAS ? METRICAS.resumen([METRICAS.compacta(propuestaActual())], idsBase()).sello : null; }
+L.selloActual = selloActual;
+
+/* ---------- Revisión de «Tu página» (la hace el motor dentro de tu página) ---------- */
+const AUD = {
+  contraste: ["Contraste de cada texto", "con su fondo real, ya rediseñado (AA: 4,5:1; 3:1 en texto grande)"],
+  imagenes: ["Imágenes con alternativa", "un alt que describa la imagen, o alt=\"\" si es decorativa"],
+  nombres: ["Botones y enlaces con nombre", "un texto o un aria-label que diga a dónde llevan"],
+  campos: ["Campos con etiqueta", "cada campo con su <label> o aria-label"],
+  titulos: ["Títulos en orden", "un h1 y niveles sin saltos, para navegar con lector de pantalla"],
+  idioma: ["Idioma de la página", "lang en <html> para que se pronuncie bien"],
+  toque: ["Zonas táctiles", "24 × 24 px o más (WCAG 2.2)"],
+};
+let auditoria = null;
+function auditoriaHTML(a) {
+  if (!a) return `<p class="ayuda">No he podido revisar tu página (quizá su política de seguridad no deja ejecutar el motor). Las comprobaciones de arriba siguen valiendo para el diseño.</p>`;
+  const bien = a.reglas.filter(r => !r.n).length;
+  return `<p class="informe"><b>${bien} de ${a.reglas.length} comprobaciones en verde</b> sobre tu página rediseñada${a.hora ? ` (${a.hora})` : ""}.</p>` + a.reglas.map(r => {
+    const [t, d] = AUD[r.id], ej = r.ejemplos.map(e => `<li>${h(e.texto || "—")}${e.ratio != null ? ` · ${coma(e.ratio)}:1 (pide ${coma(e.min)}:1)` : ""}</li>`).join("");
+    const cuenta = r.id === "idioma" ? "" : ` · ${r.n ? `${r.n} de ${r.total} por mejorar` : `${r.total} revisados`}${r.sinFondo ? ` · ${r.sinFondo} sobre imagen o degradado, para mirar a ojo` : ""}`;
+    return `<div class="chequeo"><span class="estado ${r.n ? "mejora" : "ok"}">${r.n ? "↗ Mejorable" : "✓ Bien"}</span><div><b>${t}</b><p>${h(d)}${cuenta}.</p>${ej ? `<ul class="plan-lista">${ej}</ul>` : ""}${r.id === "contraste" && r.n ? `<button class="btn" data-fix="tp-contraste">Reforzar el contraste y volver a revisar</button>` : ""}</div></div>`;
+  }).join("");
+}
+async function auditarPagina() {
+  const out = $("#rev-tp-res"), b = $("#rev-tp-ir"); if (!out) return;
+  if (L.tuPagina.ver() !== "rediseno") L.tuPagina.ponerVista("rediseno");
+  b.disabled = true; out.innerHTML = `<p class="ayuda">Revisando tu página…</p>`;
+  const r = await L.tuPagina.auditar();
+  auditoria = r && { ...r, pagina: L.tuPagina.proyecto()?.nombre, hora: new Date().toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" }) };
+  if (!$("#rev-tp-res")) return;
+  $("#rev-tp-res").innerHTML = auditoriaHTML(auditoria); $("#rev-tp-ir").disabled = false;
+}
+L.auditarPagina = auditarPagina;
+/** Refuerza texto, secundario y acento por rondas hasta que la revisión de tu página sale en verde (tres como mucho). */
+async function reforzarPagina() {
+  const a = estado.ajustes, bg = colorActual("--bg");
+  for (let ronda = 0; ronda < 3; ronda++) {
+    const meta = 4.6 + 1.3 * ronda;
+    a.fg = hex(reforzar(colorActual("--fg"), bg, Math.max(7, meta))); a.mut = hex(reforzar(colorActual("--mut"), bg, meta)); a.acc = hex(reforzar(colorActual("--acc"), bg, meta));
+    L.aplicar(); sincronizarAjustes();
+    await new Promise(r => setTimeout(r, 500));
+    await auditarPagina();
+    if (!auditoria || !auditoria.reglas.find(r => r.id === "contraste")?.n) break;
+  }
+  pintarRevision();
+  L.toast("Contraste reforzado. Puedes deshacerlo con Ctrl/⌘+Z");
+}
+
 function revision() {
   const bg = colorActual("--bg"), fg = colorActual("--fg"), acc = colorActual("--acc"), mut = colorActual("--mut");
   const r1 = contraste(fg, bg), r2 = contraste(bg, acc), r3 = contraste(mut, bg), r4 = contraste(acc, bg);
@@ -1081,6 +1144,7 @@ function arreglar(tipo) {
   if (tipo === "acc2") a.acc = hex(reforzar(colorActual("--acc"), bg, 3.1));
   if (tipo === "txt") a.kTxt = 1;
   if (tipo === "movil") estado.dispositivo = "movil";
+  if (tipo === "tp-contraste") return reforzarPagina();
   L.aplicar(); sincronizarAjustes(); pintarRevision(); L.toast("Ajustado. Puedes deshacerlo con Ctrl/⌘+Z");
 }
 function planMejoras() {
@@ -1099,7 +1163,14 @@ L.simular = simular;
 function pintarRevision() {
   const { items } = revision(), p = planMejoras();
   const etiqueta = { ok: "✓ Bien", mejora: "↗ Mejorable", info: "◆ Idea" };
+  const sello = selloActual(), tp = L.tuPagina?.proyecto();
   tabRev.innerHTML = `
+    ${sello ? `<div class="grupo"><p class="paso">Sello de calidad</p>
+      ${selloHTML(sello, "Mide lo que se puede medir sin opinar: si se lee (contraste AA), si evita los tópicos de la interfaz por defecto y si cita conceptos que existen en la base. Es la misma fórmula de las evaluaciones del consejo, y viaja con tu propuesta como su «pasaporte».")}</div>` : ""}
+    ${tp ? `<div class="grupo"><p class="paso">Tu página con el diseño aplicado</p>
+      <p class="ayuda">Reviso tu página real, ya rediseñada: el contraste de cada texto sobre su fondo, imágenes, botones, enlaces, campos, títulos, idioma y zonas táctiles.</p>
+      <div class="fila"><button class="btn prim" id="rev-tp-ir" type="button">Revisar tu página</button></div>
+      <div id="rev-tp-res" aria-live="polite">${auditoria && auditoria.pagina === tp.nombre ? auditoriaHTML(auditoria) : ""}</div></div>` : ""}
     <div class="grupo"><p class="paso">Ver como lo ve otra persona</p>
       <p class="ayuda">Una de cada doce personas ve los colores de otra forma, y mucha gente navega con zoom. Mira tu página con sus ojos: también funciona en «Tu página», «Comparar» y «Tres».</p>
       <div class="fila">${[["", "Típica"], ["deuteranopia", "Sin verde"], ["protanopia", "Sin rojo"], ["tritanopia", "Sin azul"], ["acromatopsia", "Sin color"], ["baja-vision", "Baja visión"], ["zoom", "Zoom 200 %"]].map(([k, t]) => `<button class="chip-sug" data-sim="${k}" aria-pressed="${($("#vista").dataset.sim || "") === k}">${t}</button>`).join("")}</div></div>
@@ -1114,7 +1185,7 @@ function pintarRevision() {
       <div class="fila"><button class="btn prim" data-abrir="exportar">Convertirlo en un plan de cambios</button></div>
     </div>`;
 }
-tabRev.addEventListener("click", e => { const f = e.target.closest("[data-fix]"); if (f) return arreglar(f.dataset.fix); const b = e.target.closest("[data-abrir]"); if (b) abrirPestana(b.dataset.abrir, true); });
+tabRev.addEventListener("click", e => { if (e.target.closest("#rev-tp-ir")) return auditarPagina(); const f = e.target.closest("[data-fix]"); if (f) return arreglar(f.dataset.fix); const b = e.target.closest("[data-abrir]"); if (b) abrirPestana(b.dataset.abrir, true); });
 
 /* =====================================================================
  * 12. LLEVÁRTELO: plan, prompts, tokens y proyectos
@@ -1154,10 +1225,14 @@ L.tokensDTCG = tokensDTCG;
 function propuestaActual() {
   const ids = [estado.estilo, estado.tipografia, estado.color, estado.layout, estado.movimiento, estado.transicion, ...estado.efecto, ...estado.interaccion].filter(Boolean);
   const voz = POR_ID[estado.estilo]?.agentes_afines?.[0] || "laboratorio";
-  return TOKENS.propuesta(tokensDTCG(), { voz, nombre: `${estado.contenido.marca || "Proyecto"} · ${nombre(estado.estilo)}`,
+  const p = TOKENS.propuesta(tokensDTCG(), { voz, nombre: `${estado.contenido.marca || "Proyecto"} · ${nombre(estado.estilo)}`,
     concepto: POR_ID[estado.estilo]?.resumen || "", conceptos: ids,
     movimiento: { easing: getComputedStyle(L.marco).getPropertyValue("--ease-firma").trim(), entrada: nombre(estado.movimiento), transicion: nombre(estado.transicion), reducido: "Versión serena con prefers-reduced-motion: fundidos breves sin desplazamiento" } });
+  const ev = window.METRICAS && METRICAS.evidencia(p); // el «pasaporte»: cualquiera lo vuelve a medir con herramientas/contrato.py
+  if (ev) p.evidencia = ev;
+  return p;
 }
+L.propuestaActual = propuestaActual;
 /** Aplica una propuesta del consejo (consejo-de-diseno/propuesta@1) a los ajustes. */
 function aplicarPropuesta(p) {
   const v = TOKENS.leer(p), a = estado.ajustes, s = p.tokens.sombra?.base?.$value;
@@ -1198,7 +1273,7 @@ ${p.ux.map(x => `- [ ] ${x}`).join("\n")}
 ${p.momentos.length ? `\n**Momentos clave:** ${p.momentos.join(", ")}.\n` : ""}${p.potenciar.map(x => `- [ ] ${x}`).join("\n")}
 
 ## 3. Accesibilidad y legibilidad
-${items.map(i => `- ${i.e === "ok" ? "✓" : i.e === "mejora" ? "↗" : "◆"} **${i.t}:** ${i.d}`).join("\n")}
+${(() => { const s = selloActual(); return s && s.total != null ? `**Sello de calidad: ${s.total}/100** (${Object.entries(PARTES_SELLO).filter(([k]) => s.desglose[k] != null).map(([k, [t, m]]) => `${t.toLowerCase()} ${coma(s.desglose[k])}/${m}`).join(" · ")})\n\n` : ""; })()}${auditoria && auditoria.pagina === L.tuPagina?.proyecto()?.nombre ? `**Revisión de tu página rediseñada** (${auditoria.hora}):\n${auditoria.reglas.map(r => `- ${r.n ? "↗" : "✓"} ${AUD[r.id][0]}${r.id === "idioma" ? "" : `: ${r.n ? `${r.n} de ${r.total} por mejorar` : `${r.total} revisados`}`}${r.ejemplos.length ? ` (${r.ejemplos.map(e => e.texto + (e.ratio != null ? ` ${e.ratio}:1` : "")).join("; ")})` : ""}`).join("\n")}\n\n` : ""}${items.map(i => `- ${i.e === "ok" ? "✓" : i.e === "mejora" ? "↗" : "◆"} **${i.t}:** ${i.d}`).join("\n")}
 - [ ] Navegación completa con teclado y foco visible
 - [ ] Textos alternativos en imágenes con información
 - [ ] Respetar \`prefers-reduced-motion\` con una versión serena de cada animación

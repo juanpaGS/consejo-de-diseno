@@ -212,6 +212,66 @@ function validar(c) {
     fuentes: Array.isArray(c.fuentes) ? c.fuentes.map(String).slice(0, 6) : [],
   };
 }
+/* ---------- Revisión de accesibilidad de la página ya rediseñada ----------
+   Reglas al estilo de axe (WCAG 2.2 AA) que se pueden medir sin librerías: contraste de cada texto
+   sobre su fondo real, imágenes con alternativa, controles y campos con nombre, títulos, idioma y
+   zonas táctiles. Al laboratorio sólo viajan recuentos y fragmentos cortos de texto. */
+const cr = (a, b) => { const L = ([r, g, bl]) => .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(bl); const x = L(a), y = L(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const corto = t => String(t || "").replace(/\s+/g, " ").trim().slice(0, 50);
+const propio = el => el.closest?.("#consejo-velo, #consejo-capa");
+function visible(el) {
+  const r = el.getBoundingClientRect(); if (!r.width || !r.height) return false;
+  const cs = win.getComputedStyle(el); return cs.visibility !== "hidden" && cs.display !== "none";
+}
+function fondoDe(el) { // color de fondo compuesto; null si hay una imagen o un degradado detrás
+  const capas = [];
+  for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+    const cs = win.getComputedStyle(e); if (cs.backgroundImage && cs.backgroundImage !== "none") return null;
+    const c = aRGBA(cs.backgroundColor); if (c[3] > 0) { capas.push(c); if (c[3] >= .999) break; }
+  }
+  let base = [255, 255, 255]; for (const c of capas.reverse()) base = mezcla(base, c.slice(0, 3), c[3]); return base;
+}
+function nombreDe(el) {
+  if ((el.getAttribute("aria-label") || el.getAttribute("title") || "").trim()) return true;
+  const ids = (el.getAttribute("aria-labelledby") || "").split(/\s+/).filter(Boolean);
+  if (ids.some(i => corto(doc.getElementById(i)?.textContent))) return true;
+  if (corto(el.textContent)) return true;
+  return [...el.querySelectorAll("img[alt], svg[aria-label], [aria-label]")].some(x => (x.getAttribute("alt") || x.getAttribute("aria-label") || "").trim());
+}
+async function auditar() {
+  try { await Promise.race([Promise.all(doc.getAnimations().filter(a => isFinite(a.effect?.getComputedTiming?.().endTime)).map(a => a.finished.catch(() => {}))), new Promise(r => setTimeout(r, 2500))]); } catch {}
+  const reglas = [], regla = (id, fallos, total, extra = {}) => reglas.push({ id, n: fallos.length, total, ejemplos: fallos.slice(0, 4), ...extra });
+  // Contraste de cada texto
+  const vistos = new Set(), malos = []; let textos = 0, sinFondo = 0;
+  const tw = doc.createTreeWalker(doc.body || doc.documentElement, NodeFilter.SHOW_TEXT);
+  for (let n = tw.nextNode(), i = 0; n && i < 3000; n = tw.nextNode(), i++) {
+    const el = n.parentElement; if (!el || vistos.has(el) || !n.textContent.trim() || propio(el) || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|OPTION)$/.test(el.tagName)) continue;
+    vistos.add(el); if (!visible(el)) continue;
+    const cs = win.getComputedStyle(el), fondo = fondoDe(el); textos++;
+    if (!fondo) { sinFondo++; continue; }
+    const c = aRGBA(cs.color); if (c[3] === 0) continue;
+    const tam = parseFloat(cs.fontSize) || 16, grande = tam >= 24 || (tam >= 18.66 && +cs.fontWeight >= 700), min = grande ? 3 : 4.5;
+    const r = cr(mezcla(fondo, c.slice(0, 3), c[3]), fondo);
+    if (r < min) malos.push({ texto: corto(n.textContent), ratio: Math.round(r * 100) / 100, min });
+  }
+  malos.sort((a, b) => a.ratio - b.ratio);
+  regla("contraste", malos, textos, { sinFondo });
+  const imgs = $$("img").filter(i => !propio(i) && visible(i));
+  regla("imagenes", imgs.filter(i => !i.hasAttribute("alt") && i.getAttribute("role") !== "presentation").map(i => ({ texto: corto((i.getAttribute("src") || "").split("/").pop()) || "imagen" })), imgs.length);
+  const ctrl = $$("a[href], button, [role=button], [role=link], summary").filter(e => !propio(e) && visible(e));
+  regla("nombres", ctrl.filter(e => !nombreDe(e)).map(e => ({ texto: `<${e.tagName.toLowerCase()}> ${corto(e.className && String(e.className))}`.trim() })), ctrl.length);
+  const campos = $$("input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=reset]):not([type=image]), select, textarea").filter(e => !propio(e) && visible(e));
+  regla("campos", campos.filter(e => !(e.labels && e.labels.length) && !(e.getAttribute("aria-label") || e.getAttribute("title") || e.getAttribute("aria-labelledby") || "").trim())
+    .map(e => ({ texto: `${e.tagName.toLowerCase()}${e.type ? " · " + e.type : ""}${e.placeholder ? " · «" + corto(e.placeholder) + "»" : ""}` })), campos.length);
+  const hs = $$("h1, h2, h3, h4, h5, h6").filter(e => !propio(e) && visible(e)), saltos = [];
+  hs.forEach((e, i) => { const nv = +e.tagName[1], prev = i ? +hs[i - 1].tagName[1] : 0; if (i && nv > prev + 1) saltos.push({ texto: `h${prev} → h${nv}: ${corto(e.textContent)}` }); });
+  if (hs.length && !hs.some(e => e.tagName === "H1")) saltos.unshift({ texto: "no hay ningún h1" });
+  regla("titulos", saltos, hs.length);
+  regla("idioma", (doc.documentElement.getAttribute("lang") || "").trim() ? [] : [{ texto: "<html> sin lang" }], 1);
+  const toques = $$("button, [role=button], input[type=checkbox], input[type=radio], select, a[href]").filter(e => !propio(e) && visible(e) && win.getComputedStyle(e).display !== "inline");
+  regla("toque", toques.filter(e => { const r = e.getBoundingClientRect(); return r.width < 24 || r.height < 24; }).map(e => ({ texto: `${corto(e.textContent) || e.tagName.toLowerCase()} (${Math.round(e.getBoundingClientRect().width)}×${Math.round(e.getBoundingClientRect().height)} px)` })), toques.length);
+  return { reglas, titulo: !!doc.title.trim() };
+}
 let listo = false;
 /* ---------- Comparar antes/después: el scroll de una vista arrastra al de la otra ---------- */
 let callarHasta = 0;
@@ -223,6 +283,8 @@ win.addEventListener("scroll", () => {
 win.addEventListener("message", e => {
   if (e.source !== win.parent || !e.data) return;
   if (e.data.consejo === "desplazar") { const r = +e.data.r; if (r >= 0 && r <= 1) { callarHasta = Date.now() + 120; win.scrollTo(0, r * alto()); } return; }
+  if (e.data.consejo === "auditar") { const id = String(e.data.id || "").slice(0, 40);
+    auditar().then(r => win.parent.postMessage({ consejo: "auditoria", id, r }, "*"), () => win.parent.postMessage({ consejo: "auditoria", id, r: null }, "*")); return; }
   if (e.data.consejo !== "pintar") return;
   const c = validar(e.data.config); if (!c) return;
   config = c;

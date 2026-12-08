@@ -69,7 +69,7 @@ modo.addEventListener("keydown", e => {
  * · Proyecto servido con --proyecto → otro puerto (otro origen) del servidor local.
  * En ambos casos el motor va dentro de la página y sólo recibe el diseño por postMessage. */
 let fuenteMotor = null;
-const motor = () => fuenteMotor ||= fetch(new URL("tu-pagina-motor.js?v=99038214ee", document.baseURI)).then(r => r.ok ? r.text() : "").catch(() => "");
+const motor = () => fuenteMotor ||= fetch(new URL("tu-pagina-motor.js?v=2cd275fe0d", document.baseURI)).then(r => r.ok ? r.text() : "").catch(() => "");
 const inyectar = (html, js) => { const tag = `<script>${js.replace(/<\/script/gi, "<\\/script")}<\/script>`; return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, m => m + tag) : tag + html; };
 
 let carga = 0, vigia = 0;
@@ -120,6 +120,7 @@ addEventListener("message", e => {
   const d = e.data; if (!d || typeof d !== "object" || !e.source) return;
   if (e.source === ifr.contentWindow) {
     if (d.consejo === "listo") { motorListo = true; aviso.hidden = true; clearTimeout(vigia); enviar(true); }
+    else if (d.consejo === "auditoria" && esperas.has(d.id)) { esperas.get(d.id)(sanearAuditoria(d.r)); esperas.delete(d.id); }
     else if (d.consejo === "scroll" && ver === "comparar") decir(ifrAntes, { consejo: "desplazar", r: d.r });
     return;
   }
@@ -131,6 +132,23 @@ addEventListener("message", e => {
   const t = triple.find(x => x.frame.contentWindow === e.source);
   if (t && d.consejo === "listo") { decir(t.frame, { consejo: "pintar", anim: true, config: t.config }); t.pintada?.(); }
 });
+
+/* ---------- Revisión de accesibilidad: la hace el motor dentro de tu página y sólo devuelve recuentos ---------- */
+const esperas = new Map(), REGLAS = ["contraste", "imagenes", "nombres", "campos", "titulos", "idioma", "toque"];
+const entero = (x, max = 1e5) => Math.max(0, Math.min(max, Math.round(+x) || 0));
+function sanearAuditoria(r) { // lo que llega de la página es contenido ajeno: tipos y longitudes acotados
+  if (!r || !Array.isArray(r.reglas)) return null;
+  const reglas = REGLAS.map(id => { const x = r.reglas.find(y => y && y.id === id); if (!x) return null;
+    return { id, n: entero(x.n), total: entero(x.total), sinFondo: entero(x.sinFondo),
+      ejemplos: (Array.isArray(x.ejemplos) ? x.ejemplos : []).slice(0, 4).map(e => ({ texto: String(e?.texto ?? "").slice(0, 60), ratio: Number.isFinite(+e?.ratio) ? +e.ratio : null, min: Number.isFinite(+e?.min) ? +e.min : null })) }; }).filter(Boolean);
+  return { reglas, titulo: !!r.titulo };
+}
+/** Pide al motor que revise la página tal y como se ve ahora, con el diseño aplicado. */
+function auditar() {
+  if (!proyecto || !motorListo || !ifr.contentWindow) return Promise.resolve(null);
+  const id = Math.random().toString(36).slice(2);
+  return new Promise(res => { esperas.set(id, res); decir(ifr, { consejo: "auditar", id }); setTimeout(() => { if (esperas.has(id)) { esperas.delete(id); res(null); } }, 8000); });
+}
 
 /* ---------- El diseño elegido, en datos (sin acceso al documento de tu página) ---------- */
 const lienzo = document.createElement("canvas"); lienzo.width = lienzo.height = 1;
@@ -314,7 +332,7 @@ L.alAplicar = () => {
 Object.assign(L, {
   tuPagina: {
     cargar, desdeArchivos, desdeHTML, proyectosServidos, abrirServido, triptico, config,
-    ver: () => ver, ponerVista, proyecto: () => proyecto,
+    ver: () => ver, ponerVista, proyecto: () => proyecto, auditar,
     // Lo que se guarda con cada proyecto para volver a abrir su página real
     descriptor() { if (!proyecto) return null; const { nombre, dominio, tipo, src, url } = proyecto; return { nombre, dominio, tipo, src, url }; },
     cerrar() { proyecto = null; motorListo = false; antesCargada = false; carga++; quitarTres(); for (const f of [ifr, ifrAntes]) { f.removeAttribute("src"); f.removeAttribute("srcdoc"); } modo.hidden = true; ponerVista("maqueta"); L.guardarSesion?.(); },

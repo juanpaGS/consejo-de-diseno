@@ -168,7 +168,7 @@ profesional** con todo el control:
 | ③ Contenido | Plantillas por tipo (tienda, SaaS, app, portfolio, restaurante, hotel, salud, educación, evento, ONG, medio) y edición de todos los textos; sube tus fotos. |
 | ④ Diseño | Estilo, paleta, tipografía, layout, animación, transición, efectos, interacciones y ADN de 78 webs famosas. |
 | ⑤ Ajustes finos | Color exacto, radio, escala de titular y texto, espaciado, sombras, bordes y cualquier fuente de Google Fonts. |
-| ⑥ Revisar | Contraste WCAG, tamaño de lectura, tipografía, movimiento y móvil en vivo, con arreglos automáticos; **ver como** alguien con protanopia, deuteranopia, tritanopia, acromatopsia, baja visión o zoom al 200 %; ideas de experiencia según tu tipo de proyecto. |
+| ⑥ Revisar | **Sello de calidad 0–100** con su desglose; **revisión de tu página ya rediseñada** (contraste de cada texto, imágenes, botones, campos, títulos, idioma y zonas táctiles); contraste WCAG, tamaño de lectura, tipografía, movimiento y móvil en vivo, con arreglos automáticos; **ver como** alguien con protanopia, deuteranopia, tritanopia, acromatopsia, baja visión o zoom al 200 %; ideas de experiencia según tu tipo de proyecto. |
 | ⑦ Llevártelo | **Llevar a mi IA** en un clic y un **enlace completo** al diseño (ajustes y textos en el `#hash`). Además: plan de cambios (Markdown), prompts para tu IA (`/personalizar` o `/disenar`), tokens con modo claro y oscuro en CSS, JSON DTCG (W3C), Tailwind v4 y Figma Variables, la propuesta en `.json` (se puede volver a importar) y proyectos guardados o exportados. Con **＋ Proyecto nuevo** varias personas (o varios encargos) trabajan en el mismo navegador, cada una con su proyecto guardado. |
 
 ### Tu página, rediseñada (no una plantilla)

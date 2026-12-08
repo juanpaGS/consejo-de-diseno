@@ -24,6 +24,19 @@
         "reducido": { "type": "string" }
       }
     },
+    "evidencia": {
+      "type": "object",
+      "description": "Pasaporte de diseño: métricas que cualquiera vuelve a medir con evals/metricas.py o laboratorio/metricas.js. contrato.py comprueba que coinciden.",
+      "required": ["metodo", "contraste_texto", "contraste_acento", "banderas", "genericidad", "sello"],
+      "properties": {
+        "metodo": { "const": "consejo-de-diseno/metricas@1" },
+        "contraste_texto": { "type": "number", "minimum": 1, "maximum": 21 },
+        "contraste_acento": { "type": "number", "minimum": 1, "maximum": 21 },
+        "banderas": { "type": "array", "items": { "enum": ["fuente_generica", "acento_violeta", "fondo_blanco", "radio_tipico", "easing_por_defecto"] } },
+        "genericidad": { "type": "number", "minimum": 0, "maximum": 1 },
+        "sello": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
     "tokens": {
       "type": "object",
       "required": ["color"],

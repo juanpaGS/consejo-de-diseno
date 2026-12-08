@@ -122,3 +122,23 @@ test("el enlace a un diseño lleva sus ajustes y sus textos, saneados", async ({
   expect(aj.bg).toBe("");
   await otro.close();
 });
+
+test("sello de calidad y revisión de tu página ya rediseñada, accesibles", async ({ page }) => {
+  const errores = await sinErrores(page);
+  await page.goto("/laboratorio/");
+  await page.getByRole("button", { name: "Academia Brújula" }).click();
+  await expect(page.locator("#ex-estado")).toContainText("Tres direcciones", { timeout: 15_000 });
+  await expect(page.locator("#ex-estado .sello-num b")).toHaveText(/^\d{1,3}$/);
+  await page.locator("#t-revisar").click();
+  await expect(page.locator("#tab-revisar .sello")).toBeVisible();
+  await page.getByRole("button", { name: "Revisar tu página" }).click();
+  await expect(page.locator("#rev-tp-res")).toContainText("comprobaciones en verde", { timeout: 15_000 });
+  await expect(page.locator("#rev-tp-res .chequeo")).toHaveCount(7);
+  // El pasaporte viaja con la propuesta y coincide con lo que mide la gemela JS
+  const ev = await page.evaluate(() => window.LAB.propuestaActual().evidencia);
+  expect(ev.metodo).toBe("consejo-de-diseno/metricas@1");
+  expect(ev.sello).toBeGreaterThan(0);
+  const { violations } = await axe(page).include("#tab-revisar").analyze();
+  expect(violations.filter(v => ["critical", "serious"].includes(v.impact)).map(v => v.id)).toEqual([]);
+  expect(errores).toEqual([]);
+});

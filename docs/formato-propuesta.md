@@ -74,7 +74,8 @@ la página real, que se exporte a CSS, Tailwind v4 o Figma Variables y que las e
 - Ejemplo válido: [`docs/ejemplos/propuesta-ejemplo.json`](ejemplos/propuesta-ejemplo.json).
 - Validación: `python3 herramientas/contrato.py <archivo.json|archivo.md>` comprueba el formato,
   que la voz exista, que los `id` de `conceptos` estén en la base y el contraste AA
-  (texto/fondo, sobre-acento/acento y texto-suave/fondo).
+  (texto/fondo, sobre-acento/acento y texto-suave/fondo). Si la propuesta trae `evidencia`, la
+  vuelve a medir con `evals/metricas.py`: cualquiera puede comprobar lo que dice.
 
 Campos:
 
@@ -88,6 +89,7 @@ Campos:
 | `tokens.color` | Al menos `fondo`, `texto` y `acento`; idealmente también `superficie`, `texto-suave`, `sobre-acento`, `borde` y `foco` |
 | `tokens.color-oscuro` / `color-claro` | El modo opuesto, con los mismos nombres |
 | `tokens.fuente`, `tamano`, `espacio`, `radio`, `sombra`, `movimiento` | Grupos DTCG: cada token es `{"$type": …, "$value": …}` |
+| `evidencia` (opcional) | El **pasaporte de diseño**: `metodo` (`consejo-de-diseno/metricas@1`), `contraste_texto`, `contraste_acento`, `banderas`, `genericidad` y `sello` (0–100). `contrato.py` lo vuelve a medir y avisa si algo no coincide |
 
 Atajo: en el laboratorio, **Exportar → Propuesta .json** genera este bloque desde los ajustes
 actuales, y **Importar .json** aplica cualquier propuesta válida a «Tu página».
