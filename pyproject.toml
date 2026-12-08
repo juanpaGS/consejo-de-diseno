@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "consejo-de-diseno"
+version = "1.1.0"
+description = "Consejo de agentes diseñadores, atlas de diseño buscable, laboratorio en vivo y servidor MCP."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["design", "diseño", "ui", "ux", "design-tokens", "mcp", "tailwind", "accessibility"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: Software Development :: User Interfaces",
+  "Natural Language :: Spanish",
+]
+
+[project.urls]
+Repository = "https://github.com/juanpaGS/consejo-de-diseno"
+Demo = "https://juanpags.github.io/consejo-de-diseno/laboratorio/"
+
+[project.scripts]
+consejo = "consejo_de_diseno.cli:main"
+consejo-mcp = "consejo_de_diseno.cli:mcp"
+
+[tool.hatch.build.targets.wheel]
+packages = ["consejo_de_diseno"]
+exclude = ["**/__pycache__", "**/*.pyc", "**/.DS_Store"]
+
+# La base, las voces, el laboratorio y las herramientas viajan dentro del paquete
+[tool.hatch.build.targets.wheel.force-include]
+"herramientas" = "consejo_de_diseno/herramientas"
+"conocimiento" = "consejo_de_diseno/conocimiento"
+"agents" = "consejo_de_diseno/agents"
+"skills" = "consejo_de_diseno/skills"
+"laboratorio" = "consejo_de_diseno/laboratorio"
+"explorador" = "consejo_de_diseno/explorador"
+"ejemplos" = "consejo_de_diseno/ejemplos"
+"evals" = "consejo_de_diseno/evals"
+"docs" = "consejo_de_diseno/docs"
+"index.html" = "consejo_de_diseno/index.html"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["tests/e2e/informe", "test-results", "docs/demo.webm", ".cache", ".claude"]

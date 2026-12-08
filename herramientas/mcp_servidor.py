@@ -1,17 +1,27 @@
 #!/usr/bin/env python3
 """Servidor MCP del Consejo de Diseño (stdio, JSON-RPC 2.0, sin dependencias).
 
-Da a cualquier agente compatible con MCP (Claude Code, Claude Desktop, Cursor, Codex…) cuatro herramientas:
+Da a cualquier agente compatible con MCP (Claude Code, Claude Desktop, Cursor, Codex…):
+
+Herramientas
   buscar           búsqueda híbrida en las 553 entradas de la base de conocimiento
   ficha            la entrada completa de un id (implementación, parámetros, referentes…)
   analizar_web     ADN visual de una web pública (colores, tipografías, radios, movimiento, estructura)
   exportar_tokens  tokens DTCG, CSS, Tailwind v4 o Figma Variables desde una propuesta (usa Node y tokens.js)
+  aplicar_tokens   diff sobre las variables CSS, el @theme de Tailwind v4, el tailwind.config o el SCSS del proyecto
+Prompts
+  consejo          el proceso completo del consejo para un brief
+  <voz>            cada una de las voces de agents/ (minimalista-ma, alta-costura-editorial…)
+Resources
+  consejo://ficha/{id}   cada entrada de la base, en JSON
+  consejo://doc/{nombre} reglas del consejo, formato de propuesta y su esquema
 
 Configuración (Claude Code lo hace solo con el plugin, vía .mcp.json):
   {"mcpServers": {"consejo-de-diseno": {"command": "python3", "args": ["/ruta/al/repo/herramientas/mcp_servidor.py"]}}}
 """
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -20,8 +30,9 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "herramientas"))
 import busqueda  # noqa: E402
 import analizar_web  # noqa: E402
+import aplicar_tokens  # noqa: E402
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 PROTOCOLOS = ("2025-06-18", "2025-03-26", "2024-11-05")
 CATEGORIAS = ["estilo", "movimiento", "transicion", "interaccion", "efecto", "tipografia", "color", "layout",
               "producto", "concepto", "fuente", "sitio"]
@@ -67,6 +78,20 @@ HERRAMIENTAS = [
         "inputSchema": {"type": "object", "additionalProperties": False, "required": ["propuesta"], "properties": {
             "propuesta": {"type": "object"},
             "formato": {"type": "string", "enum": ["dtcg", "css", "tailwind", "figma", "propuesta"], "default": "css"}}},
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
+    },
+    {
+        "name": "aplicar_tokens",
+        "title": "Aplicar una propuesta al tema del proyecto",
+        "description": ("Devuelve un diff que aplica una propuesta a los estilos del proyecto: variables CSS (:root, .dark, "
+                        "[data-theme], prefers-color-scheme), @theme de Tailwind v4, theme.extend de tailwind.config (v3) o variables "
+                        "SCSS. Reconoce cada variable por su nombre (background, foreground, primary, card, muted, border, ring, "
+                        "radius, font-heading…) y conserva su formato (hex, canales HSL, rgb, oklch). No escribe nada: pásale el "
+                        "contenido del archivo y aplica tú el diff."),
+        "inputSchema": {"type": "object", "additionalProperties": False, "required": ["propuesta", "contenido"], "properties": {
+            "propuesta": {"type": "object", "description": "propuesta «consejo-de-diseno/propuesta@1» o compacta"},
+            "contenido": {"type": "string", "description": "el texto completo del archivo de estilos o del tailwind.config"},
+            "archivo": {"type": "string", "description": "su nombre, p. ej. app/globals.css o tailwind.config.js", "default": "estilos.css"}}},
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
     },
 ]
@@ -155,7 +180,112 @@ def h_exportar(a):
     return r.stdout, None
 
 
-MANEJADORES = {"buscar": h_buscar, "ficha": h_ficha, "analizar_web": h_analizar, "exportar_tokens": h_exportar}
+def h_aplicar(a):
+    nombre = pathlib.PurePosixPath(str(a.get("archivo") or "estilos.css")).name[:120] or "estilos.css"
+    try:
+        r = aplicar_tokens.aplicar(a.get("propuesta"), a.get("contenido"), nombre)
+    except aplicar_tokens.ErrorTokens as e:
+        raise ErrorHerramienta(str(e)) from None
+    texto = aplicar_tokens.resumen(r, nombre) + ("\n\n" + r["diff"] if r["diff"] else "")
+    return texto, {k: r[k] for k in ("tipo", "cambios", "añadidos", "diff", "contenido")}
+
+
+MANEJADORES = {"buscar": h_buscar, "ficha": h_ficha, "analizar_web": h_analizar, "exportar_tokens": h_exportar,
+               "aplicar_tokens": h_aplicar}
+
+
+# ---------- Prompts: el consejo y cada una de sus voces ----------
+def _frontmatter(texto):
+    m = re.match(r"---\n(.*?)\n---\n?(.*)", texto, re.S)
+    if not m:
+        return {}, texto
+    meta = {}
+    for linea in m.group(1).splitlines():
+        if ":" in linea:
+            k, v = linea.split(":", 1)
+            meta[k.strip()] = v.strip().strip('"')
+    return meta, m.group(2)
+
+
+def voces():
+    out = {}
+    for f in sorted((RAIZ / "agents").glob("*.md")):
+        meta, cuerpo = _frontmatter(f.read_text(encoding="utf-8"))
+        out[f.stem] = {"descripcion": meta.get("description", ""), "cuerpo": cuerpo}
+    return out
+
+
+ARG_BRIEF = {"name": "brief", "description": "qué quieres diseñar: producto, público, sensación, restricciones", "required": True}
+
+
+def prompts():
+    lista = [{"name": "consejo", "title": "Consejo de Diseño completo",
+              "description": "Convoca 3–5 voces opuestas, debaten «Sí, y…» y el director creativo sintetiza, con tokens propuesta@1.",
+              "arguments": [ARG_BRIEF]}]
+    for nombre, v in voces().items():
+        lista.append({"name": nombre, "title": nombre.replace("-", " ").capitalize(), "description": v["descripcion"][:400],
+                      "arguments": [ARG_BRIEF]})
+    return lista
+
+
+def prompt(nombre, args):
+    brief = str((args or {}).get("brief", "")).strip()[:4000]
+    if not brief:
+        raise ValueError("Falta el argumento «brief»")
+    reglas = (RAIZ / "docs" / "reglas-del-consejo.md").read_text(encoding="utf-8")
+    formato = (RAIZ / "docs" / "formato-propuesta.md").read_text(encoding="utf-8")
+    if nombre == "consejo":
+        _, skill = _frontmatter((RAIZ / "skills" / "consejo-de-diseno" / "SKILL.md").read_text(encoding="utf-8"))
+        texto = (f"{skill}\n\n---\n\n# Reglas del consejo\n\n{reglas}\n\n# Formato de propuesta\n\n{formato}\n\n---\n\n"
+                 f"Las voces están disponibles como prompts de este servidor y la base, con las herramientas «buscar» y «ficha».\n\n"
+                 f"## Brief\n\n{brief}")
+        return {"description": "Consejo de Diseño completo", "messages": [{"role": "user", "content": {"type": "text", "text": texto}}]}
+    v = voces().get(nombre)
+    if not v:
+        raise KeyError(nombre)
+    texto = (f"Adopta esta voz del Consejo de Diseño y propón un diseño para el brief.\n\n{v['cuerpo']}\n\n---\n\n"
+             f"# Formato de propuesta\n\n{formato}\n\nFundamenta con ids reales (herramientas «buscar» y «ficha»).\n\n## Brief\n\n{brief}")
+    return {"description": v["descripcion"][:400], "messages": [{"role": "user", "content": {"type": "text", "text": texto}}]}
+
+
+# ---------- Resources: cada ficha de la base y los documentos del contrato ----------
+DOCS = {"reglas-del-consejo": ("docs/reglas-del-consejo.md", "text/markdown"),
+        "formato-propuesta": ("docs/formato-propuesta.md", "text/markdown"),
+        "propuesta-schema": ("docs/propuesta.schema.json", "application/json"),
+        "esquema-conocimiento": ("conocimiento/ESQUEMA.md", "text/markdown")}
+POR_PAGINA = 100
+
+
+def recursos(cursor=None):
+    todos = [{"uri": f"consejo://doc/{k}", "name": k, "title": k.replace("-", " ").capitalize(), "mimeType": m}
+             for k, (_, m) in DOCS.items()]
+    todos += [{"uri": f"consejo://ficha/{e['id']}", "name": e["id"], "title": e.get("nombre", e["id"]),
+               "description": f"[{e.get('categoria', '')}] {e.get('resumen', '')}"[:300], "mimeType": "application/json"}
+              for e in indice().entradas]
+    try:
+        desde = max(0, int(cursor or 0))
+    except ValueError:
+        desde = 0
+    pagina = {"resources": todos[desde:desde + POR_PAGINA]}
+    if desde + POR_PAGINA < len(todos):
+        pagina["nextCursor"] = str(desde + POR_PAGINA)
+    return pagina
+
+
+def recurso(uri):
+    uri = str(uri or "")
+    if uri.startswith("consejo://doc/") and uri[14:] in DOCS:
+        ruta, mime = DOCS[uri[14:]]
+        return {"contents": [{"uri": uri, "mimeType": mime, "text": (RAIZ / ruta).read_text(encoding="utf-8")}]}
+    if uri.startswith("consejo://ficha/"):
+        for e in indice().entradas:
+            if e["id"] == uri[16:]:
+                return {"contents": [{"uri": uri, "mimeType": "application/json", "text": json.dumps(e, ensure_ascii=False, indent=2)}]}
+    return None
+
+
+PLANTILLAS = [{"uriTemplate": "consejo://ficha/{id}", "name": "ficha", "title": "Ficha de la base",
+               "description": "Una entrada de la base por su id (p. ej. mov-scroll-parallax)", "mimeType": "application/json"}]
 
 
 def responder(msg):
@@ -172,15 +302,35 @@ def responder(msg):
     if metodo == "initialize":
         pedido = params.get("protocolVersion")
         return ok({"protocolVersion": pedido if pedido in PROTOCOLOS else PROTOCOLOS[0],
-                   "capabilities": {"tools": {"listChanged": False}},
+                   "capabilities": {"tools": {"listChanged": False}, "prompts": {"listChanged": False},
+                                    "resources": {"listChanged": False, "subscribe": False}},
                    "serverInfo": {"name": "consejo-de-diseno", "title": "Consejo de Diseño", "version": VERSION},
                    "instructions": ("Atlas de diseño en español con nombres en inglés. Usa «buscar» y luego «ficha» para "
                                     "fundamentar propuestas con ids reales; «analizar_web» para partir de una web existente; "
-                                    "«exportar_tokens» para entregar tokens con contraste AA.")})
+                                    "«exportar_tokens» para entregar tokens con contraste AA y «aplicar_tokens» para llevarlos "
+                                    "al tema real del proyecto. Las voces del consejo están como prompts y cada ficha como resource.")})
     if metodo == "ping":
         return ok({})
     if metodo == "tools/list":
         return ok({"tools": HERRAMIENTAS})
+    if metodo == "prompts/list":
+        return ok({"prompts": prompts()})
+    if metodo == "prompts/get":
+        try:
+            return ok(prompt(params.get("name"), params.get("arguments")))
+        except KeyError:
+            return {"jsonrpc": "2.0", "id": ident, "error": {"code": -32602, "message": f"Prompt desconocido: {params.get('name')}"}}
+        except ValueError as e:
+            return {"jsonrpc": "2.0", "id": ident, "error": {"code": -32602, "message": str(e)}}
+    if metodo == "resources/list":
+        return ok(recursos(params.get("cursor")))
+    if metodo == "resources/templates/list":
+        return ok({"resourceTemplates": PLANTILLAS})
+    if metodo == "resources/read":
+        r = recurso(params.get("uri"))
+        if r is None:
+            return {"jsonrpc": "2.0", "id": ident, "error": {"code": -32002, "message": f"Recurso no encontrado: {params.get('uri')}"}}
+        return ok(r)
     if metodo == "tools/call":
         nombre, args = params.get("name"), params.get("arguments") or {}
         if nombre not in MANEJADORES:

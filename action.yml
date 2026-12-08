@@ -1,0 +1,52 @@
+name: Guardián de diseño
+description: Revisa el diseño de lo que cambia cada PR (contraste, foco, movimiento sereno, colores con nombre, alt) y lo resume en el PR.
+author: Consejo de Diseño
+branding:
+  icon: feather
+  color: orange
+
+inputs:
+  rutas:
+    description: Carpetas o archivos a revisar cuando no hay PR (separados por espacios)
+    default: "."
+  tokens:
+    description: Propuesta propuesta@1 (.json) con tu paleta, para sugerir el token más cercano a cada color
+    default: ""
+  estricto:
+    description: "true para que el paso falle si hay mejoras de accesibilidad"
+    default: "false"
+  comentar:
+    description: "true para dejar el informe como comentario del PR (necesita permissions: pull-requests: write)"
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Guardián de diseño
+      shell: bash
+      env:
+        BASE: ${{ github.event.pull_request.base.sha }}
+        RUTAS: ${{ inputs.rutas }}
+        TOKENS: ${{ inputs.tokens }}
+        ESTRICTO: ${{ inputs.estricto }}
+      run: |
+        args=(--md "$RUNNER_TEMP/guardian.md")
+        if [ -n "$BASE" ]; then
+          git fetch --no-tags --depth=200 origin "$BASE" >/dev/null 2>&1 || true
+          args+=(--base "$BASE")
+        else
+          read -ra rutas <<< "$RUTAS"; args=("${rutas[@]}" "${args[@]}")
+        fi
+        if [ -n "$TOKENS" ]; then args+=(--tokens "$TOKENS"); fi
+        if [ "$ESTRICTO" = "true" ]; then args+=(--estricto); fi
+        python3 "$GITHUB_ACTION_PATH/herramientas/guardian.py" "${args[@]}"
+
+    - name: Comentar en el PR
+      if: ${{ inputs.comentar == 'true' && github.event_name == 'pull_request' && always() }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/guardian.md" --edit-last \
+          || gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/guardian.md"

@@ -53,3 +53,14 @@ jobs:
 
       - name: Tests del generador de tokens (node:test)
         run: node --test tests/*.test.mjs
+
+      - name: Instalación en un comando (pip install . → consejo y consejo-mcp)
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet .
+          cd "$RUNNER_TEMP"
+          venv/bin/consejo --version
+          venv/bin/consejo buscar "glassmorphism" --json | python3 -c "import json,sys; assert json.load(sys.stdin)"
+          venv/bin/consejo contrato "$GITHUB_WORKSPACE/docs/ejemplos/propuesta-ejemplo.json"
+          venv/bin/consejo aplicar "$GITHUB_WORKSPACE/docs/ejemplos/propuesta-ejemplo.json" "$GITHUB_WORKSPACE/laboratorio/asistente.css" | head -3
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"prompts/list"}' | venv/bin/consejo-mcp | grep -q minimalista-ma

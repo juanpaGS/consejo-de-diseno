@@ -27,7 +27,8 @@ Sigue [`skills/personalizar-proyecto/SKILL.md`](skills/personalizar-proyecto/SKI
 ## Base de conocimiento
 - `conocimiento/*.json`, esquema en [`conocimiento/ESQUEMA.md`](conocimiento/ESQUEMA.md).
 - Búsqueda: `python3 herramientas/buscar.py "<consulta>" [--categoria X] [--agente Y] [--json]` (híbrida, ver `herramientas/busqueda.py`).
-- Si tu herramienta admite MCP, usa el servidor `herramientas/mcp_servidor.py` (`buscar`, `ficha`, `analizar_web`, `exportar_tokens`).
+- Si tu herramienta admite MCP, usa el servidor `herramientas/mcp_servidor.py` (`buscar`, `ficha`, `analizar_web`, `exportar_tokens`, `aplicar_tokens`; las voces como prompts y las fichas como resources).
+- Para llevar una propuesta al tema real de un proyecto: `python3 herramientas/aplicar_tokens.py <propuesta.json> <css|tailwind.config>` (diff; `--escribir` para guardar). Para revisar el diseño de un PR: `python3 herramientas/guardian.py --base origin/main`.
 
 ## Si modificas el repositorio
 - Ejecuta `python3 herramientas/validar.py`, `python3 -m unittest discover -s tests` y `node --test tests/*.test.mjs` antes de terminar (deben salir sin errores).

@@ -97,6 +97,18 @@ ejemplos/                Reproducible runs (manifest, proposals) and the results
 
 ## Usage
 
+### In one command
+```bash
+pipx install git+https://github.com/juanpaGS/consejo-de-diseno   # or: uv tool install git+https://…
+consejo buscar "cinematic transition"
+consejo laboratorio                                  # http://localhost:8000/laboratorio/
+consejo aplicar propuesta.json app/globals.css       # diff over your theme; --escribir to save it
+consejo guardian --base origin/main                  # reviews the design of what your branch changes
+consejo config-mcp                                   # configuration for your MCP client
+```
+The knowledge base, the voices and the lab ship inside the package. No dependencies: Python 3.10+ and,
+for tokens, Node.
+
 ### As a Claude Code plugin
 ```bash
 /plugin marketplace add juanpaGS/consejo-de-diseno
@@ -114,13 +126,42 @@ Clone the repo and point your agent to [`AGENTS.md`](AGENTS.md): it describes th
 roles in plain text. Agents are Markdown and the knowledge base is JSON, with no dependencies.
 
 ### As an MCP server (Claude Desktop, Cursor, Codex or any MCP client)
-The plugin registers it automatically. In other clients, add to their configuration:
+The plugin registers it automatically. In other clients, add to their configuration (with the command installed):
 ```json
-{"mcpServers": {"consejo-de-diseno": {"command": "python3", "args": ["/path/to/consejo-de-diseno/herramientas/mcp_servidor.py"]}}}
+{"mcpServers": {"consejo-de-diseno": {"command": "consejo-mcp"}}}
 ```
-Tools: `buscar` (hybrid search over the 553 entries), `ficha` (the full entry for an id),
-`analizar_web` (visual DNA of a public website) and `exportar_tokens` (DTCG, CSS, Tailwind v4 or Figma
-Variables with AA contrast). No dependencies: Python 3 and, to export, Node.
+or, from a clone, `{"command": "python3", "args": ["/path/to/consejo-de-diseno/herramientas/mcp_servidor.py"]}`.
+
+- **Tools:** `buscar` (hybrid search over the 553 entries), `ficha` (the full entry for an id),
+  `analizar_web` (visual DNA of a public website), `exportar_tokens` (DTCG, CSS, Tailwind v4 or Figma
+  Variables with AA contrast) and `aplicar_tokens`: a **diff** over your project's CSS variables
+  (`:root`, `.dark`, `[data-theme]`), Tailwind v4 `@theme`, a v3 `tailwind.config` or SCSS. It recognises
+  each variable by name (`--background`, `--primary`, `--card`, `--muted-foreground`, `--ring`, `--radius`…),
+  keeps its format (hex, shadcn HSL channels, `oklch()`) and gives dark blocks the dark palette. It never
+  writes: your agent applies the diff.
+- **Prompts:** `consejo` (the full process) and each voice (`minimalista-ma`, `alta-costura-editorial`…).
+- **Resources:** every entry as `consejo://ficha/{id}` plus the contract documents (`consejo://doc/…`).
+
+### Design guardian for your PRs
+An Action that reviews the new lines of each PR (unnamed colours, AA contrast, visible focus, motion with
+a reduced version, text under 12 px, images without `alt`, default typography), summarises it on the PR
+and annotates each line. With `tokens`, it suggests the closest token for each colour.
+```yaml
+on: pull_request
+permissions: { contents: read, pull-requests: write }
+jobs:
+  guardian:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: juanpaGS/consejo-de-diseno@main
+        with:
+          tokens: design/proposal.json   # optional
+          comentar: "true"               # optional: posts the report as a PR comment
+          estricto: "false"              # "true" to fail on accessibility improvements
+```
+Locally: `consejo guardian --base origin/main` or `python3 herramientas/guardian.py src/`.
 
 ### Search concepts from the terminal
 ```bash

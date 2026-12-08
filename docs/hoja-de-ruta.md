@@ -93,7 +93,7 @@ de accesibilidad y del consejo en vivo.
 | Auditoría axe del resultado aplicado en «Tu página» | alto | M |
 | «Pasaporte de diseño»: campo `evidencia` en `propuesta@1`, que cualquiera vuelve a medir | medio | M |
 
-## Hito 8: plataforma, de la propuesta al código
+## Hito 8: plataforma, de la propuesta al código ✅
 
 | Tarea | Impacto | Esfuerzo |
 |---|---|---|

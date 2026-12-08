@@ -68,7 +68,9 @@ tres tarjetas. Este repositorio hace lo contrario:
   con tokens en formato W3C (DTCG), validado con contraste AA. El laboratorio lo aplica a tu página
   y lo exporta a CSS, Tailwind v4 y Figma Variables desde un único generador probado.
 - **Úsalo desde cualquier agente o en vivo.** Servidor MCP propio (buscar, ficha, analizar una web,
-  exportar tokens) y un consejo en vivo en el laboratorio con Ollama en tu equipo o con Claude, que
+  exportar tokens y **aplicarlos a tu CSS o Tailwind con un diff**; las voces como prompts y las fichas
+  como resources), un comando `consejo` que se instala en una línea, un **guardián de diseño** para tus
+  PR y un consejo en vivo en el laboratorio con Ollama en tu equipo o con Claude, que
   también lee una captura de tu web y parte de ella.
 - **Medido, no prometido.** 20 briefs fijos y métricas deterministas (contraste WCAG, divergencia de
   color en OKLab entre propuestas, tópicos de la interfaz por defecto, `id` válidos) que bloquean el CI.
@@ -90,7 +92,7 @@ conocimiento/            Atlas en JSON: estilos, movimiento, transiciones, inter
                          tipografía, color, layout, tipos de producto, glosario, fuentes y
                          webs famosas (553 entradas)
 herramientas/            buscar.py · busqueda.py · cobertura.py · mcp_servidor.py · consejo_vivo.py · analizar_web.py ·
-                         servidor.py · validar.py · contrato.py · versionar.py ·
+                         aplicar_tokens.py · guardian.py · servidor.py · validar.py · contrato.py · versionar.py ·
                          grabar_demo.mjs · construir_explorador.py · generar_*.py
 explorador/              Atlas visual navegable (HTML estático, apto para GitHub Pages)
 laboratorio/             Laboratorio y asistente: vista previa en vivo, importación, contenido propio,
@@ -98,9 +100,22 @@ laboratorio/             Laboratorio y asistente: vista previa en vivo, importac
 docs/                    Reglas del consejo, formato y esquema de propuesta, ejemplos, hoja de ruta
 evals/                   20 briefs fijos, métricas deterministas, generador por API y juez LLM
 ejemplos/                Ejecuciones reproducibles (manifiesto, propuestas) y la tabla de resultados
+consejo_de_diseno/       El comando `consejo` (pyproject.toml); action.yml es el guardián de diseño
 ```
 
 ## Uso
+
+### En un comando
+```bash
+pipx install git+https://github.com/juanpaGS/consejo-de-diseno   # o: uv tool install git+https://…
+consejo buscar "transición cinematográfica"
+consejo laboratorio                                  # http://localhost:8000/laboratorio/
+consejo aplicar propuesta.json app/globals.css       # diff sobre tu tema; --escribir para guardarlo
+consejo guardian --base origin/main                  # revisa el diseño de lo que cambia tu rama
+consejo config-mcp                                   # la configuración para tu cliente MCP
+```
+La base, las voces y el laboratorio viajan dentro del paquete. Sin dependencias: Python 3.10+ y,
+para los tokens, Node.
 
 ### Como plugin de Claude Code
 ```bash
@@ -121,13 +136,42 @@ Clona el repo y apunta tu agente a [`AGENTS.md`](AGENTS.md): describe el proceso
 texto plano. Los agentes son Markdown y la base de conocimiento es JSON, sin dependencias.
 
 ### Como servidor MCP (Claude Desktop, Cursor, Codex o cualquier cliente MCP)
-El plugin lo registra solo. En otros clientes, añade a su configuración:
+El plugin lo registra solo. En otros clientes, añade a su configuración (con el comando instalado):
 ```json
-{"mcpServers": {"consejo-de-diseno": {"command": "python3", "args": ["/ruta/a/consejo-de-diseno/herramientas/mcp_servidor.py"]}}}
+{"mcpServers": {"consejo-de-diseno": {"command": "consejo-mcp"}}}
 ```
-Herramientas: `buscar` (búsqueda híbrida en las 553 entradas), `ficha` (la entrada completa de un id),
-`analizar_web` (ADN visual de una web pública) y `exportar_tokens` (DTCG, CSS, Tailwind v4 o Figma
-Variables con contraste AA). Sin dependencias: Python 3 y, para exportar, Node.
+o, desde el repositorio clonado, `{"command": "python3", "args": ["/ruta/a/consejo-de-diseno/herramientas/mcp_servidor.py"]}`.
+
+- **Herramientas:** `buscar` (búsqueda híbrida en las 553 entradas), `ficha` (la entrada completa de un id),
+  `analizar_web` (ADN visual de una web pública), `exportar_tokens` (DTCG, CSS, Tailwind v4 o Figma
+  Variables con contraste AA) y `aplicar_tokens`: un **diff** sobre las variables CSS de tu proyecto
+  (`:root`, `.dark`, `[data-theme]`), el `@theme` de Tailwind v4, el `tailwind.config` v3 o tu SCSS.
+  Reconoce cada variable por su nombre (`--background`, `--primary`, `--card`, `--muted-foreground`,
+  `--ring`, `--radius`…), conserva su formato (hex, canales HSL de shadcn, `oklch()`) y da a los bloques
+  oscuros la paleta oscura. No escribe nada: tu agente aplica el diff.
+- **Prompts:** `consejo` (el proceso completo) y cada voz (`minimalista-ma`, `alta-costura-editorial`…).
+- **Resources:** cada ficha como `consejo://ficha/{id}` y los documentos del contrato (`consejo://doc/…`).
+
+### Guardián de diseño en tus PR
+Una Action que revisa las líneas nuevas de cada PR (colores sin nombre, contraste AA, foco visible,
+movimiento con versión serena, texto de menos de 12 px, imágenes sin `alt`, tipografía por defecto),
+lo resume en el PR y anota cada línea. Con `tokens`, sugiere el token más cercano a cada color.
+```yaml
+on: pull_request
+permissions: { contents: read, pull-requests: write }
+jobs:
+  guardian:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: juanpaGS/consejo-de-diseno@main
+        with:
+          tokens: diseno/propuesta.json   # opcional
+          comentar: "true"                # opcional: deja el informe como comentario
+          estricto: "false"               # "true" para que falle con mejoras de accesibilidad
+```
+En local: `consejo guardian --base origin/main` o `python3 herramientas/guardian.py src/`.
 
 ### Buscar conceptos desde la terminal
 ```bash

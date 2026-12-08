@@ -1,0 +1,21 @@
+name: Guardián de diseño
+
+on:
+  pull_request:
+    paths: ["laboratorio/**", "explorador/**", "**/*.css", "**/*.html"]
+
+permissions:
+  contents: read
+
+jobs:
+  guardian:
+    name: Revisar el diseño del PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./
+        with:
+          tokens: docs/ejemplos/propuesta-ejemplo.json

@@ -5,9 +5,20 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 ## [Sin publicar]
 
 El laboratorio, jugable: lo que el atlas cuenta, ahora se puede ver. Y el Hito 6, «alcance»: cualquiera
-llega al resultado sin instalar nada. Y el Hito 7, «prueba»: la calidad se mide y se enseña.
+llega al resultado sin instalar nada. Y el Hito 7, «prueba»: la calidad se mide y se enseña. Y el Hito 8, «plataforma»: de la propuesta
+al código de tu proyecto.
 
 ### Añadido
+- **`aplicar_tokens`** (MCP y `consejo aplicar`): un diff que lleva una propuesta a las variables CSS de tu
+  proyecto, al `@theme` de Tailwind v4, al `tailwind.config` v3 o a tu SCSS. Reconoce cada variable por su
+  nombre, conserva su formato (hex, canales HSL, `oklch()`), respeta el modo oscuro y solo añade lo que falta.
+- **MCP completo:** las voces del consejo como *prompts* (y `consejo`, el proceso entero) y las 553 fichas y
+  los documentos del contrato como *resources* (`consejo://ficha/{id}`).
+- **Instalación en un comando:** `pipx install git+https://github.com/juanpaGS/consejo-de-diseno` deja los
+  comandos `consejo` (buscar, laboratorio, analizar, aplicar, contrato, guardian, config-mcp) y `consejo-mcp`.
+- **Guardián de diseño:** Action (`uses: juanpaGS/consejo-de-diseno@main`) y `herramientas/guardian.py`, que
+  revisan las líneas nuevas de un PR (colores sin nombre, contraste, foco, movimiento sereno, texto diminuto,
+  `alt`, tipografía por defecto), lo resumen y anotan cada línea, en tono de ideas.
 - **Sello de calidad 0–100** con su desglose (legibilidad 35, originalidad 25, divergencia 25 y rigor 15)
   en el Exprés, en «Revisar», en el consejo en vivo, en la batalla y en el plan de cambios. La misma fórmula
   vive en `evals/metricas.py` y `laboratorio/metricas.js`; el consejo saca 98 y el prompt plano 73.
