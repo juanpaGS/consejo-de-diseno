@@ -70,6 +70,47 @@ Hecho: servidor MCP sin dependencias (`buscar`, `ficha`, `analizar_web`, `export
 | Leer una captura con un modelo multimodal, proponer, renderizar y volver a comparar (bucle de visión) | medio | M |
 | Release v1.0, CHANGELOG, plantillas de issues, `good first issue` y lanzamiento | alto | S |
 
+## Hito 6: alcance, que cualquiera llegue al resultado ✅
+
+Del consejo de innovación y utilidad (diciembre de 2026). Hecho: una sola puerta de entrada; Exprés sin
+servidor pegando el código o con el marcador «Copiar mi página»; enlace completo en el `#hash`, saneado
+al abrirse; recarga sin pérdida con «Deshacer»; «Llevar a mi IA» como único botón principal; correcciones
+de accesibilidad y del consejo en vivo.
+
+| Tarea | Impacto | Esfuerzo |
+|---|---|---|
+| Una sola puerta («ya tengo web» / «parto de cero») y el consejo en vivo plegado | alto | M |
+| Exprés en la demo pública: pegar código y marcador «Copiar mi página» | alto | M |
+| Enlace completo (ajustes y textos) y recarga sin pérdida | alto | S |
+| Un único botón principal en «Llevártelo» | medio | S |
+
+## Hito 7: prueba, la calidad como argumento
+
+| Tarea | Impacto | Esfuerzo |
+|---|---|---|
+| Sello de calidad 0–100 visible, con su desglose y la misma fórmula en `metricas.py` y `metricas.js` | alto | S |
+| Divergencia multidimensional (color, tipografía, radio, movimiento) y un mínimo por brief, no solo la media | alto | S |
+| Auditoría axe del resultado aplicado en «Tu página» | alto | M |
+| «Pasaporte de diseño»: campo `evidencia` en `propuesta@1`, que cualquiera vuelve a medir | medio | M |
+
+## Hito 8: plataforma, de la propuesta al código
+
+| Tarea | Impacto | Esfuerzo |
+|---|---|---|
+| `aplicar_tokens` por MCP: un diff sobre el Tailwind o las variables CSS del proyecto | alto | M |
+| MCP completo: voces como *prompts* y fichas como *resources* | alto | S |
+| Instalación en un comando (`pyproject.toml` con *entry points*) | medio | M |
+| GitHub Action «guardián de diseño» para los PR | medio | M |
+
+## Hito 9: comunidad, que vuelvan y lo compartan
+
+| Tarea | Impacto | Esfuerzo |
+|---|---|---|
+| Postal PNG del diseño para compartir | medio | S |
+| Batalla con votos por enlace, sin servidor | medio | M |
+| Álbum del atlas (piezas probadas) y taller «tu ficha en 10 minutos» | medio | M |
+| Torneo semanal de voces | medio | M |
+
 ## Ideas mixtas que surgieron del debate
 - **Antes/después medible:** la misma captura sirve como test de regresión en el CI, como galería del README y como entrada del juez de las evals.
 - **Accesibilidad asistida y comprobable:** el modelo ve la captura con el filtro de daltonismo y propone correcciones, que después se miden.

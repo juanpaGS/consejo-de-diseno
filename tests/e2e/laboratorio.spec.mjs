@@ -93,3 +93,32 @@ test("simulador de visión: deuteranopia sobre la vista previa", async ({ page }
   await page.selectOption("#sim", "deuteranopia");
   await expect(page.locator("#vista")).toHaveAttribute("data-sim", "deuteranopia");
 });
+
+test("una sola puerta: pegar el código de una página la rediseña en tres direcciones", async ({ page }) => {
+  const errores = await sinErrores(page);
+  await page.goto("/laboratorio/");
+  await page.getByRole("button", { name: /Ya tengo web o app/ }).click();
+  await page.locator("#ex-pegar summary").click();
+  const html = await page.evaluate(() => fetch("demos/huerta.html").then(r => r.text()));
+  await page.fill("#ex-codigo", html);
+  await page.click("#ex-codigo-ir");
+  await expect(page.locator("#ex-estado")).toContainText("Tres direcciones", { timeout: 15_000 });
+  await expect(page.locator(".tp-vent iframe")).toHaveCount(3);
+  expect(errores).toEqual([]);
+});
+
+test("el enlace a un diseño lleva sus ajustes y sus textos, saneados", async ({ page, browser }) => {
+  await page.goto("/laboratorio/");
+  const enlace = await page.evaluate(() => { const L = window.LAB;
+    Object.assign(L.estado.ajustes, { acc: "#c2185b", bg: "url(https://ejemplo.invalid/x.png)" }); L.estado.contenido.titular = "Titular compartido";
+    L.aplicar(); L.renderPagina(); return L.enlaceCompleto(); });
+  expect(enlace).toMatch(/#d=[\w-]+$/);
+  const otro = await browser.newContext(), p = await otro.newPage(); // otro navegador: sin nada guardado
+  await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  await p.goto(enlace);
+  await expect(p.locator("#marco .titular")).toContainText("Titular compartido");
+  const aj = await p.evaluate(() => window.LAB.estado.ajustes);
+  expect(aj.acc).toBe("#c2185b");
+  expect(aj.bg).toBe("");
+  await otro.close();
+});

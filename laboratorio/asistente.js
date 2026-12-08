@@ -62,11 +62,48 @@ const CLAVES = ["estilo","tipografia","color","layout","movimiento","transicion"
 const foto = () => JSON.stringify(Object.fromEntries(CLAVES.map(k => [k, estado[k]])));
 const hist = { pila: [foto()], i: 0, restaurando: false };
 const esFoto = s => typeof s === "string" && /^data:image\/(png|jpe?g|webp|gif|avif);base64,[a-z0-9+/=]+$/i.test(s);
+/* Lo que llega de fuera (un enlace #d=, un .json importado) se sanea antes de tocar el estado:
+ * sólo piezas que el laboratorio conoce, textos acotados y ajustes sin url() ni nada que salga de su valor CSS. */
+const AJUSTE_PELIGROSO = /\b(?:url|image|image-set|cross-fade|element|expression|src)\s*\(|[;{}<>\\@]/i;
+function ajustesSeguros(a) {
+  return Object.fromEntries(Object.entries(L.AJUSTES_BASE).map(([k, b]) => { const x = a?.[k];
+    if (x == null) return [k, b];
+    if (typeof x === "number") return [k, Number.isFinite(x) ? x : b];
+    if (typeof x === "string") return [k, x.length <= 120 && !AJUSTE_PELIGROSO.test(x) ? x : b];
+    return [k, b]; }));
+}
+function limpio(x, prof = 0) {
+  if (typeof x === "string") return x.slice(0, 4000);
+  if (typeof x === "number") return Number.isFinite(x) ? x : 0;
+  if (typeof x === "boolean") return x;
+  if (x == null || prof > 4) return undefined;
+  if (Array.isArray(x)) return x.slice(0, 40).map(y => limpio(y, prof + 1)).filter(y => y !== undefined);
+  if (typeof x === "object") return Object.fromEntries(Object.entries(x).slice(0, 60).filter(([k]) => k !== "__proto__").map(([k, y]) => [k, limpio(y, prof + 1)]).filter(([, y]) => y !== undefined));
+  return undefined;
+}
+function sanearEstado(v) {
+  if (!v || typeof v !== "object") throw new Error("Estado no válido");
+  const estilo = KITS[v.estilo] ? v.estilo : estado.estilo, kit = KITS[estilo];
+  const r = { estilo };
+  ["tipografia", "color", "layout", "movimiento", "transicion"].forEach((g, i) => { r[g] = SOPORTE[g].includes(v[g]) ? v[g] : kit[i]; });
+  for (const g of ["efecto", "interaccion"]) r[g] = (Array.isArray(v[g]) ? v[g] : []).filter(x => SOPORTE[g].includes(x));
+  r.sitio = POR_ID[v.sitio]?.categoria === "sitio" ? v.sitio : "";
+  r.oscuro = v.oscuro === true; r.serena = v.serena === true;
+  r.dispositivo = ["escritorio", "tablet", "movil"].includes(v.dispositivo) ? v.dispositivo : "escritorio";
+  // Contenido: cada campo conocido conserva su tipo; las fotos sólo si son imágenes incrustadas
+  const c = v.contenido && typeof v.contenido === "object" ? v.contenido : {}, base = L.CONTENIDO_BASE, extra = limpio({ ...c, imagenes: undefined }) || {};
+  r.contenido = Object.fromEntries(Object.entries(extra).filter(([k, x]) => !(k in base) || (Array.isArray(base[k]) ? Array.isArray(x) : typeof x === typeof base[k])));
+  r.contenido.imagenes = (Array.isArray(c.imagenes) ? c.imagenes : []).filter(esFoto).slice(0, 8);
+  r.ajustes = ajustesSeguros(v.ajustes);
+  return r;
+}
+/** Carga desde Google Fonts las fuentes de los ajustes (un enlace o un proyecto pueden traer las suyas). */
+function fuentesDeAjustes() { for (const k of ["display", "body"]) { const n = (estado.ajustes[k] || "").match(/^'([^']+)'/)?.[1]; if (n) cargarFuente(n); } }
 function restaurar(json, anim = false) {
   hist.restaurando = true;
   const v = JSON.parse(json); for (const k of CLAVES) if (k in v) estado[k] = v[k];
   estado.contenido = Object.assign(structuredClone(L.CONTENIDO_BASE), estado.contenido);
-  estado.ajustes = Object.assign({ ...L.AJUSTES_BASE }, estado.ajustes);
+  estado.ajustes = ajustesSeguros(estado.ajustes);
   // Sólo fotos incrustadas de verdad (un .json compartido no puede colar direcciones ni código)
   estado.contenido.imagenes = (Array.isArray(estado.contenido.imagenes) ? estado.contenido.imagenes : []).filter(esFoto).slice(0, 8);
   if (estado.pagina === "pieza" && estado.pieza >= estado.contenido.items.length) estado.pagina = "inicio";
@@ -213,15 +250,27 @@ const grupos = arr => Object.entries(arr.reduce((m, e) => ((m[e.subcategoria || 
 const tabEmp = $("#tab-empezar");
 const auto = leer("autoguardado", null) || leer("sesion-anterior", null);
 if (auto) guardar("sesion-anterior", auto);
+// Resumen legible de una sesión guardada (para que «Continuar» diga qué recupera)
+const resumenSesion = a => { try { const v = JSON.parse(a.estado); return [v.contenido?.marca, nombre(v.estilo), new Date(a.fecha).toLocaleDateString()].filter(Boolean).join(" · "); } catch { return ""; } };
 tabEmp.innerHTML = `
   <div class="bienvenida">
     <b>Hola. Diseñemos (o mejoremos) lo tuyo.</b>
-    Sirve para una web, una app, una tienda, un panel o cualquier servicio. Responde tres preguntas y te enseño tres direcciones de voces distintas sobre tu propio contenido. Puedes cambiarlo todo después.
+    Sirve para una web, una app, una tienda, un panel o cualquier servicio: te enseño tres direcciones de voces distintas sobre tu propio contenido y después lo cambias todo a tu gusto.
     <div class="fila"><button class="btn prim" id="btn-continuar"${auto ? "" : " hidden"}>↺ Continuar donde lo dejaste</button><button class="btn" data-nuevo>＋ Proyecto nuevo</button></div>
-    <small class="ayuda" style="display:block">¿Varias personas o varios proyectos? Guarda cada uno en <b>Llevártelo → Tus proyectos</b> y empieza otro desde cero.</small>
+    <small class="ayuda" id="continuar-info" style="display:block">${auto ? h(resumenSesion(auto)) : ""}</small>
   </div>
+  <div class="grupo puerta">
+    <p class="paso">¿Por dónde empezamos?</p>
+    <div class="puertas" role="group" aria-label="Por dónde empezar">
+      <button class="puerta-btn" data-puerta="web" aria-pressed="false"><b>Ya tengo web o app</b><small>La rediseño desde dentro con tres voces</small></button>
+      <button class="puerta-btn" data-puerta="cero" aria-pressed="false"><b>Parto de cero</b><small>Tres preguntas y tres direcciones</small></button>
+    </div>
+    <p class="ayuda">¿Solo quieres verlo funcionar? Prueba un ejemplo: <span id="emp-demos"></span></p>
+  </div>
+  <div data-flujo="web" hidden></div>
+  <div data-flujo="cero" hidden>
   <div class="grupo">
-    <p class="paso">Paso 1 · ¿Qué quieres diseñar o cambiar?</p>
+    <p class="paso">Paso 1 · ¿Qué quieres diseñar?</p>
     <label class="campo"><span>Tipo de proyecto</span>
       <select id="emp-producto"><option value="">— Elige el tipo más parecido —</option>${grupos(PRODUCTOS).map(([g, a]) => `<optgroup label="${h(g)}">${a.map(e => `<option value="${e.id}">${h(e.nombre)}</option>`).join("")}</optgroup>`).join("")}</select></label>
     <label class="campo"><span>Cuéntamelo con tus palabras (opcional)</span>
@@ -232,14 +281,21 @@ tabEmp.innerHTML = `
     <div class="chips" id="emp-sens" role="group" aria-label="Sensaciones">${Object.entries(SENSACIONES).map(([k, [t]]) => `<button class="chipx" data-k="${k}" aria-pressed="false">${t}</button>`).join("")}</div>
   </div>
   <div class="grupo">
-    <p class="paso">Paso 3 · ¿Ya tienes algo?</p>
-    <p class="ayuda">Si ya tienes una web, una app o una imagen de referencia, impórtala: usaré sus colores, sus tipografías y, si es tuya, sus textos.</p>
-    <div class="fila"><button class="btn" data-abrir="importar">Importar web, app o imagen</button><button class="btn" data-abrir="contenido">Escribir mis textos</button></div>
+    <p class="paso">Paso 3 · ¿Tienes textos, fotos o una referencia?</p>
+    <p class="ayuda">Opcional: tus textos y fotos, o una imagen de referencia (moodboard, captura, foto del producto) de la que tomaré colores y tipografías.</p>
+    <div class="fila"><button class="btn" data-abrir="contenido">Escribir mis textos</button><button class="btn" data-abrir="importar">Subir una imagen</button></div>
   </div>
-  <div class="grupo">
-    <button class="btn prim" id="emp-proponer">✦ Ver tres propuestas del consejo</button>
-    <div id="emp-propuestas" aria-live="polite"></div>
-  </div>`;
+  <div class="grupo"><button class="btn prim" id="emp-proponer">✦ Ver tres propuestas del consejo</button></div>
+  </div>
+  <div class="grupo" id="emp-res" hidden><div id="emp-propuestas" aria-live="polite"></div></div>`;
+/* Una sola puerta: «ya tengo web» o «parto de cero». La elección se recuerda; los ejemplos funcionan siempre. */
+function ponerPuerta(p, foco = false) {
+  prefs.puerta = p; guardar("prefs", prefs);
+  $$("[data-puerta]", tabEmp).forEach(b => b.setAttribute("aria-pressed", b.dataset.puerta === p));
+  $$("[data-flujo]", tabEmp).forEach(f => { f.hidden = f.dataset.flujo !== p; });
+  if (foco) (p === "web" ? $("#ex-url") : $("#emp-producto"))?.focus();
+}
+tabEmp.addEventListener("click", e => { const b = e.target.closest("[data-puerta]"); if (b) ponerPuerta(b.dataset.puerta, true); });
 tabEmp.addEventListener("click", e => { const b = e.target.closest("[data-abrir]"); if (b) abrirPestana(b.dataset.abrir, true); });
 $("#btn-continuar")?.addEventListener("click", () => { const a = leer("sesion-anterior", null) || auto; if (!a) return; restaurar(a.estado, true); reiniciarHist(); abrirPaginaGuardada(a.pagina); L.toast("Proyecto recuperado"); });
 $("#emp-sens").addEventListener("click", e => { const b = e.target.closest(".chipx"); if (!b) return;
@@ -283,6 +339,7 @@ function proponer() {
     <p><b>${h(vozDe(a))}:</b> «Sí, y la ${h(nombre(kb[3]).toLowerCase())} de la propuesta ${h(POR_ID[b]?.nombre || b)} haría que ${h((brilla[0] || "la entrada").toLowerCase())} se sienta todavía más vivo.»</p>
     <p><b>${h(vozDe(b))}:</b> «Sí, y si tomamos la paleta ${h(nombre(ka[1]))} de ${h(POR_ID[a]?.nombre || a)} para los momentos clave, el conjunto gana coherencia.»</p>
     <p><b>${h(vozDe(c))}:</b> «Sí, y mi ${h(nombre(kc[4]).toLowerCase())} puede ser el sello inesperado que la gente recuerde al cambiar de pantalla.»</p></div>`;
+  $("#emp-res").hidden = false;
   $("#emp-propuestas").innerHTML = tarjetas.join("") + debate + `<p class="ayuda">Prueba cada una sobre tu contenido. Después afina en <b>Diseño</b> y revisa en <b>Revisar</b>. Para el consejo completo con argumentos y animaciones, usa el prompt de <b>Llevártelo</b>.</p>`;
 }
 $("#emp-proponer").addEventListener("click", proponer);
@@ -297,14 +354,54 @@ $("#emp-propuestas").addEventListener("click", e => { const b = e.target.closest
 
 /* ---- Exprés: pega una dirección y mira tres direcciones sobre tu propia página ---- */
 const DEMOS = { huerta: "Huerta del Barrio", pulso: "Pulso", brujula: "Academia Brújula" };
-$(".bienvenida", tabEmp).insertAdjacentHTML("afterend", `
+$("#emp-demos").innerHTML = Object.entries(DEMOS).map(([k, n]) => `<button class="chip-sug" data-demo="${k}">${h(n)}</button>`).join(" ");
+/* ¿Hay servidor local? En GitHub Pages o abriendo el archivo no lo hay: entonces ofrecemos pegar el código. */
+const servidorLocal = fetch("/api/consejo/estado").then(r => r.ok).catch(() => false);
+// Estos avisos sólo salen cuando no hay servidor: la dirección es siempre la del servidor local por defecto
+const dirServidor = "http://localhost:8000/laboratorio/";
+/** Marcador «Copiar mi página»: se ejecuta en la web del usuario, copia su HTML con sus estilos y no envía nada a ningún sitio. */
+function copiarMiPagina() {
+  let c = "";
+  for (const s of document.styleSheets) { try { for (const r of s.cssRules) c += r.cssText + "\n"; } catch (e) { /* hojas de otro dominio: se cargan por su enlace */ } }
+  const d = document.documentElement.cloneNode(true);
+  d.querySelectorAll("script,noscript,iframe").forEach(e => e.remove());
+  const st = document.createElement("style"); st.textContent = c; (d.querySelector("head") || d).append(st);
+  const t = "<!--consejo:" + location.href + "-->\n<!doctype html>\n" + d.outerHTML;
+  const fin = () => alert("Página copiada (" + Math.round(t.length / 1024) + " KB). Vuelve al laboratorio del Consejo de Diseño y pégala.");
+  const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;top:0;opacity:0"; document.body.append(a); a.select();
+  let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; } a.remove();
+  if (ok) fin(); else navigator.clipboard.writeText(t).then(fin, () => alert("Tu navegador no dejó copiar la página: usa Ver código fuente y cópialo a mano."));
+}
+const MARCADOR = "javascript:" + encodeURIComponent("(" + copiarMiPagina.toString() + ")()");
+/** Los caminos cuando una web no se deja leer: los mismos textos en Exprés y en Importar. */
+function caminosSinServidor(error, donde = "expres") {
+  const pegar = donde === "expres" ? "en <b>¿No carga? Pega su código</b>, justo encima" : "en <b>Pegar código</b>, más abajo";
+  return `<div class="informe">${error ? `<b>No he podido leer esa web:</b> ${h(error)}.` : `<b>Esa web no se deja leer desde aquí</b> (el navegador lo impide por seguridad).`} Otros caminos que funcionan siempre:
+    <ul><li>Pega su código ${pegar}: abre tu web, usa el marcador <b>Copiar mi página</b> o «Ver código fuente», copia y pega.</li>
+    <li>Sube una <b>captura</b> o la <b>carpeta</b> de tu proyecto en ${donde === "expres" ? `<button class="enlace" data-abrir="importar">Importar</button>` : "las secciones de arriba"}.</li>
+    ${error ? "" : `<li>Arranca el servidor local en la carpeta del repositorio: <code>python3 herramientas/servidor.py</code> y entra en <code>${h(dirServidor)}</code>.</li>`}</ul></div>`;
+}
+$('[data-flujo="web"]', tabEmp).innerHTML = `
   <div class="grupo expres">
     <p class="paso">Exprés · Tu web en tres direcciones</p>
-    <p class="ayuda">Pega la dirección de tu web: el consejo la rediseña desde dentro con tres voces distintas y las ves lado a lado.</p>
+    <p class="ayuda" id="ex-ayuda">Pega la dirección de tu web: el consejo la rediseña desde dentro con tres voces distintas y las ves lado a lado.</p>
     <div class="fila"><label class="oculto" for="ex-url">Dirección de tu web</label><input class="btn campo-btn" id="ex-url" type="url" inputmode="url" placeholder="https://tu-web.com" autocomplete="url"><button class="btn prim ajustado" id="ex-ir">Rediseñar</button></div>
-    <p class="ayuda">¿Sin web a mano? Prueba un ejemplo: ${Object.entries(DEMOS).map(([k, n]) => `<button class="chip-sug" data-demo="${k}">${h(n)}</button>`).join(" ")}</p>
+    <details class="pegar" id="ex-pegar"><summary>¿No carga? Pega su código</summary>
+      <ol class="ayuda">
+        <li>Arrastra este botón a tu barra de marcadores: <a class="btn marcador" id="ex-marcador" href="${h(MARCADOR)}">📋 Copiar mi página</a></li>
+        <li>Abre tu web y pulsa el marcador: copia su HTML con sus estilos (no envía nada a ningún sitio).</li>
+        <li>Vuelve aquí y pégalo. También vale «Ver código fuente» → copiar todo.</li>
+      </ol>
+      <label class="campo"><span>Código de tu página</span><textarea id="ex-codigo" rows="4" spellcheck="false" placeholder="<!doctype html>…"></textarea></label>
+      <div class="fila"><button class="btn prim" id="ex-codigo-ir">Rediseñar este código</button></div>
+    </details>
+    <p class="ayuda">¿Tienes una captura o la carpeta del proyecto? <button class="enlace" data-abrir="importar">Impórtala</button>.</p>
     <div id="ex-estado" aria-live="polite"></div>
-  </div>`);
+  </div>`;
+$("#ex-marcador").addEventListener("click", e => { e.preventDefault(); L.toast("Arrástralo a tu barra de marcadores y púlsalo estando en tu web"); });
+servidorLocal.then(ok => { if (ok) return;
+  $("#ex-ayuda").innerHTML = "Pega la dirección de tu web y la rediseño desde dentro con tres voces distintas. Muchas webs no dejan que otra página las lea: si la tuya no carga, pega su código (abajo), que funciona siempre.";
+});
 const normal = t => String(t || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
 /** El tipo de producto más parecido a lo que dice la página: sus etiquetas, buscadas en el título,
  *  el titular y la descripción (pesan doble) y en las secciones. Sin coincidencias claras, ninguno. */
@@ -320,19 +417,24 @@ function adivinarProducto(a) {
   }
   return mejor;
 }
-async function expres(url, demo) {
+async function expres(url, demo, pegado) {
   const t0 = performance.now(), out = $("#ex-estado"), boton = $("#ex-ir");
-  out.innerHTML = `<p class="ayuda">Leyendo ${h(demo ? DEMOS[demo] : url)}…</p>`; boton.disabled = true;
+  ponerPuerta("web");
+  out.innerHTML = `<p class="ayuda">Leyendo ${h(demo ? DEMOS[demo] : pegado ? "tu código" : url)}…</p>`; boton.disabled = true;
   try {
     // Los ejemplos viven junto al laboratorio (también en GitHub Pages); las demás webs pasan por el servidor local
-    const r = demo ? await fetch(url).then(async x => x.ok ? { html: await x.text(), final: url } : null).catch(() => null) : await traerPagina(url);
+    const r = pegado || (demo ? await fetch(url).then(async x => x.ok ? { html: await x.text(), final: url } : null).catch(() => null) : await traerPagina(url));
     if (!r?.html) {
-      out.innerHTML = `<div class="informe">${r?.error ? `<b>No he podido leer esa web:</b> ${h(r.error)}.` : `<b>Para leer otras webs hace falta el servidor local</b> (el navegador no lo permite por seguridad): <code>python3 herramientas/servidor.py</code>.`} Mientras tanto, prueba con uno de los ejemplos.</div>`;
+      out.innerHTML = caminosSinServidor(r?.error);
+      if (!r?.error) $("#ex-pegar").open = true;
       return;
     }
     const a = analizarCodigo(r.html, r.css || "");
-    const host = demo ? `${demo}.ejemplo` : (() => { try { return new URL(r.final || url).hostname.replace(/^www\./, ""); } catch { return url; } })();
-    await L.tuPagina.cargar(L.tuPagina.desdeHTML(r.html, r.css || "", r.final || url, a.marca || host, host));
+    const dominio = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+    const host = demo ? `${demo}.ejemplo` : dominio(r.final || url) || (a.marca || "tu-pagina").toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".local";
+    // El código pegado conserva sus hojas enlazadas (resueltas con su dirección, si la sabemos)
+    await L.tuPagina.cargar(pegado ? L.tuPagina.desdeHTML(conBase(r.html, r.final), "", "", a.marca || host, host)
+      : L.tuPagina.desdeHTML(r.html, r.css || "", r.final || url, a.marca || host, host));
     const prod = adivinarProducto(a); $("#emp-producto").value = prod?.id || "";
     $("#emp-idea").value = [a.h1, a.descripcion].filter(Boolean).join(". ").slice(0, 280);
     Object.assign(estado.ajustes, { bg: "", fg: "", acc: "", sup: "", mut: "" }); // cada voz con su propia paleta
@@ -353,13 +455,27 @@ async function expres(url, demo) {
 }
 $("#ex-ir").addEventListener("click", () => { let u = $("#ex-url").value.trim(); if (!u) return L.toast("Escribe una dirección o prueba un ejemplo"); if (!/^https?:\/\//i.test(u)) u = "https://" + u; $("#ex-url").value = u; expres(u); });
 $("#ex-url").addEventListener("keydown", e => { if (e.key === "Enter") $("#ex-ir").click(); });
+/** Añade <base href> para que imágenes y hojas relativas del código pegado se resuelvan contra su web. */
+function conBase(html, base) {
+  if (!base || /<base\s/i.test(html)) return html;
+  const d = new DOMParser().parseFromString(html, "text/html"), b = d.createElement("base"); b.href = base; d.head.prepend(b);
+  return "<!doctype html>\n" + d.documentElement.outerHTML;
+}
+$("#ex-codigo-ir").addEventListener("click", () => {
+  const html = $("#ex-codigo").value.trim(); if (!html) return L.toast("Pega primero el código de tu página");
+  if (!/<[a-z!]/i.test(html)) return L.toast("Eso no parece HTML: copia el código de la página completa");
+  // El marcador deja la dirección original en un comentario; si no, la que esté escrita arriba
+  let final = (html.match(/^<!--consejo:(https?:\/\/[^\s>]+?)-->/) || [])[1] || "";
+  if (!final) { const u = $("#ex-url").value.trim(); if (/^https?:\/\//i.test(u)) final = u; }
+  expres(final, null, { html, css: "", final });
+});
 tabEmp.addEventListener("click", e => { const d = e.target.closest("[data-demo]"); if (d) expres(new URL(`demos/${d.dataset.demo}.html`, location.href).href, d.dataset.demo); });
 L.expres = expres;
 
 /* ---- Consejo en vivo: Ollama en tu equipo o Claude con tu clave (que vive solo en la memoria del servidor local) ---- */
-$(".grupo.expres", tabEmp).insertAdjacentHTML("afterend", `
-  <div class="grupo vivo" id="vivo">
-    <p class="paso">Consejo en vivo · tres voces para tu brief</p>
+tabEmp.insertAdjacentHTML("beforeend", `
+  <details class="grupo vivo" id="vivo">
+    <summary class="paso">Opcional · Consejo en vivo con IA real</summary>
     <p class="ayuda">Un modelo de IA real propone tres direcciones siguiendo las reglas de cada voz. Con <b>Ollama</b> todo ocurre en tu equipo; con <b>Claude</b>, tu clave se queda solo en la memoria del servidor local, nunca en el navegador.</p>
     <div id="vivo-estado" class="ayuda">Buscando el servidor local…</div>
     <div id="vivo-form" hidden>
@@ -375,7 +491,7 @@ $(".grupo.expres", tabEmp).insertAdjacentHTML("afterend", `
       <div class="fila"><button class="btn prim" id="vivo-ir" type="button">Convocar al consejo</button></div>
     </div>
     <div id="vivo-res" aria-live="polite"></div>
-  </div>`);
+  </details>`);
 const vivo = { estado: null, captura: null };
 const postJSON = (ruta, cuerpo) => fetch(ruta, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo) })
   .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || `Error ${r.status}`); return d; });
@@ -385,7 +501,7 @@ async function vivoEstado() {
     const r = await fetch("/api/consejo/estado"); if (!r.ok) throw 0;
     vivo.estado = await r.json();
   } catch {
-    est.innerHTML = `Para el consejo en vivo hace falta el servidor local: <code>python3 herramientas/servidor.py</code>. Con <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> instalado, funciona sin conexión y sin claves.`;
+    est.innerHTML = `Para el consejo en vivo hace falta el servidor local: <code>python3 herramientas/servidor.py</code> y entrar en <code>${h(dirServidor)}</code>. Con <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> instalado, funciona sin conexión y sin claves.`;
     return;
   }
   const { ollama, claude } = vivo.estado, opts = [];
@@ -748,13 +864,8 @@ $("#imp-analizar").addEventListener("click", async () => {
     out.insertAdjacentHTML("afterbegin", `<p class="ayuda">A la derecha ves <b>esa página</b> con el diseño elegido (sin sus scripts). Cambia entre <b>Original</b>, <b>Rediseño</b> y <b>Maqueta</b> arriba de la vista.</p>`);
     return;
   }
-  // Con servidor, la web respondió pero no se pudo leer: explícalo primero. Sin servidor, cómo arrancarlo.
-  const otras = `<li>Haz una captura de la web o la app y súbela en <b>Desde una imagen</b>.</li>
-    <li>Pega su HTML o CSS en <b>Pegar código</b> (en el navegador: Ver código fuente → copiar).</li>`;
-  out.innerHTML = r?.error
-    ? `<div class="informe"><b>No he podido leer esa web:</b> ${h(r.error)}<br>Comprueba la dirección o prueba otro camino:<ul>${otras}</ul></div>`
-    : `<div class="informe"><b>Para leer otras webs hace falta el servidor del laboratorio</b> (tu navegador no lo permite por seguridad). Tienes tres caminos sencillos:
-    <ul><li>Arráncalo en una terminal, dentro de la carpeta del repositorio:<br><code>python3 herramientas/servidor.py</code><br>y entra en <code>${h(location.protocol === "file:" ? "http://localhost:8000" : location.origin)}/laboratorio/</code>.</li>${otras}</ul></div>`;
+  // Con servidor, la web respondió pero no se pudo leer: explícalo primero. Sin servidor, los demás caminos.
+  out.innerHTML = caminosSinServidor(r?.error, "importar");
 });
 // ---- Archivos locales: proyectos sin publicar (todo se lee en el navegador) ----
 const IGNORAR = /(^|\/)(node_modules|\.git|dist|build|\.next|\.cache|vendor|coverage)\//;
@@ -1010,25 +1121,25 @@ tabRev.addEventListener("click", e => { const f = e.target.closest("[data-fix]")
  * ===================================================================== */
 const tabExp = $("#tab-exportar");
 tabExp.insertAdjacentHTML("beforeend", `
+  <div class="grupo"><div class="tit">Para tu asistente de IA</div>
+    <p class="ayuda">«Llevar a mi IA» elige solo: si tienes tu página abierta, el prompt para cambiar tu proyecto; si no, el del consejo completo. Aquí tienes los dos.</p>
+    <div class="fila"><button class="btn" data-exp="ia-personalizar">Copiar prompt para cambiar mi proyecto</button></div>
+    <div class="fila"><button class="btn" data-exp="ia-consejo">Copiar prompt para el consejo completo</button></div></div>
   <div class="grupo"><div class="tit">Plan de cambios</div>
     <p class="ayuda">Un documento con la dirección visual, la experiencia, la accesibilidad y los siguientes pasos.</p>
-    <div class="fila"><button class="btn" data-exp="plan-copiar">Copiar plan</button><button class="btn" data-exp="plan-md">Descargar .md</button></div></div>
-  <div class="grupo"><div class="tit">Para tu asistente de IA</div>
-    <p class="ayuda">Pégalo en Claude Code, Cursor, Codex o tu IA favorita dentro de tu proyecto: aplicará los cambios en tu código.</p>
-    <div class="fila"><button class="btn prim" data-exp="ia-personalizar">Prompt para cambiar mi proyecto</button></div>
-    <div class="fila"><button class="btn" data-exp="ia-consejo">Prompt para el consejo completo</button></div></div>
-  <div class="grupo"><div class="tit">Tokens de diseño</div>
+    <div class="fila"><button class="btn" data-exp="plan-copiar">Copiar plan</button><button class="btn" data-exp="plan-md">Descargar plan (.md)</button></div></div>
+  <div class="grupo"><div class="tit">Para desarrollo · tokens</div>
     <p class="ayuda">Un único generador: colores semánticos con contraste AA, modo claro y oscuro, escala tipográfica, espaciado, radio, sombra y movimiento.</p>
-    <div class="fila"><button class="btn" data-exp="tok-css">Copiar CSS</button><button class="btn" data-exp="tok-tailwind">Copiar Tailwind v4</button></div>
-    <div class="fila"><button class="btn" data-exp="tok-json">JSON DTCG (W3C)</button><button class="btn" data-exp="tok-figma">Figma Variables</button></div>
-    <div class="fila"><button class="btn prim" data-exp="tok-propuesta">Propuesta .json</button></div>
+    <div class="fila"><button class="btn" data-exp="tok-css">Copiar variables CSS</button><button class="btn" data-exp="tok-tailwind">Copiar tema Tailwind v4</button></div>
+    <div class="fila"><button class="btn" data-exp="tok-json">Descargar tokens DTCG (.json)</button><button class="btn" data-exp="tok-figma">Descargar variables de Figma</button></div>
+    <div class="fila"><button class="btn" data-exp="tok-propuesta">Descargar propuesta (.json)</button></div>
     <p class="ayuda">La propuesta sigue el contrato <code>consejo-de-diseno/propuesta@1</code>: la misma que entregan las voces del consejo. Impórtala con «Importar .json».</p></div>
   <div class="grupo"><div class="tit">Tus proyectos</div>
     <p class="ayuda">Se guardan en este navegador. Exporta el archivo para moverlos a otro equipo o compartirlos.</p>
-    <div class="fila"><label class="oculto" for="pr-nombre">Nombre del proyecto</label><input class="btn campo-btn" id="pr-nombre" placeholder="Nombre del proyecto" autocomplete="off"><button class="btn prim ajustado" id="pr-guardar">Guardar</button></div>
+    <div class="fila"><label class="oculto" for="pr-nombre">Nombre del proyecto</label><input class="btn campo-btn" id="pr-nombre" placeholder="Nombre del proyecto" autocomplete="off"><button class="btn ajustado" id="pr-guardar">Guardar</button></div>
     <ul class="proyectos" id="pr-lista"></ul>
     <div class="fila"><button class="btn" data-nuevo>＋ Proyecto nuevo</button></div>
-    <div class="fila"><button class="btn" data-exp="pr-exportar">Exportar .json</button><button class="btn" type="button" id="pr-importar-btn">Importar .json</button><input type="file" id="pr-importar" accept="application/json,.json" hidden></div></div>`);
+    <div class="fila"><button class="btn" data-exp="pr-exportar">Descargar proyecto (.json)</button><button class="btn" type="button" id="pr-importar-btn">Importar .json</button><input type="file" id="pr-importar" accept="application/json,.json" hidden></div></div>`);
 function tokens() {
   const cs = getComputedStyle(L.marco), v = k => (L.marco.style.getPropertyValue(k) || cs.getPropertyValue(k)).trim();
   return { fondo: hex(colorActual("--bg")), texto: hex(colorActual("--fg")), acento: hex(colorActual("--acc")), superficie: hex(colorActual("--sup")), secundario: hex(colorActual("--mut")),
@@ -1111,7 +1222,8 @@ ${textoPlan()}`;
 }
 function promptConsejo() {
   const idea = $("#emp-idea").value.trim() || `${estado.contenido.marca}: ${estado.contenido.titular}`;
-  return `/disenar ${idea}
+  const s = POR_ID[estado.sitio], base = s?.prompt_adaptacion ? s.prompt_adaptacion.replace("{MI_PROYECTO}", idea) + "\n\n" : "";
+  return `${base}/disenar ${idea}
 
 Punto de partida elegido en el laboratorio: ${nombre(estado.estilo)}, paleta ${nombre(estado.color)}, tipografía ${nombre(estado.tipografia)}, layout ${nombre(estado.layout)}, animación ${nombre(estado.movimiento)} y transición ${nombre(estado.transicion)}.
 Que el consejo proponga esta dirección y otras 2–3 alternativas con voces distintas (al menos una inesperada), con su debate «Sí, y…», el movimiento especificado y un plan más allá de lo visual (experiencia, accesibilidad y contenido).`;
@@ -1159,7 +1271,8 @@ function proyectoNuevo() {
   guardar("sesion-anterior", { fecha: Date.now(), estado: foto(), pagina: L.tuPagina?.descriptor?.() || null });
   restaurar(JSON.stringify({ ...v, contenido: structuredClone(L.CONTENIDO_BASE), ajustes: { ...L.AJUSTES_BASE }, sitio: "", dispositivo: "escritorio" }), true);
   ["#imp-resultado", "#imp-url-res", "#imp-local-res", "#imp-codigo-res", "#emp-propuestas", "#imp-minis"].forEach(s => { const el = $(s); if (el) el.innerHTML = ""; });
-  ["#imp-url", "#emp-idea", "#pr-nombre"].forEach(s => { const el = $(s); if (el) el.value = ""; });
+  ["#imp-url", "#emp-idea", "#pr-nombre", "#ex-url", "#ex-codigo"].forEach(s => { const el = $(s); if (el) el.value = ""; });
+  $("#emp-res").hidden = true; $("#ex-estado").innerHTML = "";
   $("#imp-mia").checked = false; $("#emp-producto").value = "";
   $$("#emp-sens [aria-pressed='true']").forEach(b => b.click());
   L.tuPagina?.cerrar();
@@ -1167,6 +1280,18 @@ function proyectoNuevo() {
   abrirPestana("empezar"); L.toast("Proyecto nuevo. El anterior sigue en «Continuar» de Empezar");
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-nuevo]")) proyectoNuevo(); });
+/* «Llevar a mi IA»: un solo botón que elige el prompt según tengas tu página abierta o partas de cero */
+$("#btn-llevar").addEventListener("click", () => L.tuPagina?.descriptor?.()
+  ? L.copiar(promptPersonalizar(), "Prompt copiado: pégalo en tu IA dentro de tu proyecto")
+  : L.copiar(promptConsejo(), "Prompt copiado: pégalo en Claude Code, Cursor o Codex"));
+/* Enlace completo: todo el estado (salvo las fotos) comprimido en el #hash; nunca pasa por un servidor */
+L.enlaceCompleto = async () => {
+  const base = location.href.split("#")[0];
+  if (!window.CompressionStream || !window.COMPRIMIR) return base;
+  const v = JSON.parse(foto()); v.contenido = { ...v.contenido, imagenes: [] };
+  return base + "#d=" + await COMPRIMIR({ formato: "consejo-de-diseno/enlace@1", estado: v });
+};
+$("#btn-enlace-diseno").addEventListener("click", () => L.enlaceCompleto().then(u => L.copiar(u, "Enlace copiado: incluye tus ajustes y tus textos")));
 L.proyectoNuevo = proyectoNuevo;
 $("#pr-importar-btn").addEventListener("click", () => $("#pr-importar").click());
 $("#pr-importar").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return;
@@ -1174,7 +1299,7 @@ $("#pr-importar").addEventListener("change", async e => { const f = e.target.fil
   if (j?.formato === TOKENS.FORMATO) { const errs = TOKENS.validar(j);
     if (errs.length) L.toast("La propuesta no es válida: " + errs[0]); else { aplicarPropuesta(j); L.toast(`Propuesta «${j.nombre}» aplicada. Puedes deshacerlo con Ctrl/⌘+Z`); }
     e.target.value = ""; return; }
-  try { if (!j?.estado) throw 0; restaurar(JSON.stringify(j.estado), true); reiniciarHist(); abrirPaginaGuardada(j.pagina); L.toast("Proyecto importado"); } catch { L.toast("Ese archivo no es un proyecto del laboratorio"); }
+  try { if (!j?.estado) throw 0; restaurar(JSON.stringify(sanearEstado(j.estado)), true); fuentesDeAjustes(); reiniciarHist(); abrirPaginaGuardada(j.pagina); L.toast("Proyecto importado"); } catch { L.toast("Ese archivo no es un proyecto del laboratorio"); }
   e.target.value = ""; });
 
 /* =====================================================================
@@ -1183,9 +1308,36 @@ $("#pr-importar").addEventListener("change", async e => { const f = e.target.fil
 function sincronizarTodo() { sincronizarContenido(); sincronizarAjustes(); if (!$("#tab-revisar").hidden) pintarRevision(); }
 const q = new URLSearchParams(L.urlInicial);
 aplicarPrefs();
-abrirPestana(q.get("tab") || (L.urlInicial.length > 1 && prefs.visto ? "diseno" : "empezar"));
+// Sólo pestañas que existen y se ven en el modo actual (?tab=foo no deja el panel vacío)
+const tabPedida = q.get("tab"), tabValida = tabPedida && tabs().some(t => t.id === "t-" + tabPedida);
+abrirPestana(tabValida ? tabPedida : (L.urlInicial.length > 1 && prefs.visto ? "diseno" : "empezar"));
 prefs.visto = true; guardar("prefs", prefs);
 sincronizarTodo(); botonesHist();
+if (prefs.puerta) ponerPuerta(prefs.puerta);
+(async () => {
+  // tu-pagina.js se carga después de este archivo: espera a que esté para poder reabrir tu página
+  if (document.readyState === "loading") await new Promise(r => document.addEventListener("DOMContentLoaded", r, { once: true }));
+  // 1) Un enlace compartido (#d=…) manda: se abre ese diseño y lo tuyo queda en «Continuar»
+  const hash = L.hashInicial || "";
+  if (hash.startsWith("#d=")) {
+    try {
+      const d = await DESCOMPRIMIR(hash.slice(3)); if (d?.formato !== "consejo-de-diseno/enlace@1") throw 0;
+      restaurar(JSON.stringify(sanearEstado(d.estado)), true); fuentesDeAjustes(); reiniciarHist(); abrirPestana("diseno");
+      L.toast("Has abierto un diseño compartido. Lo tuyo sigue en «Continuar» de Empezar");
+    } catch { L.toast("Ese enlace no se pudo abrir: puede que se haya copiado incompleto"); }
+    return;
+  }
+  // 2) Recargar sin perder nada: si la dirección es la de tu último trabajo (o no trae nada), lo recupero solo
+  if (!auto?.estado || ["demo", "plantilla", "id"].some(k => q.get(k))) return;
+  let v; try { v = JSON.parse(auto.estado); } catch { return; }
+  if (!["estilo", "tipografia", "color", "layout", "movimiento", "transicion", "sitio"].every(k => !q.get(k) || q.get(k) === v[k])) return;
+  const previo = foto(); if (auto.estado === previo && !auto.pagina) return;
+  restaurar(auto.estado); fuentesDeAjustes(); reiniciarHist();
+  const pg = auto.pagina;
+  if (pg?.tipo === "servido") abrirPaginaGuardada(pg);
+  else if (pg?.tipo === "url" && pg.url) traerPagina(pg.url).then(r => { if (r?.html) L.tuPagina?.cargar(L.tuPagina.desdeHTML(r.html, r.css || "", r.final || pg.url, pg.nombre, pg.dominio)); });
+  L.toast("Recuperado donde lo dejaste", { texto: "Deshacer", fn: () => { restaurar(previo, true); reiniciarHist(); L.tuPagina?.cerrar(); L.toast("Vuelves al diseño inicial. Lo anterior sigue en «Continuar» de Empezar"); } });
+})();
 if (DEMOS[q.get("demo")]) { abrirPestana("empezar"); expres(new URL(`demos/${q.get("demo")}.html`, location.href).href, q.get("demo")); }
 if (q.get("plantilla") && PLANTILLAS[q.get("plantilla")]) { usarPlantilla(q.get("plantilla"), { forzar: true }); refrescar(true); sincronizarContenido(); }
 })();

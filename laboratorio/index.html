@@ -885,14 +885,17 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
     <div class="fila"><button class="btn" data-ir="inicio">Inicio</button><button class="btn" data-ir="obra">Obra</button><button class="btn" data-ir="estudio">Estudio</button></div><p class="desc" data-desc="transicion"></p></div>
   <div class="grupo solo-pro"><div class="tit">Efectos</div><div class="chips" id="chips-efecto" role="group" aria-label="Efectos"></div></div>
   <div class="grupo solo-pro"><div class="tit">Interacciones</div><div class="chips" id="chips-interaccion" role="group" aria-label="Interacciones"></div></div>
-  <div class="grupo"><div class="tit">Versión serena</div><div class="chips"><button class="chipx" id="btn-serena" aria-pressed="false">prefers-reduced-motion</button></div><p class="desc">La misma experiencia con movimiento mínimo, para quien lo prefiera.</p></div>
+  <div class="grupo"><div class="tit">Versión serena</div><div class="chips"><button class="chipx" id="btn-serena" aria-pressed="false">Menos movimiento</button></div><p class="desc">La misma experiencia con movimiento mínimo, para quien lo prefiera.</p></div>
   <div class="grupo">
     <div class="fila"><button class="btn" id="btn-azar">🎲 Sorpréndeme</button><button class="btn" id="btn-enlace">Copiar enlace</button></div>
   </div>
   </section>
   <section class="pestana" id="tab-exportar" role="tabpanel" aria-labelledby="t-exportar" hidden>
-    <div class="grupo"><div class="tit">Rápido</div>
-      <div class="fila"><button class="btn prim" id="btn-prompt">Copiar prompt</button><button class="btn" id="btn-tokens">Copiar tokens CSS</button></div>
+    <div class="grupo"><div class="tit">En un clic</div>
+      <div class="fila"><button class="btn prim grande" id="btn-llevar">✦ Llevar a mi IA</button></div>
+      <p class="ayuda">Copia un prompt con todo el plan y los tokens. Pégalo en Claude Code, Cursor, Codex o tu IA favorita dentro de tu proyecto.</p>
+      <div class="fila"><button class="btn" id="btn-enlace-diseno">Copiar enlace a este diseño</button></div>
+      <p class="ayuda">Quien lo abra verá exactamente lo que ves tú: diseño, ajustes y textos (las fotos no viajan en el enlace).</p>
     </div>
   </section>
 </aside>
@@ -917,7 +920,7 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
     </select></label>
     <label class="ref-ctl" id="ref-ctl" hidden title="Superponer tu referencia sobre la vista previa">Referencia <input type="range" id="ref-op" min="0" max="100" value="0" aria-label="Opacidad de la referencia"></label>
   </div>
-  <div id="marco">
+  <div id="marco" tabindex="-1">
     <div class="auroras" aria-hidden="true"><i></i><i></i><i></i></div>
     <div id="escenario"></div>
     <div class="capa grano"></div><div class="capa crt"></div><div class="capa papel"></div>
@@ -932,7 +935,7 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
 <dialog id="ayuda" aria-labelledby="ayuda-tit"></dialog>
 <dialog id="copia" aria-label="Texto para copiar"></dialog>
 
-<link rel="stylesheet" href="asistente.css?v=9441f38d84">
+<link rel="stylesheet" href="asistente.css?v=fa6c76343a">
 <script src="../explorador/datos.js"></script>
 <script>
 (() => {
@@ -1052,7 +1055,10 @@ const estado = { estilo:"est-editorial-revista", tipografia:"", color:"", layout
 const nombre = id => POR_ID[id]?.nombre || id;
 const serena = () => estado.serena || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esperar = ms => new Promise(r => setTimeout(r, ms));
-function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("ver"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("ver"), Math.max(4500, t.length * 70)); }
+function toast(t, accion) { const el = $("#toast"); el.textContent = t;
+  // Una acción opcional («Deshacer»): el aviso dura más y acepta clic
+  if (accion) { const b = document.createElement("button"); b.type = "button"; b.className = "toast-accion"; b.textContent = accion.texto; b.onclick = () => { el.classList.remove("ver"); accion.fn(); }; el.append(" ", b); }
+  el.classList.toggle("con-accion", !!accion); el.classList.add("ver"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("ver"), Math.max(accion ? 10000 : 4500, t.length * 70)); }
 const h = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slug = t => String(t).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "inicio";
 
@@ -1326,15 +1332,9 @@ $("#btn-azar").addEventListener("click", () => { const r = a => a[Math.floor(Mat
 function mostrarTexto(t) { const d = $("#copia"); d.innerHTML = `<h2>Copia el texto</h2><p class="desc">Tu navegador no permitió copiarlo automáticamente: selecciónalo y cópialo con Ctrl/⌘+C.</p><textarea aria-label="Texto para copiar" style="width:100%;height:260px;background:var(--ui-campo);color:var(--ui-fg);border:1px solid var(--ui-line);padding:10px;font:12px var(--ui-mono)">${h(t)}</textarea><div class="fila"><button class="btn prim" id="copia-cerrar">Cerrar</button></div>`;
   d.querySelector("#copia-cerrar").onclick = () => d.close(); d.showModal(); d.querySelector("textarea").select(); }
 const copiar = (t, msg) => (navigator.clipboard?.writeText(t) || Promise.reject()).then(() => toast(msg), () => mostrarTexto(t));
-$("#btn-enlace").addEventListener("click", () => copiar(location.href, "Enlace copiado"));
-$("#btn-tokens").addEventListener("click", () => copiar(TOKENS.aCSS(window.LAB.tokensDTCG()), "Tokens CSS copiados (con modo claro y oscuro)"));
-$("#btn-prompt").addEventListener("click", () => {
-  const s = POR_ID[estado.sitio];
-  const lista = [["Estilo", estado.estilo], ["Tipografía", estado.tipografia], ["Paleta", estado.color], ["Layout", estado.layout], ["Animación de entrada", estado.movimiento], ["Transición de escena", estado.transicion]].map(([k, id]) => `- ${k}: ${nombre(id)} (\`${id}\`)`).join("\n");
-  const extra = [...estado.efecto, ...estado.interaccion].map(id => `\`${id}\``).join(", ");
-  const base = s?.prompt_adaptacion ? s.prompt_adaptacion.replace("{MI_PROYECTO}", "[describe aquí tu proyecto]") + "\n\n" : "";
-  copiar(`${base}/disenar [describe aquí tu proyecto]\n\nPunto de partida elegido en el laboratorio del Consejo de Diseño:\n${lista}\n- Efectos e interacciones: ${extra || "ninguno"}\n\nQue el consejo proponga esta dirección y otras 2–3 alternativas con voces distintas, con contenido original del proyecto.`, "Prompt copiado");
-});
+// El enlace completo (con ajustes y textos) lo prepara asistente.js; sin él, la dirección con lo esencial
+const enlace = () => (window.LAB.enlaceCompleto ? window.LAB.enlaceCompleto() : Promise.resolve(location.href));
+$("#btn-enlace").addEventListener("click", () => enlace().then(u => copiar(u, "Enlace copiado: incluye tus ajustes y tus textos")));
 
 // Webs famosas
 const SITIOS = TODAS.filter(e => e.categoria === "sitio");
@@ -1354,7 +1354,7 @@ function aplicarSitio(id) {
 $("#sel-sitio").addEventListener("change", e => e.target.value ? aplicarSitio(e.target.value) : null);
 
 // ---------- API para el asistente (asistente.js) ----------
-window.LAB = { estado, aplicar, aplicarSitio, renderPagina, animarEntrada, ir, usarKit, POR_ID, TODAS, SOPORTE, KITS, FUENTES, CONTENIDO_BASE, AJUSTES_BASE, toast, copiar, nombre, marco, h, D, urlInicial: location.search };
+window.LAB = { estado, aplicar, aplicarSitio, renderPagina, animarEntrada, ir, usarKit, POR_ID, TODAS, SOPORTE, KITS, FUENTES, CONTENIDO_BASE, AJUSTES_BASE, toast, copiar, nombre, marco, h, D, urlInicial: location.search, hashInicial: location.hash };
 
 // ---------- Arranque (lee la URL) ----------
 const q = new URLSearchParams(location.search);
@@ -1378,14 +1378,22 @@ if (suelto === "int-hover-imagen-sigue") ir("obra");
 <script src="metricas.js?v=5d29647519"></script>
 <script>
   /* Enlace a la batalla de voces: el JSON va comprimido en el #hash, nunca a un servidor */
-  window.BATALLA_ENLACE = async datos => {
-    if (!window.CompressionStream) return "batalla.html";
+  /* JSON ⇄ texto corto para el #hash (deflate + base64url) */
+  window.COMPRIMIR = async datos => {
     const crudo = new TextEncoder().encode(JSON.stringify(datos));
     const c = new Uint8Array(await new Response(new Blob([crudo]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
-    return "batalla.html#d=" + btoa(String.fromCharCode(...c)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    let bin = ""; for (const b of c) bin += String.fromCharCode(b);
+    return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   };
+  window.DESCOMPRIMIR = async texto => {
+    if (!window.DecompressionStream || texto.length > 40000) return null;
+    const bin = atob(texto.replace(/-/g, "+").replace(/_/g, "/")), c = Uint8Array.from(bin, x => x.charCodeAt(0));
+    const t = await new Response(new Blob([c]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    return t.length > 400000 ? null : JSON.parse(t);
+  };
+  window.BATALLA_ENLACE = async datos => window.CompressionStream ? "batalla.html#d=" + await COMPRIMIR(datos) : "batalla.html";
 </script>
-<script src="asistente.js?v=c1ab1a0f56"></script>
+<script src="asistente.js?v=4269f4455b"></script>
 <script src="tu-pagina.js?v=0f33c64b42"></script>
 </body>
 </html>

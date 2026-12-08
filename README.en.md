@@ -148,13 +148,13 @@ allow it directly). Without it, everything else works the same — that is what 
 
 | Tab | What you do |
 |---|---|
-| ① Empezar (start) | **Exprés:** paste a URL (or pick a sample) and see your page in three directions side by side. Or choose what you are designing (32 project types) and how it should feel, and get three proposals with their "Yes, and…" debate. |
+| ① Empezar (start) | A single entry point: "I already have a site or app" or "Starting from scratch". **Exprés:** paste a URL, your page's code (or use the *Copiar mi página* bookmarklet, which also works on the public demo) or pick a sample, and see your page in three directions side by side. Or choose what you are designing (32 project types) and how it should feel, and get three proposals with their "Yes, and…" debate. |
 | ② Importar (import) | Bring your website (URL), a project folder from your computer (read in the browser; nothing leaves it), pasted HTML/CSS or images: palette, fonts, radii, motion and, if it's yours, its copy. |
 | ③ Contenido (content) | Templates per project type and editing of every text; upload your photos. |
 | ④ Diseño (design) | Style, palette, typography, layout, animation, transition, effects, interactions and the DNA of 78 famous sites. |
 | ⑤ Ajustes finos (fine tuning, pro mode) | Exact colours, radius, type scale, density, shadows, borders and any Google Font. |
 | ⑥ Revisar (review) | Live WCAG contrast, reading size, motion and mobile checks with one-click fixes; **see it as** someone with protanopia, deuteranopia, tritanopia, achromatopsia, low vision or at 200 % zoom. |
-| ⑦ Llevártelo (export) | Change plan (Markdown), a prompt for your AI, tokens with light and dark modes in CSS, DTCG JSON, Tailwind v4 and Figma Variables, the proposal `.json` (re-importable) and saved projects. |
+| ⑦ Llevártelo (export) | **Llevar a mi IA** ("take it to my AI") in one click and a **full link** to the design (settings and texts in the `#hash`). Also: change plan (Markdown), prompts for your AI, tokens with light and dark modes in CSS, DTCG JSON, Tailwind v4 and Figma Variables, the proposal `.json` (re-importable) and saved projects. |
 
 Your page runs **isolated**: it never shares an origin with the lab, and the design reaches it via
 `postMessage` to a small engine running inside it. Details in [SECURITY.md](SECURITY.md).

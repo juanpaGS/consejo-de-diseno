@@ -163,13 +163,13 @@ profesional** con todo el control:
 
 | Pestaña | Qué haces |
 |---|---|
-| ① Empezar | **Exprés:** pegas una URL (o eliges un ejemplo) y ves tu página en tres direcciones de voces distintas, lado a lado. O eliges qué quieres diseñar (32 tipos de proyecto) y qué sensación buscas, y recibes tres propuestas con su debate «Sí, y…». |
+| ① Empezar | Una sola puerta: «Ya tengo web o app» o «Parto de cero». **Exprés:** pegas una URL, el código de tu página (o usas el marcador *Copiar mi página*, que funciona también en la demo pública) o eliges un ejemplo, y ves tu página en tres direcciones de voces distintas, lado a lado. O eliges qué quieres diseñar (32 tipos de proyecto) y qué sensación buscas, y recibes tres propuestas con su debate «Sí, y…». |
 | ② Importar | Traes tu web (URL), tu app o imágenes: extrae paleta, tipografías, radios, movimiento, tecnologías y, si es tuya, sus textos. También lee **proyectos sin publicar de tu ordenador** (elige la carpeta o los archivos `.html`, `.css`, `.jsx`, `.vue`…; se procesan en tu navegador, nada sale del equipo) y admite pegar HTML/CSS. Puedes superponer una captura como referencia. |
 | ③ Contenido | Plantillas por tipo (tienda, SaaS, app, portfolio, restaurante, hotel, salud, educación, evento, ONG, medio) y edición de todos los textos; sube tus fotos. |
 | ④ Diseño | Estilo, paleta, tipografía, layout, animación, transición, efectos, interacciones y ADN de 78 webs famosas. |
 | ⑤ Ajustes finos | Color exacto, radio, escala de titular y texto, espaciado, sombras, bordes y cualquier fuente de Google Fonts. |
 | ⑥ Revisar | Contraste WCAG, tamaño de lectura, tipografía, movimiento y móvil en vivo, con arreglos automáticos; **ver como** alguien con protanopia, deuteranopia, tritanopia, acromatopsia, baja visión o zoom al 200 %; ideas de experiencia según tu tipo de proyecto. |
-| ⑦ Llevártelo | Plan de cambios (Markdown), prompt para tu IA (`/personalizar` o `/disenar`), tokens con modo claro y oscuro en CSS, JSON DTCG (W3C), Tailwind v4 y Figma Variables, la propuesta en `.json` (se puede volver a importar) y proyectos guardados o exportados. Con **＋ Proyecto nuevo** varias personas (o varios encargos) trabajan en el mismo navegador, cada una con su proyecto guardado. |
+| ⑦ Llevártelo | **Llevar a mi IA** en un clic y un **enlace completo** al diseño (ajustes y textos en el `#hash`). Además: plan de cambios (Markdown), prompts para tu IA (`/personalizar` o `/disenar`), tokens con modo claro y oscuro en CSS, JSON DTCG (W3C), Tailwind v4 y Figma Variables, la propuesta en `.json` (se puede volver a importar) y proyectos guardados o exportados. Con **＋ Proyecto nuevo** varias personas (o varios encargos) trabajan en el mismo navegador, cada una con su proyecto guardado. |
 
 ### Tu página, rediseñada (no una plantilla)
 En cuanto importas tu proyecto, la vista previa muestra **tu propia página o app** —su HTML, su

@@ -178,7 +178,7 @@ class Laboratorio(Base):
                 return self._json(200, cuerpo)
             return self._json(404, {"error": "No existe ese punto de la API"})
         except Exception as e:  # nunca cortar la conexión con una traza
-            sys.stderr.write(f"Error en {partes.path}: {e.__class__.__name__}: {e}\n")
+            sys.stderr.write(f"Error en {partes.path}: {e.__class__.__name__}\n")  # sin el detalle: puede llevar la URL consultada
             return self._json(500, {"error": "Error inesperado del servidor local"})
 
 

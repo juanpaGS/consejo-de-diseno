@@ -4,9 +4,19 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
-El laboratorio, jugable: lo que el atlas cuenta, ahora se puede ver.
+El laboratorio, jugable: lo que el atlas cuenta, ahora se puede ver. Y el Hito 6, «alcance»: cualquiera
+llega al resultado sin instalar nada.
 
 ### Añadido
+- **Una sola puerta de entrada** en «Empezar»: «Ya tengo web o app» o «Parto de cero», y la elección se
+  recuerda. Los ejemplos funcionan siempre y el consejo en vivo queda plegado como opción.
+- **Exprés también sin servidor:** pega el código de tu página (o usa el marcador **Copiar mi página**,
+  que copia su HTML con sus estilos sin enviar nada) y la ves en tres direcciones, también en la demo pública.
+- **Enlace completo a un diseño:** «Copiar enlace» lleva ajustes, colores y textos comprimidos en el
+  `#hash` (sin servidor). Lo que llega por enlace o por `.json` se sanea antes de aplicarse.
+- **Recargar sin perder nada:** al volver, tu último trabajo se recupera solo, con un aviso «Deshacer».
+- **«Llevar a mi IA»**: un único botón principal en «Llevártelo» que elige el prompt adecuado; el resto
+  de exportaciones, con verbos claros («Copiar…», «Descargar…»).
 - **41 estilos nuevos en el laboratorio** (de 16 a 57 de 65): constructivismo, art nouveau, pop art,
   psicodelia, wabi-sabi, escandinavo, white cube, OS retro, vaporwave, cyberpunk, glitch, pixel 8-bit,
   neumorfismo, liquid glass, aurora, Material You, isométrico, blueprint, cartografía, HUD, dark academia,
@@ -23,6 +33,17 @@ El laboratorio, jugable: lo que el atlas cuenta, ahora se puede ver.
 
 ### Mejorado
 - El asistente «Empezar» tiene en cuenta los estilos nuevos en cada sensación.
+- «Continuar donde lo dejaste» dice qué recupera (marca, estilo y fecha).
+- Los avisos cuando una web no se deja leer son los mismos en Exprés e Importar y ofrecen todos los caminos.
+- Accesibilidad: el botón × de las miniaturas mide 24 px, el salto a la vista previa mueve el foco y el
+  chip de movimiento reducido se llama «Menos movimiento».
+
+### Corregido
+- El consejo en vivo con Claude usa el modelo elegido (antes, siempre el predeterminado).
+- `?tab=` con un valor desconocido ya no deja el panel vacío.
+- Una caché de embeddings dañada ya no detiene la búsqueda: sigue con BM25 y trigramas.
+- `buscar` del MCP explica el error si `limite` no es un número; el servidor ya no escribe en el registro
+  el detalle de los errores de lectura de webs.
 - Las decoraciones que sobresalen ya no crean scroll lateral en la vista previa.
 
 ## [1.0.0] — 2026-12-07

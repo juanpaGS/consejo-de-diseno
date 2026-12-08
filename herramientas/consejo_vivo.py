@@ -250,7 +250,9 @@ def proponer(proveedor, brief, imagen_url=None, modelo=None, clave=None, por_voc
     elif proveedor == "claude":
         if not clave and not os.environ.get("ANTHROPIC_API_KEY"):
             raise ErrorConsejo("Falta tu clave de Claude (o arranca el servidor con ANTHROPIC_API_KEY)")
-        llamar = lambda texto=None: pedir_claude(clave, brief, imagen, texto=texto)  # noqa: E731
+        if modelo and not re.match(r"^[\w.:-]{1,80}$", modelo):
+            raise ErrorConsejo("Ese nombre de modelo de Claude no es válido")
+        llamar = lambda texto=None: pedir_claude(clave, brief, imagen, modelo=modelo, texto=texto)  # noqa: E731
     else:
         raise ErrorConsejo("Proveedor desconocido")
     if not por_voces:

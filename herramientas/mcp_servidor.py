@@ -89,7 +89,10 @@ def h_buscar(a):
     consulta = str(a.get("consulta", "")).strip()
     if not consulta:
         raise ErrorHerramienta("Falta «consulta»")
-    limite = max(1, min(30, int(a.get("limite") or 8)))
+    try:
+        limite = max(1, min(30, int(a.get("limite") or 8)))
+    except (TypeError, ValueError):
+        raise ErrorHerramienta("«limite» debe ser un número entero entre 1 y 30") from None
     res = indice().buscar(consulta, limite, categoria=a.get("categoria"), agente=a.get("agente"))
     if not res:
         return "Sin resultados. Prueba con sinónimos en inglés o sin filtros.", []

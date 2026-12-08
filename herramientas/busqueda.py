@@ -133,9 +133,9 @@ class Indice:
                 ruta = CACHE / f"embeddings-{re.sub(r'[^a-z0-9.-]', '_', modelo)}.json"
                 guardado = json.loads(ruta.read_text()) if ruta.is_file() else {}
                 faltan = [e["id"] for e in self.entradas if e["id"] not in guardado]
+                por_id = {e["id"]: e for e in self.entradas}
                 for i in range(0, len(faltan), 64):
                     lote = faltan[i:i + 64]
-                    por_id = {e["id"]: e for e in self.entradas}
                     vs = _ollama_embed(modelo, [f"{por_id[x]['nombre']}. {por_id[x].get('resumen', '')}" for x in lote])
                     guardado.update(zip(lote, vs))
                 if faltan:
@@ -145,7 +145,8 @@ class Indice:
             q = _ollama_embed(modelo, [consulta])[0]
             nq = math.sqrt(sum(x * x for x in q)) or 1
             return [sum(a * b for a, b in zip(q, v)) / (nq * (math.sqrt(sum(x * x for x in v)) or 1)) for v in self._emb]
-        except OSError:
+        except (OSError, ValueError, KeyError, TypeError, IndexError):
+            # Sin Ollama o con una caché de embeddings dañada: la búsqueda sigue con BM25 y trigramas
             return None
 
     def buscar(self, consulta, limite=10, categoria=None, agente=None, explicar=False):
