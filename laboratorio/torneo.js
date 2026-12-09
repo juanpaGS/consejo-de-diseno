@@ -52,7 +52,7 @@ function carta(p, lado) {
     </div>
     <div class="pie-carta">
       <p class="brief"><b>Su brief:</b> ${esc(brief || p.brief)}</p>
-      <div class="paleta" aria-label="Paleta: ${[p.fondo, p.superficie, p.texto, p.acento].join(", ")}">${[p.fondo, p.superficie, p.texto, p.acento].map(c => `<span style="background:${c}"></span>`).join("")}</div>
+      <div class="paleta" role="img" aria-label="Paleta: ${[p.fondo, p.superficie, p.texto, p.acento].join(", ")}">${[p.fondo, p.superficie, p.texto, p.acento].map(c => `<span style="background:${c}"></span>`).join("")}</div>
       <button class="prim" type="button" data-gana="${lado}">Gana ${esc(p.voz)}</button>
     </div></li>`;
 }
