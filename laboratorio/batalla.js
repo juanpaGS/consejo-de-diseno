@@ -1,10 +1,11 @@
 /* Batalla de voces: tres propuestas lado a lado con sus métricas, compartible por #hash.
    #d=<json comprimido en deflate-raw y base64url>  → batalla compartida desde el laboratorio
    #e=<ejecución>&b=<brief>                          → una ejecución guardada en ejemplos/
+   &v=<id>.<índice>_<id>.<índice>…                   → votos: cada persona vota una vez y pasa el enlace
    Lo que llega en el enlace es contenido ajeno: todo se sanea antes de pintarlo. */
 "use strict";
 (function () {
-const M = window.METRICAS;
+const M = window.METRICAS, C = window.COMUNIDAD;
 const $ = s => document.querySelector(s);
 const HEX = /^#[0-9a-f]{6}$/i;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -59,9 +60,12 @@ function cargarFuente(f) {
 }
 const fmt = (x, d = 1) => x == null ? "—" : x.toLocaleString("es", { maximumFractionDigits: d, minimumFractionDigits: d });
 
+const actual = { props: [], titulo: "", votos: new Map() };
 function pintar(props, titulo) {
   const lista = $("#propuestas"), res = $("#resumen");
   if (titulo) $("#titulo").textContent = titulo;
+  actual.props = props; actual.titulo = titulo || "";
+  $("#votacion").hidden = $("#postal").hidden = !props.length;
   if (!props.length) {
     lista.innerHTML = "";
     res.innerHTML = "";
@@ -88,7 +92,7 @@ function pintar(props, titulo) {
         <h2>${esc(p.nombre)}</h2>
         <p>${esc(p.concepto)}</p>
         <div class="tarjeta">Así se ve una tarjeta con su radio, su sombra y su superficie.</div>
-        <button class="boton" type="button">Acción principal</button>
+        <button class="boton" type="button" tabindex="-1" aria-hidden="true">Acción principal</button>
       </div>
       <div class="ficha">
         <h3>${esc(p.nombre)}</h3>
@@ -102,7 +106,9 @@ function pintar(props, titulo) {
           <dt>Tópicos evitados</dt><dd>${M.BANDERAS.length - m.banderas.length}/${M.BANDERAS.length}${m.banderas.length ? " · tiene " + m.banderas.map(b => ETIQUETAS[b]).join(", ") : ""}</dd>
         </dl>
         ${p.conceptos.length ? `<ul class="etiquetas" aria-label="Conceptos de la base">${p.conceptos.map(c => `<li><a href="../explorador/#${esc(c)}">${esc(c)}</a></li>`).join("")}</ul>` : ""}
-      </div></li>`;
+      </div>
+      <div class="voto"><button class="votar" type="button" data-votar="${i}" aria-pressed="false">Votar por esta</button>
+        <span class="cuenta" data-cuenta="${i}" aria-live="polite"></span><span class="barra" aria-hidden="true"><i data-barra="${i}"></i></span></div></li>`;
   }).join("");
   // Lo que no se puede poner con seguridad en un atributo style va por la API de CSSOM
   props.forEach((p, i) => {
@@ -112,7 +118,59 @@ function pintar(props, titulo) {
     s.setProperty("--b-sombra", p.sombra);
     s.setProperty("--b-easing", p.easing);
   });
+  pintarVotos();
 }
+
+/* ---------- Votos por enlace (sin servidor) ---------- */
+function miId() {
+  try { let id = localStorage.getItem("consejo.votante"); if (!C.ID_VOTANTE.test(id || "")) { id = C.nuevoId(); localStorage.setItem("consejo.votante", id); } return id; }
+  catch { return miId.temporal || (miId.temporal = C.nuevoId()); }
+}
+const valido = v => /^\d$/.test(v) && +v < actual.props.length;
+function pintarVotos() {
+  const n = actual.props.length; if (!n) return;
+  const r = C.recuento(actual.votos, n), total = r.reduce((a, b) => a + b, 0), mio = actual.votos.get(miId()), max = Math.max(...r);
+  r.forEach((c, i) => {
+    const b = document.querySelector(`[data-votar="${i}"]`); if (!b) return;
+    const es = mio === String(i);
+    b.setAttribute("aria-pressed", es); b.textContent = es ? "Tu voto ✓" : mio != null ? "Cambiar mi voto aquí" : "Votar por esta";
+    document.querySelector(`[data-cuenta="${i}"]`).textContent = `${c} voto${c === 1 ? "" : "s"}${total && c === max && c > 0 && r.filter(x => x === max).length === 1 ? " · la favorita" : ""}`;
+    document.querySelector(`[data-barra="${i}"]`).style.width = total ? `${Math.round(c / total * 100)}%` : "0";
+  });
+  $("#votos-total").textContent = total ? `${total} voto${total === 1 ? "" : "s"} en este enlace.` : "Aún no hay votos en este enlace: el primero es el tuyo.";
+}
+/** Escribe los votos en el #hash sin volver a pintar (replaceState no dispara hashchange). */
+function guardarVotos() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (actual.votos.size) q.set("v", C.escribirVotos(actual.votos)); else q.delete("v");
+  history.replaceState(null, "", "#" + q.toString());
+}
+$("#propuestas").addEventListener("click", e => {
+  const b = e.target.closest("[data-votar]"); if (!b) return;
+  actual.votos.set(miId(), b.dataset.votar);
+  guardarVotos(); pintarVotos();
+  $("#estado").textContent = "Voto guardado en el enlace. Cópialo y pásalo: cada persona suma el suyo.";
+});
+/** La batalla de un enlace, sin los votos: para saber si dos enlaces son la misma. */
+const clave = q => ["d", "e", "b"].map(k => q.get(k) || "").join("|");
+$("#juntar").addEventListener("submit", e => {
+  e.preventDefault();
+  const texto = $("#otro-enlace").value.trim(), i = texto.indexOf("#");
+  if (i < 0) return void ($("#estado").textContent = "Pega el enlace completo que te han pasado (con todo lo que va detrás de #).");
+  const otro = new URLSearchParams(texto.slice(i + 1)), aqui = new URLSearchParams(location.hash.slice(1));
+  if (clave(otro) !== clave(aqui)) return void ($("#estado").textContent = "Ese enlace es de otra batalla: solo se juntan votos de la misma.");
+  const antes = actual.votos.size;
+  actual.votos = C.juntarVotos(actual.votos, C.leerVotos(otro.get("v"), valido));
+  guardarVotos(); pintarVotos(); $("#otro-enlace").value = "";
+  const nuevos = actual.votos.size - antes;
+  $("#estado").textContent = nuevos ? `${nuevos} voto${nuevos === 1 ? "" : "s"} nuevo${nuevos === 1 ? "" : "s"} juntado${nuevos === 1 ? "" : "s"}.` : "Esos votos ya estaban aquí.";
+});
+$("#postal").addEventListener("click", async () => {
+  const r = C.recuento(actual.votos, actual.props.length), max = Math.max(...r);
+  const nombre = await window.POSTAL.descargar({ titulo: actual.titulo.replace(/^Batalla para «|»$/g, "") || "Batalla de voces", propuestas: actual.props,
+    sello: M.resumen(actual.props).sello.total, votos: actual.votos.size ? r : null, ganadora: max > 0 && r.filter(x => x === max).length === 1 ? r.indexOf(max) : null });
+  $("#estado").textContent = `Postal descargada: ${nombre}.`;
+});
 
 /* ---------- Ejecuciones guardadas ---------- */
 const NOMBRE = /^[a-z0-9-]{1,60}$/;
@@ -129,11 +187,14 @@ async function ejecucion(e) {
 
 async function leerHash() {
   const q = new URLSearchParams(location.hash.slice(1));
+  actual.votos = new Map(); // se leen cuando ya se sabe cuántas propuestas hay
+  const leerVotosDe = () => { actual.votos = C.leerVotos(q.get("v"), valido); pintarVotos(); };
   $("#brief").hidden = $("#ejecucion").hidden = true;
   try {
     if (q.get("d")) {
       const datos = await decodificar(q.get("d"));
-      return pintar((datos.propuestas || []).slice(0, 6).map(limpiar).filter(Boolean), datos.titulo ? `Batalla para «${String(datos.titulo).slice(0, 80)}»` : "");
+      pintar((datos.propuestas || []).slice(0, 6).map(limpiar).filter(Boolean), datos.titulo ? `Batalla para «${String(datos.titulo).slice(0, 80)}»` : "");
+      return leerVotosDe();
     }
     if (q.get("e")) {
       const e = q.get("e"), props = await ejecucion(e);
@@ -146,7 +207,8 @@ async function leerHash() {
       const ej = $("#ejecucion");
       ej.innerHTML = [...new Set([e, ...otras])].map(x => `<option value="${esc(x)}"${x === e ? " selected" : ""}>${esc(x)}</option>`).join("");
       ej.hidden = false;
-      return pintar(props.filter(p => p.brief === b), `Ejecución ${e} · ${b}`);
+      pintar(props.filter(p => p.brief === b), `Ejecución ${e} · ${b}`);
+      return leerVotosDe();
     }
     pintar([]);
   } catch (err) {
@@ -155,8 +217,8 @@ async function leerHash() {
   }
 }
 
-$("#brief").addEventListener("change", e => { const q = new URLSearchParams(location.hash.slice(1)); q.set("b", e.target.value); location.hash = q; });
-$("#ejecucion").addEventListener("change", e => { const q = new URLSearchParams(location.hash.slice(1)); q.set("e", e.target.value); location.hash = q; });
+$("#brief").addEventListener("change", e => { const q = new URLSearchParams(location.hash.slice(1)); q.set("b", e.target.value); q.delete("v"); location.hash = q; });
+$("#ejecucion").addEventListener("change", e => { const q = new URLSearchParams(location.hash.slice(1)); q.set("e", e.target.value); q.delete("v"); location.hash = q; });
 $("#compartir").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(location.href); $("#estado").textContent = "Enlace copiado."; }
   catch { $("#estado").textContent = "Copia la dirección de la barra del navegador para compartirla."; }

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torneo de la semana · Consejo de Diseño</title>
+<meta name="description" content="Ocho voces del Consejo de Diseño, siete duelos: elige tu campeona de la semana y compara con tu gente por enlace, sin servidor.">
+<style>
+  :root { color-scheme: light dark; --tinta: #16130f; --papel: #f6f2ea; --suave: #5d5850; --linea: #d8d1c4; --foco: #b3401e; }
+  @media (prefers-color-scheme: dark) { :root { --tinta: #f1ece2; --papel: #15130f; --suave: #b3ab9c; --linea: #3a352d; --foco: #ff8a5c; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--tinta); background: var(--papel); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+  .salto { position: absolute; left: -999px; } .salto:focus { left: 12px; top: 12px; background: var(--papel); padding: 8px; z-index: 9; }
+  header, main, footer { max-width: 1240px; margin: 0 auto; padding: 20px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; }
+  h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
+  h2 { font-size: 1.25rem; margin: 0 0 12px; }
+  .sub { color: var(--suave); margin: 4px 0 0; max-width: 62ch; }
+  .controles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, .boton-enlace { font: inherit; padding: 8px 12px; border: 1px solid var(--linea); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; text-decoration: none; }
+  button.prim { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+  section { margin: 0 0 32px; }
+  .ronda { font: 600 .8rem/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); margin: 0 0 12px; }
+  .duelo { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+  .carta { border: 1px solid var(--linea); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .muestra { background: var(--b-fondo); color: var(--b-texto); font-family: var(--b-body); padding: 24px; min-height: 230px; display: flex; flex-direction: column; gap: 12px; }
+  .muestra .voz { font: 600 .72rem/1 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; opacity: .78; }
+  .muestra h3 { font-family: var(--b-display); font-weight: var(--b-peso); font-size: 1.9rem; line-height: 1.05; margin: 0; }
+  .muestra p { margin: 0; max-width: 40ch; }
+  .muestra .accion { align-self: start; background: var(--b-acento); color: var(--b-sobre); border-radius: var(--b-radio); padding: 9px 16px; font-weight: 600; }
+  .pie-carta { padding: 14px 16px 16px; display: grid; gap: 10px; }
+  .brief { margin: 0; color: var(--suave); font-size: .92rem; }
+  .paleta { display: flex; gap: 4px; } .paleta span { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--linea); }
+  .cuadro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .cuadro ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: space-around; }
+  .cuadro li { border: 1px solid var(--linea); border-radius: 8px; padding: 8px 10px; font-size: .88rem; }
+  .cuadro li span { display: block; }
+  .cuadro .gana { font-weight: 700; }
+  .cuadro .cae { color: var(--suave); text-decoration: line-through; }
+  .cuadro .espera { color: var(--suave); }
+  .campeona { padding: 18px; border: 2px solid var(--tinta); border-radius: 10px; display: grid; gap: 8px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linea); }
+  th[scope="col"]:not(:first-child), td:not(:first-child) { text-align: right; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  input { flex: 1 1 280px; font: inherit; padding: 8px 12px; border: 1px solid var(--linea); border-radius: 6px; background: transparent; color: inherit; }
+  footer { color: var(--suave); font-size: .88rem; }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 760px) { .cuadro { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<a class="salto" href="#duelo">Saltar al duelo</a>
+<header>
+  <div>
+    <h1>Torneo de la semana</h1>
+    <p class="sub" id="semana-texto">Ocho voces del consejo, cada una con una propuesta real. Siete duelos y una campeona: la tuya.</p>
+  </div>
+  <nav class="controles" aria-label="Semanas y acciones">
+    <a class="boton-enlace" id="anterior" href="#">← Semana anterior</a>
+    <a class="boton-enlace" id="siguiente" href="#">Semana siguiente →</a>
+    <button class="prim" id="compartir" type="button">Copiar enlace</button>
+    <button id="postal" type="button" hidden>Descargar postal</button>
+    <a href="./">Volver al laboratorio</a>
+  </nav>
+</header>
+<main>
+  <section id="duelo" aria-labelledby="duelo-titulo" tabindex="-1">
+    <h2 id="duelo-titulo">Duelo</h2>
+    <p class="ronda" id="ronda"></p>
+    <ol class="duelo" id="pareja"></ol>
+    <div id="final"></div>
+  </section>
+  <section aria-labelledby="cuadro-titulo">
+    <h2 id="cuadro-titulo">Tu cuadro</h2>
+    <div class="cuadro" id="cuadro"></div>
+    <p><button id="reiniciar" type="button">Volver a empezar</button></p>
+  </section>
+  <section aria-labelledby="clasif-titulo">
+    <h2 id="clasif-titulo">Lo que elige tu gente</h2>
+    <p class="sub">Cuando terminas, tu cuadro entra en el enlace. Pásalo: cada persona añade el suyo y la clasificación se rehace sola. Si os lo habéis pasado por caminos distintos, pega aquí otro enlace de esta semana y se juntan (cada persona cuenta una vez).</p>
+    <div id="clasificacion"></div>
+    <form id="juntar"><label class="oculto" for="otro-enlace">Otro enlace del torneo de esta semana</label>
+      <input id="otro-enlace" type="url" placeholder="https://…/torneo.html#s=…&amp;v=…" autocomplete="off"><button type="submit">Juntar cuadros</button></form>
+  </section>
+  <p id="estado" role="status"></p>
+</main>
+<footer>
+  <p>Las propuestas son las de la ejecución <a href="batalla.html#e=2026-12-consejo">2026-12-consejo</a>, medidas en <code>ejemplos/RESULTADOS.md</code>. El cuadro de cada semana sale de una semilla (la propia semana), así que es el mismo para todo el mundo. Los cuadros viajan en el enlace; no se guarda nada en ningún servidor.</p>
+</footer>
+<script src="metricas.js?v=ed8c6eb565"></script>
+<script src="comunidad.js?v=99f5f52fcf"></script>
+<script src="postal.js?v=520556ba7e"></script>
+<script src="torneo.js?v=9f1c178933"></script>
+</body>
+</html>

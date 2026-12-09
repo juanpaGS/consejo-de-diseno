@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller: tu ficha en 10 minutos · Atlas del Consejo de Diseño</title>
+<meta name="description" content="Aporta al atlas del Consejo de Diseño el estilo, la técnica o la paleta que falta: cinco pasos, una vista previa y la ficha lista para enviar.">
+<style>
+  :root { color-scheme: light dark; --papel: #f1ede4; --tinta: #141210; --gris: #5f5950; --linea: #d6cfc1; --acento: #c43100;
+    --display: "Instrument Serif", Georgia, serif; --mono: ui-monospace, "JetBrains Mono", monospace; }
+  @media (prefers-color-scheme: dark) { :root { --papel: #12110f; --tinta: #efe9dd; --gris: #a39c90; --linea: #2c2924; --acento: #ff7a4d; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 16px/1.55 system-ui, sans-serif; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .salto { position: absolute; left: -999px; } .salto:focus { left: 12px; top: 12px; background: var(--papel); padding: 8px; z-index: 9; }
+  header, main, footer { max-width: 1240px; margin: 0 auto; padding: 20px clamp(16px, 4vw, 40px); }
+  .meta { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { font: 400 clamp(44px, 8vw, 110px)/.92 var(--display); margin: .3em 0 .2em; letter-spacing: -.02em; }
+  h1 em { color: var(--acento); }
+  .entradilla { max-width: 62ch; font-size: 1.1rem; margin: 0; }
+  main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: start; }
+  fieldset { border: 0; border-top: 1px solid var(--tinta); margin: 0 0 8px; padding: 18px 0 10px; display: grid; gap: 14px; }
+  legend { font: 400 30px/1 var(--display); padding: 0 12px 0 0; }
+  legend small { font: 500 12px var(--mono); color: var(--gris); text-transform: uppercase; letter-spacing: .08em; margin-left: 8px; }
+  label { display: grid; gap: 4px; font-weight: 600; font-size: .95rem; }
+  label span.ayuda, p.ayuda { font-weight: 400; color: var(--gris); font-size: .88rem; margin: 0; }
+  input, select, textarea { font: inherit; font-weight: 400; padding: 9px 11px; border: 1px solid var(--linea); border-radius: 4px; background: transparent; color: inherit; width: 100%; }
+  textarea { min-height: 84px; resize: vertical; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .voces { display: flex; flex-wrap: wrap; gap: 6px 14px; border: 0; padding: 0; margin: 0; }
+  .voces label { display: flex; gap: 6px; align-items: center; font-weight: 400; }
+  .voces input { width: auto; }
+  aside { position: sticky; top: 16px; display: grid; gap: 16px; }
+  .ficha { border: 1px solid var(--tinta); padding: 22px; display: grid; gap: 10px; min-height: 220px; }
+  .ficha .cat { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--acento); }
+  .ficha h2 { font: 400 34px/1 var(--display); margin: 0; overflow-wrap: anywhere; }
+  .ficha .en { font: 400 12px var(--mono); color: var(--gris); }
+  .ficha p { margin: 0; }
+  .ficha ul { margin: 0; padding-left: 18px; }
+  .revision { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .92rem; }
+  .revision li { padding: 6px 10px; border-left: 3px solid var(--linea); }
+  .revision .error { border-color: var(--acento); }
+  .revision .bien { border-color: #2e7d4f; }
+  .reloj { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--gris); }
+  pre { background: var(--tinta); color: var(--papel); padding: 14px; overflow: auto; font: 12.5px/1.5 var(--mono); margin: 0; max-height: 320px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+  button, .boton { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 10px 12px; border: 1px solid var(--tinta); background: transparent; color: inherit; cursor: pointer; text-decoration: none; }
+  .prim { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .prim[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+  ol.pasos { margin: 0; padding-left: 20px; font-size: .92rem; }
+  footer { color: var(--gris); font: 500 12px var(--mono); }
+  .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } aside { position: static; } .dos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<a class="salto" href="#taller">Saltar al taller</a>
+<header>
+  <div class="meta"><span>Consejo de Diseño · Atlas</span><span><a href="./">← Volver al atlas</a> · <a href="./#album">Tu álbum</a></span></div>
+  <h1>Tu ficha en <em>10 minutos</em></h1>
+  <p class="entradilla">¿Falta en el atlas un estilo, una animación, una paleta o una técnica que te encanta? Cuéntalo en cinco pasos. Ves la ficha mientras la escribes, se revisa con las mismas reglas que el atlas y al final la envías con un clic. Tu borrador se guarda en este navegador.</p>
+</header>
+<main id="taller">
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>1. Qué es <small>2 min</small></legend>
+      <label>Categoría
+        <select id="categoria" name="categoria">
+          <option value="estilo">Estilo o movimiento visual</option>
+          <option value="movimiento">Animación de entrada o de scroll</option>
+          <option value="transicion">Transición entre pantallas</option>
+          <option value="interaccion">Interacción</option>
+          <option value="efecto">Efecto visual</option>
+          <option value="tipografia">Tipografía o pareja tipográfica</option>
+          <option value="color">Paleta o estrategia de color</option>
+          <option value="layout">Layout o composición</option>
+          <option value="concepto">Concepto de diseño</option>
+          <option value="producto">Tipo de producto</option>
+        </select></label>
+      <div class="dos">
+        <label>Nombre en español <input id="nombre" name="nombre" autocomplete="off" placeholder="Corte cinematográfico"></label>
+        <label>Nombre en inglés <span class="ayuda">como se busca en la industria</span><input id="nombre_en" name="nombre_en" autocomplete="off" placeholder="Cinematic cut"></label>
+      </div>
+      <label>Id <span class="ayuda">se escribe solo a partir del nombre; cámbialo si quieres</span><input id="id" name="id" autocomplete="off" spellcheck="false"></label>
+    </fieldset>
+    <fieldset>
+      <legend>2. En una frase <small>2 min</small></legend>
+      <label>Resumen <span class="ayuda">1–3 frases: qué es y qué sensación produce</span><textarea id="resumen" name="resumen" rows="3"></textarea></label>
+    </fieldset>
+    <fieldset>
+      <legend>3. Por qué atrae y dónde brilla <small>3 min</small></legend>
+      <label>Por qué atrae <span class="ayuda">una idea por línea, siempre en positivo</span><textarea id="fortalezas" name="fortalezas" rows="3"></textarea></label>
+      <label>Dónde brilla <span class="ayuda">tipos de producto, sectores o momentos; una por línea</span><textarea id="brilla_en" name="brilla_en" rows="3"></textarea></label>
+      <label>Cómo llevarlo a su mejor versión <span class="ayuda">opcional: consejos de oficio (contraste, rendimiento, movimiento reducido…)</span><textarea id="como_potenciarlo" name="como_potenciarlo" rows="2"></textarea></label>
+    </fieldset>
+    <fieldset>
+      <legend>4. Parámetros concretos <small>2 min · opcional</small></legend>
+      <label>Uno por línea, como «clave: valor» <span class="ayuda">colores en hex, fuentes libres, duraciones, easings… p. ej. «duracion_ms: 600» o «acento: #ff3d00»</span>
+        <textarea id="parametros" name="parametros" rows="3" spellcheck="false"></textarea></label>
+    </fieldset>
+    <fieldset>
+      <legend>5. Cómo se encuentra <small>1 min</small></legend>
+      <label>Etiquetas <span class="ayuda">sinónimos en español y en inglés, separados por comas</span><input id="etiquetas" name="etiquetas" autocomplete="off" placeholder="cine, corte, cinematic, cut"></label>
+      <fieldset class="voces" id="voces"><legend class="oculto">Voces del consejo que la defenderían</legend></fieldset>
+    </fieldset>
+    <p class="acciones"><button type="button" id="limpiar">Empezar otra ficha</button></p>
+  </form>
+  <aside aria-label="Tu ficha">
+    <p class="reloj" id="reloj" aria-live="polite"></p>
+    <article class="ficha" id="vista"></article>
+    <ul class="revision" id="revision" aria-live="polite"></ul>
+    <div class="acciones">
+      <a class="boton prim" id="enviar" href="#" target="_blank" rel="noopener">Enviar al atlas (issue)</a>
+      <button type="button" id="copiar">Copiar JSON</button>
+      <button type="button" id="descargar">Descargar .json</button>
+    </div>
+    <details><summary>El JSON de tu ficha</summary><pre id="json"></pre></details>
+    <details><summary>¿Prefieres un pull request?</summary>
+      <ol class="pasos">
+        <li>Pega el JSON dentro de <code>"entradas"</code> en <code>conocimiento/<span id="archivo">estilos</span>.json</code>.</li>
+        <li>Ejecuta <code>python3 herramientas/validar.py</code> y <code>python3 herramientas/construir_explorador.py</code>.</li>
+        <li>Abre el PR: el guardián de diseño y el CI te dicen si todo está en orden.</li>
+      </ol></details>
+  </aside>
+</main>
+<footer><p>Las reglas son las de <code>herramientas/validar.py</code> y <code>conocimiento/ESQUEMA.md</code>: el atlas habla de por qué atrae cada estilo y dónde brilla, nunca de «contras». Nada sale de tu navegador hasta que tú lo envías.</p></footer>
+<script src="datos.js"></script>
+<script src="../laboratorio/comunidad.js"></script>
+<script src="taller.js"></script>
+</body>
+</html>

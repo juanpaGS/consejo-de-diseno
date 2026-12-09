@@ -142,3 +142,50 @@ test("sello de calidad y revisión de tu página ya rediseñada, accesibles", as
   expect(violations.filter(v => ["critical", "serious"].includes(v.impact)).map(v => v.id)).toEqual([]);
   expect(errores).toEqual([]);
 });
+
+test("batalla: votar y juntar votos de otro enlace, sin servidor", async ({ page }) => {
+  const errores = await sinErrores(page);
+  await page.goto("/laboratorio/batalla.html#e=2026-12-consejo&b=b01-ceramica");
+  await expect(page.locator(".carta")).toHaveCount(3);
+  await page.locator('[data-votar="1"]').click();
+  await expect(page.locator('[data-votar="1"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page).toHaveURL(/&v=[a-z0-9]{6}\.1$/);
+  await page.fill("#otro-enlace", "http://x/batalla.html#e=2026-12-consejo&b=b01-ceramica&v=zz11zz.2_yy22yy.1");
+  await page.getByRole("button", { name: "Juntar votos" }).click();
+  await expect(page.locator("#votos-total")).toHaveText("3 votos en este enlace.");
+  await expect(page.locator('[data-cuenta="1"]')).toContainText("2 votos · la favorita");
+  const { violations } = await axe(page).analyze();
+  expect(violations.filter(v => ["critical", "serious"].includes(v.impact)).map(v => v.id)).toEqual([]);
+  expect(errores).toEqual([]);
+});
+
+test("torneo de la semana: siete duelos con el teclado hasta la campeona", async ({ page }) => {
+  const errores = await sinErrores(page);
+  await page.goto("/laboratorio/torneo.html#s=2026-W50");
+  await expect(page.locator("#pareja .carta")).toHaveCount(2);
+  const { violations } = await axe(page).analyze();
+  expect(violations.filter(v => ["critical", "serious"].includes(v.impact)).map(v => v.id)).toEqual([]);
+  for (let i = 0; i < 7; i++) {
+    await page.locator('[data-gana="0"]').focus();
+    await page.keyboard.press("Enter");
+  }
+  await expect(page.locator("#final")).toContainText("Tu campeona");
+  await expect(page).toHaveURL(/#s=2026-W50&v=[a-z0-9]{6}\.0000000$/);
+  await expect(page.locator("#clasificacion")).toContainText("1 cuadro en este enlace.");
+  expect(errores).toEqual([]);
+});
+
+test("taller: una ficha completa queda lista para enviar", async ({ page }) => {
+  await page.goto("/explorador/taller.html");
+  await page.selectOption("#categoria", "movimiento");
+  await page.fill("#nombre", "Corte cinematográfico");
+  await page.fill("#nombre_en", "Cinematic cut");
+  await page.fill("#resumen", "Un corte seco entre escenas que da ritmo de cine.");
+  await page.fill("#fortalezas", "Ritmo de montaje");
+  await page.fill("#brilla_en", "portfolios");
+  await page.fill("#etiquetas", "cine, cut");
+  await expect(page.locator("#id")).toHaveValue("mov-corte-cinematografico");
+  await expect(page.locator("#enviar")).toHaveAttribute("aria-disabled", "false");
+  const { violations } = await axe(page).analyze();
+  expect(violations.filter(v => ["critical", "serious"].includes(v.impact)).map(v => v.id)).toEqual([]);
+});

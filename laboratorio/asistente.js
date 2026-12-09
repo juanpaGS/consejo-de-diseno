@@ -451,7 +451,9 @@ async function expres(url, demo, pegado) {
       ${selloHTML(sello, "Sello de las tres juntas: legibles, propias, distintas entre sí (color, tipografía, radio y movimiento) y con conceptos de la base. Revisa tu página ya rediseñada en <b>Revisar</b>.")}`;
     if (window.BATALLA_ENLACE) {
       const enlace = await BATALLA_ENLACE({ titulo: a.marca || host, propuestas: items.map(i => i.compacta).filter(Boolean) });
-      out.insertAdjacentHTML("beforeend", `<p class="fila"><a class="btn" href="${h(enlace)}" target="_blank" rel="noopener">Compartir batalla</a> <span class="ayuda">las tres lado a lado, con sus métricas, en un enlace</span></p>`);
+      out.insertAdjacentHTML("beforeend", `<p class="fila"><a class="btn" href="${h(enlace)}" target="_blank" rel="noopener">Compartir batalla</a> <button class="btn" type="button" id="ex-postal">Descargar postal</button> <span class="ayuda">las tres lado a lado, con sus métricas y votos, en un enlace o en una imagen</span></p>`);
+      $("#ex-postal").addEventListener("click", () => POSTAL.descargar({ titulo: a.marca || host, propuestas: items.map(i => i.compacta).filter(Boolean), sello: sello?.total ?? null })
+        .then(n => L.toast(`Postal descargada: ${n}`)));
     }
   } finally { boton.disabled = false; }
 }
@@ -1210,7 +1212,23 @@ tabExp.insertAdjacentHTML("beforeend", `
     <div class="fila"><label class="oculto" for="pr-nombre">Nombre del proyecto</label><input class="btn campo-btn" id="pr-nombre" placeholder="Nombre del proyecto" autocomplete="off"><button class="btn ajustado" id="pr-guardar">Guardar</button></div>
     <ul class="proyectos" id="pr-lista"></ul>
     <div class="fila"><button class="btn" data-nuevo>＋ Proyecto nuevo</button></div>
-    <div class="fila"><button class="btn" data-exp="pr-exportar">Descargar proyecto (.json)</button><button class="btn" type="button" id="pr-importar-btn">Importar .json</button><input type="file" id="pr-importar" accept="application/json,.json" hidden></div></div>`);
+    <div class="fila"><button class="btn" data-exp="pr-exportar">Descargar proyecto (.json)</button><button class="btn" type="button" id="pr-importar-btn">Importar .json</button><input type="file" id="pr-importar" accept="application/json,.json" hidden></div></div>
+  <div class="grupo"><div class="tit">Comparte y vuelve</div>
+    <p class="ayuda">Una postal PNG de tu diseño para enseñarlo en cualquier chat o red, sin subir nada.</p>
+    <div class="fila"><button class="btn" data-exp="postal">Descargar postal (.png)</button></div>
+    <ul class="comunidad">
+      <li><a href="torneo.html">Torneo de la semana</a> <span class="ayuda">ocho voces, siete duelos: elige tu campeona y compara con tu gente</span></li>
+      <li><a href="../explorador/#album" id="album-enlace">Tu álbum del atlas</a> <span class="ayuda" id="album-progreso">cada pieza que pruebas aquí se pega en tu álbum</span></li>
+      <li><a href="../explorador/taller.html">Taller «tu ficha en 10 minutos»</a> <span class="ayuda">aporta al atlas el estilo o la técnica que falta</span></li>
+    </ul></div>`);
+/** Cuántas piezas del álbum tienes ya (se pegan solas al probarlas en el laboratorio). */
+function pintarAlbum() {
+  if (!window.COMUNIDAD) return;
+  const pr = COMUNIDAD.progreso(COMUNIDAD.leerAlbum(), COMUNIDAD.piezasJugables(L.SOPORTE, L.TODAS));
+  $("#album-progreso").textContent = `${pr.tengo} de ${pr.total} piezas probadas`;
+}
+L.alAlbum = pintarAlbum;
+pintarAlbum();
 function tokens() {
   const cs = getComputedStyle(L.marco), v = k => (L.marco.style.getPropertyValue(k) || cs.getPropertyValue(k)).trim();
   return { fondo: hex(colorActual("--bg")), texto: hex(colorActual("--fg")), acento: hex(colorActual("--acc")), superficie: hex(colorActual("--sup")), secundario: hex(colorActual("--mut")),
@@ -1316,6 +1334,8 @@ tabExp.addEventListener("click", e => { const k = e.target.closest("[data-exp]")
     if (k === "tok-json") descargar(`${b}.tokens.json`, JSON.stringify(d, null, 2), "application/json");
     if (k === "tok-figma") descargar(`${b}.figma-variables.json`, JSON.stringify(TOKENS.aFigma(d), null, 2), "application/json");
     if (k === "tok-propuesta") { const p = propuestaActual(), e = TOKENS.validar(p); if (e.length) return L.toast("Revisa antes: " + e[0]); descargar(`${b}.propuesta.json`, JSON.stringify(p, null, 2), "application/json"); } }
+  if (k === "postal" && window.POSTAL) { const c = METRICAS.compacta(propuestaActual());
+    return POSTAL.descargar({ titulo: estado.contenido.marca, propuestas: [{ ...c, voz: nombre(estado.estilo) }], sello: selloActual()?.total ?? null }).then(n => L.toast(`Postal descargada: ${n}`)); }
   if (k === "pr-exportar") descargar(`${archivoBase()}.consejo.json`, JSON.stringify({ formato: "consejo-de-diseno/proyecto@1", fecha: new Date().toISOString(), estado: JSON.parse(foto()) }, null, 2), "application/json");
 });
 function pintarProyectos() {

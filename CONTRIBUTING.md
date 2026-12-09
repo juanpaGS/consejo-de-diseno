@@ -3,6 +3,10 @@
 ¡Gracias! Este atlas crece con cada estilo, técnica y referencia que aportes.
 
 ## Añadir una entrada
+La forma más rápida: el [taller «tu ficha en 10 minutos»](explorador/taller.html) (en la demo pública,
+`explorador/taller.html`). Te guía en cinco pasos, revisa la ficha con las mismas reglas que
+`validar.py` y la envía como issue. Si prefieres hacerlo a mano:
+
 1. Elige el archivo de `conocimiento/` según la categoría.
 2. Sigue [`conocimiento/ESQUEMA.md`](conocimiento/ESQUEMA.md): `id` único con prefijo, nombre en
    español e inglés, resumen, fortalezas, dónde brilla y etiquetas bilingües.

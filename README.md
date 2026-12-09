@@ -307,6 +307,21 @@ La **batalla de voces** ([`laboratorio/batalla.html`](laboratorio/batalla.html))
 propuestas lado a lado con su contraste, su divergencia y los tópicos que evitan. Desde el flujo
 Exprés, *Compartir batalla* crea un enlace con todo dentro del `#hash` (comprimido, sin servidor).
 
+## Comunidad: que vuelvan y lo compartan
+
+Todo sin servidor: lo compartido viaja en el enlace y lo propio se queda en tu navegador.
+
+| | Qué es |
+|---|---|
+| **Postal** | Un PNG de 1200×630 con tu diseño (o la batalla entera, con sus votos), listo para cualquier chat o red. En «Llevártelo», en el Exprés, en la batalla y en el torneo. |
+| **Votos en la batalla** | Votas, pasas el enlace y cada persona suma el suyo. Si el enlace se ha bifurcado, pega otro de la misma batalla y se juntan: cada persona cuenta una vez. |
+| **[Torneo de la semana](laboratorio/torneo.html)** | Ocho voces con propuestas reales, siete duelos y tu campeona. El cuadro lo fija la semana (igual para todo el mundo) y la clasificación se rehace con los cuadros del enlace. |
+| **[Tu álbum](explorador/#album)** | Cada pieza que pruebas en el laboratorio se pega en el álbum del atlas; las que faltan, a un clic. |
+| **[Taller «tu ficha en 10 minutos»](explorador/taller.html)** | Cinco pasos, vista previa y las mismas reglas que `validar.py`; al final, la ficha sale como issue, JSON o PR. |
+
+La lógica (votos, semana ISO, cuadro, álbum y reglas de fichas) vive en [`laboratorio/comunidad.js`](laboratorio/comunidad.js)
+y se prueba en `tests/comunidad.test.mjs`.
+
 ## Calidad y seguridad
 
 ```bash
@@ -321,13 +336,14 @@ El [CI](.github/workflows/ci.yml) ejecuta todo en cada cambio, comprueba que los
 sintaxis del JavaScript. [Pages](.github/workflows/pages.yml) publica la demo y graba el GIF con
 Playwright (`node herramientas/grabar_demo.mjs`). [E2E](.github/workflows/e2e.yml) abre el laboratorio
 en un navegador real: accesibilidad con axe, recorrido solo con teclado, flujo exprés, batalla
-compartida y una captura de regresión visual (`tests/e2e/`). El modelo de
+compartida con votos, torneo, taller y una captura de regresión visual (`tests/e2e/`). El modelo de
 amenazas y cómo informar de un problema están en [SECURITY.md](SECURITY.md). La
 [hoja de ruta](docs/hoja-de-ruta.md) recoge lo que viene.
 
 ## Contribuir
 
-¿Conoces un estilo, una técnica de animación, una galería o una web famosa por su diseño que falta? Añádela. Ver
+¿Conoces un estilo, una técnica de animación, una galería o una web famosa por su diseño que falta? Añádela: el
+[taller «tu ficha en 10 minutos»](explorador/taller.html) te guía paso a paso. Ver
 [CONTRIBUTING.md](CONTRIBUTING.md) y [`conocimiento/ESQUEMA.md`](conocimiento/ESQUEMA.md).
 Para añadir una voz artística, edita `herramientas/agentes.json` y ejecuta
 `python3 herramientas/generar_agentes.py`.

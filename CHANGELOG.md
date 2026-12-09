@@ -6,9 +6,19 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 El laboratorio, jugable: lo que el atlas cuenta, ahora se puede ver. Y el Hito 6, «alcance»: cualquiera
 llega al resultado sin instalar nada. Y el Hito 7, «prueba»: la calidad se mide y se enseña. Y el Hito 8, «plataforma»: de la propuesta
-al código de tu proyecto.
+al código de tu proyecto. Y el Hito 9, «comunidad»: que vuelvan y lo compartan.
 
 ### Añadido
+- **Postal PNG** (1200×630) de tu diseño o de la batalla entera con sus votos, en «Llevártelo», el Exprés,
+  la batalla y el torneo. Se dibuja en tu navegador; no se sube nada.
+- **Votos en la batalla, sin servidor:** cada persona vota y pasa el enlace; «Juntar votos» une enlaces
+  de la misma batalla sin contar a nadie dos veces.
+- **Torneo de la semana** (`laboratorio/torneo.html`): ocho voces con propuestas reales en un cuadro que
+  fija la semana, siete duelos, tu campeona y la clasificación de tu gente por enlace.
+- **Tu álbum del atlas:** cada pieza que pruebas en el laboratorio se pega en `explorador/#album`, con el
+  progreso por categoría y un «Pruébala ▶» para las que faltan.
+- **Taller «tu ficha en 10 minutos»** (`explorador/taller.html`): cinco pasos, vista previa, las reglas de
+  `validar.py` (en positivo, con alternativas) y la ficha lista como issue, JSON o PR.
 - **`aplicar_tokens`** (MCP y `consejo aplicar`): un diff que lleva una propuesta a las variables CSS de tu
   proyecto, al `@theme` de Tailwind v4, al `tailwind.config` v3 o a tu SCSS. Reconoce cada variable por su
   nombre, conserva su formato (hex, canales HSL, `oklch()`), respeta el modo oscuro y solo añade lo que falta.

@@ -102,7 +102,7 @@ de accesibilidad y del consejo en vivo.
 | Instalación en un comando (`pyproject.toml` con *entry points*) | medio | M |
 | GitHub Action «guardián de diseño» para los PR | medio | M |
 
-## Hito 9: comunidad, que vuelvan y lo compartan
+## Hito 9: comunidad, que vuelvan y lo compartan ✅
 
 | Tarea | Impacto | Esfuerzo |
 |---|---|---|

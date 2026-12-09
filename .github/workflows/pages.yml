@@ -44,6 +44,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -r index.html laboratorio explorador docs ejemplos _site/
+          mkdir -p _site/evals && cp evals/briefs.json _site/evals/   # textos de los briefs para el torneo
           cp README.md README.en.md LICENSE _site/ 2>/dev/null || true
           touch _site/.nojekyll
 

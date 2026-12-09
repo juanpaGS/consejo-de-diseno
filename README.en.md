@@ -249,6 +249,21 @@ The **voice battle** ([`laboratorio/batalla.html`](laboratorio/batalla.html)) sh
 side by side with their contrast, divergence and the clichés they avoid. From the Exprés flow,
 *Compartir batalla* (share battle) creates a link with everything inside the `#hash` (compressed, no server).
 
+## Community: come back and share it
+
+No server: what you share travels in the link and what is yours stays in your browser.
+
+| | What it is |
+|---|---|
+| **Postcard** | A 1200×630 PNG of your design (or the whole battle, with its votes), ready for any chat or social network. In «Llevártelo», Exprés, the battle and the tournament. |
+| **Battle votes** | Vote, pass the link on, and everyone adds theirs. If the link forked, paste another one of the same battle and they merge: each person counts once. |
+| **[Weekly tournament](laboratorio/torneo.html)** | Eight voices with real proposals, seven duels and your champion. The week sets the bracket (the same for everyone) and the ranking rebuilds from the brackets in the link. |
+| **[Your album](explorador/#album)** | Every piece you try in the lab sticks to the atlas album; the missing ones are one click away. |
+| **[Workshop «your entry in 10 minutes»](explorador/taller.html)** | Five steps, a live preview and the same rules as `validar.py`; the entry comes out as an issue, JSON or PR. |
+
+The logic (votes, ISO week, bracket, album and entry rules) lives in [`laboratorio/comunidad.js`](laboratorio/comunidad.js)
+and is tested in `tests/comunidad.test.mjs`.
+
 ## Quality and security
 
 ```bash
@@ -261,14 +276,15 @@ python3 evals/ejecutar.py --comprobar           # council metrics within thresho
 [CI](.github/workflows/ci.yml) runs all of it on every change and checks that generated files and
 hashed cache versions are up to date. [Pages](.github/workflows/pages.yml) publishes the demo and
 records the GIF with Playwright. [E2E](.github/workflows/e2e.yml) opens the lab in a real browser:
-axe accessibility, keyboard-only navigation, the express flow, the shared battle and a visual
+axe accessibility, keyboard-only navigation, the express flow, the shared battle with votes, the
+tournament, the workshop and a visual
 regression screenshot (`tests/e2e/`). Threat model: [SECURITY.md](SECURITY.md). What comes next:
 [roadmap](docs/hoja-de-ruta.md) (in Spanish).
 
 ## Contributing
 
-Know a style, an animation technique or a website famous for its design that is missing? Add it.
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [`conocimiento/ESQUEMA.md`](conocimiento/ESQUEMA.md).
+Know a style, an animation technique or a website famous for its design that is missing? Add it: the
+[workshop](explorador/taller.html) walks you through it. See [CONTRIBUTING.md](CONTRIBUTING.md) and [`conocimiento/ESQUEMA.md`](conocimiento/ESQUEMA.md).
 Contributions in English are welcome; entries keep Spanish content plus `nombre_en`.
 
 ## License

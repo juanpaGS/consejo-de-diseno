@@ -935,8 +935,10 @@ h2.sec { font:var(--peso-titular) clamp(28px,4cqi,52px)/1 var(--display); text-t
 <dialog id="ayuda" aria-labelledby="ayuda-tit"></dialog>
 <dialog id="copia" aria-label="Texto para copiar"></dialog>
 
-<link rel="stylesheet" href="asistente.css?v=ce8f278938">
+<link rel="stylesheet" href="asistente.css?v=cac621bd31">
 <script src="../explorador/datos.js"></script>
+<script src="comunidad.js?v=99f5f52fcf"></script>
+<script src="postal.js?v=520556ba7e"></script>
 <script>
 (() => {
 "use strict";
@@ -1142,6 +1144,9 @@ function aplicar() {
   const q = new URLSearchParams(); for (const k of ["estilo","tipografia","color","layout","movimiento","transicion","sitio"]) if (estado[k]) q.set(k, estado[k]);
   if (estado.efecto.length) q.set("efectos", estado.efecto.join(",")); if (estado.interaccion.length) q.set("interacciones", estado.interaccion.join(","));
   history.replaceState(null, "", "?" + q.toString());
+  // Álbum del atlas: cada pieza que se ve aplicada se pega en el álbum de este navegador
+  if (window.COMUNIDAD) { const ids = [estado.estilo, estado.tipografia, estado.color, estado.layout, estado.movimiento, estado.transicion, estado.sitio, ...estado.efecto, ...estado.interaccion].filter(Boolean);
+    if (COMUNIDAD.anotarEnAlbum(ids).length) window.LAB?.alAlbum?.(); }
   window.LAB?.alAplicar?.();
 }
 function aplicarAjustes() {
@@ -1393,7 +1398,7 @@ if (suelto === "int-hover-imagen-sigue") ir("obra");
   };
   window.BATALLA_ENLACE = async datos => window.CompressionStream ? "batalla.html#d=" + await COMPRIMIR(datos) : "batalla.html";
 </script>
-<script src="asistente.js?v=f192f9ee25"></script>
+<script src="asistente.js?v=f02890e6ee"></script>
 <script src="tu-pagina.js?v=b0326d1bf1"></script>
 </body>
 </html>

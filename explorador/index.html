@@ -122,6 +122,27 @@
   /* Transición de vista al abrir una ficha */
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; animation-timing-function: var(--ease); }
 
+  /* Álbum: las piezas que ya probaste en el laboratorio */
+  .album[hidden] { display: none; }
+  .album-cabeza { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: end; justify-content: space-between; padding: 24px 0 18px; }
+  .album-cabeza h2 { font: 400 clamp(40px, 5vw, 72px)/1 var(--display); margin: 0; }
+  .album-cabeza p { margin: 6px 0 0; max-width: 60ch; }
+  .barras { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px 24px; margin: 0 0 24px; padding: 0; list-style: none; }
+  .barras li { font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+  .barras .b { display: block; height: 6px; background: var(--linea); margin-top: 6px; }
+  .barras .b i { display: block; height: 100%; background: var(--acento); }
+  .cromos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; padding: 0; margin: 0 0 40px; list-style: none; }
+  .cromo { border: 1px solid var(--tinta); padding: 12px; min-height: 120px; display: flex; flex-direction: column; gap: 6px; background: var(--papel); }
+  .cromo.falta { border-style: dashed; border-color: var(--gris); color: var(--gris); }
+  .cromo .cat { font: 600 10px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--acento); }
+  .cromo.falta .cat { color: var(--gris); }
+  .cromo button { all: unset; cursor: pointer; font: 400 22px/1.05 var(--display); }
+  .cromo button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .cromo small { font: 400 11px var(--mono); margin-top: auto; }
+  .cromo a { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; margin-top: auto; }
+  .cromo .tira { display: flex; height: 8px; } .cromo .tira i { flex: 1; }
+  .cromo:not(.falta) { animation: pegar .5s var(--ease) both; }
+  @keyframes pegar { from { transform: rotate(-2deg) scale(.96); opacity: 0; } }
   @media (max-width: 800px) {
     .entradilla p, .entradilla .cifras { grid-column: 1 / -1; justify-content: flex-start; }
     .detalle { grid-template-columns: minmax(0, 1fr); }
@@ -137,7 +158,7 @@
 <body>
 <header>
   <div class="envoltura">
-    <div class="meta"><span>Consejo de Diseño</span><span><a href="../laboratorio/">Laboratorio en vivo ↗</a> · Atlas de conceptos · v0.2</span></div>
+    <div class="meta"><span>Consejo de Diseño</span><span><a href="../laboratorio/">Laboratorio en vivo ↗</a> · <a href="#album" id="enlace-album">Tu álbum</a> · <a href="taller.html">Taller: tu ficha en 10 minutos</a> · Atlas de conceptos · v0.2</span></div>
     <h1><span class="linea"><span>Atlas del</span></span><span class="linea"><span><em>buen</em> diseño</span></span></h1>
     <div class="entradilla">
       <p>Estilos, animaciones, transiciones, tipografías, paletas, layouts y conceptos que usan los agentes del consejo para proponer diseños con autor. Busca en español o en inglés.</p>
@@ -157,6 +178,15 @@
 </div>
 
 <main class="envoltura">
+  <section class="album" id="album" aria-labelledby="album-titulo" hidden>
+    <div class="album-cabeza">
+      <div><h2 id="album-titulo">Tu álbum</h2>
+        <p>Cada pieza que pruebas en el laboratorio se pega aquí sola: estilos, paletas, tipografías, layouts, animaciones, transiciones, efectos e interacciones. Se guarda en este navegador.</p></div>
+      <div><button class="chip" id="solo-faltan" aria-pressed="false">Solo las que me faltan</button> <button class="chip" id="cerrar-album">Volver al atlas</button></div>
+    </div>
+    <ul class="barras" id="barras"></ul>
+    <ul class="cromos" id="cromos"></ul>
+  </section>
   <div class="resultado" id="resultado" aria-live="polite"></div>
   <div class="rejilla" id="rejilla"></div>
 </main>
@@ -166,6 +196,7 @@
 <footer class="envoltura">Base de conocimiento abierta · contribuciones en GitHub · <a href="../README.md">Léeme</a></footer>
 
 <script src="datos.js"></script>
+<script src="../laboratorio/comunidad.js"></script>
 <script>
 (() => {
   const D = window.DATOS || { categorias: [], agentes: [] };
@@ -277,8 +308,47 @@
     const tag = e.target.closest("[data-tag]");
     if (tag) { $("#detalle").close(); $("#q").value = estado.q = tag.dataset.tag; vt(pintar); $("#q").scrollIntoView(); }
   });
+  /* ---- Álbum ---- */
+  const C = window.COMUNIDAD;
+  let soportados = null, soloFaltan = false;
+  const NOMBRES_CAT = { estilo: "Estilos", tipografia: "Tipografía", color: "Paletas", layout: "Layouts", movimiento: "Animaciones", transicion: "Transiciones", efecto: "Efectos", interaccion: "Interacciones" };
+  async function piezas() {
+    if (soportados) return soportados;
+    try { const r = await fetch("../laboratorio/soportados.json"); if (r.ok) return (soportados = C.piezasJugables(await r.json(), todas)); } catch (e) { /* abierto como archivo: sin fetch */ }
+    // Sin red: las piezas que el atlas ya sabe que se ven en vivo
+    soportados = {};
+    for (const e of todas) if (enVivo(e) && e.categoria !== "sitio") (soportados[e.categoria] = soportados[e.categoria] || []).push(e.id);
+    return soportados;
+  }
+  const fecha = d => new Date(d + "T12:00:00").toLocaleDateString("es", { day: "numeric", month: "short" });
+  async function pintarAlbum() {
+    const sop = await piezas(), album = C ? C.leerAlbum() : {}, pr = C.progreso(album, sop);
+    $("#album-titulo").textContent = `Tu álbum · ${pr.tengo} de ${pr.total}`;
+    $("#barras").innerHTML = Object.entries(pr.categorias).map(([cat, x]) =>
+      `<li>${esc(NOMBRES_CAT[cat] || cat)} · ${x.tengo}/${x.total}<span class="b"><i style="width:${x.total ? Math.round(x.tengo / x.total * 100) : 0}%"></i></span></li>`).join("");
+    const ids = Object.entries(sop).flatMap(([cat, l]) => l.map(id => [cat, id])).filter(([, id]) => porId[id] && (!soloFaltan || !album[id]));
+    $("#cromos").innerHTML = ids.map(([cat, id]) => { const e = porId[id], tiene = album[id];
+      const hex = (JSON.stringify(e.parametros || {}).match(/#[0-9a-fA-F]{6}\b/g) || []).slice(0, 5);
+      return `<li class="cromo${tiene ? "" : " falta"}"><span class="cat">${esc(NOMBRES_CAT[cat] || cat)}</span>
+        <button data-id="${esc(id)}">${esc(e.nombre)}</button>
+        ${tiene && hex.length ? `<span class="tira" aria-hidden="true">${hex.map(c => `<i style="background:${c}"></i>`).join("")}</span>` : ""}
+        ${tiene ? `<small>Pegada el ${esc(fecha(tiene))}</small>` : `<a href="../laboratorio/?id=${esc(id)}">Pruébala ▶</a>`}</li>`; }).join("")
+      || `<li class="vacio" style="grid-column:1/-1">¡Álbum completo! Tienes todas las piezas.</li>`;
+  }
+  function verAlbum(si) {
+    $("#album").hidden = !si; $("#rejilla").hidden = $("#resultado").hidden = si;
+    document.querySelector(".controles").hidden = si;
+    if (si) { pintarAlbum(); history.replaceState(null, "", "#album"); $("#album-titulo").setAttribute("tabindex", "-1"); $("#album-titulo").focus(); }
+    else history.replaceState(null, "", location.pathname);
+  }
+  $("#enlace-album").addEventListener("click", e => { e.preventDefault(); verAlbum(true); });
+  $("#cerrar-album").addEventListener("click", () => verAlbum(false));
+  $("#solo-faltan").addEventListener("click", e => { soloFaltan = !soloFaltan; e.currentTarget.setAttribute("aria-pressed", soloFaltan); pintarAlbum(); });
+  $("#cromos").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) abrir(b.dataset.id); });
+
   pintar();
-  if (location.hash && porId[location.hash.slice(1)]) abrir(location.hash.slice(1));
+  if (location.hash === "#album") verAlbum(true);
+  else if (location.hash && porId[location.hash.slice(1)]) abrir(location.hash.slice(1));
 })();
 </script>
 </body>

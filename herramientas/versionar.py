@@ -14,7 +14,7 @@ import sys
 
 LAB = pathlib.Path(__file__).resolve().parent.parent / "laboratorio"
 # (archivo que contiene las referencias, en orden: primero los que son referenciados por otros)
-DONDE = ["tu-pagina.js", "index.html", "batalla.html"]
+DONDE = ["tu-pagina.js", "index.html", "batalla.html", "torneo.html"]
 REF = re.compile(r'''(["'(])([\w.-]+\.(?:js|css))\?v=([\w]+)''')
 
 
