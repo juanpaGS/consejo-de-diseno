@@ -81,7 +81,7 @@ class TestMCP(unittest.TestCase):
         self.assertEqual(len(res), 6, "las notificaciones no tienen respuesta")
         self.assertEqual(por_id[1]["result"]["protocolVersion"], "2025-06-18")
         nombres = {t["name"] for t in por_id[2]["result"]["tools"]}
-        self.assertEqual(nombres, {"buscar", "ficha", "analizar_web", "exportar_tokens", "aplicar_tokens"})
+        self.assertEqual(nombres, {"buscar", "ficha", "analizar_web", "exportar_tokens", "aplicar_tokens", "leer_tokens", "revisar_accesibilidad"})
         self.assertIn("est-glitch", por_id[3]["result"]["content"][0]["text"])
         self.assertEqual(por_id[4]["result"]["structuredContent"]["entrada"]["id"], "est-glitch")
         self.assertTrue(por_id[5]["result"]["isError"])

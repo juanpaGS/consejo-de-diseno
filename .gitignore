@@ -10,3 +10,5 @@ tests/e2e/informe/
 test-results/
 evals/juez-*.json
 .cache/
+galeria/
+evals/capturas/

@@ -110,6 +110,7 @@ consejo_de_diseno/       El comando `consejo` (pyproject.toml); action.yml es el
 pipx install git+https://github.com/juanpaGS/consejo-de-diseno   # o: uv tool install git+https://…
 consejo buscar "transición cinematográfica"
 consejo laboratorio                                  # http://localhost:8000/laboratorio/
+consejo leer app/globals.css                         # lee y mide tu tema (y su ajuste para daltonismo)
 consejo aplicar propuesta.json app/globals.css       # diff sobre tu tema; --escribir para guardarlo
 consejo guardian --base origin/main                  # revisa el diseño de lo que cambia tu rama
 consejo config-mcp                                   # la configuración para tu cliente MCP
@@ -149,6 +150,9 @@ o, desde el repositorio clonado, `{"command": "python3", "args": ["/ruta/a/conse
   Reconoce cada variable por su nombre (`--background`, `--primary`, `--card`, `--muted-foreground`,
   `--ring`, `--radius`…), conserva su formato (hex, canales HSL de shadcn, `oklch()`) y da a los bloques
   oscuros la paleta oscura. No escribe nada: tu agente aplica el diff.
+  `leer_tokens` hace el camino inverso: lee el tema que ya tienes (también un archivo de tokens DTCG),
+  lo mide y te dice cómo aguanta cada visión; `revisar_accesibilidad` mide una paleta con protanopia,
+  deuteranopia, tritanopia y sin color, y devuelve la corrección mínima ya medida de nuevo.
 - **Prompts:** `consejo` (el proceso completo) y cada voz (`minimalista-ma`, `alta-costura-editorial`…).
 - **Resources:** cada ficha como `consejo://ficha/{id}` y los documentos del contrato (`consejo://doc/…`).
 
@@ -306,6 +310,29 @@ python3 evals/juez.py ejemplos/2026-12-consejo ejemplos/2026-12-plano   # juez L
 La **batalla de voces** ([`laboratorio/batalla.html`](laboratorio/batalla.html)) enseña tres
 propuestas lado a lado con su contraste, su divergencia y los tópicos que evitan. Desde el flujo
 Exprés, *Compartir batalla* crea un enlace con todo dentro del `#hash` (comprimido, sin servidor).
+
+## Antes y después, medido
+
+La misma captura sirve para tres cosas: una **galería** que puedes enseñar, una **prueba** que el CI repite y
+la **entrada del juez** de las evaluaciones.
+
+<p><img src="https://juanpags.github.io/consejo-de-diseno/galeria/brujula/antes.png" alt="Academia Brújula, una web de ejemplo, tal como es" width="49%">
+<img src="https://juanpags.github.io/consejo-de-diseno/galeria/brujula/2.png" alt="La misma web con una de las tres direcciones del consejo" width="49%"></p>
+
+- **[Galería antes/después](https://juanpags.github.io/consejo-de-diseno/galeria/)**: cada web de ejemplo tal como es y con las tres direcciones, capturada
+  en cada despliegue por `node herramientas/capturar.mjs`. Las cifras salen de la página ya pintada, con la
+  misma revisión que «Revisar tu página»: qué parte de sus textos llega a AA y, si alguno no llega, cuánto
+  mejora con «Reforzar contraste».
+- **En el CI**, Playwright comprueba que cada dirección se pinta tal como se propone (fondo, texto y
+  tipografía) y que elegir otra columna no arrastra los ajustes de la anterior.
+- **El juez ve lo que se ve:** `python3 evals/juez.py … --capturas` le pasa a Claude la captura de cada
+  propuesta aplicada, además de su JSON.
+
+**Accesibilidad asistida y comprobable.** En «Revisar», tu paleta se mide con las mismas simulaciones
+que «Ver como»: contraste del texto, del acento y cuánto se distingue el acento del texto con cada visión.
+Si alguna lo pide, propone la corrección mínima (solo cambia la claridad: el tono se queda), la aplica y la
+vuelve a medir. Es la misma cuenta en el navegador, en las evaluaciones (nueva fila «Acento distinguible
+con daltonismo»: consejo 100 %, prompt plano 60 %) y en el MCP, para que tu agente proponga y la medida decida.
 
 ## Comunidad: que vuelvan y lo compartan
 

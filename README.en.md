@@ -102,6 +102,7 @@ ejemplos/                Reproducible runs (manifest, proposals) and the results
 pipx install git+https://github.com/juanpaGS/consejo-de-diseno   # or: uv tool install git+https://…
 consejo buscar "cinematic transition"
 consejo laboratorio                                  # http://localhost:8000/laboratorio/
+consejo leer app/globals.css                         # read and measure your theme (and its colour-blindness fix)
 consejo aplicar propuesta.json app/globals.css       # diff over your theme; --escribir to save it
 consejo guardian --base origin/main                  # reviews the design of what your branch changes
 consejo config-mcp                                   # configuration for your MCP client
@@ -138,7 +139,10 @@ or, from a clone, `{"command": "python3", "args": ["/path/to/consejo-de-diseno/h
   (`:root`, `.dark`, `[data-theme]`), Tailwind v4 `@theme`, a v3 `tailwind.config` or SCSS. It recognises
   each variable by name (`--background`, `--primary`, `--card`, `--muted-foreground`, `--ring`, `--radius`…),
   keeps its format (hex, shadcn HSL channels, `oklch()`) and gives dark blocks the dark palette. It never
-  writes: your agent applies the diff.
+  writes: your agent applies the diff. `leer_tokens` goes the other way: it reads the theme you already
+  have (a DTCG tokens file too), measures it and tells you how it holds up for each kind of vision;
+  `revisar_accesibilidad` measures a palette with protanopia, deuteranopia, tritanopia and no colour, and
+  returns the minimal fix, already measured again.
 - **Prompts:** `consejo` (the full process) and each voice (`minimalista-ma`, `alta-costura-editorial`…).
 - **Resources:** every entry as `consejo://ficha/{id}` plus the contract documents (`consejo://doc/…`).
 
@@ -248,6 +252,30 @@ python3 evals/juez.py ejemplos/2026-12-consejo ejemplos/2026-12-plano   # blind 
 The **voice battle** ([`laboratorio/batalla.html`](laboratorio/batalla.html)) shows three proposals
 side by side with their contrast, divergence and the clichés they avoid. From the Exprés flow,
 *Compartir batalla* (share battle) creates a link with everything inside the `#hash` (compressed, no server).
+
+## Before and after, measured
+
+The same capture does three jobs: a **gallery** you can show, a **test** the CI repeats and the
+**judge's input** for the evaluations.
+
+<p><img src="https://juanpags.github.io/consejo-de-diseno/galeria/brujula/antes.png" alt="Academia Brújula, a sample website, as it is" width="49%">
+<img src="https://juanpags.github.io/consejo-de-diseno/galeria/brujula/2.png" alt="The same website with one of the council's three directions" width="49%"></p>
+
+- **[Before/after gallery](https://juanpags.github.io/consejo-de-diseno/galeria/)**: every sample website as it is and with the three directions, captured
+  on every deploy by `node herramientas/capturar.mjs`. The figures come from the rendered page, with the same
+  review as «Revisar tu página» (review your page): how much of its text reaches AA and, if some doesn't,
+  how much «Reforzar contraste» (boost contrast) improves it.
+- **In the CI**, Playwright checks that each direction renders exactly as proposed (background, text and
+  typeface) and that choosing another column doesn't carry over the previous one's adjustments.
+- **The judge sees what you see:** `python3 evals/juez.py … --capturas` gives Claude the capture of each
+  applied proposal, as well as its JSON.
+
+**Assisted, verifiable accessibility.** In «Revisar» (review), your palette is measured with the same
+simulations as «Ver como» (see as): text contrast, accent contrast and how far the accent stands apart from
+the text for each kind of vision. If one needs it, it proposes the minimal fix (lightness only: the hue
+stays), applies it and measures again. It is the same calculation in the browser, in the evaluations (new
+row «accent distinguishable with colour blindness»: council 100 %, plain prompt 60 %) and in MCP, so your
+agent proposes and the measurement decides.
 
 ## Community: come back and share it
 

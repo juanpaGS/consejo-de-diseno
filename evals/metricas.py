@@ -99,7 +99,96 @@ def de_propuesta(p, ids_validos=None):
         "ids_validos": len(buenos),
         "banderas": [k for k in BANDERAS if b[k]],
         "genericidad": _r(sum(b.values()) / len(BANDERAS)),
+        "distinguible": all(v["ok"] for v in daltonismo(p).values()),
     }
+
+
+# ---------- Daltonismo: lo mismo que el filtro «Ver como» del laboratorio (mismas matrices, en sRGB) ----------
+SIMULACIONES = {
+    "protanopia": ((0.567, 0.433, 0), (0.558, 0.442, 0), (0, 0.242, 0.758)),
+    "deuteranopia": ((0.625, 0.375, 0), (0.7, 0.3, 0), (0, 0.3, 0.7)),
+    "tritanopia": ((0.95, 0.05, 0), (0, 0.433, 0.567), (0, 0.475, 0.525)),
+    "acromatopsia": ((0.2126, 0.7152, 0.0722),) * 3,
+}
+DISTINCION_MIN = 12  # ΔE OKLab ×100 entre el acento y el texto: por debajo, un enlace se confunde con el texto
+
+
+def _hex(r, g, b):
+    return "#" + "".join(f"{max(0, min(255, _redondeo(v * 255))):02x}" for v in (r, g, b))
+
+
+def simular(h, tipo):
+    """El color tal como lo ve alguien con esa visión (o sin color, en «acromatopsia»)."""
+    c = _rgb(h)
+    return _hex(*(sum(f[i] * c[i] for i in range(3)) for f in SIMULACIONES[tipo]))
+
+
+def desde_oklch(L, C, H):
+    """OKLCH → #rrggbb. Si el color no cabe en sRGB, baja el croma (mismo tono y claridad)."""
+    def a_rgb(c):
+        a, b = c * math.cos(math.radians(H)), c * math.sin(math.radians(H))
+        l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+        m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+        s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3
+        return (4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+                -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+                -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)
+    dentro = lambda v: all(-1e-4 <= x <= 1 + 1e-4 for x in v)  # noqa: E731
+    v = a_rgb(C)
+    if not dentro(v):
+        bajo, alto = 0.0, C
+        for _ in range(24):
+            medio = (bajo + alto) / 2
+            bajo, alto = (medio, alto) if dentro(a_rgb(medio)) else (bajo, medio)
+        v = a_rgb(bajo)
+    gam = lambda x: 12.92 * x if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055  # noqa: E731
+    return _hex(*(gam(max(0.0, min(1.0, x))) for x in v))
+
+
+def daltonismo(p):
+    """Cómo aguanta la paleta cada visión: contraste del texto, del acento y si el acento se distingue del texto."""
+    out = {}
+    for tipo in SIMULACIONES:
+        f, t, a = (simular(p[k], tipo) for k in ("fondo", "texto", "acento"))
+        ct, ca, d = contraste(t, f), contraste(a, f), delta_e(a, t)
+        out[tipo] = {"contraste_texto": _r(ct), "contraste_acento": _r(ca), "distincion": _r(d),
+                     "ok": ct >= 4.5 and ca >= 3 and d >= DISTINCION_MIN}
+    return out
+
+
+def _mover(p, clave, valida):
+    """El color más parecido al de `clave` (mismo tono y croma, otra claridad) que cumple `valida`."""
+    L, C, H = oklch(p[clave])
+    for paso in range(1, 81):
+        for signo in (1, -1):
+            L2 = L + signo * paso * 0.01
+            if 0 <= L2 <= 1:
+                c = desde_oklch(L2, C, H)
+                if valida({**p, clave: c}):
+                    return c
+    return None
+
+
+def corregir_daltonismo(p):
+    """Corrección mínima para que la paleta funcione con las cuatro visiones, o None si ya funciona.
+
+    Mueve solo la claridad del acento (y, si hiciera falta, la del texto): el tono y la personalidad se quedan.
+    Devuelve {cambios, antes, despues, distinguible}: lo propuesto y lo que se vuelve a medir.
+    """
+    antes = daltonismo(p)
+    if all(v["ok"] for v in antes.values()):
+        return None
+    q, cambios = dict(p), {}
+    if any(v["contraste_texto"] < 4.5 for v in antes.values()):
+        t = _mover(q, "texto", lambda x: all(contraste(simular(x["texto"], k), simular(x["fondo"], k)) >= 4.5 for k in SIMULACIONES))
+        if t:
+            q["texto"] = cambios["texto"] = t
+    if not all(v["ok"] for v in daltonismo(q).values()):
+        a = _mover(q, "acento", lambda x: all(v["ok"] for v in daltonismo(x).values()))
+        if a:
+            q["acento"] = cambios["acento"] = a
+    despues = daltonismo(q)
+    return {"cambios": cambios, "antes": antes, "despues": despues, "distinguible": all(v["ok"] for v in despues.values())}
 
 
 DIMENSIONES = ("color", "tipografia", "radio", "movimiento")
@@ -196,6 +285,7 @@ def resumen(propuestas, ids_validos=None):
         "validas": _r(len(ok) / len(propuestas)) if propuestas else None,
         "aa_texto": _r(sum(m["aa_texto"] for m in ok) / len(ok)) if ok else None,
         "acento_visible": _r(sum(m["acento_visible"] for m in ok) / len(ok)) if ok else None,
+        "distinguible": _r(sum(m["distinguible"] for m in ok) / len(ok)) if ok else None,
         "ids_validos": _r(sum(m["ids_validos"] for m in ok) / total_ids) if total_ids else None,
         "divergencia": media(divs),
         "diversidad_tipografica": media(tips),

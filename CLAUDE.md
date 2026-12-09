@@ -27,7 +27,7 @@ Sigue [`skills/personalizar-proyecto/SKILL.md`](skills/personalizar-proyecto/SKI
 ## Base de conocimiento
 - `conocimiento/*.json`, esquema en [`conocimiento/ESQUEMA.md`](conocimiento/ESQUEMA.md).
 - Búsqueda: `python3 herramientas/buscar.py "<consulta>" [--categoria X] [--agente Y] [--json]` (híbrida, ver `herramientas/busqueda.py`).
-- Si tu herramienta admite MCP, usa el servidor `herramientas/mcp_servidor.py` (`buscar`, `ficha`, `analizar_web`, `exportar_tokens`, `aplicar_tokens`; las voces como prompts y las fichas como resources).
+- Si tu herramienta admite MCP, usa el servidor `herramientas/mcp_servidor.py` (`buscar`, `ficha`, `analizar_web`, `exportar_tokens`, `aplicar_tokens`, `leer_tokens`, `revisar_accesibilidad`; las voces como prompts y las fichas como resources).
 - Para llevar una propuesta al tema real de un proyecto: `python3 herramientas/aplicar_tokens.py <propuesta.json> <css|tailwind.config>` (diff; `--escribir` para guardar). Para revisar el diseño de un PR: `python3 herramientas/guardian.py --base origin/main`.
 
 ## Si modificas el repositorio
@@ -41,6 +41,12 @@ Sigue [`skills/personalizar-proyecto/SKILL.md`](skills/personalizar-proyecto/SKI
 - Comunidad (postal, votos por enlace, torneo semanal, álbum y taller de fichas): la lógica pura vive en
   `laboratorio/comunidad.js` (probada en `tests/comunidad.test.mjs`); la postal en `laboratorio/postal.js`.
   Las reglas del taller deben coincidir con `herramientas/validar.py` (`tests/test_hito9.py` lo comprueba).
+- Antes/después medible: `node herramientas/capturar.mjs` (Playwright, solo para capturar; `CANAL=chrome` usa tu Chrome)
+  genera `galeria/` (no se versiona; Pages la publica) o, con ejecuciones de `ejemplos/`, `evals/capturas/` para
+  `evals/juez.py --capturas`. Mide con la misma revisión que «Revisar tu página» (`LAB.tuPagina.auditar`).
+- Daltonismo: `daltonismo`/`corregir_daltonismo` viven en `metricas.py` y `metricas.js` (gemelas, mismas matrices
+  que el filtro «Ver como» de `index.html`; `tests/test_hito10.py` lo comprueba). Leer el tema de un proyecto:
+  `python3 herramientas/leer_tokens.py <archivo>` (la lógica, en `aplicar_tokens.leer`).
 - Si cambias el README, mantén `README.en.md` al día.
 - Evaluaciones: `evals/metricas.py` y `laboratorio/metricas.js` son gemelas (cambia las dos; `tests/metricas.test.mjs` lo comprueba). Si añades o cambias una ejecución en `ejemplos/` (o las métricas), ejecuta `python3 evals/ejecutar.py` para regenerar `evals/resultados.json` y `ejemplos/RESULTADOS.md`; las ejecuciones no se sobrescriben, se añaden con otro nombre. Las E2E viven en `tests/e2e/` (Playwright y axe solo en el CI).
 - Las voces artísticas se generan desde `herramientas/agentes.json` con `herramientas/generar_agentes.py`; no edites a mano sus `.md`.

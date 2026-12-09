@@ -19,6 +19,7 @@ COMANDOS = {
     "laboratorio": ("servidor.py", "abre el laboratorio en http://localhost:8000/laboratorio/ [--puerto N]"),
     "analizar": ("analizar_web.py", "ADN visual de una web: consejo analizar https://…"),
     "aplicar": ("aplicar_tokens.py", "diff de una propuesta sobre tu CSS o Tailwind: consejo aplicar propuesta.json app.css [--escribir]"),
+    "leer": ("leer_tokens.py", "lee y mide el tema de tu proyecto (CSS, Tailwind, SCSS o DTCG): consejo leer app.css [--json]"),
     "contrato": ("contrato.py", "valida propuestas propuesta@1 (y vuelve a medir su pasaporte)"),
     "guardian": ("guardian.py", "revisa el diseño de unos archivos o de un PR: consejo guardian [rutas] [--base origin/main]"),
 }

@@ -29,6 +29,7 @@ UMBRALES = {
     "ids_validos": (">=", 1.0),
     "divergencia": (">=", 15.0),
     "genericidad": ("<=", 0.3),
+    "distinguible": (">=", 0.9),
     "divergencia_minima": (">=", 0.5),
     "sello": (">=", 85),
 }
@@ -38,6 +39,7 @@ FILAS = [
     ("validas", "Propuestas válidas", "%", "más es mejor"),
     ("aa_texto", "Texto legible (WCAG AA ≥ 4.5:1)", "%", "más es mejor"),
     ("acento_visible", "Acento visible sobre el fondo (≥ 3:1)", "%", "más es mejor"),
+    ("distinguible", "Acento distinguible con daltonismo (protanopia, deuteranopia, tritanopia y sin color)", "%", "más es mejor"),
     ("ids_validos", "Conceptos citados que existen en la base", "%", "más es mejor"),
     ("divergencia", "Divergencia entre propuestas (ΔE OKLab medio)", "num", "más es mejor"),
     ("diversidad_tipografica", "Diversidad tipográfica (familias distintas / propuestas)", "%", "más es mejor"),

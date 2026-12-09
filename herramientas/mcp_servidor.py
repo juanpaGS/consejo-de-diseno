@@ -9,6 +9,8 @@ Herramientas
   analizar_web     ADN visual de una web pública (colores, tipografías, radios, movimiento, estructura)
   exportar_tokens  tokens DTCG, CSS, Tailwind v4 o Figma Variables desde una propuesta (usa Node y tokens.js)
   aplicar_tokens   diff sobre las variables CSS, el @theme de Tailwind v4, el tailwind.config o el SCSS del proyecto
+  leer_tokens      el camino inverso: lee el tema del proyecto (CSS, Tailwind, SCSS o DTCG) y lo mide
+  revisar_accesibilidad  la paleta con protanopia, deuteranopia, tritanopia y sin color, y su corrección medida
 Prompts
   consejo          el proceso completo del consejo para un brief
   <voz>            cada una de las voces de agents/ (minimalista-ma, alta-costura-editorial…)
@@ -31,6 +33,7 @@ sys.path.insert(0, str(RAIZ / "herramientas"))
 import busqueda  # noqa: E402
 import analizar_web  # noqa: E402
 import aplicar_tokens  # noqa: E402
+from aplicar_tokens import metricas  # noqa: E402
 
 VERSION = "1.1.0"
 PROTOCOLOS = ("2025-06-18", "2025-03-26", "2024-11-05")
@@ -92,6 +95,31 @@ HERRAMIENTAS = [
             "propuesta": {"type": "object", "description": "propuesta «consejo-de-diseno/propuesta@1» o compacta"},
             "contenido": {"type": "string", "description": "el texto completo del archivo de estilos o del tailwind.config"},
             "archivo": {"type": "string", "description": "su nombre, p. ej. app/globals.css o tailwind.config.js", "default": "estilos.css"}}},
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
+    },
+    {
+        "name": "leer_tokens",
+        "title": "Leer el tema del proyecto",
+        "description": ("El camino inverso de «aplicar_tokens»: lee el tema que ya tiene el proyecto (variables CSS, @theme de "
+                        "Tailwind v4, tailwind.config v3, SCSS o un archivo de tokens DTCG .json) y devuelve su paleta clara y "
+                        "oscura, tipografías, radio y easing, la propuesta compacta equivalente y sus métricas: contraste WCAG, "
+                        "tópicos y cómo aguanta cada visión (protanopia, deuteranopia, tritanopia y sin color), con la corrección "
+                        "mínima ya medida si alguna la pide. Pásale el contenido del archivo; no escribe nada."),
+        "inputSchema": {"type": "object", "additionalProperties": False, "required": ["contenido"], "properties": {
+            "contenido": {"type": "string", "description": "el texto completo del archivo de estilos, del tailwind.config o de los tokens"},
+            "archivo": {"type": "string", "description": "su nombre, p. ej. app/globals.css, tailwind.config.js o tokens.json", "default": "estilos.css"}}},
+        "annotations": {"readOnlyHint": True, "openWorldHint": False},
+    },
+    {
+        "name": "revisar_accesibilidad",
+        "title": "Revisar una paleta con daltonismo",
+        "description": ("Mide una propuesta (compacta o propuesta@1) con las mismas simulaciones que «Ver como» del laboratorio: "
+                        "contraste del texto y del acento y si el acento se distingue del texto con protanopia, deuteranopia, "
+                        "tritanopia y sin color. Si alguna visión lo pide, devuelve la corrección mínima (solo cambia la claridad "
+                        "del acento o del texto: el tono se queda) y la vuelve a medir. Si propones tu propia corrección, pásala "
+                        "aquí otra vez: la medida decide."),
+        "inputSchema": {"type": "object", "additionalProperties": False, "required": ["propuesta"], "properties": {
+            "propuesta": {"type": "object", "description": "{fondo, texto, acento, …} en #rrggbb, o una propuesta «consejo-de-diseno/propuesta@1»"}}},
         "annotations": {"readOnlyHint": True, "openWorldHint": False},
     },
 ]
@@ -190,8 +218,40 @@ def h_aplicar(a):
     return texto, {k: r[k] for k in ("tipo", "cambios", "añadidos", "diff", "contenido")}
 
 
+def h_leer(a):
+    nombre = pathlib.PurePosixPath(str(a.get("archivo") or "estilos.css")).name[:120] or "estilos.css"
+    try:
+        r = aplicar_tokens.leer(a.get("contenido"), nombre)
+    except aplicar_tokens.ErrorTokens as e:
+        raise ErrorHerramienta(str(e)) from None
+    r["metricas"] = aplicar_tokens.medir(r["compacta"])
+    return aplicar_tokens.informe_lectura(r, nombre), r
+
+
+VISIONES = {"protanopia": "sin rojo", "deuteranopia": "sin verde", "tritanopia": "sin azul", "acromatopsia": "sin color"}
+
+
+def h_revisar(a):
+    p = a.get("propuesta")
+    if not isinstance(p, dict):
+        raise ErrorHerramienta("«propuesta» debe ser un objeto")
+    if p.get("formato") == "consejo-de-diseno/propuesta@1":
+        p = metricas.compacta(p)
+    if not all(isinstance(p.get(k), str) and metricas.HEX.match(p[k]) for k in ("fondo", "texto", "acento")):
+        raise ErrorHerramienta("Hacen falta «fondo», «texto» y «acento» en #rrggbb")
+    d, cor = metricas.daltonismo(p), metricas.corregir_daltonismo(p)
+    lineas = [f"· {VISIONES[k]} ({k}): texto {v['contraste_texto']}:1 · acento {v['contraste_acento']}:1 · distinción {v['distincion']} ΔE"
+              + (" ✓" if v["ok"] else " → pide ajuste") for k, v in d.items()]
+    if cor is None:
+        lineas.append("Funciona con las cuatro visiones: no hay nada que ajustar.")
+    elif cor["cambios"]:
+        lineas.append("Corrección: " + " · ".join(f"{k} {p[k]} → {v}" for k, v in cor["cambios"].items())
+                      + (" (medida de nuevo: funciona con las cuatro)" if cor["distinguible"] else " (mejora, pero aún pide otro paso)"))
+    return "\n".join(lineas), {"daltonismo": d, "correccion": cor, "umbral_distincion": metricas.DISTINCION_MIN}
+
+
 MANEJADORES = {"buscar": h_buscar, "ficha": h_ficha, "analizar_web": h_analizar, "exportar_tokens": h_exportar,
-               "aplicar_tokens": h_aplicar}
+               "aplicar_tokens": h_aplicar, "leer_tokens": h_leer, "revisar_accesibilidad": h_revisar}
 
 
 # ---------- Prompts: el consejo y cada una de sus voces ----------

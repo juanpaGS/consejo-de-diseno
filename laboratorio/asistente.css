@@ -170,3 +170,12 @@ button.enlace { background:none; border:0; padding:0; color:var(--ui-acc); text-
 .comunidad { list-style:none; padding:0; margin:10px 0 0; display:grid; gap:8px; font-size:12.5px; }
 .comunidad a { font-weight:600; }
 .comunidad .ayuda { display:block; margin:2px 0 0; }
+
+/* Accesibilidad asistida: la paleta con cada visión */
+.dalt { width:100%; border-collapse:collapse; font-size:12.5px; margin:6px 0 8px; }
+.dalt th, .dalt td { text-align:left; padding:4px 6px; border-bottom:1px solid var(--ui-line); font-variant-numeric:tabular-nums; }
+.dalt thead th { font:600 11px var(--ui-mono); color:var(--ui-texto2); }
+.dalt .chip-sug { margin:0; }
+.dalt .estado { font:600 11px var(--ui-mono); padding:2px 6px; white-space:nowrap; }
+.dalt .estado.ok { background:#1f7a4a; color:#fff; }
+.dalt .estado.mejora { background:#8a5800; color:#fff; }

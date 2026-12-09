@@ -40,11 +40,16 @@ jobs:
           sudo apt-get install -y ffmpeg >/dev/null
           node herramientas/grabar_demo.mjs
 
+      - name: Galería antes/después (las mismas capturas, medidas en el navegador)
+        continue-on-error: true
+        run: node herramientas/capturar.mjs
+
       - name: Montar el sitio
         run: |
           mkdir -p _site
           cp -r index.html laboratorio explorador docs ejemplos _site/
           mkdir -p _site/evals && cp evals/briefs.json _site/evals/   # textos de los briefs para el torneo
+          if [ -d galeria ]; then cp -r galeria _site/; fi              # galería antes/después
           cp README.md README.en.md LICENSE _site/ 2>/dev/null || true
           touch _site/.nojekyll
 

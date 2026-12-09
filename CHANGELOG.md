@@ -6,9 +6,25 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 El laboratorio, jugable: lo que el atlas cuenta, ahora se puede ver. Y el Hito 6, «alcance»: cualquiera
 llega al resultado sin instalar nada. Y el Hito 7, «prueba»: la calidad se mide y se enseña. Y el Hito 8, «plataforma»: de la propuesta
-al código de tu proyecto. Y el Hito 9, «comunidad»: que vuelvan y lo compartan.
+al código de tu proyecto. Y el Hito 9, «comunidad»: que vuelvan y lo compartan. Y el Hito 10, «cerrar el
+círculo»: antes/después medible, accesibilidad asistida y comprobable, y los tokens del proyecto de ida y vuelta.
 
 ### Añadido
+- **Galería antes/después** (`node herramientas/capturar.mjs`, publicada en Pages en `galeria/`): cada web de
+  ejemplo tal como es y con las tres direcciones, medida en la página ya pintada con la revisión de «Revisar tu
+  página» y, si algún texto no llega a AA, otra vez tras «Reforzar contraste».
+- **El juez ve las capturas:** `evals/juez.py --capturas` (y el flujo `juez.yml`) le pasa a Claude la imagen de
+  cada propuesta aplicada a la maqueta, además de su JSON.
+- **Accesibilidad asistida** en «Revisar»: tu paleta con protanopia, deuteranopia, tritanopia y sin color
+  (contraste del texto, del acento y distinción entre acento y texto), con la corrección mínima, que solo toca
+  la claridad, y la nueva medida al aplicarla.
+- **Daltonismo en las métricas** (`metricas.py` y su gemela JS): `daltonismo`, `corregir_daltonismo` y la fila
+  «Acento distinguible con daltonismo» en las evaluaciones (consejo 100 %, prompt plano 60 %), con umbral en el CI.
+- **`leer_tokens`** (MCP y `consejo leer`): lee el tema de tu proyecto (variables CSS, Tailwind v4 y v3, SCSS o
+  tokens DTCG), resuelve `var(--x)`, lo mide y propone el ajuste para daltonismo. Y **`revisar_accesibilidad`**
+  (MCP): tu agente propone una paleta y la medida decide.
+- **E2E:** cada dirección se pinta tal como se propone (fondo, texto y tipografía) y la accesibilidad asistida,
+  con axe.
 - **Postal PNG** (1200×630) de tu diseño o de la batalla entera con sus votos, en «Llevártelo», el Exprés,
   la batalla y el torneo. Se dibuja en tu navegador; no se sube nada.
 - **Votos en la batalla, sin servidor:** cada persona vota y pasa el enlace; «Juntar votos» une enlaces
@@ -70,6 +86,8 @@ al código de tu proyecto. Y el Hito 9, «comunidad»: que vuelvan y lo comparta
   chip de movimiento reducido se llama «Menos movimiento».
 
 ### Corregido
+- Elegir una columna en «Tres» después de «Reforzar contraste» arrastraba el texto reforzado de la dirección
+  anterior (en algún caso, texto claro sobre fondo claro). Ahora cada columna da exactamente lo que enseñaba.
 - El consejo en vivo con Claude usa el modelo elegido (antes, siempre el predeterminado).
 - `?tab=` con un valor desconocido ya no deja el panel vacío.
 - Una caché de embeddings dañada ya no detiene la búsqueda: sigue con BM25 y trigramas.

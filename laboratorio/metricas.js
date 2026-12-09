@@ -70,7 +70,80 @@ function dePropuesta(p, idsValidos) {
   const ct = contraste(p.texto, p.fondo), ca = contraste(p.acento, p.fondo);
   const activas = BANDERAS.filter(k => b[k]);
   return { valida: true, contraste_texto: r3(ct), aa_texto: ct >= 4.5, contraste_acento: r3(ca), acento_visible: ca >= 3,
-    ids: ids.length, ids_validos: buenos.length, banderas: activas, genericidad: r3(activas.length / BANDERAS.length) };
+    ids: ids.length, ids_validos: buenos.length, banderas: activas, genericidad: r3(activas.length / BANDERAS.length), distinguible: todasOk(daltonismo(p)) };
+}
+
+/* ---------- Daltonismo: las mismas matrices que el filtro «Ver como» (en sRGB) ---------- */
+const SIMULACIONES = {
+  protanopia: [[0.567, 0.433, 0], [0.558, 0.442, 0], [0, 0.242, 0.758]],
+  deuteranopia: [[0.625, 0.375, 0], [0.7, 0.3, 0], [0, 0.3, 0.7]],
+  tritanopia: [[0.95, 0.05, 0], [0, 0.433, 0.567], [0, 0.475, 0.525]],
+  acromatopsia: [[0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722], [0.2126, 0.7152, 0.0722]],
+};
+const DISTINCION_MIN = 12; // ΔE OKLab ×100 entre acento y texto: por debajo, un enlace se confunde con el texto
+const aHex = (r, g, b) => "#" + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v * 255))).toString(16).padStart(2, "0")).join("");
+
+/** El color tal como lo ve alguien con esa visión (o sin color, en «acromatopsia»). */
+function simular(h, tipo) { const c = rgb(h); return aHex(...SIMULACIONES[tipo].map(f => f[0] * c[0] + f[1] * c[1] + f[2] * c[2])); }
+
+/** OKLCH → #rrggbb. Si no cabe en sRGB, baja el croma (mismo tono y claridad). */
+function desdeOklch(L, C, H) {
+  const aRgb = c => {
+    const a = c * Math.cos(H * Math.PI / 180), b = c * Math.sin(H * Math.PI / 180);
+    const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3,
+      s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+    return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+      -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+  };
+  const dentro = v => v.every(x => x >= -1e-4 && x <= 1 + 1e-4);
+  let v = aRgb(C);
+  if (!dentro(v)) {
+    let bajo = 0, alto = C;
+    for (let i = 0; i < 24; i++) { const medio = (bajo + alto) / 2; if (dentro(aRgb(medio))) bajo = medio; else alto = medio; }
+    v = aRgb(bajo);
+  }
+  const gam = x => x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;
+  return aHex(...v.map(x => gam(Math.max(0, Math.min(1, x)))));
+}
+
+/** Cómo aguanta la paleta cada visión: contraste del texto, del acento y si el acento se distingue del texto. */
+function daltonismo(p) {
+  const out = {};
+  for (const tipo of Object.keys(SIMULACIONES)) {
+    const [f, t, a] = COLORES.map(k => simular(p[k], tipo));
+    const ct = contraste(t, f), ca = contraste(a, f), d = deltaE(a, t);
+    out[tipo] = { contraste_texto: r3(ct), contraste_acento: r3(ca), distincion: r3(d), ok: ct >= 4.5 && ca >= 3 && d >= DISTINCION_MIN };
+  }
+  return out;
+}
+const todasOk = d => Object.values(d).every(v => v.ok);
+
+function mover(p, clave, valida) {
+  const [L, C, H] = oklch(p[clave]);
+  for (let paso = 1; paso <= 80; paso++)
+    for (const signo of [1, -1]) {
+      const L2 = L + signo * paso * 0.01;
+      if (L2 >= 0 && L2 <= 1) { const c = desdeOklch(L2, C, H); if (valida({ ...p, [clave]: c })) return c; }
+    }
+  return null;
+}
+
+/** Corrección mínima para que la paleta funcione con las cuatro visiones, o null si ya funciona.
+ *  Solo mueve la claridad del acento (y, si hace falta, la del texto): el tono y la personalidad se quedan. */
+function corregirDaltonismo(p) {
+  const antes = daltonismo(p);
+  if (todasOk(antes)) return null;
+  const q = { ...p }, cambios = {};
+  if (Object.values(antes).some(v => v.contraste_texto < 4.5)) {
+    const t = mover(q, "texto", x => Object.keys(SIMULACIONES).every(k => contraste(simular(x.texto, k), simular(x.fondo, k)) >= 4.5));
+    if (t) q.texto = cambios.texto = t;
+  }
+  if (!todasOk(daltonismo(q))) {
+    const a = mover(q, "acento", x => todasOk(daltonismo(x)));
+    if (a) q.acento = cambios.acento = a;
+  }
+  const despues = daltonismo(q);
+  return { cambios, antes, despues, distinguible: todasOk(despues) };
 }
 
 const DIMENSIONES = ["color", "tipografia", "radio", "movimiento"];
@@ -135,7 +208,7 @@ function resumen(propuestas, idsValidos) {
   const out = {
     propuestas: propuestas.length, briefs: g.length,
     validas: propuestas.length ? r3(ok.length / propuestas.length) : null,
-    aa_texto: frac("aa_texto"), acento_visible: frac("acento_visible"),
+    aa_texto: frac("aa_texto"), acento_visible: frac("acento_visible"), distinguible: frac("distinguible"),
     ids_validos: totalIds ? r3(ok.reduce((s, m) => s + m.ids_validos, 0) / totalIds) : null,
     divergencia: media(g.map(x => x.divergencia).filter(x => x != null)),
     diversidad_tipografica: media(g.map(x => x.diversidad_tipografica).filter(x => x != null)),
@@ -172,5 +245,5 @@ function evidencia(p) {
     banderas: m.banderas, genericidad: m.genericidad, sello: sello(resumen([c])).total };
 }
 
-return { BANDERAS, DIMENSIONES, METODO, compacta, dimensiones, sello, evidencia, contraste, oklab, oklch, deltaE, banderas, dePropuesta, deGrupo, resumen };
+return { BANDERAS, DIMENSIONES, METODO, SIMULACIONES, DISTINCION_MIN, simular, desdeOklch, daltonismo, corregirDaltonismo, compacta, dimensiones, sello, evidencia, contraste, oklab, oklch, deltaE, banderas, dePropuesta, deGrupo, resumen };
 });

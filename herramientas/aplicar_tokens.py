@@ -371,7 +371,232 @@ def aplicar(propuesta, texto, nombre="estilos.css"):
     return {"tipo": tipo, "cambios": limpios, "añadidos": añadidos, "diff": diff, "contenido": nuevo}
 
 
-TIPOS = {"css": "variables CSS", "tailwind4": "Tailwind v4 (@theme)", "tailwind3": "tailwind.config (v3)", "scss": "variables SCSS"}
+# ---------- Leer el tema que ya tiene el proyecto (el camino inverso) ----------
+NOMBRES = {"white": "#ffffff", "black": "#000000"}
+
+
+def _canal(x, maximo=255):
+    x = x.strip()
+    return float(x[:-1]) / 100 if x.endswith("%") else float(x) / maximo
+
+
+def a_hex(valor):
+    """Cualquier color de CSS que se pueda leer sin navegador → #rrggbb (o None)."""
+    v = str(valor or "").strip().lower()
+    v = re.sub(r"\s*!important$", "", v)
+    if v in NOMBRES:
+        return NOMBRES[v]
+    m = re.fullmatch(r"#([0-9a-f]{3,8})", v)
+    if m:
+        x = m.group(1)
+        if len(x) in (3, 4):
+            return "#" + "".join(c * 2 for c in x[:3])
+        return "#" + x[:6] if len(x) in (6, 8) else None
+    try:
+        m = re.fullmatch(r"rgba?\(\s*([^)]+)\)", v) or re.fullmatch(r"(\d{1,3}[\s,]+\d{1,3}[\s,]+\d{1,3})", v)
+        if m:
+            r, g, b = re.split(r"[\s,/]+", m.group(1).strip())[:3]
+            return metricas._hex(*(max(0, min(1, _canal(c))) for c in (r, g, b)))
+        m = re.fullmatch(r"hsla?\(\s*([^)]+)\)", v) or re.fullmatch(r"(-?[\d.]+(?:deg)?\s+[\d.]+%\s+[\d.]+%)(?:\s*/\s*[\d.]+%?)?", v)
+        if m:
+            hh, ss, ll = re.split(r"[\s,/]+", m.group(1).strip())[:3]
+            r, g, b = colorsys.hls_to_rgb(float(hh.replace("deg", "")) % 360 / 360, _canal(ll, 1), _canal(ss, 1))
+            return metricas._hex(r, g, b)
+        m = re.fullmatch(r"oklch\(\s*([^)]+)\)", v)
+        if m:
+            L, C, H = re.split(r"[\s,/]+", m.group(1).strip())[:3]
+            L = float(L[:-1]) / 100 if L.endswith("%") else float(L)
+            C = float(C[:-1]) * 0.004 if C.endswith("%") else float(C)
+            return metricas.desde_oklch(L, C, 0 if H == "none" else float(H.replace("deg", "")))
+    except (ValueError, TypeError):
+        return None
+    return None
+
+
+def _px(v):
+    m = re.fullmatch(r"\s*([\d.]+)\s*(px|rem|em)?\s*", str(v or ""))
+    if not m:
+        return None
+    n = float(m.group(1)) * (16 if m.group(2) in ("rem", "em") else 1)
+    return int(n) if n.is_integer() else round(n, 2)
+
+
+def _familia_de(v):
+    if isinstance(v, list):
+        v = v[0] if v else ""
+    return str(v or "").split(",")[0].strip().strip("'\"")
+
+
+def _resolver(valor, todas, prefijo="--", saltos=6):
+    """Sigue var(--x) o $x hasta el valor final, si está en el mismo archivo."""
+    for _ in range(saltos):
+        m = re.fullmatch(r"\s*var\(\s*(--[\w-]+)\s*(?:,\s*([^)]*))?\)\s*", valor) if prefijo == "--" else re.fullmatch(r"\s*(\$[\w-]+)\s*", valor)
+        if not m:
+            return valor
+        valor = todas.get(m.group(1)) or (m.group(2) if prefijo == "--" and m.lastindex == 2 and m.group(2) else valor)
+        if valor is None:
+            return None
+    return valor
+
+
+def _variables_css(texto):
+    limpio, out = _sin_comentarios(texto), []
+    for sel, ini, fin, padres in bloques(texto):
+        if not SEL_TEMA.match(sel):
+            continue
+        oscuro = _es_oscuro(sel, padres)
+        for a, b in _cuerpo_directo(limpio, ini, fin):
+            for m in DECL.finditer(limpio, a, b):
+                out.append((m.group(1), m.group(2).strip(), oscuro))
+    return out
+
+
+def _variables_scss(texto):
+    return [(m.group(1), m.group(2).strip(), bool(re.search(r"dark|oscur", m.group(1), re.I)))
+            for m in re.finditer(r"^[ \t]*(\$[\w-]+)\s*:\s*([^;\n]+?)\s*(?:!default)?\s*;", _sin_comentarios(texto), re.M)]
+
+
+def _variables_tailwind3(texto):
+    """Pares clave: valor de theme / theme.extend (colores, fontFamily, borderRadius, transitionTimingFunction)."""
+    out = []
+    limpio = re.sub(r"//[^\n]*", "", _sin_comentarios(texto))
+    for grupo, prefijo in (("colors", "--color-"), ("fontFamily", "--font-"), ("borderRadius", "--radius-"), ("transitionTimingFunction", "--ease-")):
+        for mg in re.finditer(rf"\b{grupo}\s*:\s*\{{", limpio):
+            prof, i = 1, mg.end()
+            while i < len(limpio) and prof:
+                prof += {"{": 1, "}": -1}.get(limpio[i], 0)
+                i += 1
+            cuerpo = limpio[mg.end():i - 1]
+            # Un color con tonos ({ DEFAULT: …, 500: … }) vale por su DEFAULT (o su 500/600)
+            for m in re.finditer(r"[\"']?([\w-]+)[\"']?\s*:\s*\{([^{}]*)\}", cuerpo):
+                tonos = dict((k.strip("\"'"), v) for k, v in re.findall(r"[\"']?([\w-]+)[\"']?\s*:\s*[\"']([^\"']*)[\"']", m.group(2)))
+                elegido = next((tonos[k] for k in ("DEFAULT", "500", "600") if k in tonos), None)
+                if elegido:
+                    out.append((prefijo + m.group(1), elegido, False))
+            cuerpo = re.sub(r"\{[^{}]*\}", "{}", cuerpo)
+            for m in re.finditer(r"[\"']?([\w-]+)[\"']?\s*:\s*(\[[^\]]*\]|[\"'][^\"']*[\"'])", cuerpo):
+                bruto = m.group(2)
+                valor = ", ".join(x.strip().strip("\"'") for x in bruto.strip("[]").split(",")) if bruto.startswith("[") else bruto.strip("\"'")
+                nombre = m.group(1)
+                if grupo == "fontFamily":
+                    nombre = "font-" + ("display" if re.search(r"display|heading|serif|titular", nombre) else "body" if re.search(r"sans|body|texto|base", nombre) else nombre)
+                if grupo == "borderRadius" and nombre == "DEFAULT":
+                    nombre = "base"
+                out.append((prefijo + nombre if grupo != "fontFamily" else "--" + nombre, valor, False))
+    return out
+
+
+def _variables_dtcg(datos):
+    """Hojas {$value} de un archivo de tokens DTCG (o de una propuesta@1): el nombre es su ruta."""
+    if isinstance(datos, dict) and datos.get("formato") == "consejo-de-diseno/propuesta@1":
+        datos = datos.get("tokens") or {}
+    out = []
+
+    def andar(nodo, ruta):
+        if not isinstance(nodo, dict):
+            return
+        if "$value" in nodo:
+            v = nodo["$value"]
+            if isinstance(v, dict) and "value" in v:
+                v = f"{v['value']}{v.get('unit', '')}"
+            elif isinstance(v, list) and len(v) == 4 and all(isinstance(x, (int, float)) for x in v):
+                v = f"cubic-bezier({', '.join(metricas._js(float(x)) for x in v)})"
+            elif isinstance(v, list):
+                v = ", ".join(map(str, v))
+            oscuro = any(re.search(r"dark|oscur", r, re.I) for r in ruta)
+            grupo = ruta[0].lower() if ruta else ""
+            hoja = ruta[-1]
+            if grupo.startswith(("color", "colour")) or grupo.startswith(("movimiento", "motion", "easing")) or len(ruta) == 1:
+                nombre = hoja
+            elif grupo.startswith(("fuente", "font", "typography", "tipografia")):
+                nombre = "font-" + hoja
+            elif grupo.startswith(("radio", "radius", "radii", "rounded")):
+                nombre = "radius" if hoja.lower() in ("base", "default", "md") else "radius-" + hoja
+            else:
+                nombre = grupo + "-" + hoja  # tamaños, espacios…: no tienen papel en el tema
+            out.append(("--" + nombre, str(v), oscuro))
+            return
+        for k, hijo in nodo.items():
+            if not k.startswith("$"):
+                andar(hijo, ruta + [k])
+    andar(datos, [])
+    return out
+
+
+def leer(texto, nombre="estilos.css"):
+    """Lee el tema de un proyecto: {tipo, variables, claro, oscuro, compacta, faltan}. No escribe nada."""
+    if not isinstance(texto, str):
+        raise ErrorTokens("«contenido» debe ser texto")
+    if len(texto.encode("utf-8")) > LIMITE:
+        raise ErrorTokens(f"El archivo es demasiado grande (más de {LIMITE // 1000} kB)")
+    if nombre.lower().endswith(".json"):
+        try:
+            crudas, tipo = _variables_dtcg(json.loads(texto)), "dtcg"
+        except json.JSONDecodeError as e:
+            raise ErrorTokens(f"El JSON no se puede leer: {e.msg} (línea {e.lineno})") from None
+        prefijo = "--"
+    else:
+        tipo = tipo_de(nombre, texto)
+        crudas = {"tailwind3": _variables_tailwind3, "scss": _variables_scss}.get(tipo, _variables_css)(texto)
+        prefijo = "$" if tipo == "scss" else "--"
+    todas = {}
+    for n, v, _ in crudas:
+        todas.setdefault(n, v)
+    variables, modos = [], {"claro": {}, "oscuro": {}}
+    for n, v, oscuro in crudas:
+        contexto = "fuente" if n.startswith("--font-") else ""
+        rol = papel(n, contexto)
+        if not rol:
+            continue
+        final = _resolver(v, todas, prefijo)
+        if rol in COLOR:
+            leido = a_hex(final)
+        elif rol in ("display", "body"):
+            leido = _familia_de(final) if final and not str(final).startswith(("var(", "$")) else None
+        elif rol == "radio":
+            leido = _px(final)
+        else:
+            leido = final if final and "(" in final or (final or "").startswith("ease") else None
+        variables.append({"nombre": n, "papel": rol, "modo": "oscuro" if oscuro else "claro", "valor": v, "leido": leido})
+        if leido is not None:
+            modos["oscuro" if oscuro else "claro"].setdefault(rol, leido)
+    c = modos["claro"] or modos["oscuro"]
+    compacta = {k: c[k] for k in ("fondo", "texto", "acento") if k in c}
+    for k, rol in (("superficie", "superficie"), ("display", "display"), ("body", "body"), ("radio_px", "radio"), ("easing", "easing")):
+        if rol in c:
+            compacta[k] = c[rol]
+    faltan = [k for k in ("fondo", "texto", "acento") if k not in compacta]
+    return {"tipo": tipo, "variables": variables, "claro": modos["claro"], "oscuro": modos["oscuro"], "compacta": compacta, "faltan": faltan}
+
+
+def medir(compacta):
+    """Las métricas del consejo sobre el tema leído, con la corrección para daltonismo si hace falta."""
+    if any(k not in compacta for k in ("fondo", "texto", "acento")):
+        return None
+    p = {"display": "", "radio_px": None, "easing": "", **compacta}
+    m = metricas.de_propuesta(p)
+    return {**m, "daltonismo": metricas.daltonismo(p), "correccion": metricas.corregir_daltonismo(p)}
+
+
+def informe_lectura(r, nombre):
+    out = [f"{nombre} · {TIPOS.get(r['tipo'], 'tokens DTCG')}: {len(r['variables'])} variable(s) con papel reconocido"]
+    for modo in ("claro", "oscuro"):
+        if r[modo]:
+            out.append(f"  {modo}: " + " · ".join(f"{k} {v}" for k, v in r[modo].items()))
+    if r["faltan"]:
+        out.append("  No encuentro: " + ", ".join(r["faltan"]) + " (nómbralos como background, foreground y primary, o pásalos tú)")
+    m = r.get("metricas")
+    if m:
+        out.append(f"  Contraste del texto {m['contraste_texto']}:1 · acento {m['contraste_acento']}:1 · "
+                   + ("se distingue con las cuatro visiones" if m["distinguible"] else "con alguna visión el acento pide un pequeño ajuste"))
+        cor = m.get("correccion")
+        if cor and cor["cambios"]:
+            out.append("  Propuesta para daltonismo: " + " · ".join(f"{k} {r['compacta'][k]} → {v}" for k, v in cor["cambios"].items())
+                       + (" (medido de nuevo: funciona con las cuatro)" if cor["distinguible"] else ""))
+    return "\n".join(out)
+
+
+TIPOS = {"css": "variables CSS", "tailwind4": "Tailwind v4 (@theme)", "tailwind3": "tailwind.config (v3)", "scss": "variables SCSS", "dtcg": "tokens DTCG"}
 
 
 def resumen(r, nombre):

@@ -13,6 +13,7 @@ son válidas, legibles, distintas entre sí y si caen en los tópicos de la inte
 | Propuestas válidas | 100 % | 100 % | más es mejor |
 | Texto legible (WCAG AA ≥ 4.5:1) | 100 % | 100 % | más es mejor |
 | Acento visible sobre el fondo (≥ 3:1) | 100 % | 87 % | más es mejor |
+| Acento distinguible con daltonismo (protanopia, deuteranopia, tritanopia y sin color) | 100 % | 60 % | más es mejor |
 | Conceptos citados que existen en la base | 100 % | — | más es mejor |
 | Divergencia entre propuestas (ΔE OKLab medio) | 24.05 | 31.22 | más es mejor |
 | Diversidad tipográfica (familias distintas / propuestas) | 100 % | 100 % | más es mejor |

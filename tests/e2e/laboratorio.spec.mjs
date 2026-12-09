@@ -189,3 +189,56 @@ test("taller: una ficha completa queda lista para enviar", async ({ page }) => {
   const { violations } = await axe(page).analyze();
   expect(violations.filter(v => ["critical", "serious"].includes(v.impact)).map(v => v.id)).toEqual([]);
 });
+
+/** Lo que se pinta de verdad dentro de «Tu página» (el laboratorio no puede leerlo; la prueba, sí). */
+async function pintado(page) {
+  const frame = await (await page.$("#tp")).contentFrame();
+  return frame.evaluate(() => {
+    const hex = c => "#" + c.match(/\d+/g).slice(0, 3).map(v => (+v).toString(16).padStart(2, "0")).join("");
+    const cs = getComputedStyle(document.body), h1 = getComputedStyle(document.querySelector("h1"));
+    return { fondo: hex(cs.backgroundColor), texto: hex(cs.color), titular: h1.fontFamily.split(",")[0].replace(/["']/g, "").trim() };
+  });
+}
+
+test("antes/después medible: cada dirección se pinta como se propone, también tras reforzar otra", async ({ page }) => {
+  const errores = await sinErrores(page);
+  await page.goto("/laboratorio/?demo=brujula");
+  await page.waitForFunction(() => window.LAB?.ultimoExpres?.direcciones?.length === 3, null, { timeout: 15_000 });
+  const ex = await page.evaluate(() => window.LAB.ultimoExpres);
+  const comoSePropone = async i => {
+    const c = ex.direcciones[i].compacta;
+    await expect.poll(() => pintado(page), { timeout: 8_000 }).toEqual({ fondo: c.fondo, texto: c.texto, titular: c.display });
+  };
+  await page.click('[data-ver="tres"]');
+  await page.click('[data-elegir="0"]');
+  await comoSePropone(0);
+  // «Reforzar contraste» en una dirección no se arrastra a la siguiente: elegir una columna da lo que se veía en ella
+  await page.locator("#t-revisar").click();
+  await page.evaluate(() => window.LAB.reforzarPagina());
+  await page.click('[data-ver="tres"]');
+  await page.click('[data-elegir="1"]');
+  await comoSePropone(1);
+  const r = await page.evaluate(() => window.LAB.tuPagina.auditar());
+  expect(r.reglas.find(x => x.id === "contraste").total).toBeGreaterThan(10);
+  expect(errores).toEqual([]);
+});
+
+test("accesibilidad asistida: la paleta con cada visión, su corrección y la nueva medida", async ({ page }) => {
+  const errores = await sinErrores(page);
+  await page.goto("/laboratorio/");
+  // Un azul que con tritanopia (sin azul) pierde contraste sobre el blanco
+  await page.evaluate(() => window.LAB.aplicarCompacta({ fondo: "#ffffff", texto: "#1b1b1b", acento: "#0b5fff", display: "Fraunces", body: "Inter", radio_px: 4, easing: "ease" }));
+  await page.locator("#t-revisar").click();
+  const tabla = page.getByRole("table", { name: "Tu paleta con cada visión" });
+  await expect(tabla.locator("tbody tr")).toHaveCount(4);
+  await expect(tabla.getByRole("row", { name: /Sin azul/ })).toContainText("ajuste");
+  const { violations } = await axe(page).include("#tab-revisar").analyze();
+  expect(violations.filter(v => ["critical", "serious"].includes(v.impact)).map(v => v.id)).toEqual([]);
+  await page.getByRole("button", { name: "Aplicar y volver a medir" }).click();
+  await expect(page.locator("#tab-revisar")).toContainText("Corrección aplicada y medida de nuevo");
+  await expect(tabla.locator(".estado.ok")).toHaveCount(4);
+  // Lo que se aplica es lo mismo que mide la gemela Python (evals/metricas.py)
+  const acc = await page.evaluate(() => window.LAB.estado.ajustes.acc);
+  expect(acc).toBe("#0051e6");
+  expect(errores).toEqual([]);
+});

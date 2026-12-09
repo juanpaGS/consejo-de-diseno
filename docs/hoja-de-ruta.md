@@ -111,7 +111,15 @@ de accesibilidad y del consejo en vivo.
 | Álbum del atlas (piezas probadas) y taller «tu ficha en 10 minutos» | medio | M |
 | Torneo semanal de voces | medio | M |
 
-## Ideas mixtas que surgieron del debate
+## Hito 10: cerrar el círculo, las ideas mixtas del debate ✅
+
+| Tarea | Impacto | Esfuerzo |
+|---|---|---|
+| Antes/después medible: la misma captura como galería, prueba del CI y entrada del juez | alto | M |
+| Accesibilidad asistida y comprobable: cada visión, su corrección mínima y la nueva medida | alto | M |
+| MCP + DTCG de ida y vuelta: `leer_tokens` y `revisar_accesibilidad` | alto | S–M |
+
+## Ideas mixtas que surgieron del debate (hechas en el Hito 10)
 - **Antes/después medible:** la misma captura sirve como test de regresión en el CI, como galería del README y como entrada del juez de las evals.
 - **Accesibilidad asistida y comprobable:** el modelo ve la captura con el filtro de daltonismo y propone correcciones, que después se miden.
 - **MCP + DTCG:** cualquier agente puede leer y escribir los tokens del proyecto real.

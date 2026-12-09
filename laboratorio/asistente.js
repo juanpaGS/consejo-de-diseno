@@ -444,9 +444,14 @@ async function expres(url, demo, pegado) {
       return { est, titulo: nombre(est), voz: vozDe(est), nota: ev ? "Evita: " + ev.toLowerCase() : "", config: L.tuPagina.config("rediseno"),
         compacta: window.METRICAS ? METRICAS.compacta(propuestaActual(), prod?.id || "") : null }; });
     L.usarKit(ests[0]); refrescar();
-    await L.tuPagina.triptico(items, aplicarDireccion);
+    // Elegir una columna da exactamente lo que se veía en ella: cada voz con su propia paleta (sin ajustes de antes,
+    // como el contraste reforzado de otra dirección)
+    await L.tuPagina.triptico(items, est => { Object.assign(estado.ajustes, { bg: "", fg: "", acc: "", sup: "", mut: "" }); aplicarDireccion(est); });
     const seg = Math.max(.1, (performance.now() - t0) / 1000).toLocaleString("es", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const sello = window.METRICAS ? METRICAS.resumen(items.map(i => i.compacta).filter(Boolean), idsBase()).sello : null;
+    // Lo que se acaba de proponer, para medirlo desde fuera (capturas de la galería y pruebas E2E)
+    L.ultimoExpres = { titulo: a.marca || host, demo: demo || null, sello: sello?.total ?? null,
+      direcciones: items.map(i => ({ titulo: i.titulo, voz: i.voz, compacta: i.compacta })) };
     out.innerHTML = `<p class="informe"><b>Tres direcciones en ${seg} s</b>${prod ? ` para «${h(prod.nombre.toLowerCase())}»` : ""}. A la derecha ves tu página con cada voz; elige una para afinarla, o usa <b>Comparar</b> para el antes y después.</p>
       ${selloHTML(sello, "Sello de las tres juntas: legibles, propias, distintas entre sí (color, tipografía, radio y movimiento) y con conceptos de la base. Revisa tu página ya rediseñada en <b>Revisar</b>.")}`;
     if (window.BATALLA_ENLACE) {
@@ -1116,6 +1121,7 @@ async function reforzarPagina() {
   pintarRevision();
   L.toast("Contraste reforzado. Puedes deshacerlo con Ctrl/⌘+Z");
 }
+L.reforzarPagina = reforzarPagina;
 
 function revision() {
   const bg = colorActual("--bg"), fg = colorActual("--fg"), acc = colorActual("--acc"), mut = colorActual("--mut");
@@ -1147,6 +1153,12 @@ function arreglar(tipo) {
   if (tipo === "txt") a.kTxt = 1;
   if (tipo === "movil") estado.dispositivo = "movil";
   if (tipo === "tp-contraste") return reforzarPagina();
+  if (tipo === "daltonismo") {
+    const cor = window.METRICAS?.corregirDaltonismo(paletaActual());
+    if (cor?.cambios.acento) a.acc = cor.cambios.acento;
+    if (cor?.cambios.texto) a.fg = cor.cambios.texto;
+    daltAplicada = "pendiente"; // la paleta ya corregida se anota al volver a medirla
+  }
   L.aplicar(); sincronizarAjustes(); pintarRevision(); L.toast("Ajustado. Puedes deshacerlo con Ctrl/⌘+Z");
 }
 function planMejoras() {
@@ -1162,6 +1174,36 @@ function simular(k) {
 $("#sim").addEventListener("change", e => simular(e.target.value));
 tabRev.addEventListener("click", e => { const b = e.target.closest("[data-sim]"); if (b) simular(b.dataset.sim); });
 L.simular = simular;
+/* Accesibilidad asistida: la paleta medida con las cuatro visiones de «Ver como» (mismas matrices que el filtro)
+   y, si alguna lo pide, la corrección mínima, que se vuelve a medir al aplicarla. Gemela de evals/metricas.py. */
+const VISIONES = { deuteranopia: "Sin verde", protanopia: "Sin rojo", tritanopia: "Sin azul", acromatopsia: "Sin color" };
+let daltAplicada = null;
+const paletaActual = () => { const t = tokens(); return { fondo: t.fondo, texto: t.texto, acento: t.acento }; };
+function daltonismoHTML() {
+  const M = window.METRICAS, p = paletaActual();
+  if (!M || !["fondo", "texto", "acento"].every(k => /^#[0-9a-f]{6}$/i.test(p[k] || ""))) return "";
+  const d = M.daltonismo(p), cor = M.corregirDaltonismo(p), n = (x, k = 1) => x.toFixed(k).replace(".", ",");
+  if (daltAplicada === "pendiente") daltAplicada = JSON.stringify(p);
+  const aplicada = daltAplicada === JSON.stringify(p); // el aviso solo vale para la paleta que se corrigió
+  const muestra = c => `<i style="background:${c}" title="${c}"></i>`;
+  const filas = Object.entries(VISIONES).map(([k, t]) => { const v = d[k];
+    return `<tr><th scope="row"><button class="chip-sug" type="button" data-sim="${k}" aria-pressed="${($("#vista").dataset.sim || "") === k}">${t}</button></th>
+      <td>${n(v.contraste_texto)}:1</td><td>${n(v.contraste_acento)}:1</td><td>${n(v.distincion, 0)}</td>
+      <td>${v.ok ? '<span class="estado ok">✓</span>' : '<span class="estado mejora">↗ ajuste</span>'}</td></tr>`; }).join("");
+  let pie;
+  if (!cor) pie = `<p class="informe">${aplicada ? "<b>Corrección aplicada y medida de nuevo:</b> ahora" : "Tu paleta"} funciona con las cuatro visiones: el texto se lee y el acento se distingue del texto y del fondo.</p>`;
+  else if (Object.keys(cor.cambios).length) pie = `<div class="chequeo"><span class="estado mejora">↗ Ajuste</span><div>
+      <b>Propuesta: ${Object.entries(cor.cambios).map(([k, c]) => `${k} <span class="paleta">${muestra(p[k])}</span> ${p[k]} → <span class="paleta">${muestra(c)}</span> ${c}`).join(" · ")}</b>
+      <p>Solo cambia la claridad: el tono y la personalidad se quedan. ${cor.distinguible ? "Medida de nuevo, funciona con las cuatro visiones." : "Mejora la lectura; quizá pida otro paso a mano."}</p>
+      <button class="btn" type="button" data-fix="daltonismo">Aplicar y volver a medir</button></div></div>`;
+  else pie = `<p class="ayuda">Esta paleta pide elegir otro tono de acento para las cuatro visiones: prueba otra paleta en «Diseño».</p>`;
+  return `<div class="grupo"><p class="paso">Accesibilidad asistida · con cada visión</p>
+    <p class="ayuda">Mido tu paleta tal como la ve cada persona (las mismas simulaciones de arriba): contraste del texto (≥ 4,5:1), del acento sobre el fondo (≥ 3:1) y cuánto se distingue el acento del texto (≥ ${M.DISTINCION_MIN} ΔE), para que un enlace o un botón no dependa de un color que no se ve.</p>
+    <table class="dalt"><caption class="oculto">Tu paleta con cada visión</caption>
+      <thead><tr><th scope="col">Visión</th><th scope="col">Texto</th><th scope="col">Acento</th><th scope="col">Distinción</th><th scope="col"><span class="oculto">Estado</span></th></tr></thead>
+      <tbody>${filas}</tbody></table>${pie}</div>`;
+}
+L.daltonismoHTML = daltonismoHTML;
 function pintarRevision() {
   const { items } = revision(), p = planMejoras();
   const etiqueta = { ok: "✓ Bien", mejora: "↗ Mejorable", info: "◆ Idea" };
@@ -1176,6 +1218,7 @@ function pintarRevision() {
     <div class="grupo"><p class="paso">Ver como lo ve otra persona</p>
       <p class="ayuda">Una de cada doce personas ve los colores de otra forma, y mucha gente navega con zoom. Mira tu página con sus ojos: también funciona en «Tu página», «Comparar» y «Tres».</p>
       <div class="fila">${[["", "Típica"], ["deuteranopia", "Sin verde"], ["protanopia", "Sin rojo"], ["tritanopia", "Sin azul"], ["acromatopsia", "Sin color"], ["baja-vision", "Baja visión"], ["zoom", "Zoom 200 %"]].map(([k, t]) => `<button class="chip-sug" data-sim="${k}" aria-pressed="${($("#vista").dataset.sim || "") === k}">${t}</button>`).join("")}</div></div>
+    ${daltonismoHTML()}
     <div class="grupo"><p class="paso">Accesibilidad y legibilidad (en vivo)</p>
       ${items.map(i => `<div class="chequeo"><span class="estado ${i.e}">${etiqueta[i.e]}</span><div><b>${h(i.t)}</b><p>${h(i.d)}</p>${i.fix ? `<button class="btn" data-fix="${i.fix}">${i.fix === "movil" ? "Ver en móvil" : "Ajustar automáticamente"}</button>` : ""}</div></div>`).join("")}
     </div>
@@ -1251,6 +1294,8 @@ function propuestaActual() {
   return p;
 }
 L.propuestaActual = propuestaActual;
+/** Una propuesta compacta (la de las evals y las batallas) aplicada al laboratorio: así se captura y se juzga como se ve. */
+L.aplicarCompacta = p => aplicarPropuesta(deCompacta(p));
 /** Aplica una propuesta del consejo (consejo-de-diseno/propuesta@1) a los ajustes. */
 function aplicarPropuesta(p) {
   const v = TOKENS.leer(p), a = estado.ajustes, s = p.tokens.sombra?.base?.$value;

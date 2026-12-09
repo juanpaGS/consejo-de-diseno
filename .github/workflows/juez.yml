@@ -8,6 +8,10 @@ on:
       ejecuciones:
         description: "Carpetas de ejemplos/ a comparar, separadas por espacios"
         default: "ejemplos/2026-12-consejo ejemplos/2026-12-plano"
+      capturas:
+        description: "Enseñar al juez la captura de cada propuesta aplicada (Playwright)"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -23,12 +27,27 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install anthropic
+      - uses: actions/setup-node@v4
+        if: ${{ inputs.capturas }}
+        with:
+          node-version: "22"
+      - name: Capturas de cada propuesta aplicada (Playwright, solo aquí)
+        if: ${{ inputs.capturas }}
+        env:
+          EJECUCIONES: ${{ inputs.ejecuciones }}
+        run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+          node herramientas/capturar.mjs $EJECUCIONES
       - name: Juez a ciegas
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           EJECUCIONES: ${{ inputs.ejecuciones }}
-        run: python3 evals/juez.py $EJECUCIONES
+          CAPTURAS: ${{ inputs.capturas && '--capturas' || '' }}
+        run: python3 evals/juez.py $EJECUCIONES $CAPTURAS
       - uses: actions/upload-artifact@v4
         with:
           name: notas-del-juez
-          path: evals/juez-*.json
+          path: |
+            evals/juez-*.json
+            evals/capturas/
